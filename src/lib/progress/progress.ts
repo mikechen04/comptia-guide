@@ -96,6 +96,24 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   };
 }
 
+/**
+ * What changed since the last save, in the same shape as Progress.
+ * Null when there is nothing to save.
+ */
+export function changesSince(saved: Progress, now: Progress): Progress | null {
+  const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+  const savedAttempts = new Set(saved.attempts.map((attempt) => attempt.id));
+  const changes: Progress = {
+    lessons: Object.fromEntries(Object.entries(now.lessons).filter(([id, lesson]) => !same(lesson, saved.lessons[id]))),
+    attempts: now.attempts.filter((attempt) => !savedAttempts.has(attempt.id)),
+    lastLesson: now.lastLesson,
+    learnMode: now.learnMode,
+  };
+  const stateChanged = !same(now.lastLesson, saved.lastLesson) || !same(now.learnMode, saved.learnMode);
+  const changed = stateChanged || changes.attempts.length > 0 || Object.keys(changes.lessons).length > 0;
+  return changed ? changes : null;
+}
+
 function newest<T extends { at: string }>(a: T | null, b: T | null): T | null {
   if (!a || !b) return a ?? b;
   return b.at > a.at ? b : a;

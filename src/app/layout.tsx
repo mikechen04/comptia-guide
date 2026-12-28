@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import Link from "next/link";
+import { AccountLink } from "@/components/account-link";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { site } from "@/lib/site";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/dashboard" className="py-2.5 text-muted hover:text-ink">
                 Dashboard
               </Link>
+              <AccountLink />
               <ThemeToggle />
             </nav>
           </div>

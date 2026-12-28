@@ -15,7 +15,7 @@ const fallback = new Map<string, string>();
 
 function getItem(key: string): string | null {
   try {
-    return localStorage.getItem(key) ?? fallback.get(key) ?? null;
+    return fallback.get(key) ?? localStorage.getItem(key);
   } catch {
     return fallback.get(key) ?? null;
   }
@@ -30,15 +30,19 @@ export function readProgress(key: string): Progress {
   }
 }
 
-export function writeProgress(key: string, progress: Progress) {
+/** Returns false if the browser refused to store it, in which case it only lasts until the tab closes. */
+export function writeProgress(key: string, progress: Progress): boolean {
   const text = JSON.stringify(progress);
+  let stored = true;
   try {
     localStorage.setItem(key, text);
     fallback.delete(key);
   } catch {
     fallback.set(key, text);
+    stored = false;
   }
   if (key === activeKey) refresh();
+  return stored;
 }
 
 export function removeProgress(key: string) {

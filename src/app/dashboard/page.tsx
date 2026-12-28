@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AccountNote } from "@/components/account-note";
 import { Dashboard, type DashboardCert } from "@/components/dashboard";
 import { getCerts, loadLessonContent } from "@/lib/content/load";
 import { lessonIdOf } from "@/lib/progress/progress";
@@ -20,6 +21,7 @@ export default function DashboardPage() {
   return (
     <>
       <h1 className="text-4xl font-bold tracking-tight">Dashboard</h1>
+      <AccountNote />
       <Dashboard certs={certs} />
     </>
   );
