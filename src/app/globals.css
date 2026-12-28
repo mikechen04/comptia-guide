@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --page: #f8faf9;
+  --surface: #ffffff;
+  --ink: #16211d;
+  --muted: #53625c;
+  --line: #d9e1dd;
+  --control: #7b8a84;
+  --accent: #0a6b4c;
+  --on-accent: #ffffff;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #111714;
+  --surface: #19211d;
+  --ink: #e7eeea;
+  --muted: #a0aea8;
+  --line: #2d3833;
+  --control: #75857e;
+  --accent: #63cf9f;
+  --on-accent: #0b1f17;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}

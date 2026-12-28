@@ -1,0 +1,83 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { loadCert, loadCerts } from "@/lib/content/load";
+
+const cert = {
+  title: "Test Cert",
+  examCode: "T-1",
+  order: 1,
+  summary: "A test.",
+  domains: [
+    { number: 1, title: "One", weight: 40 },
+    { number: 2, title: "Two", weight: 60 },
+  ],
+};
+
+let dir: string;
+
+function addCert(slug: string, data: object = cert) {
+  fs.mkdirSync(path.join(dir, slug), { recursive: true });
+  fs.writeFileSync(path.join(dir, slug, "cert.json"), JSON.stringify(data));
+}
+
+function addLesson(slug: string, fields: { objective?: string; order?: number; youtubeId?: string; status?: string } = {}) {
+  const { objective = "1.1", order = 1, youtubeId = "TODO", status = "planned" } = fields;
+  fs.mkdirSync(path.join(dir, "test", slug), { recursive: true });
+  fs.writeFileSync(
+    path.join(dir, "test", slug, "lesson.mdx"),
+    `---\ntitle: ${slug}\nobjective: "${objective}"\norder: ${order}\nsummary: x\nstatus: ${status}\nvideo:\n  youtubeId: "${youtubeId}"\n  title: v\n---\n`,
+  );
+}
+
+beforeEach(() => {
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), "content-"));
+  addCert("test");
+});
+afterEach(() => fs.rmSync(dir, { recursive: true }));
+
+describe("loadCert", () => {
+  it("finds lessons from folders, sorts them, and groups them by domain", () => {
+    addLesson("c", { objective: "2.1", order: 3 });
+    addLesson("a", { objective: "1.2", order: 2 });
+    addLesson("b", { objective: "1.1", order: 1 });
+    const loaded = loadCert("test", dir);
+    expect(loaded.lessons.map((l) => l.slug)).toEqual(["b", "a", "c"]);
+    expect(loaded.domains.map((d) => d.lessons.map((l) => l.slug))).toEqual([["b", "a"], ["c"]]);
+  });
+
+  it("rejects an objective whose domain doesn't exist", () => {
+    addLesson("a", { objective: "9.1" });
+    expect(() => loadCert("test", dir)).toThrow(/objective 9.1/);
+  });
+
+  it("rejects two lessons with the same order", () => {
+    addLesson("a", { order: 1 });
+    addLesson("b", { order: 1 });
+    expect(() => loadCert("test", dir)).toThrow(/already used by a/);
+  });
+
+  it.each([{ youtubeId: "not-an-id" }, { status: "done" }, { objective: "1" }])(
+    "rejects bad lesson details and names the file: %o",
+    (fields) => {
+      addLesson("bad", fields);
+      expect(() => loadCert("test", dir)).toThrow(/bad.lesson\.mdx/);
+    },
+  );
+});
+
+describe("loadCerts", () => {
+  it("picks up a new cert folder and sorts by order", () => {
+    addCert("earlier", { ...cert, order: 0 });
+    expect(loadCerts(dir).map((c) => c.slug)).toEqual(["earlier", "test"]);
+  });
+});
+
+describe("the real content", () => {
+  it("is valid, and the A+ Core 1 domain weights add up to 100%", () => {
+    const core1 = loadCerts().find((c) => c.slug === "a-plus-core-1");
+    expect(core1?.lessons).toHaveLength(5);
+    expect(core1?.domains.reduce((sum, d) => sum + d.weight, 0)).toBe(100);
+  });
+});

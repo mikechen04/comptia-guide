@@ -1,0 +1,13 @@
+{
+  "title": "CompTIA A+ Core 1",
+  "examCode": "220-1201",
+  "order": 1,
+  "summary": "The first of the two A+ exams. It covers phones and laptops, networking, PC hardware, the cloud, and how to troubleshoot them.",
+  "domains": [
+    { "number": 1, "title": "Mobile Devices", "weight": 13 },
+    { "number": 2, "title": "Networking", "weight": 23 },
+    { "number": 3, "title": "Hardware", "weight": 25 },
+    { "number": 4, "title": "Virtualization and Cloud Computing", "weight": 11 },
+    { "number": 5, "title": "Hardware and Network Troubleshooting", "weight": 28 }
+  ]
+}
