@@ -3,8 +3,78 @@ title: Mobile device management
 objective: "1.3"
 order: 50
 summary: "How companies control work phones, and how mail and files stay in sync."
-status: planned
+status: needs-review
 video:
   youtubeId: "NhGi9M4JP7g"
   title: "Mobile Device Management - CompTIA A+ 220-1201 - 1.3"
 ---
+
+A company phone holds company email, files and contacts. If someone loses it in a taxi, the company needs a way to protect that information. That's the job of **mobile device management (MDM)**.
+
+### What MDM does
+
+MDM is software that lets an IT team set up and control many phones, tablets and laptops from one place. Each device is **enrolled** once. After that, IT can:
+
+- Send settings, such as Wi-Fi and email accounts, so users don't type them in
+- Install, update or remove work apps
+- Enforce rules, such as a screen lock and encryption
+- Lock or erase a lost device from far away
+
+### Who owns the device?
+
+This decides how much control the company should have.
+
+| Question | Corporate device | BYOD (bring your own device) |
+|---|---|---|
+| Owner | The company | The employee |
+| Control | Usually the whole device | Usually only the work part |
+| If it's lost | Erase everything | Erase only the work data |
+| Privacy | Employees should expect limits | Personal photos and messages stay private |
+
+On BYOD phones, MDM often creates a separate **work profile**. Work apps and data live inside it, away from personal ones. When the person leaves the company, IT removes the work profile and the family photos stay where they are.
+
+<Note title="Remote wipe">
+A full wipe erases the whole device. A selective wipe erases only company data. Before you press the button, check who owns the phone.
+</Note>
+
+### Policy enforcement
+
+A **policy** is a rule that MDM applies automatically. Common ones:
+
+- Require a PIN, and lock the screen after a few minutes
+- Require storage encryption
+- Block apps from unknown sources
+- Turn off the camera in secure areas
+- Block devices with an out-of-date system from company email
+
+That last one explains a common ticket. When a phone suddenly loses access to work email, check whether it still meets the rules before you rebuild the account.
+
+### Corporate applications
+
+IT can push work apps to every enrolled device, or offer them in a company app store. Some apps also need a second step to sign in, such as approving a prompt. If a required app is missing, check that the device is still enrolled and has checked in recently.
+
+### Synchronization
+
+**Syncing** keeps the same information on every device. Change a meeting on your laptop and your phone shows the new time.
+
+| What syncs | How it's usually set up |
+|---|---|
+| Mail | Add the work account, or let MDM send the settings |
+| Calendar and contacts | Come with the same account. Each has its own on/off switch |
+| Cloud storage | An app such as OneDrive, Google Drive or iCloud |
+
+If mail arrives but the calendar is empty, the account works and the calendar switch is probably off.
+
+### Watch the data cap
+
+Syncing uses data. Photos and cloud files can use up a monthly **data cap** quickly, and going over can mean extra charges or slow speeds. To avoid that:
+
+- Set large syncs to **Wi-Fi only**
+- Turn off background data for apps that don't need it
+- Check which apps use the most data in Settings
+
+### Quick check
+
+- What's the difference between a full wipe and a selective wipe?
+- Why use a work profile on an employee's own phone?
+- Mail syncs but contacts don't. What do you check?

@@ -1,0 +1,70 @@
+{
+  "questions": [
+    {
+      "id": "leaver",
+      "prompt": "An employee who used their own phone for work is leaving the company. What should IT do with the phone?",
+      "options": [
+        { "id": "full-wipe", "text": "Erase the whole phone", "explanation": "The phone belongs to the employee, so this would destroy their personal photos and messages." },
+        { "id": "keep-phone", "text": "Keep the phone", "explanation": "It's the employee's own property. The company only owns the work data on it." },
+        { "id": "nothing", "text": "Nothing, since it's a personal phone", "explanation": "Company email and files would stay with someone who no longer works there." },
+        { "id": "selective", "text": "Remove only the work profile and its data", "explanation": "This protects company data and leaves everything personal alone." }
+      ],
+      "answer": "selective"
+    },
+    {
+      "id": "lost-corporate",
+      "prompt": "A company-owned phone full of customer files was left on a bus, and it can't be recovered. What is the best action?",
+      "options": [
+        { "id": "remote-wipe", "text": "Erase it remotely with MDM", "explanation": "The company owns it and it holds sensitive data, so a full remote wipe is right." },
+        { "id": "calendar-off", "text": "Turn off calendar syncing", "explanation": "The customer files would still be on the phone." },
+        { "id": "wait", "text": "Wait a week to see if someone returns it", "explanation": "Whoever has the phone would have a week to get at the files." },
+        { "id": "data-plan", "text": "Cancel its data plan and do nothing else", "explanation": "The files would stay on the phone, and without a connection it might never get the wipe command." }
+      ],
+      "answer": "remote-wipe"
+    },
+    {
+      "id": "calendar-empty",
+      "prompt": "A user's work email arrives on their phone, but their work calendar is empty. What should you check first?",
+      "options": [
+        { "id": "account-password", "text": "Whether the account password is wrong", "explanation": "Mail uses the same account and is arriving, so the sign-in works." },
+        { "id": "calendar-switch", "text": "Whether calendar syncing is turned on for that account", "explanation": "Mail, calendar and contacts each have their own switch." },
+        { "id": "sim-cal", "text": "Whether the SIM is damaged", "explanation": "The phone is getting email, so its connection is fine." },
+        { "id": "wipe-cal", "text": "Whether the phone needs to be erased", "explanation": "Erasing the phone is far too much for one empty calendar." }
+      ],
+      "answer": "calendar-switch"
+    },
+    {
+      "id": "data-overage",
+      "prompt": "Staff keep going over their data cap because phones upload photos to cloud storage during the day. What is the best fix?",
+      "options": [
+        { "id": "delete-cloud", "text": "Remove cloud storage from every phone", "explanation": "This stops the uploads, but staff also lose their backups." },
+        { "id": "gps-off", "text": "Turn off location services", "explanation": "Location uses very little data compared with uploading photos." },
+        { "id": "wifi-only", "text": "Set photo uploads to run on Wi-Fi only", "explanation": "Photos still get backed up, but they no longer use the cellular plan." },
+        { "id": "screen-lock", "text": "Require a shorter screen lock time", "explanation": "That's a security rule. It doesn't change how much data is used." }
+      ],
+      "answer": "wifi-only"
+    },
+    {
+      "id": "blocked-email",
+      "prompt": "A phone enrolled in MDM lost access to company email overnight. The password still works on a laptop. What is the most likely cause?",
+      "options": [
+        { "id": "not-compliant", "text": "The phone no longer meets a policy, such as a required system update", "explanation": "MDM can block devices that break a rule, even when the user's password is correct." },
+        { "id": "mailbox-deleted", "text": "The user's mailbox was deleted", "explanation": "They can still sign in to it from a laptop." },
+        { "id": "bt-email", "text": "Bluetooth is turned off", "explanation": "Email doesn't use Bluetooth." },
+        { "id": "battery-email", "text": "The battery needs replacing", "explanation": "A weak battery affects how long the phone runs, not its access to one account." }
+      ],
+      "answer": "not-compliant"
+    },
+    {
+      "id": "deploy-many",
+      "prompt": "IT needs the same Wi-Fi settings, email setup and three work apps on 200 company phones. What is the best way?",
+      "options": [
+        { "id": "email-guide", "text": "Email everyone a guide and ask them to do it", "explanation": "Some people would make mistakes or skip it, and IT couldn't confirm the result." },
+        { "id": "by-hand", "text": "Set up each phone by hand", "explanation": "This works, but it's slow and has to be repeated every time a setting changes." },
+        { "id": "nfc-tap", "text": "Tap the phones together with NFC", "explanation": "NFC moves tiny amounts of data at close range. It doesn't manage settings and apps on a fleet." },
+        { "id": "mdm-push", "text": "Enroll them in MDM and push the settings and apps", "explanation": "MDM sends the same setup to every enrolled device, and can update it later." }
+      ],
+      "answer": "mdm-push"
+    }
+  ]
+}

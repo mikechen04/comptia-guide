@@ -47,7 +47,7 @@ export function Dashboard({ certs }: { certs: DashboardCert[] }) {
             </Link>
           </div>
         ) : (
-          <p className="mt-3 text-muted">You finished every lesson thatYou finished every lesson in {activeCert?.title}.apos;s ready in {activeCert?.title}.</p>
+          <p className="mt-3 text-muted">You finished every lesson that&apos;s ready in {activeCert?.title}.</p>
         )}
       </section>
 

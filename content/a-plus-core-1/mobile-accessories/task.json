@@ -1,0 +1,13 @@
+{
+  "type": "match",
+  "title": "Match the person to the accessory",
+  "instructions": "Pick the accessory that solves each person's problem. Use each one once.",
+  "pairs": [
+    { "id": "desk", "left": "Wants one cable for charging, two monitors and the network", "right": "Docking station" },
+    { "id": "ports", "left": "Only needs a few more USB ports, as cheaply as possible", "right": "Port replicator" },
+    { "id": "calls", "left": "Takes private calls in a noisy, open office", "right": "Headset" },
+    { "id": "lid", "left": "Joins video meetings with the laptop lid closed", "right": "Webcam" },
+    { "id": "notes", "left": "Wants to handwrite notes directly on a tablet screen", "right": "Stylus" },
+    { "id": "art", "left": "Draws by hand while looking at a desktop monitor", "right": "Drawing pad" }
+  ]
+}

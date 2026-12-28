@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { loadCert, loadCerts } from "@/lib/content/load";
+import { loadCert, loadCerts, loadLessonContent } from "@/lib/content/load";
 
 const cert = {
   title: "Test Cert",
@@ -67,6 +67,40 @@ describe("loadCert", () => {
   );
 });
 
+describe("loadLessonContent", () => {
+  const question = (id: string, answer = "a") => ({
+    id,
+    prompt: "p",
+    options: ["a", "b", "c"].map((option) => ({ id: option, text: option, explanation: "e" })),
+    answer,
+  });
+  const task = { type: "checklist", title: "t", instructions: "i", items: [{ id: "a", text: "a" }, { id: "b", text: "b" }] };
+
+  function write(questions: object[], taskData: object = task) {
+    addLesson("a");
+    const lesson = path.join(dir, "test", "a");
+    fs.appendFileSync(path.join(lesson, "lesson.mdx"), "Hello");
+    fs.writeFileSync(path.join(lesson, "quiz.json"), JSON.stringify({ questions }));
+    fs.writeFileSync(path.join(lesson, "task.json"), JSON.stringify(taskData));
+  }
+  const five = ["q1", "q2", "q3", "q4", "q5"].map((id) => question(id));
+
+  it("reads a valid lesson", () => {
+    write(five);
+    expect(loadLessonContent("test", "a", dir).body).toBe("Hello");
+  });
+
+  it.each([
+    ["fewer than 5 questions", five.slice(1), task, /quiz\.json/],
+    ["a repeated question id", [...five, question("q1")], task, /question ids must be unique/],
+    ["an answer that isn't an option", [...five, question("q6", "z")], task, /answer must be one of/],
+    ["an unknown task type", five, { ...task, type: "drag" }, /task\.json/],
+  ])("rejects %s", (_, questions, taskData, message) => {
+    write(questions, taskData);
+    expect(() => loadLessonContent("test", "a", dir)).toThrow(message);
+  });
+});
+
 describe("loadCerts", () => {
   it("picks up a new cert folder and sorts by order", () => {
     addCert("earlier", { ...cert, order: 0 });
@@ -79,5 +113,10 @@ describe("the real content", () => {
     const core1 = loadCerts().find((c) => c.slug === "a-plus-core-1");
     expect(core1?.lessons).toHaveLength(5);
     expect(core1?.domains.reduce((sum, d) => sum + d.weight, 0)).toBe(100);
+  });
+
+  const written = loadCerts().flatMap((c) => c.lessons.filter((l) => l.status !== "planned").map((l) => [c.slug, l.slug] as const));
+  it.each(written)("%s/%s has a valid lesson, quiz and task", (certSlug, lessonSlug) => {
+    expect(() => loadLessonContent(certSlug, lessonSlug)).not.toThrow();
   });
 });

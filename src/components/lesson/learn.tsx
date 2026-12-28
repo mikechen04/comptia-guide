@@ -19,8 +19,11 @@ export function Learn({ video, children }: { video: LessonMeta["video"]; childre
   }
 
   return (
-    <section aria-label="Learn" className="mt-8">
-      <div role="group" aria-label="How do you want to learn?" className="inline-flex rounded-md border border-control p-1">
+    <section aria-labelledby="learn" className="mt-10">
+      <h2 id="learn" className="text-2xl font-bold">
+        Learn
+      </h2>
+      <div role="group" aria-label="How do you want to learn?" className="mt-5 inline-flex rounded-md border border-control p-1">
         {modes.map(({ id, label }) => (
           <button
             key={id}

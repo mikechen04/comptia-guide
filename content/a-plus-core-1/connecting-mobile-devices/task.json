@@ -1,0 +1,12 @@
+{
+  "type": "match",
+  "title": "Match the job to the connection",
+  "instructions": "Pick the best connection for each job. Use each one once.",
+  "pairs": [
+    { "id": "pay", "left": "Pay for coffee by tapping a phone on the card reader", "right": "NFC" },
+    { "id": "headset", "left": "Listen to a call on a wireless headset from across the room", "right": "Bluetooth" },
+    { "id": "laptops", "left": "Give several laptops internet from one phone", "right": "Wi-Fi hotspot" },
+    { "id": "video", "left": "Copy a large video from a new Android phone to a laptop, as fast as possible", "right": "USB-C cable" },
+    { "id": "iphone", "left": "Charge an iPhone 12 with a cable", "right": "Lightning cable" }
+  ]
+}
