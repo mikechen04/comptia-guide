@@ -1,0 +1,13 @@
+{
+  "type": "checklist",
+  "title": "Pair a Bluetooth device",
+  "instructions": "Use a real phone and any Bluetooth device, such as earbuds, a speaker or a car. If it's already paired, remove it first so you can practice the whole process.",
+  "items": [
+    { "id": "enable", "text": "I turned on Bluetooth on the phone" },
+    { "id": "pairing-mode", "text": "I put the other device in pairing mode" },
+    { "id": "find", "text": "I found the device in the phone's list and tapped it" },
+    { "id": "pin", "text": "I confirmed the PIN, or saw that this device doesn't ask for one" },
+    { "id": "test", "text": "I tested the connection by using the device" },
+    { "id": "permissions", "text": "I opened the phone's settings and found which apps can use my location" }
+  ]
+}

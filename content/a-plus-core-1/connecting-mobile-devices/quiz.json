@@ -1,0 +1,59 @@
+{
+  "questions": [
+    {
+      "id": "charge-no-files",
+      "prompt": "An Android phone charges when plugged into a laptop, but the laptop never detects it. The phone works fine with a coworker's cable. What is wrong?",
+      "options": [
+        { "id": "charge-only", "text": "The first cable is charge-only and has no data wires", "explanation": "Power gets through but data doesn't, and another cable fixes it. That points to the cable." },
+        { "id": "battery", "text": "The phone's battery is failing", "explanation": "The phone charges normally, and the battery has no part in moving files." },
+        { "id": "nfc-off", "text": "NFC is turned off on the phone", "explanation": "NFC is wireless and isn't used for a USB connection." },
+        { "id": "port", "text": "The phone's USB port is broken", "explanation": "The same port works with a different cable, so the port is fine." }
+      ],
+      "answer": "charge-only"
+    },
+    {
+      "id": "tap-door",
+      "prompt": "A company wants staff to open doors by holding their phone within a few centimeters of a reader. Which technology fits?",
+      "options": [
+        { "id": "bluetooth", "text": "Bluetooth", "explanation": "Bluetooth reaches across a room, so a door could react to someone just walking by." },
+        { "id": "hotspot", "text": "Wi-Fi hotspot", "explanation": "A hotspot shares internet access. It isn't used to identify someone at a door." },
+        { "id": "nfc", "text": "NFC", "explanation": "NFC only works at a few centimeters, so the person has to tap on purpose." },
+        { "id": "lightning", "text": "Lightning", "explanation": "Lightning is a cable connector, not a wireless technology." }
+      ],
+      "answer": "nfc"
+    },
+    {
+      "id": "usb-c-monitor",
+      "prompt": "A laptop has two USB-C ports. A USB-C monitor works in one but not in the other. What is the most likely reason?",
+      "options": [
+        { "id": "upside-down", "text": "The plug is upside down in the second port", "explanation": "USB-C fits and works either way up." },
+        { "id": "no-video", "text": "The second port doesn't support video", "explanation": "USB-C describes the plug's shape. Each port can support a different set of features." },
+        { "id": "monitor-broken", "text": "The monitor is broken", "explanation": "It works in the other port, so the monitor is fine." },
+        { "id": "micro", "text": "The second port is really Micro-USB", "explanation": "A USB-C plug wouldn't fit into a Micro-USB port at all." }
+      ],
+      "answer": "no-video"
+    },
+    {
+      "id": "train-laptop",
+      "prompt": "Three coworkers on a train need internet on their laptops. One has a phone with a good cellular signal. What is the simplest way to get all three online?",
+      "options": [
+        { "id": "nfc-share", "text": "Tap each laptop against the phone with NFC", "explanation": "NFC is too slow and too short-range to share an internet connection." },
+        { "id": "usb-share", "text": "Tether each laptop with its own USB cable", "explanation": "USB tethering connects one computer at a time, so it won't cover all three." },
+        { "id": "headset", "text": "Pair the laptops to a Bluetooth headset", "explanation": "A headset plays sound. It has no internet connection to share." },
+        { "id": "hotspot-share", "text": "Turn on the phone's Wi-Fi hotspot", "explanation": "A hotspot works like a small Wi-Fi router, so several laptops can join at once." }
+      ],
+      "answer": "hotspot-share"
+    },
+    {
+      "id": "iphone-cable",
+      "prompt": "A user with an iPhone 13 asks for a charging cable. Which connector goes into the phone?",
+      "options": [
+        { "id": "usb-c", "text": "USB-C", "explanation": "iPhones moved to USB-C with the iPhone 15, so it won't fit an iPhone 13." },
+        { "id": "lightning-13", "text": "Lightning", "explanation": "iPhones from the iPhone 5 through the iPhone 14 family use Apple's Lightning connector." },
+        { "id": "mini", "text": "Mini-USB", "explanation": "Mini-USB was used on older cameras and GPS units, never on an iPhone." },
+        { "id": "micro-usb", "text": "Micro-USB", "explanation": "Micro-USB was common on older Android phones, not on iPhones." }
+      ],
+      "answer": "lightning-13"
+    }
+  ]
+}

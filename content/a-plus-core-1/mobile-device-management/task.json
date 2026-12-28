@@ -1,0 +1,13 @@
+{
+  "type": "match",
+  "title": "Match the problem to the MDM action",
+  "instructions": "You run IT for a small company. Pick the best action for each problem. Use each one once.",
+  "pairs": [
+    { "id": "stolen", "left": "A company-owned phone was stolen", "right": "Full remote wipe" },
+    { "id": "byod-leaver", "left": "Someone who used their own phone for work quits", "right": "Remove the work profile" },
+    { "id": "no-lock", "left": "Some staff don't lock their phones", "right": "Require a PIN and auto-lock" },
+    { "id": "new-app", "left": "All 50 phones need the new expenses app by Monday", "right": "Push the app to enrolled devices" },
+    { "id": "old-os", "left": "Phones with an outdated system are reading company email", "right": "Block email until the device is updated" },
+    { "id": "overage", "left": "Cloud backups are using up the monthly data plan", "right": "Limit large syncs to Wi-Fi" }
+  ]
+}

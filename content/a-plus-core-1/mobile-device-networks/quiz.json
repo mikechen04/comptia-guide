@@ -1,0 +1,70 @@
+{
+  "questions": [
+    {
+      "id": "save-data",
+      "prompt": "A user is close to their monthly data limit but still needs to receive regular phone calls. What should they turn off?",
+      "options": [
+        { "id": "airplane", "text": "Everything, by turning on airplane mode", "explanation": "Airplane mode also switches off the connection used for regular calls." },
+        { "id": "sim-out", "text": "The SIM, by taking it out", "explanation": "Without a SIM the phone can't receive calls to its number." },
+        { "id": "cell-data", "text": "Cellular data", "explanation": "This stops apps from using the data plan while regular calls keep working." },
+        { "id": "bt-off", "text": "Bluetooth", "explanation": "Bluetooth doesn't use the data plan." }
+      ],
+      "answer": "cell-data"
+    },
+    {
+      "id": "esim",
+      "prompt": "A user's new phone has no SIM tray. How do they set up their carrier plan on it?",
+      "options": [
+        { "id": "add-esim", "text": "Add the plan as an eSIM, using the carrier's code or app", "explanation": "An eSIM is built in, so the plan is added through software." },
+        { "id": "gps-on", "text": "Turn on GPS", "explanation": "GPS finds the phone's location. It doesn't connect it to a carrier." },
+        { "id": "usb-sim", "text": "Plug the old SIM into a USB adapter", "explanation": "Phones don't read SIM cards this way." },
+        { "id": "pair-old", "text": "Pair it with the old phone over Bluetooth and leave it connected", "explanation": "The plan has to be on the new phone itself, or it stops working when the old one isn't nearby." }
+      ],
+      "answer": "add-esim"
+    },
+    {
+      "id": "not-listed",
+      "prompt": "Bluetooth is on, but a new wireless keyboard doesn't appear in the phone's list. What is the most likely reason?",
+      "options": [
+        { "id": "need-cell", "text": "Cellular data is turned off", "explanation": "Bluetooth connects the two devices directly and doesn't need the internet." },
+        { "id": "pair-mode", "text": "The keyboard isn't in pairing mode", "explanation": "A new device usually has to be made discoverable before the phone can find it." },
+        { "id": "need-gps", "text": "The phone can't see enough GPS satellites", "explanation": "GPS is for location and doesn't help find a keyboard." },
+        { "id": "wrong-pin", "text": "The user typed the wrong PIN", "explanation": "The PIN comes after the device has been found, so this isn't the problem yet." }
+      ],
+      "answer": "pair-mode"
+    },
+    {
+      "id": "one-app-location",
+      "prompt": "A delivery app says it can't find the user, but the map app on the same phone shows the right place. What should you check first?",
+      "options": [
+        { "id": "gps-broken", "text": "Whether the GPS hardware is broken", "explanation": "The map app has the right location, so the hardware works." },
+        { "id": "sim-app", "text": "Whether the SIM is seated properly", "explanation": "A bad SIM would affect calls and data everywhere, not one app's location." },
+        { "id": "five-g", "text": "Whether the phone supports 5G", "explanation": "Location works without 5G." },
+        { "id": "app-permission", "text": "The delivery app's location permission", "explanation": "Location is allowed or blocked for each app, and only this one is failing." }
+      ],
+      "answer": "app-permission"
+    },
+    {
+      "id": "changed-password",
+      "prompt": "An office changed its Wi-Fi password. One phone keeps failing to join and never asks for the new one. What should the user do?",
+      "options": [
+        { "id": "forget", "text": "Forget the network, then join it again", "explanation": "This deletes the old saved password, so the phone asks for the new one." },
+        { "id": "hotspot-on", "text": "Turn on the phone's hotspot", "explanation": "A hotspot shares the phone's own data. It doesn't help it join the office network." },
+        { "id": "new-sim", "text": "Get a new SIM", "explanation": "The SIM is for the carrier's network, not for Wi-Fi." },
+        { "id": "reset-router", "text": "Factory reset the office router", "explanation": "That would knock everyone offline to fix one phone." }
+      ],
+      "answer": "forget"
+    },
+    {
+      "id": "indoors",
+      "prompt": "Deep inside a large building, a phone shows a location that is off by a few blocks. Why?",
+      "options": [
+        { "id": "nfc-range", "text": "NFC only reaches a few centimeters", "explanation": "NFC's range is short, but phones don't use it to find where they are on a map." },
+        { "id": "no-sky", "text": "GPS signals are blocked, so it is estimating from other signals such as cell towers", "explanation": "GPS needs a view of the sky. Without it the phone falls back to rougher methods." },
+        { "id": "bt-paired", "text": "Too many Bluetooth devices are paired", "explanation": "Paired accessories don't move the phone's location." },
+        { "id": "data-cap", "text": "The user reached their data limit", "explanation": "A data limit slows or stops downloads. It doesn't make the location less accurate like this." }
+      ],
+      "answer": "no-sky"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .book { fill: #16211d }
+    .check { stroke: #0a6b4c }
+    @media (prefers-color-scheme: dark) {
+      .book { fill: #e7eeea }
+      .check { stroke: #63cf9f }
+    }
+  </style>
+  <path class="book" d="M2 14.5 14.5 18v12L2 26.5zM30 14.5 17.5 18v12L30 26.5z"/>
+  <path class="check" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="m9.5 7.5 5 5L23.5 3"/>
+</svg>

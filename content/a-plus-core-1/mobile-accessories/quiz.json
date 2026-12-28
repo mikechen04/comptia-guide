@@ -1,0 +1,59 @@
+{
+  "questions": [
+    {
+      "id": "one-cable",
+      "prompt": "A user wants to plug in one cable at their desk and get charging, two monitors and a wired network. What should you recommend?",
+      "options": [
+        { "id": "replicator", "text": "A basic port replicator", "explanation": "It adds ports, but it often can't charge the laptop or run two monitors." },
+        { "id": "dock", "text": "A docking station that supports their laptop", "explanation": "A dock is built for this: one cable for power, screens and network." },
+        { "id": "drawing", "text": "A drawing pad", "explanation": "A drawing pad is for pen input. It doesn't add ports or power." },
+        { "id": "stylus-dock", "text": "An active stylus", "explanation": "A stylus is a pen for a touch screen, so it doesn't connect any equipment." }
+      ],
+      "answer": "dock"
+    },
+    {
+      "id": "echo",
+      "prompt": "People on video calls hear their own voices echo when one user joins from a laptop with external speakers. What is the best fix?",
+      "options": [
+        { "id": "webcam-echo", "text": "Buy a better webcam", "explanation": "A webcam improves the picture. The speakers would still feed sound back into a microphone." },
+        { "id": "louder", "text": "Turn the speakers up", "explanation": "Louder speakers send even more sound into the microphone, so the echo gets worse." },
+        { "id": "trackpad-echo", "text": "Turn off the trackpad", "explanation": "The trackpad has nothing to do with sound." },
+        { "id": "headset", "text": "Use a headset", "explanation": "A headset keeps the sound at the user's ears, so the microphone doesn't pick it up again." }
+      ],
+      "answer": "headset"
+    },
+    {
+      "id": "stylus-shade",
+      "prompt": "A designer wants lines to get thicker as they press harder on a tablet screen. What do they need?",
+      "options": [
+        { "id": "active", "text": "An active stylus that the tablet supports", "explanation": "An active stylus has electronics that sense pressure, and the tablet has to support it." },
+        { "id": "passive", "text": "Any passive stylus", "explanation": "A passive stylus acts like a fingertip and can't measure pressure." },
+        { "id": "trackpoint", "text": "A track point", "explanation": "A track point is the small stick in some laptop keyboards that moves the pointer." },
+        { "id": "replicator-pen", "text": "A port replicator", "explanation": "This adds ports. It doesn't change how the screen senses a pen." }
+      ],
+      "answer": "active"
+    },
+    {
+      "id": "jumping",
+      "prompt": "While a user types on a laptop, the pointer keeps jumping to other parts of the page. What should you try first?",
+      "options": [
+        { "id": "new-keyboard", "text": "Replace the keyboard", "explanation": "The keys are working. Replacing parts comes after checking settings." },
+        { "id": "reinstall-os", "text": "Reinstall the operating system", "explanation": "That's a big step for a problem that a setting can usually fix." },
+        { "id": "palm", "text": "Turn on palm rejection for the trackpad", "explanation": "The user's palm is probably touching the trackpad while they type." },
+        { "id": "dock-jump", "text": "Connect a docking station", "explanation": "A dock adds ports. The trackpad would still pick up the user's palm." }
+      ],
+      "answer": "palm"
+    },
+    {
+      "id": "headset-silent",
+      "prompt": "A USB headset plays sound, but nobody can hear the user in one meeting app. The headset's microphone works in other apps. What should you check?",
+      "options": [
+        { "id": "app-settings", "text": "The app's microphone choice and permission", "explanation": "The microphone works elsewhere, so this app is probably using a different one or isn't allowed to use it." },
+        { "id": "usb-port", "text": "Whether the laptop's USB port is dead", "explanation": "The headset plays sound and works in other apps, so the port is fine." },
+        { "id": "ram-mic", "text": "Whether the laptop needs more memory", "explanation": "Low memory might slow the app down, but it wouldn't silence one microphone." },
+        { "id": "new-headset", "text": "Which new headset to buy", "explanation": "The headset already works in other apps, so a new one would likely have the same problem." }
+      ],
+      "answer": "app-settings"
+    }
+  ]
+}
