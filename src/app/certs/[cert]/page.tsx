@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CertProgress, DomainCount } from "@/components/cert-progress";
 import { LessonRow } from "@/components/lesson-row";
-import { ProgressBar } from "@/components/progress-bar";
 import { getCerts } from "@/lib/content/load";
+import { lessonIdOf } from "@/lib/progress/progress";
 
 type Props = { params: Promise<{ cert: string }> };
 
@@ -32,8 +33,10 @@ export default async function CertPage({ params }: Props) {
       <h1 className="mt-1 text-4xl font-bold tracking-tight">{cert.title}</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">{cert.summary}</p>
       <div className="mt-8">
-        {/* Real progress is connected in Phase 3. */}
-        <ProgressBar done={0} total={cert.lessons.length} />
+        <CertProgress
+          certTitle={cert.title}
+          lessonIds={cert.lessons.map((lesson) => lessonIdOf(cert.slug, lesson.slug))}
+        />
       </div>
 
       <div className="mt-12 space-y-4">
@@ -63,13 +66,13 @@ export default async function CertPage({ params }: Props) {
                 <p className="text-sm text-muted">{domain.weight}% of the exam</p>
               </div>
               {domain.lessons.length > 0 && (
-                <span className="shrink-0 text-sm text-muted tabular-nums">0 / {domain.lessons.length}</span>
+                <DomainCount lessonIds={domain.lessons.map((lesson) => lessonIdOf(cert.slug, lesson.slug))} />
               )}
             </summary>
             {domain.lessons.length > 0 ? (
               <ol className="px-5 pb-3">
                 {domain.lessons.map((lesson) => (
-                  <LessonRow key={lesson.slug} certSlug={cert.slug} lesson={lesson} done={false} />
+                  <LessonRow key={lesson.slug} certSlug={cert.slug} lesson={lesson} />
                 ))}
               </ol>
             ) : (

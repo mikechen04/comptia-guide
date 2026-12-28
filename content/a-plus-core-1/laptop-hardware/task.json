@@ -1,0 +1,14 @@
+{
+  "type": "order",
+  "title": "Replace a laptop battery",
+  "instructions": "Put these steps in the safest order. Use the arrows to move each one.",
+  "steps": [
+    { "id": "shut-down", "text": "Shut the laptop down fully and unplug the charger" },
+    { "id": "open", "text": "Remove the screws and lift off the bottom cover" },
+    { "id": "disconnect", "text": "Disconnect the old battery's cable from the motherboard" },
+    { "id": "remove", "text": "Unscrew the old battery and lift it out" },
+    { "id": "fit", "text": "Set the new battery in place and screw it down" },
+    { "id": "connect", "text": "Plug the new battery's cable into the motherboard" },
+    { "id": "test", "text": "Close the cover, turn it on, and check that the battery charges" }
+  ]
+}

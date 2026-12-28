@@ -1,0 +1,69 @@
+{
+  "questions": [
+    {
+      "id": "swollen-battery",
+      "prompt": "A user's trackpad is pushing up out of the case, and the laptop rocks on a flat desk. What should you do first?",
+      "options": [
+        { "id": "recalibrate", "text": "Drain and recharge the battery to recalibrate it", "explanation": "Charging a swollen battery adds heat and makes a fire more likely." },
+        { "id": "press", "text": "Press the trackpad back down and tighten the case screws", "explanation": "Squeezing a swollen battery can puncture it, which can start a fire." },
+        { "id": "stop", "text": "Stop using and charging the laptop, then replace the battery", "explanation": "A lifted trackpad and a bulging case point to a swollen battery. Stop using it before anything else." },
+        { "id": "trackpad", "text": "Order a new trackpad", "explanation": "The trackpad is fine. Something underneath is pushing it up." }
+      ],
+      "answer": "stop"
+    },
+    {
+      "id": "weak-wifi",
+      "prompt": "Wi-Fi was fine before a laptop's screen was replaced. Now it only works right next to the router. What is the most likely cause?",
+      "options": [
+        { "id": "antenna", "text": "An antenna wire was left loose or was pinched", "explanation": "The antenna wires run up around the screen, so a screen repair can easily disturb them." },
+        { "id": "ram", "text": "The memory isn't seated properly", "explanation": "Loose memory usually stops a laptop from starting. It doesn't weaken Wi-Fi." },
+        { "id": "password", "text": "The Wi-Fi password changed", "explanation": "With the wrong password it wouldn't connect at all, even next to the router." },
+        { "id": "ssd", "text": "The SSD is failing", "explanation": "Storage has no effect on signal strength." }
+      ],
+      "answer": "antenna"
+    },
+    {
+      "id": "memory-type",
+      "prompt": "Which kind of memory module fits a typical laptop with a memory slot?",
+      "options": [
+        { "id": "dimm", "text": "DIMM", "explanation": "DIMMs are the full-size modules used in desktops. They're about twice as long." },
+        { "id": "sodimm", "text": "SODIMM", "explanation": "SODIMMs are the short modules made for laptops and other small computers." },
+        { "id": "m2", "text": "M.2", "explanation": "M.2 is a slot for SSDs and wireless cards, not for system memory." },
+        { "id": "sata", "text": "SATA", "explanation": "SATA is a connection for storage drives." }
+      ],
+      "answer": "sodimm"
+    },
+    {
+      "id": "keep-everything",
+      "prompt": "A user wants an SSD in place of their HDD, and wants Windows, apps and files to look exactly the same afterward. What should you do?",
+      "options": [
+        { "id": "copy-docs", "text": "Copy the Documents folder to the SSD", "explanation": "That only moves some files. The SSD would have no operating system or apps." },
+        { "id": "reinstall", "text": "Install Windows fresh on the SSD", "explanation": "This works, but the user would have to set up their apps and settings again." },
+        { "id": "ram-swap", "text": "Move the memory across to the SSD", "explanation": "Memory and storage are separate parts, and memory loses its contents without power." },
+        { "id": "clone", "text": "Clone the HDD to the SSD", "explanation": "Cloning copies the whole drive, including the operating system, so everything stays the same." }
+      ],
+      "answer": "clone"
+    },
+    {
+      "id": "after-cover",
+      "prompt": "You've shut down a laptop, unplugged it, and removed the bottom cover. What should you do before touching other parts?",
+      "options": [
+        { "id": "remove-ram", "text": "Remove the memory", "explanation": "The board still has battery power, so pulling parts now could damage them." },
+        { "id": "battery", "text": "Disconnect the battery", "explanation": "The battery keeps the board powered even when the laptop is off, so it comes first." },
+        { "id": "power-on", "text": "Turn it on to check that it still works", "explanation": "Running it while open risks a short circuit and an injury." },
+        { "id": "antenna-off", "text": "Unclip the antenna wires", "explanation": "You only need to do this if you're removing the wireless card, and only once the power is gone." }
+      ],
+      "answer": "battery"
+    },
+    {
+      "id": "new-reader",
+      "prompt": "You replaced a broken fingerprint reader. The new one works, but the user's finger isn't recognized. What is the most likely fix?",
+      "options": [
+        { "id": "replace-again", "text": "Replace the reader again", "explanation": "The reader works. It just has no fingerprint registered for this user." },
+        { "id": "clean", "text": "Replace the keyboard ribbon cable", "explanation": "The keyboard cable has nothing to do with matching a fingerprint." },
+        { "id": "enroll", "text": "Register the fingerprint again", "explanation": "Fingerprints are normally tied to the old reader, so the user has to add theirs again." }
+      ],
+      "answer": "enroll"
+    }
+  ]
+}

@@ -37,9 +37,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
             <Link href="/" className="flex items-center gap-2.5 text-lg font-semibold">
               <Logo className="size-7" />
-              {site.name}
+              <span className="sr-only sm:not-sr-only">{site.name}</span>
             </Link>
-            <ThemeToggle />
+            <nav aria-label="Main" className="flex items-center gap-5">
+              <Link href="/dashboard" className="py-2.5 text-muted hover:text-ink">
+                Dashboard
+              </Link>
+              <ThemeToggle />
+            </nav>
           </div>
         </header>
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-5 py-14 outline-none sm:py-20">

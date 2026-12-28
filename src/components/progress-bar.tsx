@@ -1,11 +1,11 @@
-export function ProgressBar({ done, total }: { done: number; total: number }) {
+export function ProgressBar({ label, done, total }: { label: string; done: number; total: number }) {
   const text = `${done} of ${total} lessons complete`;
   return (
     <div>
       <p className="text-sm text-muted tabular-nums">{text}</p>
       <div
         role="progressbar"
-        aria-label="Course progress"
+        aria-label={label}
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={done}

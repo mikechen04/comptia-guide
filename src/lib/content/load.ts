@@ -3,7 +3,7 @@ import path from "node:path";
 import { cache } from "react";
 import matter from "gray-matter";
 import { z } from "zod";
-import { certSchema, lessonSchema, type Cert, type LessonMeta } from "./schema";
+import { certSchema, lessonSchema, quizSchema, taskSchema, type Cert, type LessonMeta, type Quiz, type Task } from "./schema";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -52,6 +52,21 @@ export function loadCert(slug: string, contentDir = CONTENT_DIR): Cert {
       lessons: lessons.filter((lesson) => domainOf(lesson.objective) === domain.number),
     })),
   };
+}
+
+export type LessonContent = { body: string; quiz: Quiz; task: Task };
+
+/** Reads the text, quiz and task of a lesson that has been written. */
+export function loadLessonContent(certSlug: string, lessonSlug: string, contentDir = CONTENT_DIR): LessonContent {
+  const dir = path.join(/* turbopackIgnore: true */ contentDir, certSlug, lessonSlug);
+  const readJson = <T extends z.ZodType>(schema: T, name: string) => {
+    const file = path.join(/* turbopackIgnore: true */ dir, name);
+    return validate(schema, JSON.parse(fs.readFileSync(file, "utf8")), file);
+  };
+  const lessonFile = path.join(/* turbopackIgnore: true */ dir, "lesson.mdx");
+  const body = matter(fs.readFileSync(lessonFile, "utf8")).content.trim();
+  if (!body) throw new Error(`${lessonFile}: the lesson has no text. Write it, or set status to planned`);
+  return { body, quiz: readJson(quizSchema, "quiz.json"), task: readJson(taskSchema, "task.json") };
 }
 
 export function loadCerts(contentDir = CONTENT_DIR): Cert[] {
