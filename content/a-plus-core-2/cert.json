@@ -1,0 +1,12 @@
+{
+  "title": "CompTIA A+ Core 2",
+  "examCode": "220-1202",
+  "order": 2,
+  "summary": "The second of the two A+ exams. It covers Windows, macOS and Linux, security, fixing software problems, and working well with people.",
+  "domains": [
+    { "number": 1, "title": "Operating Systems", "weight": 28 },
+    { "number": 2, "title": "Security", "weight": 28 },
+    { "number": 3, "title": "Software Troubleshooting", "weight": 23 },
+    { "number": 4, "title": "Operational Procedures", "weight": 21 }
+  ]
+}

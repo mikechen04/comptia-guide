@@ -12,10 +12,14 @@ const components = {
   ),
   // Wide tables scroll on their own instead of stretching the page on phones.
   table: (props: React.ComponentProps<"table">) => (
-    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table">
+    <div className="overflow-x-auto" tabIndex={0} role="group" aria-label="Table">
       <table {...props} />
     </div>
   ),
+  // Long commands scroll too, and tabIndex lets keyboard users scroll them.
+  pre: (props: React.ComponentProps<"pre">) => <pre tabIndex={0} {...props} />,
+  // The empty corner above row names isn't a heading, so screen readers shouldn't announce one.
+  th: (props: React.ComponentProps<"th">) => (props.children ? <th {...props} /> : <td {...props} />),
 };
 
 /** Turns a lesson's MDX into page content. Runs at build time, not in the browser. */

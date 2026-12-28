@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Match the cloud word",
+  "instructions": "Match each example to the word. Use each one once.",
+  "pairs": [
+    {
+      "id": "you-rent-a-blank-virtual",
+      "left": "You rent a blank virtual server and install Linux",
+      "right": "IaaS"
+    },
+    {
+      "id": "you-use-a-word-processor",
+      "left": "You use a word processor in your browser",
+      "right": "SaaS"
+    },
+    {
+      "id": "you-upload-your-code-and",
+      "left": "You upload your code, and the provider runs it",
+      "right": "PaaS"
+    },
+    {
+      "id": "three-universities-share-one-cloud",
+      "left": "Three universities share one cloud built for them",
+      "right": "Community cloud"
+    },
+    {
+      "id": "many-customers-use-one-system",
+      "left": "Many customers use one system without seeing each other",
+      "right": "Multitenancy"
+    },
+    {
+      "id": "you-pay-only-for-the",
+      "left": "You pay only for the hours you use",
+      "right": "Metered use"
+    }
+  ]
+}

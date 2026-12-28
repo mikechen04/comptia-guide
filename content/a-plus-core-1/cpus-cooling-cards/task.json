@@ -1,0 +1,35 @@
+{
+  "type": "order",
+  "title": "Replace a CPU cooler",
+  "instructions": "Put the steps in order.",
+  "steps": [
+    {
+      "id": "shut-down-unplug-the-pc",
+      "text": "Shut down, unplug the PC and put on an antistatic strap"
+    },
+    {
+      "id": "unplug-the-fan-and-remove",
+      "text": "Unplug the fan and remove the old cooler"
+    },
+    {
+      "id": "clean-the-old-thermal-paste",
+      "text": "Clean the old thermal paste off the CPU"
+    },
+    {
+      "id": "put-a-small-amount-of",
+      "text": "Put a small amount of new paste on the CPU"
+    },
+    {
+      "id": "attach-the-new-cooler-evenly",
+      "text": "Attach the new cooler evenly"
+    },
+    {
+      "id": "plug-the-fan-into-the",
+      "text": "Plug the fan into the CPU fan header"
+    },
+    {
+      "id": "start-the-pc-and-check",
+      "text": "Start the PC and check the temperature in the BIOS"
+    }
+  ]
+}

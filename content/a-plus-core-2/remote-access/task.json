@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Choose the remote tool",
+  "instructions": "Match each job to the best tool. Use each one once.",
+  "pairs": [
+    {
+      "id": "use-your-full-windows-work",
+      "left": "Use your full Windows work PC from home, through the VPN",
+      "right": "RDP"
+    },
+    {
+      "id": "type-commands-on-a-linux",
+      "left": "Type commands on a Linux server",
+      "right": "SSH"
+    },
+    {
+      "id": "show-a-user-how-to",
+      "left": "Show a user how to do something while they watch",
+      "right": "Screen-sharing"
+    },
+    {
+      "id": "reach-the-office-network-from",
+      "left": "Reach the office network from a hotel",
+      "right": "VPN"
+    },
+    {
+      "id": "watch-and-update-900-clients",
+      "left": "Watch and update 900 clients' PCs",
+      "right": "RMM"
+    },
+    {
+      "id": "run-a-powershell-command-on",
+      "left": "Run a PowerShell command on a remote Windows server",
+      "right": "WinRM"
+    }
+  ]
+}

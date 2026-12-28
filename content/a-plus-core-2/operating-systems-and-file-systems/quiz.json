@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-32-gb-flash-drive",
+      "prompt": "A 32 GB flash drive is empty, but a 6 GB video won't copy to it. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The drive is too small",
+          "explanation": "The video is much smaller than the drive."
+        },
+        {
+          "id": "b",
+          "text": "The drive uses exFAT",
+          "explanation": "exFAT handles large files."
+        },
+        {
+          "id": "c",
+          "text": "The video must be zipped first",
+          "explanation": "A zip of a video would be nearly as large."
+        },
+        {
+          "id": "d",
+          "text": "The drive uses FAT32",
+          "explanation": "FAT32 can't store a single file of 4 GB or more."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-designer-moves-files-between",
+      "prompt": "A designer moves files between a Windows PC and a Mac using an external drive. Which file system should you choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "NTFS",
+          "explanation": "Macs can normally read it but not write to it."
+        },
+        {
+          "id": "b",
+          "text": "APFS",
+          "explanation": "Windows can't read this without extra software."
+        },
+        {
+          "id": "c",
+          "text": "exFAT",
+          "explanation": "Both systems can read and write it, and it supports large files."
+        },
+        {
+          "id": "d",
+          "text": "ext4",
+          "explanation": "This is for Linux."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-company-still-uses-an",
+      "prompt": "A company still uses an operating system that has reached end of life. What is the biggest problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The computers will stop turning on",
+          "explanation": "They keep working, which is why people ignore the risk."
+        },
+        {
+          "id": "b",
+          "text": "New security holes won't be fixed",
+          "explanation": "No more updates means attackers can keep using them."
+        },
+        {
+          "id": "c",
+          "text": "The files will be deleted",
+          "explanation": "End of life doesn't touch your files."
+        },
+        {
+          "id": "d",
+          "text": "The monitors will stop working",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "which-operating-system-fits-a",
+      "prompt": "Which operating system fits a school that wants low-cost laptops used mainly for websites?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Chrome OS",
+          "explanation": "It's made around the browser and runs well on inexpensive hardware."
+        },
+        {
+          "id": "b",
+          "text": "A server version of Linux",
+          "explanation": "This is for running services, not for simple student laptops."
+        },
+        {
+          "id": "c",
+          "text": "iOS",
+          "explanation": "This runs on iPhones."
+        },
+        {
+          "id": "d",
+          "text": "macOS",
+          "explanation": "This runs only on Apple computers, which cost more."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "you-connect-a-drive-formatted",
+      "prompt": "You connect a drive formatted with ext4 to a Windows PC. What should you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It opens normally, like any drive",
+          "explanation": "Windows doesn't understand ext4 by itself."
+        },
+        {
+          "id": "b",
+          "text": "Windows converts it to NTFS automatically",
+          "explanation": "Windows never does this by itself."
+        },
+        {
+          "id": "c",
+          "text": "The drive is damaged",
+          "explanation": "It's fine. It's just made for Linux."
+        },
+        {
+          "id": "d",
+          "text": "Windows can't read it without extra software and may offer to format it",
+          "explanation": "Formatting would erase the files, so say no."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

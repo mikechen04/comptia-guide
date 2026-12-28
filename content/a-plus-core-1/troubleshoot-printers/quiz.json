@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-page-from-the-printers",
+      "prompt": "A page from the printer's own menu looks perfect, but documents from one PC print as strange symbols. What's wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The driver on that PC",
+          "explanation": "The printer is fine, so the PC is sending the wrong language."
+        },
+        {
+          "id": "b",
+          "text": "The drum is scratched",
+          "explanation": "The test page would show it too."
+        },
+        {
+          "id": "c",
+          "text": "The fuser is worn",
+          "explanation": "The test page would show it too."
+        },
+        {
+          "id": "d",
+          "text": "The paper is damp",
+          "explanation": "This causes jams, not symbols."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-job-shows-deleting-for",
+      "prompt": "A job shows \"Deleting\" for an hour, and nobody can print. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the toner",
+          "explanation": "The printer isn't the problem."
+        },
+        {
+          "id": "b",
+          "text": "Change the paper size",
+          "explanation": "The job is stuck in Windows."
+        },
+        {
+          "id": "c",
+          "text": "Print the document again",
+          "explanation": "It would wait behind the stuck job."
+        },
+        {
+          "id": "d",
+          "text": "Restart the Print Spooler service",
+          "explanation": "This frees the queue that the stuck job is blocking."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-small-black-spot-appears",
+      "prompt": "A small black spot appears every 7.5 cm down each laser-printed page. What is the likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Low toner",
+          "explanation": "This causes fading, not a repeating spot."
+        },
+        {
+          "id": "b",
+          "text": "The wrong driver",
+          "explanation": "This causes strange text."
+        },
+        {
+          "id": "c",
+          "text": "A mark on the drum or a roller",
+          "explanation": "Something round leaves the same mark each time it turns."
+        },
+        {
+          "id": "d",
+          "text": "The wrong orientation",
+          "explanation": "This turns the page."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-printer-often-pulls-in",
+      "prompt": "A printer often pulls in three sheets at once. What should you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The network cable",
+          "explanation": "Paper movement has nothing to do with the network."
+        },
+        {
+          "id": "b",
+          "text": "The paper and the separation pad",
+          "explanation": "Sticky paper or a worn pad stops the sheets from separating."
+        },
+        {
+          "id": "c",
+          "text": "The laser",
+          "explanation": "This draws the image."
+        },
+        {
+          "id": "d",
+          "text": "The Print Spooler",
+          "explanation": "This manages jobs, not paper."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-user-pulls-hard-on",
+      "prompt": "A user pulls hard on jammed paper, and it tears. Why is this a problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Small pieces stay inside and cause more jams",
+          "explanation": "Pull slowly in the normal paper direction, and look for leftover bits."
+        },
+        {
+          "id": "b",
+          "text": "The toner turns into liquid",
+          "explanation": "Pulling paper doesn't affect the toner."
+        },
+        {
+          "id": "c",
+          "text": "The driver is deleted",
+          "explanation": "Paper has no effect on software."
+        },
+        {
+          "id": "d",
+          "text": "The printer loses its network address",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

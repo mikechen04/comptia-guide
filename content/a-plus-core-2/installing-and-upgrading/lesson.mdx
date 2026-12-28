@@ -1,0 +1,74 @@
+---
+title: "Installing and upgrading an OS"
+objective: "1.2"
+order: 20
+summary: "Ways to start an installer, clean installs, upgrades, and GPT versus MBR."
+status: needs-review
+videos:
+  - youtubeId: "SoDrALxWWTg"
+    title: "Installing Operating Systems - CompTIA A+ 220-1202 - 1.2"
+  - youtubeId: "KUD7v9nHiL4"
+    title: "Upgrading Windows - CompTIA A+ 220-1202 - 1.2"
+---
+
+Sooner or later you'll put Windows on a computer. The work is easy. The planning is what saves people's files.
+
+### Before you begin
+
+1. **Back up** the user's files.
+2. Check the **hardware**: processor, memory, storage, UEFI and TPM.
+3. Check that **programs and drivers** work with the new version.
+4. Have the license and any special drivers ready.
+
+### Starting the installer
+
+| Method | When to use it |
+|---|---|
+| USB stick | One or a few PCs. The most common |
+| Network (PXE) | Many PCs, with no USB sticks |
+| Internet-based | The PC downloads the system itself |
+| External drive | A flash or solid-state drive you carry, or a hot-swappable one |
+| Internal partition | The installer is already on part of the drive |
+
+A PC can also hold two systems. This is **multiboot**, and a menu lets you choose one at startup. Install each on its own partition.
+
+### Kinds of installation
+
+- **Clean install:** erases the drive and starts fresh. Best for a new drive or a badly infected PC.
+- **Upgrade (in-place):** installs a newer version and keeps files, programs and settings.
+- **Repair install:** puts the same version over itself to fix damaged system files, keeping the user's files.
+- **Image deployment:** copies a ready-made system with all the programs to many PCs.
+- **Remote network installation:** starts and installs over the network.
+- **Zero-touch deployment:** a new PC goes straight to the worker. When they sign in, it sets itself up with company settings.
+- **Recovery partition:** a hidden part of the drive that returns a PC to how it left the factory.
+
+If the installer can't see the drive, it may need a **third-party driver** for the storage controller. Put it on a USB stick and use the option to load a driver.
+
+### Partition styles
+
+A drive is divided into **partitions**, and the list of them is kept in one of two styles:
+
+| | MBR | GPT |
+|---|---|---|
+| Age | Old | Modern |
+| Largest drive | 2 TB | Far bigger than you'll need |
+| Main partitions | 4 | 128 in Windows |
+| Starts with | Old BIOS | UEFI |
+
+Windows 11 needs UEFI, so its drive uses GPT. After partitioning, you **format** the partition with a file system, which is NTFS for Windows.
+
+### After installing
+
+Install updates and drivers, check Device Manager for warnings, turn on security and put the user's files back.
+
+Windows also gets **feature updates**, about once a year. Each version is supported for a limited time, so a PC that skips them for too long stops receiving security fixes.
+
+<Note title="Clean means empty">
+A clean install removes everything on that partition. Open the backup and check a few files before you click Next.
+</Note>
+
+### Quick check
+
+- Which kind of install keeps the user's programs?
+- Which partition style do you need for a 4 TB startup drive?
+- What must you do before a clean install?

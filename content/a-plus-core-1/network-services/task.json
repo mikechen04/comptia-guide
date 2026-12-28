@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Which server does the job?",
+  "instructions": "Match each request to the service that handles it. Use each one once.",
+  "pairs": [
+    {
+      "id": "what-is-the-ip-address",
+      "left": "\"What is the IP address of example.com?\"",
+      "right": "DNS server"
+    },
+    {
+      "id": "i-just-joined-the-network",
+      "left": "\"I just joined the network and need an address\"",
+      "right": "DHCP server"
+    },
+    {
+      "id": "collect-the-logs-from-all",
+      "left": "\"Collect the logs from all 40 switches\"",
+      "right": "Syslog server"
+    },
+    {
+      "id": "block-junk-mail-before-it",
+      "left": "\"Block junk mail before it reaches us\"",
+      "right": "Spam gateway"
+    },
+    {
+      "id": "stop-staff-from-opening-gambling",
+      "left": "\"Stop staff from opening gambling sites\"",
+      "right": "Proxy server"
+    },
+    {
+      "id": "is-this-person-allowed-on",
+      "left": "\"Is this person allowed on the network, and what did they do?\"",
+      "right": "AAA server"
+    }
+  ]
+}

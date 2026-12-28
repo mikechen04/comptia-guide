@@ -1,0 +1,74 @@
+---
+title: "Linux basics"
+objective: "1.9"
+order: 110
+summary: "How Linux is put together, who root is, and the files a technician should know."
+status: needs-review
+videos:
+  - youtubeId: "cpc3bHzWKG4"
+    title: "Linux - CompTIA A+ 220-1202 - 1.9"
+---
+
+**Linux** is a free operating system. It runs most of the web's servers, many network devices and some desktops. It comes in versions called **distributions**, or distros, such as Ubuntu, Debian and Fedora.
+
+### The parts
+
+- **Bootloader:** starts first and loads Linux. GRUB is the most common.
+- **Kernel:** the core. It talks to the hardware and shares it between programs.
+- **systemd:** starts and manages services on most distros. You control it with `systemctl`.
+- **Shell:** where you type commands.
+
+For example, `systemctl status ssh` shows whether the SSH service is running, and `systemctl restart ssh` restarts it. On some distros the service is named `sshd`.
+
+### One big tree
+
+Windows has drive letters. Linux has one tree that starts at `/`, called the **root directory**. Extra drives appear as folders inside it. This is called **mounting**.
+
+| Folder | Holds |
+|---|---|
+| `/home` | A folder for each person |
+| `/etc` | Settings files |
+| `/var` | Logs and other changing data |
+| `/root` | The root user's own folder |
+
+Capital letters matter. `Report.txt` and `report.txt` are two different files.
+
+### Root and sudo
+
+The **root** user can do anything, including break the whole system. You shouldn't work as root all day. Use a normal account, and put `sudo` before a command that needs more power:
+
+```
+sudo systemctl restart ssh
+```
+
+It asks for **your** password, and the system records what you did. `su` is different. It switches you to another user, and it asks for **that user's** password.
+
+### Files worth knowing
+
+| File | What it holds |
+|---|---|
+| `/etc/passwd` | The list of accounts. It doesn't hold passwords anymore |
+| `/etc/shadow` | The hashed passwords. Only root can read it |
+| `/etc/hosts` | Names and addresses you set by hand |
+| `/etc/fstab` | Drives to mount at startup |
+| `/etc/resolv.conf` | Which DNS servers to use |
+
+A mistake in `/etc/fstab` can stop Linux from starting normally, so make a copy before you edit it.
+
+### Editing a file
+
+`nano` is a simple text editor. Run `sudo nano /etc/hosts`, make the change, press Ctrl + O and Enter to save, then Ctrl + X to leave.
+
+### Installing software
+
+Distros use a **package manager**, which downloads programs from a trusted source. Debian and Ubuntu use `apt`. Fedora and Red Hat use `dnf`. One command can update every program on the system.
+
+<Note title="Two meanings of root">
+The root **user** is the all-powerful account. The root **directory** is `/`, the top of the file tree. They're different things with the same name.
+</Note>
+
+### Quick check
+
+- What does the kernel do?
+- Whose password does `sudo` ask for?
+- Which file holds the hashed passwords?

@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Open the right console",
+  "instructions": "Match each request to the console. Use each one once.",
+  "pairs": [
+    {
+      "id": "why-did-it-crash-at",
+      "left": "\"Why did it crash at 9:15?\"",
+      "right": "eventvwr.msc"
+    },
+    {
+      "id": "give-this-new-drive-the",
+      "left": "\"Give this new drive the letter E.\"",
+      "right": "diskmgmt.msc"
+    },
+    {
+      "id": "run-this-script-every-friday",
+      "left": "\"Run this script every Friday.\"",
+      "right": "taskschd.msc"
+    },
+    {
+      "id": "theres-a-yellow-triangle-on",
+      "left": "\"There's a yellow triangle on my network card.\"",
+      "right": "devmgmt.msc"
+    },
+    {
+      "id": "add-a-local-account-to",
+      "left": "\"Add a local account to the Administrators group.\"",
+      "right": "lusrmgr.msc"
+    },
+    {
+      "id": "remove-an-old-security-certificate",
+      "left": "\"Remove an old security certificate.\"",
+      "right": "certmgr.msc"
+    }
+  ]
+}

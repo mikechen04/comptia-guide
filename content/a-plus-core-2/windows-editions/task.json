@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Choose the edition",
+  "instructions": "Match each need to the cheapest answer that works. Use each one once.",
+  "pairs": [
+    {
+      "id": "a-family-pc-for-homework",
+      "left": "A family PC for homework",
+      "right": "Windows Home"
+    },
+    {
+      "id": "a-20-person-office-with",
+      "left": "A 20-person office with a domain",
+      "right": "Windows Pro"
+    },
+    {
+      "id": "a-company-of-8-000",
+      "left": "A company of 8,000 with a volume license",
+      "right": "Windows Enterprise"
+    },
+    {
+      "id": "a-windows-10-pc-with",
+      "left": "A Windows 10 PC with 4 TB of RAM",
+      "right": "Pro for Workstations"
+    },
+    {
+      "id": "four-home-pcs-that-share",
+      "left": "Four home PCs that share one printer",
+      "right": "Workgroup"
+    },
+    {
+      "id": "one-account-that-works-on",
+      "left": "One account that works on every office PC",
+      "right": "Domain"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+---
+title: "Browser security"
+objective: "2.11"
+order: 280
+summary: "Safe downloads, extensions, certificates and the settings worth changing."
+status: needs-review
+videos:
+  - youtubeId: "aIcO1ZMj92U"
+    title: "Browser Security - CompTIA A+ 220-1202 - 2.11"
+---
+
+People spend most of their day in a browser, so that's where most attacks try to reach them. A few settings help a lot.
+
+### Installing it
+
+Download the browser from its maker's own website. Fake versions exist.
+
+Some makers publish a **hash**, which is a long code calculated from the file. You calculate it on your copy and compare. If even one character is different, the file was changed or damaged, so delete it. In Windows, you can use:
+
+```
+certutil -hashfile setup.exe SHA256
+```
+
+Keep the browser **patched**. Most update themselves, but only after a restart, so close it now and then.
+
+### Extensions
+
+Extensions and plug-ins add features, but many can read everything on the pages you visit. Install few, only from the official store, and remove the ones you don't use. If a user suddenly sees ads everywhere, look at the extensions first.
+
+### Certificates
+
+The lock or settings icon near the address tells you the connection is **encrypted**. It does **not** promise that the site is honest. A phishing site can have a valid certificate too, so always read the address.
+
+If the browser warns about a certificate, stop. If only one PC shows warnings on **every** secure site, check its clock. Certificates have dates, and a wrong clock makes them all look expired.
+
+### Settings to know
+
+| Setting | What it does |
+|---|---|
+| Pop-up blocker | Stops extra windows. You can allow a site you trust |
+| Ad blocker | Hides ads, and some of them are harmful |
+| Clear browsing data | Removes history, cookies and saved files |
+| Clear cache | Often fixes a page that looks broken or old |
+| Private browsing | Doesn't save history on this device |
+| Sign-in and sync | Bookmarks and passwords follow you to other devices |
+| Proxy | Sends traffic through another server |
+| Secure DNS | Encrypts the lookup of website names |
+| Password manager | Saves and fills in passwords |
+
+**Private browsing isn't invisible.** Your company, your provider and the websites can still see you. It only keeps the history off that device.
+
+Don't turn on **sync** on a shared PC. Your passwords could end up on a computer other people use.
+
+In a company, administrators can control browser features from one place, for example which extensions are allowed.
+
+<Note title="A page looks broken for one user">
+Try it in a private window. If it works there, the cause is an extension, the cache or a cookie.
+</Note>
+
+### Quick check
+
+- What does a hash prove?
+- Does a lock icon mean that a site is honest?
+- What does private browsing hide, and from whom?

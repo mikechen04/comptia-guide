@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "you-download-a-program-and",
+      "prompt": "You download a program, and its hash doesn't match the one on the maker's site. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete it and download it again from the official site",
+          "explanation": "A different hash means that it isn't the same file."
+        },
+        {
+          "id": "b",
+          "text": "Install it anyway",
+          "explanation": "The file was changed or damaged."
+        },
+        {
+          "id": "c",
+          "text": "Rename the file",
+          "explanation": "This doesn't change its contents."
+        },
+        {
+          "id": "d",
+          "text": "Turn off the antivirus",
+          "explanation": "This increases the risk."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-user-says-a-shops",
+      "prompt": "A user says a shop's website is safe because it shows a lock icon. What do you tell them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The lock means the government approved it",
+          "explanation": "No government approval is involved."
+        },
+        {
+          "id": "b",
+          "text": "The lock means there's no malware",
+          "explanation": "It doesn't check for that."
+        },
+        {
+          "id": "c",
+          "text": "They're right",
+          "explanation": "Phishing sites can have locks too."
+        },
+        {
+          "id": "d",
+          "text": "The lock means the connection is encrypted, not that the site is honest",
+          "explanation": "They should also check the address."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "one-pc-shows-certificate-warnings",
+      "prompt": "One PC shows certificate warnings on every secure website. Other PCs don't. What do you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The websites' owners",
+          "explanation": "The sites work for everyone else."
+        },
+        {
+          "id": "b",
+          "text": "The pop-up blocker",
+          "explanation": "This doesn't affect certificates."
+        },
+        {
+          "id": "c",
+          "text": "The PC's date and time",
+          "explanation": "With the wrong date, all certificates look expired or not yet valid."
+        },
+        {
+          "id": "d",
+          "text": "The monitor",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-user-thinks-private-browsing",
+      "prompt": "A user thinks private browsing hides their activity from the company. What is true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It hides everything from everyone",
+          "explanation": "It doesn't."
+        },
+        {
+          "id": "b",
+          "text": "It only stops history from being saved on that device",
+          "explanation": "The company's network can still see where the traffic goes."
+        },
+        {
+          "id": "c",
+          "text": "It works like a VPN",
+          "explanation": "It doesn't encrypt or redirect traffic."
+        },
+        {
+          "id": "d",
+          "text": "It blocks all malware",
+          "explanation": "It doesn't."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-website-looks-broken-for",
+      "prompt": "A website looks broken for just one user, but it works in a private window. What should you do next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clear the cache and turn off extensions one by one",
+          "explanation": "A private window normally skips both, so one of them is the cause."
+        },
+        {
+          "id": "b",
+          "text": "Replace the network cable",
+          "explanation": "The site opens, so the network works."
+        },
+        {
+          "id": "c",
+          "text": "Reinstall Windows",
+          "explanation": "This is far too much."
+        },
+        {
+          "id": "d",
+          "text": "Call the website's owner",
+          "explanation": "It works for other people."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

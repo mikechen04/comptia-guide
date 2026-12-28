@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { primaryButton, secondaryButton } from "@/components/button";
+import { InlineCode } from "@/components/inline-code";
 import type { Question } from "@/lib/content/schema";
 import { newId } from "@/lib/new-id";
 import { addAttempt } from "@/lib/progress/progress";
@@ -75,9 +76,9 @@ export function Quiz({ lessonId, questions: original }: { lessonId: string; ques
         <ol className="mt-8 space-y-10">
           {questions.map((question, index) => (
             <li key={question.id}>
-              <fieldset disabled={result !== null}>
-                <legend className="text-lg font-semibold">
-                  {index + 1}. {question.prompt}
+              <fieldset className="min-w-0" disabled={result !== null}>
+                <legend className="text-lg font-semibold wrap-anywhere">
+                  {index + 1}. <InlineCode text={question.prompt} />
                 </legend>
                 <div className="mt-4 space-y-2.5">
                   {question.options.map((option) => (
@@ -151,8 +152,8 @@ function Option({
         onChange={onPick}
         className="mt-1 size-4 shrink-0 accent-accent"
       />
-      <span>
-        {option.text}
+      <span className="min-w-0 wrap-anywhere">
+        <InlineCode text={option.text} />
         {graded && (
           <span className="mt-1.5 block text-muted">
             {(right || picked) && (
@@ -160,7 +161,7 @@ function Option({
                 {right ? (picked ? "Correct. " : "Correct answer. ") : "Your answer. "}
               </strong>
             )}
-            {option.explanation}
+            <InlineCode text={option.explanation} />
           </span>
         )}
       </span>

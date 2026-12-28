@@ -1,0 +1,35 @@
+{
+  "type": "order",
+  "title": "Handle a clicking drive",
+  "instructions": "The PC still starts. Put the steps in the safest order.",
+  "steps": [
+    {
+      "id": "tell-the-user-to-stop",
+      "text": "Tell the user to stop working on the PC"
+    },
+    {
+      "id": "copy-the-important-files-to",
+      "text": "Copy the important files to another drive"
+    },
+    {
+      "id": "check-that-the-copied-files",
+      "text": "Check that the copied files open"
+    },
+    {
+      "id": "check-the-drives-s-m",
+      "text": "Check the drive's S.M.A.R.T. status"
+    },
+    {
+      "id": "replace-the-drive",
+      "text": "Replace the drive"
+    },
+    {
+      "id": "install-windows-or-restore-a",
+      "text": "Install Windows or restore a full backup"
+    },
+    {
+      "id": "put-the-files-back-and",
+      "text": "Put the files back and check with the user"
+    }
+  ]
+}

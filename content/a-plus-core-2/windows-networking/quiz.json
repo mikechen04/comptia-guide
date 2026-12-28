@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-user-is-working-from",
+      "prompt": "A user is working from an airport. Which network profile should Windows use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Private",
+          "explanation": "This lets strangers' devices find the PC."
+        },
+        {
+          "id": "b",
+          "text": "Public",
+          "explanation": "It hides the PC and blocks sharing."
+        },
+        {
+          "id": "c",
+          "text": "Domain",
+          "explanation": "This applies when the PC can reach the company's domain."
+        },
+        {
+          "id": "d",
+          "text": "Metered",
+          "explanation": "This limits data use. It isn't a level of trust."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-laptop-browses-fine-at",
+      "prompt": "A laptop browses fine at the office. At home it connects to Wi-Fi but can't open any website. What is a likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The office proxy setting is still on",
+          "explanation": "The laptop is trying to reach a proxy that doesn't exist at home."
+        },
+        {
+          "id": "b",
+          "text": "The laptop needs more RAM",
+          "explanation": "It works at the office."
+        },
+        {
+          "id": "c",
+          "text": "The home printer is off",
+          "explanation": "This doesn't affect browsing."
+        },
+        {
+          "id": "d",
+          "text": "The laptop has too many mapped drives",
+          "explanation": "These may be unavailable, but websites would still open."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-new-business-app-is",
+      "prompt": "A new business app is blocked by the Windows firewall. What is the safest fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn the firewall off",
+          "explanation": "This removes protection for everything."
+        },
+        {
+          "id": "b",
+          "text": "Open every port",
+          "explanation": "This does nearly the same thing as turning it off."
+        },
+        {
+          "id": "c",
+          "text": "Set the network to Public",
+          "explanation": "This blocks more, not less."
+        },
+        {
+          "id": "d",
+          "text": "Allow that app through the firewall",
+          "explanation": "Only this one program gets an exception."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "which-one-is-a-correct",
+      "prompt": "Which one is a correct path to the shared folder \"plans\" on a computer named \"office1\"?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`C:\\office1\\plans`",
+          "explanation": "This is a folder on the local drive."
+        },
+        {
+          "id": "b",
+          "text": "`http://office1/plans`",
+          "explanation": "This is a web address."
+        },
+        {
+          "id": "c",
+          "text": "`\\\\office1\\plans`",
+          "explanation": "Two backslashes, the computer's name, then the share's name."
+        },
+        {
+          "id": "d",
+          "text": "`\\\\plans\\office1`",
+          "explanation": "The computer's name must come first."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-laptop-hasnt-downloaded-large",
+      "prompt": "A laptop hasn't downloaded large Windows updates for months. It uses normal office Wi-Fi. Which setting should you check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the Wi-Fi password is long",
+          "explanation": "It's already connected."
+        },
+        {
+          "id": "b",
+          "text": "Whether the Wi-Fi is set as a metered connection",
+          "explanation": "Windows holds back many updates on metered connections."
+        },
+        {
+          "id": "c",
+          "text": "Whether it has a static address",
+          "explanation": "This wouldn't stop only updates."
+        },
+        {
+          "id": "d",
+          "text": "Whether a printer is shared",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

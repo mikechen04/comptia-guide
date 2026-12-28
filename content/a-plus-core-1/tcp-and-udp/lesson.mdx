@@ -1,0 +1,61 @@
+---
+title: "TCP and UDP"
+objective: "2.1"
+order: 60
+summary: "How data gets split up, addressed and delivered, and why there are two ways to send it."
+status: needs-review
+videos:
+  - youtubeId: "RRFjKXxYJdM"
+    title: "Introduction to IP - CompTIA A+ 220-1201 - 2.1"
+---
+
+Every website, call and download is broken into small pieces called **packets**. This lesson covers how those pieces find the right computer, the right program on that computer, and what happens when one goes missing.
+
+### Addresses and ports
+
+Think of an apartment building:
+
+- The **IP address** is the street address. It gets a packet to the right computer.
+- The **port number** is the apartment number. It gets the packet to the right program on that computer.
+
+One server can run a website and a mail service at the same address, because each one listens on its own port. A web server listens on port 443, so your browser sends its request to that address and that port together.
+
+Ports go from 0 to 65535. The low ones, 0 to 1023, are reserved for well-known services. Your own computer picks a random high port for its side of the conversation, so replies come back to the right browser tab.
+
+### TCP: careful delivery
+
+**Transmission Control Protocol (TCP)** makes sure everything arrives.
+
+1. The two computers first agree to talk. This is the **three-way handshake**: SYN, then SYN-ACK, then ACK.
+2. Every piece is numbered, so the receiver can put them back in order.
+3. The receiver confirms what it got. Anything missing is sent again.
+
+This is called **connection-oriented**. It's slower to start, but nothing is lost. Use it when every byte matters: web pages, email, file transfers and remote control sessions.
+
+### UDP: fast delivery
+
+**User Datagram Protocol (UDP)** just sends. There's no handshake, no numbering and no resending. This is called **connectionless**.
+
+That sounds worse, but it's right for live things. If half a second of a phone call goes missing, sending it again two seconds later would only make things worse. UDP is used for calls, live video, online games, and quick lookups such as DNS and DHCP.
+
+| | TCP | UDP |
+|---|---|---|
+| Handshake first | Yes | No |
+| Resends lost data | Yes | No |
+| Keeps things in order | Yes | No |
+| Speed | More overhead | Less overhead |
+| Good for | Files, web, email | Calls, live video, DNS |
+
+<Note title="UDP isn't broken">
+An app that uses UDP can still handle errors by itself. UDP simply leaves that decision to the app.
+</Note>
+
+### Same number, different protocol
+
+TCP port 53 and UDP port 53 are two separate things. A firewall rule has to say which one it means. If a rule opens a port and the service still fails, check whether the rule was written for the wrong protocol.
+
+### Quick check
+
+- What does a port number identify?
+- What are the three steps of the TCP handshake?
+- Why would a voice call use UDP?

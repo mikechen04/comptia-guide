@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Diagnose the printout",
+  "instructions": "Match each symptom to the first thing to check. Use each one once.",
+  "pairs": [
+    {
+      "id": "random-symbols-instead-of-text",
+      "left": "Random symbols instead of text",
+      "right": "Printer driver"
+    },
+    {
+      "id": "toner-rubs-off-the-page",
+      "left": "Toner rubs off the page",
+      "right": "Fuser"
+    },
+    {
+      "id": "a-line-runs-down-every",
+      "left": "A line runs down every laser print",
+      "right": "Drum"
+    },
+    {
+      "id": "paper-isnt-pulled-from-the",
+      "left": "Paper isn't pulled from the tray",
+      "right": "Pickup rollers"
+    },
+    {
+      "id": "jobs-wait-in-the-list",
+      "left": "Jobs wait in the list and never print",
+      "right": "Print Spooler"
+    },
+    {
+      "id": "the-whole-page-is-pale",
+      "left": "The whole page is pale",
+      "right": "Toner level"
+    }
+  ]
+}

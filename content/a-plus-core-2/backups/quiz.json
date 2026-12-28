@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-company-makes-a-full",
+      "prompt": "A company makes a full backup on Sunday and differentials every night. The server fails on Friday morning. What do you restore?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only Thursday's differential",
+          "explanation": "It has only the changes, not everything."
+        },
+        {
+          "id": "b",
+          "text": "Sunday's full and Thursday's differential",
+          "explanation": "Each differential has all changes since the last full backup."
+        },
+        {
+          "id": "c",
+          "text": "Sunday's full and all four differentials",
+          "explanation": "You need only the newest differential."
+        },
+        {
+          "id": "d",
+          "text": "Only Sunday's full",
+          "explanation": "This loses four days of work."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "which-backup-is-the-quickest",
+      "prompt": "Which backup is the quickest to make each night but can take the longest to restore?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Incremental",
+          "explanation": "It copies only the changes since the last backup, so you need every piece to restore."
+        },
+        {
+          "id": "b",
+          "text": "Full",
+          "explanation": "This is slow to make but the simplest to restore."
+        },
+        {
+          "id": "c",
+          "text": "Differential",
+          "explanation": "This grows each day and needs only two pieces."
+        },
+        {
+          "id": "d",
+          "text": "Synthetic full",
+          "explanation": "This restores as quickly as a full backup."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "an-office-has-a-copy",
+      "prompt": "An office has a copy on the server and another on a drive in the same room. Which part of the 3-2-1 rule is most clearly missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A second kind of storage",
+          "explanation": "The server and the drive may count as two."
+        },
+        {
+          "id": "b",
+          "text": "A faster network",
+          "explanation": "This isn't part of the rule."
+        },
+        {
+          "id": "c",
+          "text": "A full backup",
+          "explanation": "This isn't the main gap."
+        },
+        {
+          "id": "d",
+          "text": "A copy in another place",
+          "explanation": "A fire or theft could destroy everything in that room."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-user-wants-a-file",
+      "prompt": "A user wants a file from last week but isn't sure it's better than today's version. How should you restore it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In place",
+          "explanation": "This would overwrite today's version."
+        },
+        {
+          "id": "b",
+          "text": "By restoring the whole server",
+          "explanation": "This is far too much for one file."
+        },
+        {
+          "id": "c",
+          "text": "To an alternative location",
+          "explanation": "They can compare the two before choosing."
+        },
+        {
+          "id": "d",
+          "text": "By deleting today's version first",
+          "explanation": "They may still need it."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "backups-have-run-every-night",
+      "prompt": "Backups have run every night for two years with no errors. During a disaster, they can't be restored. What was missed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer password",
+          "explanation": "This wouldn't prevent it."
+        },
+        {
+          "id": "b",
+          "text": "Testing the restore",
+          "explanation": "Only a real test proves that a backup works."
+        },
+        {
+          "id": "c",
+          "text": "A larger drive",
+          "explanation": "Nothing shows that space was the problem."
+        },
+        {
+          "id": "d",
+          "text": "A different brand of tape",
+          "explanation": "This isn't the lesson here."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

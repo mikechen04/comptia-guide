@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-pc-restarted-by-itself",
+      "prompt": "A PC restarted by itself at 3:10 last night. Where do you look first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Device Manager",
+          "explanation": "This shows hardware as it is now."
+        },
+        {
+          "id": "b",
+          "text": "Event Viewer, around 3:10",
+          "explanation": "The System log records restarts and the errors before them."
+        },
+        {
+          "id": "c",
+          "text": "Disk Management",
+          "explanation": "This is for partitions."
+        },
+        {
+          "id": "d",
+          "text": "Certificate Manager",
+          "explanation": "This is for certificates."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "after-a-driver-update-the",
+      "prompt": "After a driver update, the sound stopped working. What is the quickest fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Roll back the driver in Device Manager",
+          "explanation": "This returns to the version that worked."
+        },
+        {
+          "id": "b",
+          "text": "Reinstall Windows",
+          "explanation": "This is far too much for one driver."
+        },
+        {
+          "id": "c",
+          "text": "Create a new partition",
+          "explanation": "This doesn't affect sound."
+        },
+        {
+          "id": "d",
+          "text": "Delete the user's account",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "you-need-to-shrink-the",
+      "prompt": "You need to shrink the C: volume and create a new one beside it. Which tool do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`perfmon.msc`",
+          "explanation": "This records performance."
+        },
+        {
+          "id": "b",
+          "text": "`lusrmgr.msc`",
+          "explanation": "This manages accounts."
+        },
+        {
+          "id": "c",
+          "text": "`eventvwr.msc`",
+          "explanation": "This shows logs."
+        },
+        {
+          "id": "d",
+          "text": "`diskmgmt.msc`",
+          "explanation": "Disk Management resizes and creates volumes."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-server-is-slow-for",
+      "prompt": "A server is slow for a few minutes at different times each day. How can you find the reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Watch Task Manager all day",
+          "explanation": "You'd likely miss it, and it doesn't keep long records."
+        },
+        {
+          "id": "b",
+          "text": "Look at Certificate Manager",
+          "explanation": "This has no performance data."
+        },
+        {
+          "id": "c",
+          "text": "Record counters with Performance Monitor",
+          "explanation": "You can check later what was busy at the slow times."
+        },
+        {
+          "id": "d",
+          "text": "Format the drive",
+          "explanation": "This erases the data."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-technician-cant-find-gpedit",
+      "prompt": "A technician can't find `gpedit.msc` on a home user's PC. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The PC has a virus",
+          "explanation": "Nothing here points to that."
+        },
+        {
+          "id": "b",
+          "text": "Windows Home doesn't include it",
+          "explanation": "Local Group Policy needs Pro or higher."
+        },
+        {
+          "id": "c",
+          "text": "It works only on servers",
+          "explanation": "It's in Pro and Enterprise too."
+        },
+        {
+          "id": "d",
+          "text": "It was replaced by Disk Management",
+          "explanation": "These do different jobs."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

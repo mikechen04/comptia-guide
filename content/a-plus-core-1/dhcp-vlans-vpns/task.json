@@ -1,0 +1,27 @@
+{
+  "type": "order",
+  "title": "Get an address with DHCP",
+  "instructions": "A laptop joins the network. Put the steps in order.",
+  "steps": [
+    {
+      "id": "the-laptop-sends-a-discover",
+      "text": "The laptop sends a Discover message to find a DHCP server"
+    },
+    {
+      "id": "the-server-sends-an-offer",
+      "text": "The server sends an Offer with a free address"
+    },
+    {
+      "id": "the-laptop-sends-a-request",
+      "text": "The laptop sends a Request to use that address"
+    },
+    {
+      "id": "the-server-sends-an-acknowledge",
+      "text": "The server sends an Acknowledge to confirm it"
+    },
+    {
+      "id": "the-laptop-uses-the-address",
+      "text": "The laptop uses the address until its lease needs renewing"
+    }
+  ]
+}

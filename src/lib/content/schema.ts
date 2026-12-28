@@ -31,11 +31,16 @@ export const lessonSchema = z.strictObject({
    * reviewed: checked by a person.
    */
   status: z.enum(["planned", "needs-review", "reviewed"]),
-  video: z.strictObject({
-    /** Use "TODO" until the ID is confirmed on the official channel. */
-    youtubeId: z.union([z.literal("TODO"), z.string().regex(/^[\w-]{11}$/, "must be an 11-character YouTube ID")]),
-    title: z.string().min(1),
-  }),
+  /** One or more videos that cover this lesson, in viewing order. */
+  videos: z
+    .array(
+      z.strictObject({
+        /** Use "TODO" until the ID is confirmed on the official channel. */
+        youtubeId: z.union([z.literal("TODO"), z.string().regex(/^[\w-]{11}$/, "must be an 11-character YouTube ID")]),
+        title: z.string().min(1),
+      }),
+    )
+    .min(1),
 });
 
 export type LessonMeta = z.infer<typeof lessonSchema> & { slug: string };

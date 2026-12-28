@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "you-need-to-install-windows",
+      "prompt": "You need to install Windows from a USB stick, but the PC keeps starting the old system. What should you change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The fan speed",
+          "explanation": "This only affects cooling."
+        },
+        {
+          "id": "b",
+          "text": "The boot order",
+          "explanation": "The USB stick must come before the internal drive."
+        },
+        {
+          "id": "c",
+          "text": "The boot password",
+          "explanation": "This controls who can start the PC, not from what."
+        },
+        {
+          "id": "d",
+          "text": "The TPM setting",
+          "explanation": "This doesn't choose the startup device."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "virtual-machine-software-says-hardware",
+      "prompt": "Virtual machine software says hardware virtualization isn't available. Where do you fix it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the BIOS, by turning on VT-x or AMD-V",
+          "explanation": "It's often off by default."
+        },
+        {
+          "id": "b",
+          "text": "In the monitor settings",
+          "explanation": "The display isn't involved."
+        },
+        {
+          "id": "c",
+          "text": "By replacing the CMOS battery",
+          "explanation": "That affects the clock and saved settings."
+        },
+        {
+          "id": "d",
+          "text": "By turning off Secure Boot",
+          "explanation": "This checks startup software and isn't the cause."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "what-does-secure-boot-do",
+      "prompt": "What does Secure Boot do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It asks for a password before starting",
+          "explanation": "That's a boot password."
+        },
+        {
+          "id": "b",
+          "text": "It encrypts the whole drive",
+          "explanation": "That's BitLocker's job."
+        },
+        {
+          "id": "c",
+          "text": "It backs up the BIOS",
+          "explanation": "Secure Boot makes no backups."
+        },
+        {
+          "id": "d",
+          "text": "It allows only startup software with a trusted signature",
+          "explanation": "This stops malware that tries to load before Windows."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-laptop-uses-bitlocker-and",
+      "prompt": "A laptop uses BitLocker, and its motherboard must be replaced. What do you need first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A new Windows license",
+          "explanation": "The first concern is reaching the data."
+        },
+        {
+          "id": "b",
+          "text": "A larger drive",
+          "explanation": "The drive isn't changing."
+        },
+        {
+          "id": "c",
+          "text": "The BitLocker recovery key",
+          "explanation": "The old TPM leaves with the old board, so the drive will ask for the key."
+        },
+        {
+          "id": "d",
+          "text": "An HSM",
+          "explanation": "That's for managing keys for many servers."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-pcs-date-goes-back",
+      "prompt": "A PC's date goes back several years each time it's unplugged. What do you replace?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The power supply",
+          "explanation": "The PC runs normally when plugged in."
+        },
+        {
+          "id": "b",
+          "text": "The small battery on the motherboard",
+          "explanation": "It keeps the clock running when there's no power."
+        },
+        {
+          "id": "c",
+          "text": "The TPM",
+          "explanation": "This stores keys, not the time."
+        },
+        {
+          "id": "d",
+          "text": "The RAM",
+          "explanation": "It doesn't keep the date."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

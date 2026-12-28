@@ -1,0 +1,54 @@
+---
+title: "Securing a home or small office network"
+objective: "2.10"
+order: 270
+summary: "The router settings to change on day one, and why each one matters."
+status: needs-review
+videos:
+  - youtubeId: "pq_CKhYYYVQ"
+    title: "Securing a SOHO Network - CompTIA A+ 220-1202 - 2.10"
+---
+
+A small office has the same enemies as a big one, but nobody whose job is security. Setting the router up well does most of the work.
+
+### Do these first
+
+1. **Change the default administrator password.** Defaults are listed online.
+2. **Update the firmware.** Routers have security holes too. Turn on automatic updates if you can.
+3. **Turn on WPA3**, or WPA2 with AES.
+4. **Change the network name (SSID).** The default often shows the brand and model, which helps an attacker. Don't use your name or address.
+
+### Router settings
+
+| Setting | What to do |
+|---|---|
+| UPnP | Turn it off. It lets devices open ports without asking |
+| Remote management | Turn it off, or allow it only through a VPN |
+| IP filtering | Allow or block certain addresses |
+| Content filtering | Block dangerous or unwanted websites |
+| Port forwarding | Avoid it unless you really need it |
+
+**Port forwarding** (also called port mapping) sends traffic from the internet to one device inside. If you forward port 3389, the whole internet can try to sign in to that PC. A VPN is much safer.
+
+If something must be reachable from the internet, put it in a **screened subnet**. This is a separate area between the internet and your private network. If that server is hacked, the attacker still can't reach your other devices.
+
+### Wireless settings
+
+- **Guest network:** gives visitors internet but no access to your PCs or printers. It's also a good place for smart TVs and light bulbs.
+- **Hiding the SSID:** turning off the broadcast stops the name from appearing in lists. It isn't real security, because simple tools can still find it. The exam lists it, but use it only as an extra.
+
+### Physical placement
+
+Put the router and switch in a locked room or cabinet. Anyone who can touch the router can press its reset button and undo all your work. For Wi-Fi, place the access point in the center, so less signal reaches the street.
+
+Turn off **unused ports** on a switch too. Otherwise, a visitor could plug a laptop into an empty wall jack and be on your network.
+
+<Note title="Save your settings">
+After you finish, save a copy of the router's settings and write down the new password in a password manager.
+</Note>
+
+### Quick check
+
+- Why should you turn off UPnP?
+- What does a guest network keep visitors away from?
+- Is hiding the SSID enough to protect a network?

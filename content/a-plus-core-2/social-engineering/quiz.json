@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-finance-worker-gets-an",
+      "prompt": "A finance worker gets an email from a supplier with a new bank account. The email looks normal. What should they do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reply to ask whether it's real",
+          "explanation": "The attacker may be the one who answers."
+        },
+        {
+          "id": "b",
+          "text": "Pay a small amount as a test",
+          "explanation": "This money may still be lost."
+        },
+        {
+          "id": "c",
+          "text": "Pay it, because there's no link",
+          "explanation": "This kind of attack often has no link."
+        },
+        {
+          "id": "d",
+          "text": "Call the supplier using a number they already have",
+          "explanation": "This checks it through a path the attacker doesn't control."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-text-message-says-a",
+      "prompt": "A text message says a package is waiting and asks for card details on a website. What is this called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vishing",
+          "explanation": "This uses voice calls."
+        },
+        {
+          "id": "b",
+          "text": "Whaling",
+          "explanation": "This is aimed at top managers."
+        },
+        {
+          "id": "c",
+          "text": "Smishing",
+          "explanation": "It's phishing by SMS."
+        },
+        {
+          "id": "d",
+          "text": "Tailgating",
+          "explanation": "This is following someone through a door."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "an-email-to-the-companys",
+      "prompt": "An email to the company's director uses their travel plans and their assistant's name. Which term fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dumpster diving",
+          "explanation": "This is searching through trash."
+        },
+        {
+          "id": "b",
+          "text": "Whaling",
+          "explanation": "It's a targeted attack on a very senior person."
+        },
+        {
+          "id": "c",
+          "text": "Shoulder surfing",
+          "explanation": "This is watching a screen."
+        },
+        {
+          "id": "d",
+          "text": "Smishing",
+          "explanation": "This is a text message."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "someone-in-a-delivery-uniform",
+      "prompt": "Someone in a delivery uniform asks an employee to hold a locked door open. What should the employee do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Send them to reception to check in",
+          "explanation": "This is polite and keeps the door controlled."
+        },
+        {
+          "id": "b",
+          "text": "Hold it, because the person has a uniform",
+          "explanation": "Anyone can buy a uniform."
+        },
+        {
+          "id": "c",
+          "text": "Lend them a badge",
+          "explanation": "This gives away access."
+        },
+        {
+          "id": "d",
+          "text": "Ignore them and leave the door open",
+          "explanation": "This lets anyone in."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "an-employee-tells-you-they",
+      "prompt": "An employee tells you they typed their password into a fake page an hour ago. What is the best response?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell everyone who did it",
+          "explanation": "People will stop reporting."
+        },
+        {
+          "id": "b",
+          "text": "Wait to see if something happens",
+          "explanation": "The attacker may already be signing in."
+        },
+        {
+          "id": "c",
+          "text": "Delete the email and forget about it",
+          "explanation": "The password is still stolen."
+        },
+        {
+          "id": "d",
+          "text": "Thank them, change the password now and check the account's recent activity",
+          "explanation": "Acting quickly limits the damage."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

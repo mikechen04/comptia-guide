@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "which-pair-is-real-multifactor",
+      "prompt": "Which pair is real multifactor authentication?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A password and a PIN",
+          "explanation": "Both are things you know."
+        },
+        {
+          "id": "b",
+          "text": "A password and a code from an authenticator app",
+          "explanation": "One is something you know, and the other comes from something you have."
+        },
+        {
+          "id": "c",
+          "text": "A password and a security question",
+          "explanation": "Both are things you know."
+        },
+        {
+          "id": "d",
+          "text": "A fingerprint and a face scan",
+          "explanation": "Both are things you are."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "an-administrator-needs-extra-rights",
+      "prompt": "An administrator needs extra rights for one hour to fix a server. Which idea gives the rights and then removes them automatically?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Just-in-time access",
+          "explanation": "The rights last only for the time needed."
+        },
+        {
+          "id": "b",
+          "text": "Single sign-on",
+          "explanation": "This is one sign-in for many apps."
+        },
+        {
+          "id": "c",
+          "text": "SAML",
+          "explanation": "This lets websites trust your sign-in system."
+        },
+        {
+          "id": "d",
+          "text": "A shared administrator password",
+          "explanation": "This never expires, and nobody knows who used it."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "an-employee-tries-to-email",
+      "prompt": "An employee tries to email a list of customer card numbers, and the message is blocked. Which system did this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "MDM",
+          "explanation": "This manages mobile devices."
+        },
+        {
+          "id": "b",
+          "text": "SSO",
+          "explanation": "This handles sign-in."
+        },
+        {
+          "id": "c",
+          "text": "TOTP",
+          "explanation": "This is a type of code."
+        },
+        {
+          "id": "d",
+          "text": "DLP",
+          "explanation": "Data loss prevention finds private data and stops it from leaving."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-payroll-worker-can-also",
+      "prompt": "A payroll worker can also change network settings, which their job doesn't need. Which rule is broken?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multifactor authentication",
+          "explanation": "This is about proving who you are."
+        },
+        {
+          "id": "b",
+          "text": "Single sign-on",
+          "explanation": "This is about convenience."
+        },
+        {
+          "id": "c",
+          "text": "Least privilege",
+          "explanation": "People should have only the access their work needs."
+        },
+        {
+          "id": "d",
+          "text": "Biometrics",
+          "explanation": "This is a way to sign in."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "which-second-step-is-the",
+      "prompt": "Which second step is the hardest for an attacker to steal from far away?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A code by email",
+          "explanation": "If the email account is stolen, so is the code."
+        },
+        {
+          "id": "b",
+          "text": "A hardware security key",
+          "explanation": "The attacker would need the physical device."
+        },
+        {
+          "id": "c",
+          "text": "A code by text message",
+          "explanation": "A phone number can be moved to an attacker's SIM."
+        },
+        {
+          "id": "d",
+          "text": "A code by voice call",
+          "explanation": "This has the same weakness as a text message."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

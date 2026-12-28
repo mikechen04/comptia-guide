@@ -1,0 +1,32 @@
+{
+  "type": "match",
+  "title": "Choose the right kind",
+  "instructions": "Match each need to the best tool. Use each one once.",
+  "pairs": [
+    {
+      "id": "run-40-servers-on-one",
+      "left": "Run 40 servers on one powerful machine",
+      "right": "Type 1 hypervisor"
+    },
+    {
+      "id": "try-linux-on-your-own",
+      "left": "Try Linux on your own Windows laptop",
+      "right": "Type 2 hypervisor"
+    },
+    {
+      "id": "give-200-workers-a-desktop",
+      "left": "Give 200 workers a desktop they can open from anywhere",
+      "right": "VDI"
+    },
+    {
+      "id": "ship-a-small-web-app",
+      "left": "Ship a small web app that starts in seconds",
+      "right": "Container"
+    },
+    {
+      "id": "go-back-to-how-a",
+      "left": "Go back to how a VM was before an update",
+      "right": "Snapshot"
+    }
+  ]
+}

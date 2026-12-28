@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "several-parts-of-windows-give",
+      "prompt": "Several parts of Windows give strange errors, and you think system files are damaged. Which command do you run?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`chkdsk C:`",
+          "explanation": "This checks the disk's file system and changes nothing without an option."
+        },
+        {
+          "id": "b",
+          "text": "`gpupdate /force`",
+          "explanation": "This applies company rules again."
+        },
+        {
+          "id": "c",
+          "text": "`format C:`",
+          "explanation": "This erases the drive."
+        },
+        {
+          "id": "d",
+          "text": "`sfc /scannow`",
+          "explanation": "It compares system files with good copies and replaces damaged ones."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-technician-runs-robocopy-c",
+      "prompt": "A technician runs `robocopy C:\\Work E:\\Backup /mir`. The backup drive had old photos in that folder. What happens to them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They are copied to C:",
+          "explanation": "The copy goes only from C: to E:."
+        },
+        {
+          "id": "b",
+          "text": "Nothing",
+          "explanation": "Mirroring changes the destination."
+        },
+        {
+          "id": "c",
+          "text": "They are deleted",
+          "explanation": "Mirroring removes files from the destination that aren't in the source."
+        },
+        {
+          "id": "d",
+          "text": "They are renamed",
+          "explanation": "Robocopy doesn't rename them."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-new-policy-was-set",
+      "prompt": "A new policy was set on the domain, but one PC doesn't have it yet. What do you run on that PC?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`whoami`",
+          "explanation": "This shows the current account."
+        },
+        {
+          "id": "b",
+          "text": "`gpupdate /force`",
+          "explanation": "It asks for the policies again right away."
+        },
+        {
+          "id": "c",
+          "text": "`sfc /scannow`",
+          "explanation": "This repairs system files."
+        },
+        {
+          "id": "d",
+          "text": "`rmdir /s`",
+          "explanation": "This deletes a folder."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "you-see-the-prompt-c",
+      "prompt": "You see the prompt `C:\\Users\\Ana\\Documents>`. Which command takes you to `C:\\Users\\Ana`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`cd ..`",
+          "explanation": "This goes up one folder."
+        },
+        {
+          "id": "b",
+          "text": "`cd Ana`",
+          "explanation": "This looks for a folder named Ana inside Documents."
+        },
+        {
+          "id": "c",
+          "text": "`dir ..`",
+          "explanation": "This only lists the folder above."
+        },
+        {
+          "id": "d",
+          "text": "`md ..`",
+          "explanation": "This tries to make a folder."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-hard-drive-has-damaged",
+      "prompt": "A hard drive has damaged files, and you want to find bad areas and recover what can be read. What do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`diskpart`, then `clean`",
+          "explanation": "This erases the disk."
+        },
+        {
+          "id": "b",
+          "text": "`hostname`",
+          "explanation": "This shows the computer's name."
+        },
+        {
+          "id": "c",
+          "text": "`gpresult /r`",
+          "explanation": "This shows policies."
+        },
+        {
+          "id": "d",
+          "text": "`chkdsk /r`",
+          "explanation": "It finds bad areas and tries to recover readable data. Back up first if you can."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

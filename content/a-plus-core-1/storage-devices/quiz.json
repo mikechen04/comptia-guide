@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-user-buys-an-m",
+      "prompt": "A user buys an M.2 drive, but the motherboard doesn't detect it. The slot supports only SATA. What is the most likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The drive needs a Molex cable",
+          "explanation": "M.2 drives get power from the slot."
+        },
+        {
+          "id": "b",
+          "text": "The drive is NVMe",
+          "explanation": "M.2 is only the shape. This drive uses PCIe, and the slot speaks only SATA."
+        },
+        {
+          "id": "c",
+          "text": "M.2 drives work only in laptops",
+          "explanation": "Many desktops have M.2 slots."
+        },
+        {
+          "id": "d",
+          "text": "The drive spins too slowly",
+          "explanation": "SSDs don't spin."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-five-year-old-laptop",
+      "prompt": "A five-year-old laptop has a 5,400 RPM drive and takes minutes to start. Which upgrade will the user notice most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A SATA SSD in place of the hard drive",
+          "explanation": "SSDs start systems and open programs far faster."
+        },
+        {
+          "id": "b",
+          "text": "A 7,200 RPM hard drive",
+          "explanation": "This is a little faster, but nowhere near an SSD."
+        },
+        {
+          "id": "c",
+          "text": "A larger 5,400 RPM drive",
+          "explanation": "More space doesn't make it start faster."
+        },
+        {
+          "id": "d",
+          "text": "A second memory card",
+          "explanation": "Cards are slow and don't hold the system."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-company-needs-40-tb",
+      "prompt": "A company needs 40 TB for old video that is rarely opened, at the lowest price. What fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "NVMe SSDs",
+          "explanation": "These are fast but cost much more per terabyte."
+        },
+        {
+          "id": "b",
+          "text": "microSD cards",
+          "explanation": "These are small and easy to lose."
+        },
+        {
+          "id": "c",
+          "text": "DVDs",
+          "explanation": "It would take thousands of them."
+        },
+        {
+          "id": "d",
+          "text": "Hard drives",
+          "explanation": "They cost the least per terabyte, and speed doesn't matter much here."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "which-drive-type-is-made",
+      "prompt": "Which drive type is made for servers that run nonstop and doesn't fit a SATA connector?",
+      "options": [
+        {
+          "id": "a",
+          "text": "mSATA",
+          "explanation": "This is an older small SSD shape for laptops."
+        },
+        {
+          "id": "b",
+          "text": "NVMe",
+          "explanation": "This uses PCIe, and it's common in normal PCs too."
+        },
+        {
+          "id": "c",
+          "text": "SAS",
+          "explanation": "These are business drives. A SAS port accepts SATA drives, but not the other way around."
+        },
+        {
+          "id": "d",
+          "text": "Optical",
+          "explanation": "This is a disc read by a laser."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "what-does-nvme-describe",
+      "prompt": "What does NVMe describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The width of the drive",
+          "explanation": "That's the shape, such as 2.5-inch or M.2."
+        },
+        {
+          "id": "b",
+          "text": "The protocol a fast SSD uses over PCIe",
+          "explanation": "It was designed for SSDs, so it's much faster than the older SATA way."
+        },
+        {
+          "id": "c",
+          "text": "How fast the disk spins",
+          "explanation": "That's RPM, and it applies only to hard drives."
+        },
+        {
+          "id": "d",
+          "text": "A kind of memory card",
+          "explanation": "Those are SD and microSD."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

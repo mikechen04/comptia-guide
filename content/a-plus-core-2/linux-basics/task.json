@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Find the Linux file",
+  "instructions": "Match each job to the file or folder. Use each one once.",
+  "pairs": [
+    {
+      "id": "see-which-accounts-exist",
+      "left": "See which accounts exist",
+      "right": "/etc/passwd"
+    },
+    {
+      "id": "read-the-systems-logs",
+      "left": "Read the system's logs",
+      "right": "/var"
+    },
+    {
+      "id": "mount-a-second-drive-at",
+      "left": "Mount a second drive at every startup",
+      "right": "/etc/fstab"
+    },
+    {
+      "id": "change-the-dns-server",
+      "left": "Change the DNS server",
+      "right": "/etc/resolv.conf"
+    },
+    {
+      "id": "find-the-hashed-passwords",
+      "left": "Find the hashed passwords",
+      "right": "/etc/shadow"
+    },
+    {
+      "id": "give-a-server-a-name",
+      "left": "Give a server a name by hand",
+      "right": "/etc/hosts"
+    }
+  ]
+}

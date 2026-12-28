@@ -1,6 +1,6 @@
 # CompTIA Guide
 
-A study site for CompTIA certifications. Pick a cert, work through its lessons in order, and track your progress. It starts with the first 5 lessons of A+ Core 1 (220-1201).
+A study site for CompTIA certifications. Pick a cert, work through its lessons in order, and track your progress. It covers every exam objective of A+ Core 1 (220-1201) and A+ Core 2 (220-1202), 79 lessons in total.
 
 Each lesson has three parts: watch or read, a quiz (80% to pass), and a short hands-on task.
 
@@ -51,7 +51,7 @@ No code changes needed. The site finds content by looking at folders, and the bu
 
 **A lesson** is a folder in `content/<cert>/`. The folder name becomes the URL.
 
-- `lesson.mdx`: details at the top, then the written lesson. Set `order` to place it in the list. Use `<Note title="...">` for a callout.
+- `lesson.mdx`: details at the top, then the written lesson. Set `order` to place it in the list, and list one or more `videos`. Use `<Note title="...">` for a callout.
 - `quiz.json`: 5 to 8 questions. Every option needs an explanation.
 - `task.json`: one of `match`, `order`, `fill-in` or `checklist`.
 
@@ -73,7 +73,7 @@ No code changes needed. The site finds content by looking at folders, and the bu
 
 ## How it works
 
-- `src/app/`: pages. All of them are built ahead of time, so they load fast.
+- `src/app/`: pages. All of them are built ahead of time, so they load fast. `src/app/quizzes/` serves question text to the dashboard only when someone opens it.
 - `src/lib/content/`: finds and checks the content files with Zod.
 - `src/lib/progress/`: progress rules, merging, and saving in the browser.
 - `src/lib/account/`: sign-in, and syncing with Supabase.

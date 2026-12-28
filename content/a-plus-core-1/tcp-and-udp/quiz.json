@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-firewall-rule-opens-udp",
+      "prompt": "A firewall rule opens UDP 3389 for a service that only listens on TCP 3389. Connections still fail. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Port 3389 is too high for a firewall rule",
+          "explanation": "Any port from 0 to 65535 can be used in a rule."
+        },
+        {
+          "id": "b",
+          "text": "TCP and UDP ports are separate, so the rule opened the wrong one",
+          "explanation": "The port number matches but the protocol doesn't, so TCP traffic is still blocked."
+        },
+        {
+          "id": "c",
+          "text": "UDP needs a handshake before it can use a port",
+          "explanation": "UDP has no handshake. TCP is the one that does."
+        },
+        {
+          "id": "d",
+          "text": "The IP address changed when the rule was added",
+          "explanation": "Firewall rules don't change a computer's address."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "which-type-of-traffic-is",
+      "prompt": "Which type of traffic is the best fit for UDP?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A live voice call",
+          "explanation": "Late audio is useless, so it's better to skip lost pieces than to resend them."
+        },
+        {
+          "id": "b",
+          "text": "Downloading a program installer",
+          "explanation": "One missing piece would break the file, so it needs TCP's resending."
+        },
+        {
+          "id": "c",
+          "text": "Sending an email with an attachment",
+          "explanation": "Email has to arrive complete, so it uses TCP."
+        },
+        {
+          "id": "d",
+          "text": "Loading a bank's web page",
+          "explanation": "Web pages have traditionally used TCP because every part has to arrive."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "what-happens-first-when-a",
+      "prompt": "What happens first when a computer opens a TCP connection?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It sends the whole file and waits for errors",
+          "explanation": "That's closer to how UDP behaves. TCP sets up a connection first."
+        },
+        {
+          "id": "b",
+          "text": "It asks the user for a port number",
+          "explanation": "Programs choose ports by themselves."
+        },
+        {
+          "id": "c",
+          "text": "It sends an ACK to close old connections",
+          "explanation": "ACK is the last step of the handshake, not the first."
+        },
+        {
+          "id": "d",
+          "text": "It sends a SYN and waits for a SYN-ACK",
+          "explanation": "SYN and SYN-ACK are the first two steps of the handshake. An ACK finishes it."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "one-server-hosts-a-website",
+      "prompt": "One server hosts a website and a mail service at a single IP address. How does each request reach the right one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "By the size of the packets",
+          "explanation": "Packet size says nothing about which program should get it."
+        },
+        {
+          "id": "b",
+          "text": "By the MAC address of the visitor",
+          "explanation": "MAC addresses are used on the local network and don't pick a program."
+        },
+        {
+          "id": "c",
+          "text": "By the port number",
+          "explanation": "Each service listens on its own port, like apartments at one street address."
+        },
+        {
+          "id": "d",
+          "text": "By the order the requests arrive",
+          "explanation": "Requests for both services arrive mixed together."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-few-packets-of-a",
+      "prompt": "A few packets of a file are lost on the way. With TCP, what happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The file is saved with gaps in it",
+          "explanation": "TCP doesn't hand over incomplete data."
+        },
+        {
+          "id": "b",
+          "text": "The missing pieces are sent again",
+          "explanation": "The receiver confirms what arrived, so the sender knows what to resend."
+        },
+        {
+          "id": "c",
+          "text": "The whole download starts over",
+          "explanation": "Only the missing pieces are resent."
+        },
+        {
+          "id": "d",
+          "text": "The connection switches to UDP",
+          "explanation": "A connection doesn't change protocol partway through."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

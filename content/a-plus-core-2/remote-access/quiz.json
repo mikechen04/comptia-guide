@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-user-needs-help-learning",
+      "prompt": "A user needs help learning a program and should see everything you do. What is the best choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SSH",
+          "explanation": "This has no desktop."
+        },
+        {
+          "id": "b",
+          "text": "RDP",
+          "explanation": "The user usually can't see the screen while you're connected."
+        },
+        {
+          "id": "c",
+          "text": "Screen-sharing",
+          "explanation": "You both see the same screen, and the user can stop at any time."
+        },
+        {
+          "id": "d",
+          "text": "WinRM",
+          "explanation": "This sends commands only."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "workers-at-home-need-the",
+      "prompt": "Workers at home need the company's shared folders and internal websites. What do they need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SPICE",
+          "explanation": "This shows a virtual machine's desktop."
+        },
+        {
+          "id": "b",
+          "text": "A VPN",
+          "explanation": "It connects their PC to the company network safely."
+        },
+        {
+          "id": "c",
+          "text": "VNC to a coworker's PC",
+          "explanation": "This isn't practical or safe."
+        },
+        {
+          "id": "d",
+          "text": "Telnet",
+          "explanation": "This isn't encrypted."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "an-administrator-manages-linux-servers",
+      "prompt": "An administrator manages Linux servers and switches from home. Which protocol should they use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SSH",
+          "explanation": "It gives an encrypted command line."
+        },
+        {
+          "id": "b",
+          "text": "Telnet",
+          "explanation": "It sends passwords as plain text."
+        },
+        {
+          "id": "c",
+          "text": "RDP",
+          "explanation": "This is for Windows desktops."
+        },
+        {
+          "id": "d",
+          "text": "SPICE",
+          "explanation": "This is for virtual machine desktops."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-small-company-opened-port",
+      "prompt": "A small company opened port 3389 on its router so staff can work from home. What is the risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The printers will stop",
+          "explanation": "Printing isn't affected."
+        },
+        {
+          "id": "b",
+          "text": "The Wi-Fi will slow down",
+          "explanation": "This isn't the main risk."
+        },
+        {
+          "id": "c",
+          "text": "Windows will change to the Home edition",
+          "explanation": "This doesn't happen."
+        },
+        {
+          "id": "d",
+          "text": "Attackers can find it and guess passwords all day",
+          "explanation": "RDP should be behind a VPN with multifactor sign-in."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "an-it-company-watches-900",
+      "prompt": "An IT company watches 900 client PCs and sends updates to them. Which kind of tool does this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "VNC",
+          "explanation": "This connects to one desktop at a time."
+        },
+        {
+          "id": "b",
+          "text": "SSH",
+          "explanation": "This connects to one command line."
+        },
+        {
+          "id": "c",
+          "text": "RMM",
+          "explanation": "Remote monitoring and management handles many PCs from one place."
+        },
+        {
+          "id": "d",
+          "text": "Videoconferencing",
+          "explanation": "This is for meetings."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

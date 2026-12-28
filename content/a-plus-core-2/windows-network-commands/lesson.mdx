@@ -1,0 +1,82 @@
+---
+title: "Windows network commands"
+objective: "1.5"
+order: 70
+summary: "Eight commands that find out why the network doesn't work."
+status: needs-review
+videos:
+  - youtubeId: "FOaw5aPO0ZI"
+    title: "The Windows Network Command Line - CompTIA A+ 220-1202 - 1.5"
+---
+
+When someone says "the internet is down," these commands tell you which part is really down. They come with every Windows PC.
+
+### Who am I on the network?
+
+`ipconfig` shows your address, subnet mask and gateway. Its options are worth learning:
+
+| Command | What it does |
+|---|---|
+| `ipconfig /all` | Adds the DNS servers, DHCP server and MAC address |
+| `ipconfig /release` | Gives back the address from DHCP |
+| `ipconfig /renew` | Asks DHCP for an address again |
+| `ipconfig /flushdns` | Forgets saved DNS answers |
+
+If a website moved to a new address and only one PC can't open it, try `/flushdns`.
+
+### Can I reach it?
+
+`ping` sends a small message and waits for an answer.
+
+```
+ping 192.168.1.1
+```
+
+It shows whether the other side answers and how long it takes, in milliseconds. "Request timed out" means no answer came back. Some devices ignore pings on purpose.
+
+### Where does it stop?
+
+- `tracert example.com` lists every router along the way. If it stops after step 3, the problem is near there.
+- `pathping example.com` does the same, then spends a few minutes measuring how many messages each router loses. Use it for a connection that's bad only some of the time.
+
+### Is DNS working?
+
+`nslookup example.com` asks the DNS server for an address. If it fails, but you can ping `8.8.8.8`, the problem is DNS.
+
+### What's connected?
+
+`netstat` lists the network connections on this PC.
+
+- `netstat -a` shows all connections and listening ports
+- `netstat -n` shows numbers instead of names
+- `netstat -b` shows which program is using each one, and needs administrator rights
+
+It's a good way to spot a strange program that talks to the internet.
+
+### Shared folders and accounts
+
+```
+net use S: \\server1\sales
+```
+
+This connects the shared folder to the drive letter S. To remove it, use `net use S: /delete`.
+
+`net user` lists the local accounts. `net user ana *` asks for a new password for the account "ana."
+
+### Putting it together
+
+1. `ipconfig` to see if you have a good address
+2. `ping` the gateway
+3. `ping 8.8.8.8`
+4. `nslookup` a website
+5. `tracert` if it's slow or stops somewhere
+
+<Note title="Start with ipconfig">
+If the address begins with 169.254, stop there. The PC never got an address, so none of the other tests can work.
+</Note>
+
+### Quick check
+
+- Which command shows the MAC address and DNS servers?
+- What's the difference between `tracert` and `pathping`?
+- Which command connects a shared folder to a drive letter?

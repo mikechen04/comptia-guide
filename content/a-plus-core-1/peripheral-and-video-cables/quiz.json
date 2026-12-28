@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-user-connects-a-monitor",
+      "prompt": "A user connects a monitor with VGA and gets a picture, but the monitor's speakers are silent. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The VGA screws are loose",
+          "explanation": "Loose screws could affect the picture, which is fine."
+        },
+        {
+          "id": "b",
+          "text": "The monitor's refresh rate is too low",
+          "explanation": "This affects motion, not sound."
+        },
+        {
+          "id": "c",
+          "text": "VGA audio must be turned on in Windows",
+          "explanation": "There's no sound signal in VGA to turn on."
+        },
+        {
+          "id": "d",
+          "text": "VGA carries only video",
+          "explanation": "They need HDMI or DisplayPort, or a separate audio cable."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-new-usb-3-0",
+      "prompt": "A new USB 3.0 drive copies files at about the speed of an old one. What should you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the drive has a Molex plug",
+          "explanation": "External USB drives don't use Molex."
+        },
+        {
+          "id": "b",
+          "text": "Whether the monitor uses DisplayPort",
+          "explanation": "The monitor doesn't affect the drive."
+        },
+        {
+          "id": "c",
+          "text": "Whether it's plugged into a USB 2.0 port or cable",
+          "explanation": "The connection runs at the speed of its slowest part."
+        },
+        {
+          "id": "d",
+          "text": "Whether Thunderbolt is turned off",
+          "explanation": "A USB 3.0 drive doesn't need Thunderbolt."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "you-install-a-second-internal",
+      "prompt": "You install a second internal SATA SSD, but the computer doesn't see it. Only one cable is attached. What's missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An eSATA cable",
+          "explanation": "This is for external drives."
+        },
+        {
+          "id": "b",
+          "text": "Either the SATA data cable or the SATA power cable",
+          "explanation": "Each SATA drive needs both."
+        },
+        {
+          "id": "c",
+          "text": "An HDMI cable",
+          "explanation": "This is for video."
+        },
+        {
+          "id": "d",
+          "text": "A DB9 cable",
+          "explanation": "This is an old serial connector."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-new-laptop-has-only",
+      "prompt": "A new laptop has only HDMI, and the old projector has only VGA. What do you need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An active HDMI to VGA converter",
+          "explanation": "It has electronics that change the digital signal to analog."
+        },
+        {
+          "id": "b",
+          "text": "A plain cable with HDMI on one end and VGA on the other, with no electronics",
+          "explanation": "Wires alone can't turn a digital signal into an analog one."
+        },
+        {
+          "id": "c",
+          "text": "A DVI to HDMI adapter",
+          "explanation": "Neither device has DVI."
+        },
+        {
+          "id": "d",
+          "text": "A USB 2.0 cable",
+          "explanation": "The projector has no USB video input."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "which-connector-would-you-expect",
+      "prompt": "Which connector would you expect to use when setting up an older network switch from its console port?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Molex",
+          "explanation": "This supplies power inside a computer."
+        },
+        {
+          "id": "b",
+          "text": "DisplayPort",
+          "explanation": "This is for monitors."
+        },
+        {
+          "id": "c",
+          "text": "eSATA",
+          "explanation": "This is for external drives."
+        },
+        {
+          "id": "d",
+          "text": "DB9 serial",
+          "explanation": "Many network devices still use a serial connection for setup."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

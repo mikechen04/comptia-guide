@@ -1,0 +1,74 @@
+---
+title: "Windows accounts and permissions"
+objective: "2.2"
+order: 170
+summary: "Account types, sign-in choices, NTFS versus share permissions, and drive encryption."
+status: needs-review
+videos:
+  - youtubeId: "SR7tw10W5YU"
+    title: "Windows Security Settings - CompTIA A+ 220-1202 - 2.2"
+---
+
+Many support calls are really permission questions: "Why can't I open this folder?" This lesson gives you the rules.
+
+### Accounts
+
+- **Local account:** exists only on that PC.
+- **Microsoft account:** works on many PCs and carries settings with it.
+
+| Type | Can do |
+|---|---|
+| Standard user | Use programs and change their own settings |
+| Administrator | Change anything on the PC |
+| Guest | Very limited, and normally turned off |
+| Power user | An old group kept for older programs. Today it's nearly the same as standard |
+
+People should use a **standard** account for everyday work. If malware runs, it gets only the rights of the person who opened it.
+
+### Signing in
+
+You can use a password, PIN, fingerprint, face or single sign-on. **Windows Hello** is the name for the PIN, face and fingerprint options. A Hello PIN works only on that one device, so a stolen PIN is useless anywhere else.
+
+### User Account Control
+
+**User Account Control (UAC)** is the box that asks "Do you want to allow this app to make changes?" It gives you a chance to stop something you didn't start. Don't turn it off.
+
+### NTFS and share permissions
+
+| | NTFS permissions | Share permissions |
+|---|---|---|
+| Apply when | Always, on the PC and over the network | Only over the network |
+| Set on | Files and folders | Shared folders |
+| Levels | Full control, Modify, Read and more | Full Control, Change, Read |
+
+**Over the network, both apply, and the stricter one wins.** If the share says Read and NTFS says Full control, the user can only read.
+
+If a user is in several groups, their permissions add up. But **Deny** normally beats Allow.
+
+### Inheritance
+
+New files get permissions from the folder they're in. This is **inheritance**. You can also set a permission directly on a file, which is an **explicit** permission. An explicit one wins over an inherited one.
+
+If you **copy** a file, it takes the new folder's permissions. If you **move** it within the same drive, it keeps its old ones.
+
+Files also have **attributes**, such as Read-only and Hidden. These aren't security. Anyone with access can change them.
+
+### Encryption
+
+| Tool | Protects |
+|---|---|
+| BitLocker | A whole drive |
+| BitLocker To Go | A USB drive |
+| EFS | Single files and folders, tied to one user's account |
+
+If a laptop with BitLocker is stolen, the thief can't read the drive. Store recovery keys somewhere safe, but not on the same laptop.
+
+<Note title="Can't change a shared file?">
+Check both places. The share permission is often still set to Read, while NTFS looks fine.
+</Note>
+
+### Quick check
+
+- Which wins over the network: the looser or the stricter permission?
+- What does BitLocker To Go protect?
+- Why use a standard account every day?

@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-pc-can-ping-8",
+      "prompt": "A PC can ping 8.8.8.8, but no website opens by name. What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DNS",
+          "explanation": "The connection works, but names aren't being turned into addresses."
+        },
+        {
+          "id": "b",
+          "text": "The network cable",
+          "explanation": "The ping got through, so the cable works."
+        },
+        {
+          "id": "c",
+          "text": "The default gateway",
+          "explanation": "Traffic is reaching the internet."
+        },
+        {
+          "id": "d",
+          "text": "The monitor",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "calls-on-office-phones-sound",
+      "prompt": "Calls on office phones sound choppy whenever someone uploads large files. What is the best fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace every phone",
+          "explanation": "The phones are fine when nobody is uploading."
+        },
+        {
+          "id": "b",
+          "text": "Change the DNS server",
+          "explanation": "Names aren't the issue."
+        },
+        {
+          "id": "c",
+          "text": "Use a longer network cable",
+          "explanation": "This doesn't create more room for calls."
+        },
+        {
+          "id": "d",
+          "text": "Set up QoS so calls go first",
+          "explanation": "The upload is filling the connection, and QoS protects the calls."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "wi-fi-in-a-break",
+      "prompt": "Wi-Fi in a break room drops each time someone uses the microwave. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the Wi-Fi password",
+          "explanation": "This doesn't stop interference."
+        },
+        {
+          "id": "b",
+          "text": "Replace the provider",
+          "explanation": "The problem is only in one room."
+        },
+        {
+          "id": "c",
+          "text": "Move those devices to 5 GHz",
+          "explanation": "Microwaves make noise on 2.4 GHz, not on 5 GHz."
+        },
+        {
+          "id": "d",
+          "text": "Turn off DHCP",
+          "explanation": "Devices would then lose their addresses."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "switch-logs-show-one-port",
+      "prompt": "Switch logs show one port going up and down every few seconds. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the whole switch",
+          "explanation": "Only one port is affected."
+        },
+        {
+          "id": "b",
+          "text": "Replace the cable on that port",
+          "explanation": "A bad cable or plug is the most common reason."
+        },
+        {
+          "id": "c",
+          "text": "Restart the internet router",
+          "explanation": "The problem is between one device and the switch."
+        },
+        {
+          "id": "d",
+          "text": "Add more RAM to the server",
+          "explanation": "This doesn't affect the link."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "one-wired-pc-copies-files",
+      "prompt": "One wired PC copies files at about 11 MB per second, and the PCs next to it are ten times faster. What is likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A damaged cable has dropped the link to 100 Mbps",
+          "explanation": "100 Mbps is about 11 MB per second. Gigabit needs all eight wires."
+        },
+        {
+          "id": "b",
+          "text": "The internet provider is slow",
+          "explanation": "Local copies don't use the internet."
+        },
+        {
+          "id": "c",
+          "text": "The file server is broken",
+          "explanation": "Other PCs are fast."
+        },
+        {
+          "id": "d",
+          "text": "The PC uses the wrong DNS server",
+          "explanation": "DNS doesn't limit copy speed."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

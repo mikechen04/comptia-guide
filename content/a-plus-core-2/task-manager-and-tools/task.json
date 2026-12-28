@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Pick the tool",
+  "instructions": "Match each job to the tool. Use each one once.",
+  "pairs": [
+    {
+      "id": "end-a-program-that-has",
+      "left": "End a program that has frozen",
+      "right": "Task Manager"
+    },
+    {
+      "id": "start-windows-in-safe-mode",
+      "left": "Start Windows in safe mode next time",
+      "right": "msconfig"
+    },
+    {
+      "id": "remove-temporary-files-to-free",
+      "left": "Remove temporary files to free up space",
+      "right": "cleanmgr"
+    },
+    {
+      "id": "see-the-full-hardware-report",
+      "left": "See the full hardware report",
+      "right": "msinfo32"
+    },
+    {
+      "id": "export-and-change-a-windows",
+      "left": "Export and change a Windows setting key",
+      "right": "regedit"
+    },
+    {
+      "id": "optimize-a-hard-drive",
+      "left": "Optimize a hard drive",
+      "right": "dfrgui"
+    }
+  ]
+}

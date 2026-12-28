@@ -1,0 +1,83 @@
+---
+title: "Scripting basics"
+objective: "4.8"
+order: 410
+summary: "Recognizing script types, what they're good for, and how they can go wrong."
+status: needs-review
+videos:
+  - youtubeId: "nJKUP1twjbY"
+    title: "Scripting Languages - CompTIA A+ 220-1202 - 4.8"
+  - youtubeId: "YTi7jALWueg"
+    title: "Scripting Use Cases - CompTIA A+ 220-1202 - 4.8"
+---
+
+A **script** is a text file with commands that run one after another. If you do the same ten clicks on 200 PCs, a script can do it while you drink coffee. For the exam, you don't need to write long ones. You need to recognize them and know the risks.
+
+### Script types
+
+| File ending | Language | Used for |
+|---|---|---|
+| `.bat` | Batch | Simple tasks in Windows |
+| `.ps1` | PowerShell | Powerful Windows administration |
+| `.vbs` | VBScript | Old Windows scripts. Microsoft is removing it |
+| `.sh` | Shell script | Linux and macOS |
+| `.js` | JavaScript | Websites, and also other automation |
+| `.py` | Python | Almost anything, on any system |
+
+### What they're used for
+
+- **Basic automation:** renaming 1,000 files
+- **Restarting machines:** every Sunday at 3 a.m.
+- **Connecting network drives:** at each sign-in
+- **Installing programs:** on many PCs
+- **Automatic backups:** copying a folder every night
+- **Collecting information:** listing the serial number of each PC
+- **Starting updates**
+
+### A small example
+
+This batch file reconnects a drive:
+
+```
+@echo off
+net use S: /delete
+net use S: \\server1\sales
+```
+
+The first line hides the commands themselves. The second removes the old connection. The third makes the new one.
+
+The same idea in PowerShell reads like English:
+
+```
+Restart-Computer -ComputerName PC-014
+```
+
+A few ideas appear in every language: **variables** hold a value, **loops** repeat something, **conditions** decide what to do, and **comments** explain the code to people.
+
+### What can go wrong
+
+A script does exactly what you wrote, very fast and everywhere.
+
+- **Malware:** a script from the internet may do more than it says. Read it before you run it.
+- **Changed settings by accident:** one wrong line, and 200 PCs lose their printer.
+- **Crashes:** a loop that never ends can use up all the memory or freeze a browser or system.
+
+Windows normally blocks PowerShell scripts by default. This is the **execution policy**. Allow only what you need, and don't turn it off everywhere.
+
+### Before you run one
+
+1. Read every line.
+2. Test it on **one** PC or a virtual machine.
+3. Try it on a small group.
+4. Run it with only the rights it needs.
+5. Never write a password inside a script. Anyone who opens the file can read it.
+
+<Note title="Useful for your resume">
+Even one small script that saves time is a good interview story. Python and PowerShell are the two that IT jobs ask for most often.
+</Note>
+
+### Quick check
+
+- Which file ending belongs to PowerShell?
+- Why shouldn't a password be in a script?
+- What should you do before running a script on 200 PCs?

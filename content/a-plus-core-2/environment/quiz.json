@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "lights-in-an-office-go",
+      "prompt": "Lights in an office go dim for a few seconds each afternoon, and PCs restart. What would help most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A power strip",
+          "explanation": "This gives more outlets but no protection."
+        },
+        {
+          "id": "b",
+          "text": "A surge suppressor",
+          "explanation": "This helps with too much voltage, not too little."
+        },
+        {
+          "id": "c",
+          "text": "A UPS",
+          "explanation": "Its battery takes over when the voltage drops."
+        },
+        {
+          "id": "d",
+          "text": "A longer power cord",
+          "explanation": "This doesn't fix the voltage."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "someone-spilled-an-unknown-cleaning",
+      "prompt": "Someone spilled an unknown cleaning liquid. Where do you find how to handle it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the SLA",
+          "explanation": "This is about service times."
+        },
+        {
+          "id": "b",
+          "text": "In its MSDS",
+          "explanation": "It explains the dangers, cleanup and first aid."
+        },
+        {
+          "id": "c",
+          "text": "In the PC's manual",
+          "explanation": "This doesn't cover the liquid."
+        },
+        {
+          "id": "d",
+          "text": "In the asset list",
+          "explanation": "This lists equipment."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-server-in-a-closed",
+      "prompt": "A server in a closed closet shuts down in the afternoon. What is the best first fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Improve the airflow and cooling",
+          "explanation": "Heat builds up in a closed space."
+        },
+        {
+          "id": "b",
+          "text": "Add more RAM",
+          "explanation": "Memory doesn't make the room cooler."
+        },
+        {
+          "id": "c",
+          "text": "Change the server's name",
+          "explanation": "This has no effect."
+        },
+        {
+          "id": "d",
+          "text": "Install a new browser",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "how-should-you-clean-dust",
+      "prompt": "How should you clean dust out of a desktop PC?",
+      "options": [
+        {
+          "id": "a",
+          "text": "With water and soap",
+          "explanation": "Water and electronics don't mix."
+        },
+        {
+          "id": "b",
+          "text": "With a household vacuum while it's running",
+          "explanation": "This is dangerous and creates static."
+        },
+        {
+          "id": "c",
+          "text": "By shaking it",
+          "explanation": "This can loosen parts."
+        },
+        {
+          "id": "d",
+          "text": "Turned off, with short bursts of compressed air, holding the fans still",
+          "explanation": "This removes dust without damaging the fans."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-server-rooms-air-is",
+      "prompt": "A server room's air is very dry in winter, and parts keep failing. What is the likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dry air makes metal rust",
+          "explanation": "Rust comes from too much moisture."
+        },
+        {
+          "id": "b",
+          "text": "Dry air slows down the network",
+          "explanation": "It doesn't."
+        },
+        {
+          "id": "c",
+          "text": "Dry air creates more static electricity",
+          "explanation": "Raising the humidity to about 40 to 60% helps."
+        },
+        {
+          "id": "d",
+          "text": "Dry air fills the hard drives",
+          "explanation": "It doesn't."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

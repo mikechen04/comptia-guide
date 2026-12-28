@@ -1,0 +1,71 @@
+---
+title: "Windows editions"
+objective: "1.3"
+order: 30
+summary: "Home, Pro and Enterprise: which one has the feature you need."
+status: needs-review
+videos:
+  - youtubeId: "B7JZ6rfH06Q"
+    title: "An Overview of Windows - CompTIA A+ 220-1202 - 1.3"
+  - youtubeId: "uvreKWR__FA"
+    title: "Windows Features - CompTIA A+ 220-1202 - 1.3"
+---
+
+Windows comes in **editions**. They look the same, but some features are missing from the cheaper ones. Picking the wrong edition can mean a computer that can't join the company network.
+
+### The editions
+
+- **Home:** for personal use
+- **Pro:** for businesses
+- **Pro for Workstations** (Windows 10): for very powerful computers
+- **Enterprise:** for large companies, bought through a volume license
+- **N versions:** sold in Europe without some media features. A user may need to install the free Media Feature Pack before some video and call apps work.
+
+### Who has what?
+
+| Feature | Home | Pro | Enterprise |
+|---|---|---|---|
+| Join a domain | No | Yes | Yes |
+| Accept Remote Desktop connections | No | Yes | Yes |
+| BitLocker management | No | Yes | Yes |
+| Group Policy Editor (`gpedit.msc`) | No | Yes | Yes |
+| Most RAM (64-bit) | 128 GB | 2 TB | 6 TB |
+
+Pro for Workstations also supports 6 TB of RAM. Any 32-bit version of Windows can use only about 4 GB. Windows 11 has no 32-bit version.
+
+Home can **use** Remote Desktop to connect to another computer. It just can't be the computer you connect **to**.
+
+### Workgroup or domain?
+
+- **Workgroup:** a small group of computers where each one keeps its own accounts. Good for a home or a tiny office. It gets messy after about 10 to 20 PCs.
+- **Domain:** a server keeps all accounts and rules in one place. A worker can sign in to any PC with the same account. Needs Pro or higher.
+
+### Upgrade paths
+
+- Home to Pro is simple. You enter a new license, and your files stay.
+- An in-place upgrade from Windows 10 to 11 is possible if the hardware qualifies.
+- You can't upgrade in place from a 32-bit to a 64-bit version. That needs a clean install.
+- Going down, from Pro to Home, also needs a clean install.
+
+### Windows 11 needs
+
+- A supported 64-bit processor with at least 2 cores
+- 4 GB of RAM and 64 GB of storage
+- **UEFI** with Secure Boot
+- **TPM 2.0**
+
+If the PC Health Check app says a PC doesn't qualify, look in the BIOS first. The TPM is often there but turned off.
+
+### The desktop
+
+Windows 11 puts the Start button and icons in the center of the taskbar. In Windows 10, they're on the left. In Windows 11 you can move them back to the left in the settings.
+
+<Note title="Can't join the domain?">
+Check the edition first with `winver` or in Settings, under System and About. If it says Home, no setting will help. The PC needs an upgrade to Pro.
+</Note>
+
+### Quick check
+
+- Which editions can join a domain?
+- How much RAM can Windows Home use?
+- Which two hardware features does Windows 11 need for security?

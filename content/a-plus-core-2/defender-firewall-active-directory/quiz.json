@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "everyone-in-marketing-should-have",
+      "prompt": "Everyone in Marketing should have the same screen lock rule. What do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A login script for each person",
+          "explanation": "This is hard to manage and easy to get around."
+        },
+        {
+          "id": "b",
+          "text": "NTFS permissions",
+          "explanation": "These control files."
+        },
+        {
+          "id": "c",
+          "text": "A Group Policy on the Marketing OU",
+          "explanation": "Policies apply to the users and PCs in an OU."
+        },
+        {
+          "id": "d",
+          "text": "BitLocker",
+          "explanation": "This encrypts drives."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-pc-cant-join-the",
+      "prompt": "A PC can't join the domain. It has internet, runs Windows Pro and uses the DNS server 8.8.8.8. What do you change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Windows edition",
+          "explanation": "Pro can join a domain."
+        },
+        {
+          "id": "b",
+          "text": "The DNS server, to the company's own",
+          "explanation": "A public DNS server doesn't know where the domain controller is."
+        },
+        {
+          "id": "c",
+          "text": "The antivirus",
+          "explanation": "This doesn't stop a PC from finding the domain."
+        },
+        {
+          "id": "d",
+          "text": "The screen resolution",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-new-worker-needs-access",
+      "prompt": "A new worker needs access to the same 12 folders as their team. What is the best way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add them to the team's security group",
+          "explanation": "The group already has the access."
+        },
+        {
+          "id": "b",
+          "text": "Add their name to each folder",
+          "explanation": "This takes longer and is hard to undo later."
+        },
+        {
+          "id": "c",
+          "text": "Make them an administrator",
+          "explanation": "This gives far too much access."
+        },
+        {
+          "id": "d",
+          "text": "Share your own password",
+          "explanation": "Never do this."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-users-account-locks-again",
+      "prompt": "A user's account locks again and again soon after you unlock it. What is a likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Their monitor is broken",
+          "explanation": "This doesn't affect sign-ins."
+        },
+        {
+          "id": "b",
+          "text": "Their OU has too many users",
+          "explanation": "This doesn't lock accounts."
+        },
+        {
+          "id": "c",
+          "text": "Folder redirection is on",
+          "explanation": "This only changes where files are stored."
+        },
+        {
+          "id": "d",
+          "text": "Their phone keeps trying an old saved password",
+          "explanation": "Each try counts as a failed sign-in."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-pc-with-defender-turned",
+      "prompt": "A PC with Defender turned on got a very new virus. Its definitions are three months old. Why does that matter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Old definitions use more memory",
+          "explanation": "This isn't the danger."
+        },
+        {
+          "id": "b",
+          "text": "Definitions control the firewall ports",
+          "explanation": "These are separate things."
+        },
+        {
+          "id": "c",
+          "text": "Old definitions don't describe recent malware",
+          "explanation": "Defender may not recognize something newer."
+        },
+        {
+          "id": "d",
+          "text": "Old definitions delete user files",
+          "explanation": "They don't."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

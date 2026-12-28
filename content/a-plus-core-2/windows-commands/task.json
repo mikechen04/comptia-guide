@@ -1,0 +1,57 @@
+{
+  "type": "fill-in",
+  "title": "Type the command",
+  "instructions": "Write the command you'd use. Don't add extra spaces.",
+  "questions": [
+    {
+      "id": "list-whats-in-the-current",
+      "prompt": "List what's in the current folder.",
+      "answers": [
+        "dir"
+      ],
+      "hint": "It's short for directory."
+    },
+    {
+      "id": "go-up-one-folder",
+      "prompt": "Go up one folder.",
+      "answers": [
+        "cd ..",
+        "cd.."
+      ],
+      "hint": "It's cd followed by two dots."
+    },
+    {
+      "id": "make-a-folder-named-logs",
+      "prompt": "Make a folder named Logs.",
+      "answers": [
+        "md Logs",
+        "mkdir Logs"
+      ],
+      "hint": "Use the short word for make directory."
+    },
+    {
+      "id": "check-and-repair-windows-system",
+      "prompt": "Check and repair Windows system files.",
+      "answers": [
+        "sfc /scannow"
+      ],
+      "hint": "SFC stands for System File Checker."
+    },
+    {
+      "id": "show-the-account-youre-signed",
+      "prompt": "Show the account you're signed in with.",
+      "answers": [
+        "whoami"
+      ],
+      "hint": "It's a question written as one word."
+    },
+    {
+      "id": "show-help-for-robocopy",
+      "prompt": "Show help for robocopy.",
+      "answers": [
+        "robocopy /?"
+      ],
+      "hint": "Add a slash and a question mark."
+    }
+  ]
+}

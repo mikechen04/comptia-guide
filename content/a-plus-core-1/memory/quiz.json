@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-desktop-supports-dual-channel",
+      "prompt": "A desktop supports dual channel. Which setup usually performs best for 16 GB?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One 16 GB stick",
+          "explanation": "This uses only one channel."
+        },
+        {
+          "id": "b",
+          "text": "Two matching 8 GB sticks in the correct slots",
+          "explanation": "The CPU can use both paths at once."
+        },
+        {
+          "id": "c",
+          "text": "One DDR4 stick and one DDR5 stick",
+          "explanation": "Different generations don't fit in the same board."
+        },
+        {
+          "id": "d",
+          "text": "Two SODIMMs",
+          "explanation": "Those are for laptops and don't fit desktop slots."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-technician-cant-fit-a",
+      "prompt": "A technician can't fit a DDR5 stick into a DDR4 desktop. What is the reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The notch is in a different position",
+          "explanation": "Each generation has its own notch so the wrong type can't be installed."
+        },
+        {
+          "id": "b",
+          "text": "The stick needs more force",
+          "explanation": "Forcing it can break the stick or the board."
+        },
+        {
+          "id": "c",
+          "text": "The BIOS must be updated first",
+          "explanation": "No update changes the shape of the slot."
+        },
+        {
+          "id": "d",
+          "text": "The stick needs a SATA cable",
+          "explanation": "RAM doesn't use cables."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-banks-server-must-catch",
+      "prompt": "A bank's server must catch and fix small memory errors by itself. What should be installed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SODIMM memory",
+          "explanation": "This describes the size, not error correction."
+        },
+        {
+          "id": "b",
+          "text": "Dual channel non-ECC memory",
+          "explanation": "This is faster, but it doesn't correct errors."
+        },
+        {
+          "id": "c",
+          "text": "A second hard drive",
+          "explanation": "Storage doesn't fix errors in memory."
+        },
+        {
+          "id": "d",
+          "text": "ECC memory",
+          "explanation": "It detects memory errors and corrects single wrong bits."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-pc-slows-to-a",
+      "prompt": "A PC slows to a crawl whenever a user opens many browser tabs, and the drive light stays on. Which upgrade helps the most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A bigger monitor",
+          "explanation": "This doesn't affect speed."
+        },
+        {
+          "id": "b",
+          "text": "A larger case",
+          "explanation": "Space in the case isn't the issue."
+        },
+        {
+          "id": "c",
+          "text": "More RAM",
+          "explanation": "Windows is using the drive as extra memory, which is much slower."
+        },
+        {
+          "id": "d",
+          "text": "A faster network card",
+          "explanation": "The slowdown is inside the PC."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "you-install-two-new-sticks",
+      "prompt": "You install two new sticks, and the PC now shows nothing on the screen. What do you try first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the power supply",
+          "explanation": "It worked before, so start with what you changed."
+        },
+        {
+          "id": "b",
+          "text": "Remove the sticks and seat them again until the clips snap",
+          "explanation": "Memory that isn't fully in is the most common cause."
+        },
+        {
+          "id": "c",
+          "text": "Reinstall Windows",
+          "explanation": "The computer isn't getting as far as Windows."
+        },
+        {
+          "id": "d",
+          "text": "Replace the monitor",
+          "explanation": "The monitor wasn't changed."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "checklist",
+  "title": "Try it safely",
+  "instructions": "Use any AI tool you have. Don't paste in anything private.",
+  "items": [
+    {
+      "id": "ask-it-to-explain-what",
+      "text": "Ask it to explain what `chkdsk /r` does"
+    },
+    {
+      "id": "compare-the-answer-with-chkdsk",
+      "text": "Compare the answer with `chkdsk /?` or Microsoft's documentation"
+    },
+    {
+      "id": "ask-it-where-its-information",
+      "text": "Ask it where its information came from"
+    },
+    {
+      "id": "ask-it-for-a-windows",
+      "text": "Ask it for a Windows command that lists network settings, and check the command before you run it"
+    },
+    {
+      "id": "find-the-tools-setting-or",
+      "text": "Find the tool's setting or policy about using your text for training"
+    },
+    {
+      "id": "write-one-sentence-on-what",
+      "text": "Write one sentence on what you'd never paste into it"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "youre-running-network-cable-through",
+      "prompt": "You're running network cable through the air space above an office ceiling. Which kind do you need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Direct burial",
+          "explanation": "This is made for going underground."
+        },
+        {
+          "id": "b",
+          "text": "Standard PVC-covered UTP",
+          "explanation": "PVC makes poisonous smoke, so it isn't allowed in air spaces."
+        },
+        {
+          "id": "c",
+          "text": "Plenum-rated",
+          "explanation": "Building rules require it in air spaces, because it gives off less toxic smoke in a fire."
+        },
+        {
+          "id": "d",
+          "text": "Coaxial",
+          "explanation": "The type of cable doesn't matter here. The fire rating does."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-new-link-must-carry",
+      "prompt": "A new link must carry 10 Gbps over 90 meters of copper. Which is the lowest category that works?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cat 5e",
+          "explanation": "This is rated for 1 Gbps."
+        },
+        {
+          "id": "b",
+          "text": "Cat 6a",
+          "explanation": "This carries 10 Gbps for the full 100 meters."
+        },
+        {
+          "id": "c",
+          "text": "Cat 6",
+          "explanation": "This carries 10 Gbps only to about 55 meters."
+        },
+        {
+          "id": "d",
+          "text": "Cat 8",
+          "explanation": "This is made for short data center links of about 30 meters."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "two-buildings-are-3-kilometers",
+      "prompt": "Two buildings are 3 kilometers apart. Which cable should connect them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Single-mode fiber",
+          "explanation": "It can carry a signal for many kilometers."
+        },
+        {
+          "id": "b",
+          "text": "Cat 6a copper",
+          "explanation": "Copper network cable stops at 100 meters."
+        },
+        {
+          "id": "c",
+          "text": "Multimode fiber",
+          "explanation": "This is meant for shorter distances, mostly inside buildings."
+        },
+        {
+          "id": "d",
+          "text": "Shielded twisted pair",
+          "explanation": "Shielding helps with noise, not with distance."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-cable-runs-beside-a",
+      "prompt": "A cable runs beside a large elevator motor, and the connection keeps cutting out. What is a good copper replacement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer UTP cable",
+          "explanation": "More length picks up more noise."
+        },
+        {
+          "id": "b",
+          "text": "An RJ11 cable",
+          "explanation": "This is for telephones."
+        },
+        {
+          "id": "c",
+          "text": "Cat 5 instead of Cat 6",
+          "explanation": "An older category does nothing about interference."
+        },
+        {
+          "id": "d",
+          "text": "Shielded twisted pair",
+          "explanation": "The metal shield blocks electrical noise from the motor."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "you-find-a-small-fiber",
+      "prompt": "You find a small fiber connector with a clip like a phone plug. Which one is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ST",
+          "explanation": "This is round and twists into place."
+        },
+        {
+          "id": "b",
+          "text": "SC",
+          "explanation": "This is square and pushes in."
+        },
+        {
+          "id": "c",
+          "text": "LC",
+          "explanation": "This is the small one with a clip."
+        },
+        {
+          "id": "d",
+          "text": "F-type",
+          "explanation": "This screws on and is for coax."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

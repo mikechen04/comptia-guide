@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-graphic-designer-needs-colors",
+      "prompt": "A graphic designer needs colors that stay accurate from any angle. Which LCD type should you suggest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "TN",
+          "explanation": "Colors shift when you look at it from the side."
+        },
+        {
+          "id": "b",
+          "text": "VA",
+          "explanation": "VA has great contrast, but colors can shift more than on IPS."
+        },
+        {
+          "id": "c",
+          "text": "A screen with an inverter",
+          "explanation": "That describes an old type of backlight, not color quality."
+        },
+        {
+          "id": "d",
+          "text": "IPS",
+          "explanation": "IPS panels are known for accurate color and wide viewing angles."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "an-older-laptops-screen-looks",
+      "prompt": "An older laptop's screen looks black, but you can see a faint image with a flashlight. What has probably failed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The hard drive",
+          "explanation": "The laptop wouldn't produce the image at all."
+        },
+        {
+          "id": "b",
+          "text": "The digitizer",
+          "explanation": "This senses touch. It doesn't light the screen."
+        },
+        {
+          "id": "c",
+          "text": "The backlight or its inverter",
+          "explanation": "The picture is there but nothing is lighting it."
+        },
+        {
+          "id": "d",
+          "text": "The Wi-Fi card",
+          "explanation": "This has no effect on the display."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "an-airport-sign-shows-the",
+      "prompt": "An airport sign shows the same menu day and night. Which display type has the highest risk of permanent ghost images?",
+      "options": [
+        {
+          "id": "a",
+          "text": "TN LCD",
+          "explanation": "LCDs can hold an image for a while, but it usually fades."
+        },
+        {
+          "id": "b",
+          "text": "OLED",
+          "explanation": "Each pixel makes its own light and wears out with use, so a fixed picture can burn in."
+        },
+        {
+          "id": "c",
+          "text": "IPS LCD",
+          "explanation": "Like other LCDs, its risk is much lower."
+        },
+        {
+          "id": "d",
+          "text": "Mini-LED LCD",
+          "explanation": "This is still an LCD, with a different backlight."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-users-new-monitor-shows",
+      "prompt": "A user's new monitor shows soft, slightly blurry text. What should you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether Windows is set to the monitor's native resolution",
+          "explanation": "Any other resolution makes the screen stretch the picture."
+        },
+        {
+          "id": "b",
+          "text": "Whether the monitor supports touch",
+          "explanation": "Touch has nothing to do with sharpness."
+        },
+        {
+          "id": "c",
+          "text": "Whether the refresh rate is above 144 Hz",
+          "explanation": "Refresh rate affects motion, not the sharpness of still text."
+        },
+        {
+          "id": "d",
+          "text": "Whether the color gamut is wide enough",
+          "explanation": "This affects colors, not sharpness."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-phones-picture-is-perfect",
+      "prompt": "A phone's picture is perfect, but the screen ignores every tap. Which part is the most likely problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The backlight",
+          "explanation": "The picture is bright and clear."
+        },
+        {
+          "id": "b",
+          "text": "The color gamut",
+          "explanation": "This is a measure of color range, not a part."
+        },
+        {
+          "id": "c",
+          "text": "The inverter",
+          "explanation": "Phones don't have one, and it only powers a backlight."
+        },
+        {
+          "id": "d",
+          "text": "The digitizer",
+          "explanation": "This layer senses touch and is separate from the picture."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

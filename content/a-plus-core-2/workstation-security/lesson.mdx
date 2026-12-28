@@ -1,0 +1,63 @@
+---
+title: "Securing a workstation"
+objective: "2.7"
+order: 240
+summary: "Passwords, screen locks, account rules and small settings that make a PC much safer."
+status: needs-review
+videos:
+  - youtubeId: "6OR_EiHoG8k"
+    title: "Security Best Practices - CompTIA A+ 220-1202 - 2.7"
+---
+
+A new PC works right out of the box, but it isn't set up to be safe. This is the list to go through before you hand it over.
+
+### Encrypt the drive
+
+Data that's saved and not moving is **data at rest**. Encrypt it with BitLocker or FileVault. Then a stolen laptop is only a lost laptop, not lost data.
+
+### Passwords
+
+- **Length** matters most. A phrase of four or five random words is strong and easy to remember.
+- **Never reuse** one. When one site is hacked, attackers try the same password everywhere.
+- **Expiration:** many companies still require changes on a schedule. Newer advice is to change a password when there's a reason, such as a leak. Follow your company's policy.
+- Set a **BIOS/UEFI password** so nobody can change how the PC starts.
+
+A **password manager** creates and remembers a different password for each site. The user remembers just one strong one.
+
+### What users should do
+
+- Lock the screen when leaving. On Windows, press the Windows key and L.
+- Set the screen saver to lock by itself after a few minutes.
+- Sign out at the end of the day.
+- Keep laptops and phones out of sight in a car.
+- Protect papers and files with private information. No passwords on sticky notes.
+
+### Account rules
+
+| Rule | Why |
+|---|---|
+| Restrict permissions | People get only what they need |
+| Limit sign-in hours | A daytime worker's account shouldn't work at 3 a.m. |
+| Turn off the guest account | Nobody should get in without a name |
+| Lock after failed tries | Stops password guessing |
+| Lock after idle time | Protects a PC someone walked away from |
+| Set an end date | A temporary worker's account closes by itself |
+
+### Change the defaults
+
+Attackers know the standard name of the administrator account, and default passwords are listed online. Change the password, and rename or turn off the built-in account if you can.
+
+### Turn off what you don't use
+
+- **AutoRun and AutoPlay:** these can start something as soon as a USB stick is plugged in. Turn them off.
+- **Unused services:** each running service is one more possible way in.
+
+<Note title="The one-minute check">
+Is it encrypted, updated, protected by antivirus and set to lock? Those four cover most of the risk on a normal PC.
+</Note>
+
+### Quick check
+
+- What does "data at rest" mean?
+- Why is reusing a password dangerous?
+- Why turn off AutoRun?

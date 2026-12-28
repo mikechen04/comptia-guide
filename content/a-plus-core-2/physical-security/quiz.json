@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "people-often-follow-employees-through",
+      "prompt": "People often follow employees through a door without using their own badge. What is the best way to stop this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Brighter lights in the parking lot",
+          "explanation": "This helps outside but doesn't control the door."
+        },
+        {
+          "id": "b",
+          "text": "A longer Wi-Fi password",
+          "explanation": "This protects the network, not the door."
+        },
+        {
+          "id": "c",
+          "text": "A cable lock on each laptop",
+          "explanation": "This stops theft of laptops, not people coming in."
+        },
+        {
+          "id": "d",
+          "text": "An access control vestibule",
+          "explanation": "Only one person can pass at a time, so nobody can follow."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-shop-wants-to-stop",
+      "prompt": "A shop wants to stop cars from being driven into its front entrance but keep it open to customers. What should it install?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A fence with a locked gate",
+          "explanation": "This would also block customers."
+        },
+        {
+          "id": "b",
+          "text": "A motion sensor",
+          "explanation": "This notices movement but stops nothing."
+        },
+        {
+          "id": "c",
+          "text": "Bollards",
+          "explanation": "They stop vehicles while people walk between them."
+        },
+        {
+          "id": "d",
+          "text": "A badge reader",
+          "explanation": "Customers don't have badges."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "an-employee-loses-the-item",
+      "prompt": "An employee loses the item that opens the office door. Which item is the quickest to make safe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A metal key",
+          "explanation": "You'd have to change the lock."
+        },
+        {
+          "id": "b",
+          "text": "A smart badge",
+          "explanation": "You can turn it off in the system right away."
+        },
+        {
+          "id": "c",
+          "text": "A fingerprint",
+          "explanation": "This can't be lost like a card."
+        },
+        {
+          "id": "d",
+          "text": "A copied metal key",
+          "explanation": "This also needs a new lock."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "which-one-is-a-biometric",
+      "prompt": "Which one is a biometric method?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A palm print scan",
+          "explanation": "This is something you are."
+        },
+        {
+          "id": "b",
+          "text": "A PIN",
+          "explanation": "This is something you know."
+        },
+        {
+          "id": "c",
+          "text": "A key fob",
+          "explanation": "This is something you have."
+        },
+        {
+          "id": "d",
+          "text": "A smart card",
+          "explanation": "This is something you have."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "laptops-on-open-desks-are",
+      "prompt": "Laptops on open desks are being stolen during lunch. What is a simple and direct fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Faster internet",
+          "explanation": "This has no effect on theft."
+        },
+        {
+          "id": "b",
+          "text": "A retina scanner on the roof",
+          "explanation": "This doesn't protect the desks."
+        },
+        {
+          "id": "c",
+          "text": "Turning off the lights",
+          "explanation": "This makes theft easier."
+        },
+        {
+          "id": "d",
+          "text": "Equipment locks",
+          "explanation": "A cable lock holds each laptop to its desk."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

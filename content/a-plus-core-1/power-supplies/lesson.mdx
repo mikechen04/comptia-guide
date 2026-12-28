@@ -1,0 +1,64 @@
+---
+title: "Power supplies"
+objective: "3.6"
+order: 250
+summary: "Voltages, connectors, wattage and how to choose a power supply."
+status: needs-review
+videos:
+  - youtubeId: "gK0SYCnWoIM"
+    title: "Computer Power - CompTIA A+ 220-1201 - 3.6"
+---
+
+The wall gives out **AC** power. Computer parts need low-voltage **DC** power. The **power supply (PSU)** changes one into the other.
+
+### Input voltage
+
+- North America: 110 to 120 volts AC
+- Much of the world: 220 to 240 volts AC
+
+Most power supplies today switch automatically. Some older ones have a small red switch on the back. Setting it to 115 and plugging it into a 230-volt outlet destroys the power supply, so check it when a PC comes from another country.
+
+### Output voltages
+
+| Output | Usual wire color | Powers |
+|---|---|---|
+| 3.3 V | Orange | Chips and M.2 drives |
+| 5 V | Red | Drive electronics and USB |
+| 12 V | Yellow | CPU, graphics cards, fans and drive motors |
+| Ground | Black | The return path |
+
+### Connectors
+
+- **20+4 pin:** main power for the motherboard. It comes in two parts so it fits both old 20-pin and new 24-pin boards.
+- **4 or 8-pin CPU power:** near the CPU. A PC won't start without it.
+- **PCIe power:** 6, 8 or more pins, for graphics cards.
+- **SATA power:** for drives.
+- **Molex:** for older drives and some fans.
+
+The CPU plug and the PCIe plug look alike, but they're wired differently. Never force one into the other.
+
+### How many watts?
+
+Add up what the parts use, then leave some room. The graphics card and CPU use the most.
+
+If a CPU uses 125 W, a graphics card uses 220 W and everything else uses about 75 W, the total is 420 W. A 550 or 650 W supply is a sensible choice.
+
+A PC that shuts off only while gaming may have a power supply that's too weak.
+
+### Other words on the box
+
+- **Efficiency:** how much of the wall power reaches the parts. The rest becomes heat. The **80 Plus** label means at least 80% efficient, and Bronze, Gold and Titanium are better levels.
+- **Modular:** the cables come off, so you attach only the ones you need. The case is tidier and air moves better.
+- **Redundant:** a server has two power supplies. If one fails, the other keeps it running, and you can swap the bad one without turning the server off.
+
+Don't reuse modular cables from a different power supply. The plug may fit, but the wiring can be different and can destroy your drives.
+
+<Note title="Never open a power supply">
+The parts inside can hold a dangerous charge even when it's unplugged. If it's bad, replace the whole unit.
+</Note>
+
+### Quick check
+
+- Which output voltage powers the CPU and graphics card?
+- Why do servers have two power supplies?
+- What should you do with a broken power supply?

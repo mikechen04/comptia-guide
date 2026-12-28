@@ -1,0 +1,32 @@
+{
+  "type": "match",
+  "title": "Choose the better words",
+  "instructions": "Match each poor reply to a better one. Use each one once.",
+  "pairs": [
+    {
+      "id": "thats-not-my-job",
+      "left": "\"That's not my job.\"",
+      "right": "\"I'll connect you with the person who can help.\""
+    },
+    {
+      "id": "i-have-no-idea",
+      "left": "\"I have no idea.\"",
+      "right": "\"I'm not sure yet, but I'll find out.\""
+    },
+    {
+      "id": "what-did-you-do-to",
+      "left": "\"What did you do to it?\"",
+      "right": "\"What was happening just before it stopped?\""
+    },
+    {
+      "id": "itll-be-done-when-its",
+      "left": "\"It'll be done when it's done.\"",
+      "right": "\"I expect to finish by 3 p.m. and will call if that changes.\""
+    },
+    {
+      "id": "the-ssd-has-bad-blocks",
+      "left": "\"The SSD has bad blocks.\"",
+      "right": "\"The part that stores your files is wearing out.\""
+    }
+  ]
+}

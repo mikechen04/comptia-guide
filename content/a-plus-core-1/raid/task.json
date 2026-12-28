@@ -1,0 +1,52 @@
+{
+  "type": "fill-in",
+  "title": "Work out the RAID",
+  "instructions": "You have four 3 TB drives. Answer with a number only.",
+  "questions": [
+    {
+      "id": "usable-tb-in-raid-0",
+      "prompt": "Usable TB in RAID 0?",
+      "answers": [
+        "12",
+        "12 TB"
+      ],
+      "hint": "Nothing is used for protection."
+    },
+    {
+      "id": "usable-tb-in-raid-5",
+      "prompt": "Usable TB in RAID 5?",
+      "answers": [
+        "9",
+        "9 TB"
+      ],
+      "hint": "One drive's worth goes to parity."
+    },
+    {
+      "id": "usable-tb-in-raid-6",
+      "prompt": "Usable TB in RAID 6?",
+      "answers": [
+        "6",
+        "6 TB"
+      ],
+      "hint": "Two drives' worth goes to parity."
+    },
+    {
+      "id": "usable-tb-in-raid-10",
+      "prompt": "Usable TB in RAID 10?",
+      "answers": [
+        "6",
+        "6 TB"
+      ],
+      "hint": "Everything is stored twice."
+    },
+    {
+      "id": "how-many-drives-can-fail",
+      "prompt": "How many drives can fail in RAID 5 before data is lost?",
+      "answers": [
+        "1",
+        "one"
+      ],
+      "hint": "Parity can replace one missing drive."
+    }
+  ]
+}

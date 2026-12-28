@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-manager-left-a-company",
+      "prompt": "A manager left a company phone in a taxi an hour ago. What should you try first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Order a new phone",
+          "explanation": "Try to protect the data first."
+        },
+        {
+          "id": "b",
+          "text": "Wait until the next day",
+          "explanation": "Someone could open it in the meantime."
+        },
+        {
+          "id": "c",
+          "text": "Find it with the locator app and lock it",
+          "explanation": "It may come back, and locking protects it now."
+        },
+        {
+          "id": "d",
+          "text": "Change the office Wi-Fi channel",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "you-sent-a-remote-wipe",
+      "prompt": "You sent a remote wipe to a stolen phone, but it's turned off. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The wipe is canceled",
+          "explanation": "It stays waiting."
+        },
+        {
+          "id": "b",
+          "text": "The wipe runs when the phone next connects",
+          "explanation": "The command waits until the phone is online."
+        },
+        {
+          "id": "c",
+          "text": "The wipe works anyway",
+          "explanation": "A phone that's off can't receive anything."
+        },
+        {
+          "id": "d",
+          "text": "The phone is unlocked",
+          "explanation": "This never happens."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "an-employee-who-used-their",
+      "prompt": "An employee who used their own phone for work is leaving. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove only the work profile",
+          "explanation": "The company's data goes, and personal data stays."
+        },
+        {
+          "id": "b",
+          "text": "Erase the whole phone",
+          "explanation": "This destroys personal data that isn't yours."
+        },
+        {
+          "id": "c",
+          "text": "Do nothing",
+          "explanation": "Company data would stay on the phone."
+        },
+        {
+          "id": "d",
+          "text": "Keep the phone",
+          "explanation": "It belongs to the employee."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-company-wants-every-phone",
+      "prompt": "A company wants every phone to have a six-digit PIN and the same Wi-Fi settings. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A locator app",
+          "explanation": "This finds phones."
+        },
+        {
+          "id": "b",
+          "text": "A pattern lock",
+          "explanation": "This is only one kind of lock."
+        },
+        {
+          "id": "c",
+          "text": "Content filtering",
+          "explanation": "This blocks websites."
+        },
+        {
+          "id": "d",
+          "text": "MDM with a configuration profile",
+          "explanation": "It sends settings and enforces rules on all phones."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "which-setting-protects-data-if",
+      "prompt": "Which setting protects data if a thief keeps guessing the PIN?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A brighter screen",
+          "explanation": "This doesn't protect anything."
+        },
+        {
+          "id": "b",
+          "text": "Automatic app updates",
+          "explanation": "These close security holes but don't limit guesses."
+        },
+        {
+          "id": "c",
+          "text": "Erase the phone after ten failed attempts",
+          "explanation": "The guesses run out before the thief succeeds."
+        },
+        {
+          "id": "d",
+          "text": "A swipe lock",
+          "explanation": "This doesn't stop anyone."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

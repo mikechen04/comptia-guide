@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Read the warning sign",
+  "instructions": "Match each sign to the most likely meaning. Use each one once.",
+  "pairs": [
+    {
+      "id": "ads-appear-on-the-home",
+      "left": "Ads appear on the home screen",
+      "right": "Adware"
+    },
+    {
+      "id": "a-web-page-says-you",
+      "left": "A web page says you have viruses",
+      "right": "Fake security warning"
+    },
+    {
+      "id": "a-banking-app-came-from",
+      "left": "A banking app came from a link in a text message",
+      "right": "Spoofed app"
+    },
+    {
+      "id": "the-phones-built-in-limits",
+      "left": "The phone's built-in limits were removed",
+      "right": "Jailbreak or root"
+    },
+    {
+      "id": "private-photos-show-up-online",
+      "left": "Private photos show up online",
+      "right": "Hacked account"
+    },
+    {
+      "id": "an-idle-phone-sends-lots",
+      "left": "An idle phone sends lots of data",
+      "right": "Unknown app in the background"
+    }
+  ]
+}

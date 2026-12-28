@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Which document?",
+  "instructions": "Match each need to the document. Use each one once.",
+  "pairs": [
+    {
+      "id": "a-new-worker-starts-on",
+      "left": "A new worker starts on Monday",
+      "right": "Onboarding checklist"
+    },
+    {
+      "id": "a-worker-leaves-today",
+      "left": "A worker leaves today",
+      "right": "Offboarding checklist"
+    },
+    {
+      "id": "everyone-should-install-printers-the",
+      "left": "Everyone should install printers the same way",
+      "right": "SOP"
+    },
+    {
+      "id": "management-asks-what-happened-during",
+      "left": "Management asks what happened during Friday's outage",
+      "right": "Incident report"
+    },
+    {
+      "id": "users-keep-asking-how-to",
+      "left": "Users keep asking how to reset their PIN",
+      "right": "Knowledge base article"
+    },
+    {
+      "id": "how-fast-must-we-answer",
+      "left": "How fast must we answer an urgent ticket?",
+      "right": "SLA"
+    }
+  ]
+}

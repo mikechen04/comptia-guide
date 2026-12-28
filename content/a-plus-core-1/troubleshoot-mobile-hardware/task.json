@@ -1,0 +1,31 @@
+{
+  "type": "order",
+  "title": "Save a wet phone",
+  "instructions": "Put the steps in the right order.",
+  "steps": [
+    {
+      "id": "turn-the-phone-off",
+      "text": "Turn the phone off"
+    },
+    {
+      "id": "take-off-the-case-and",
+      "text": "Take off the case and remove the SIM tray"
+    },
+    {
+      "id": "wipe-the-outside-with-a",
+      "text": "Wipe the outside with a dry cloth"
+    },
+    {
+      "id": "leave-it-to-dry-fully",
+      "text": "Leave it to dry fully without heat"
+    },
+    {
+      "id": "have-it-checked-for-damage",
+      "text": "Have it checked for damage inside"
+    },
+    {
+      "id": "turn-it-on-and-back",
+      "text": "Turn it on and back up its data"
+    }
+  ]
+}

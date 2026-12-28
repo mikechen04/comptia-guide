@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-busy-online-store-runs",
+      "prompt": "A busy online store runs on four identical web servers. What sends each visitor to one of them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A syslog server",
+          "explanation": "Syslog collects log messages. It doesn't handle visitors."
+        },
+        {
+          "id": "b",
+          "text": "A print server",
+          "explanation": "This manages printers."
+        },
+        {
+          "id": "c",
+          "text": "An NTP server",
+          "explanation": "NTP keeps clocks correct."
+        },
+        {
+          "id": "d",
+          "text": "A load balancer",
+          "explanation": "It spreads visitors across the servers and skips any that are down."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "several-computers-cant-sign-in",
+      "prompt": "Several computers can't sign in, and their clocks are eight minutes off. Which service should you check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DHCP",
+          "explanation": "DHCP hands out IP addresses, not the time."
+        },
+        {
+          "id": "b",
+          "text": "The proxy server",
+          "explanation": "A proxy handles web requests."
+        },
+        {
+          "id": "c",
+          "text": "NTP",
+          "explanation": "NTP keeps clocks in step. Sign-in systems often reject computers whose time is too far off."
+        },
+        {
+          "id": "d",
+          "text": "The database server",
+          "explanation": "This stores records for apps."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-user-signs-in-with",
+      "prompt": "A user signs in with the right password but can't open the payroll folder, and shouldn't be able to. Which part of AAA is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Authentication",
+          "explanation": "This proves who the user is, and it already worked."
+        },
+        {
+          "id": "b",
+          "text": "Authorization",
+          "explanation": "Authorization decides what a signed-in user is allowed to do."
+        },
+        {
+          "id": "c",
+          "text": "Accounting",
+          "explanation": "This records what users did."
+        },
+        {
+          "id": "d",
+          "text": "Availability",
+          "explanation": "This isn't one of the three parts of AAA."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-small-office-wants-a",
+      "prompt": "A small office wants a firewall, web filter and malware scanning without managing three devices. What fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A UTM appliance",
+          "explanation": "Unified threat management combines several protections in one box."
+        },
+        {
+          "id": "b",
+          "text": "A load balancer",
+          "explanation": "This shares traffic between servers. It isn't a set of security tools."
+        },
+        {
+          "id": "c",
+          "text": "A SCADA system",
+          "explanation": "SCADA controls industrial equipment."
+        },
+        {
+          "id": "d",
+          "text": "A mail server",
+          "explanation": "This only handles email."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-factory-line-is-controlled",
+      "prompt": "A factory line is controlled by an old system that can't be updated. What is the best way to protect it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Connect it to the internet so it can look for updates",
+          "explanation": "No updates exist for it, and this exposes it to attackers."
+        },
+        {
+          "id": "b",
+          "text": "Install a print server",
+          "explanation": "Printing has nothing to do with protecting it."
+        },
+        {
+          "id": "c",
+          "text": "Give every employee an account on it",
+          "explanation": "More accounts mean more ways in."
+        },
+        {
+          "id": "d",
+          "text": "Keep it on its own separate network",
+          "explanation": "If it can't be fixed, limit what can reach it."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

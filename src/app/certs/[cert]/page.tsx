@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CertProgress, DomainCount } from "@/components/cert-progress";
+import { DomainSection } from "@/components/domain-section";
 import { LessonRow } from "@/components/lesson-row";
 import { getCerts } from "@/lib/content/load";
+import type { LessonMeta } from "@/lib/content/schema";
 import { lessonIdOf } from "@/lib/progress/progress";
 
 type Props = { params: Promise<{ cert: string }> };
@@ -26,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CertPage({ params }: Props) {
   const cert = await findCert(params);
+  const idsOf = (lessons: LessonMeta[]) => lessons.map((lesson) => lessonIdOf(cert.slug, lesson.slug));
 
   return (
     <>
@@ -35,17 +38,13 @@ export default async function CertPage({ params }: Props) {
       <div className="mt-8">
         <CertProgress
           certTitle={cert.title}
-          lessonIds={cert.lessons.map((lesson) => lessonIdOf(cert.slug, lesson.slug))}
+          lessonIds={idsOf(cert.lessons)}
         />
       </div>
 
       <div className="mt-12 space-y-4">
         {cert.domains.map((domain) => (
-          <details
-            key={domain.number}
-            open={domain.lessons.length > 0}
-            className="group rounded-lg border border-line bg-surface"
-          >
+          <DomainSection key={domain.number} lessonIds={idsOf(domain.lessons)} certLessonIds={idsOf(cert.lessons)}>
             <summary className="flex list-none items-center gap-4 rounded-lg p-5">
               <svg
                 viewBox="0 0 24 24"
@@ -66,7 +65,7 @@ export default async function CertPage({ params }: Props) {
                 <p className="text-sm text-muted">{domain.weight}% of the exam</p>
               </div>
               {domain.lessons.length > 0 && (
-                <DomainCount lessonIds={domain.lessons.map((lesson) => lessonIdOf(cert.slug, lesson.slug))} />
+                <DomainCount lessonIds={idsOf(domain.lessons)} />
               )}
             </summary>
             {domain.lessons.length > 0 ? (
@@ -78,7 +77,7 @@ export default async function CertPage({ params }: Props) {
             ) : (
               <p className="px-5 pb-5 pl-14 text-muted">No lessons here yet.</p>
             )}
-          </details>
+          </DomainSection>
         ))}
       </div>
     </>

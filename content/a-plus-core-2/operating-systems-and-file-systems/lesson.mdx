@@ -1,0 +1,64 @@
+---
+title: "Operating systems and file systems"
+objective: "1.1"
+order: 10
+summary: "What an operating system does, the main ones, and how each one stores files."
+status: needs-review
+videos:
+  - youtubeId: "IhcZqUs1IF8"
+    title: "Operating Systems Overview - CompTIA A+ 220-1202 - 1.1"
+  - youtubeId: "lwCu2rpXP1E"
+    title: "File Systems - CompTIA A+ 220-1202 - 1.1"
+---
+
+An **operating system (OS)** runs the computer for you. It starts programs, shares the memory between them, saves files and talks to the hardware. Every app you open depends on it.
+
+### On computers
+
+| OS | Made by | Known for |
+|---|---|---|
+| Windows | Microsoft | The most common in offices, with the most programs |
+| macOS | Apple | Runs only on Apple computers |
+| Linux | A worldwide community | Free, comes in many versions, very common on servers |
+| Chrome OS | Google | Simple and low cost, mostly works through a browser |
+
+### On phones and tablets
+
+- **iOS** runs on iPhones, and **iPadOS** on iPads. Apps come from Apple's store.
+- **Android** is from Google and is used by many phone makers. Each maker can change how it looks.
+
+### File systems
+
+A **file system** decides how files are arranged on a drive. When you format a drive, you choose one.
+
+| File system | Used by | Good to know |
+|---|---|---|
+| NTFS | Windows | The Windows default. Supports permissions, encryption and very large files |
+| ReFS | Windows, mostly servers | Made for huge amounts of data, and repairs some damage itself |
+| FAT32 | Almost everything | Old. One file can't be 4 GB or larger |
+| exFAT | Windows, macOS and more | Made for flash drives, and handles large files |
+| ext4 | Linux | The default on many versions |
+| XFS | Linux | Good with very large files, common on servers |
+| APFS | macOS, iOS | Apple's current one, built for SSDs |
+
+This matters when you share a drive. A Mac can read an NTFS drive but normally can't write to it. Windows can't read APFS or ext4 without extra software. If a flash drive must work on both Windows and a Mac, use **exFAT**.
+
+### Life cycle
+
+Every OS version gets old. At its **end of life (EOL)**, the maker stops releasing security updates. The computer still turns on, but new security holes stay open forever. Windows 10 reached its normal end of support in October 2025.
+
+Devices also have **update limits**. An older phone may still work well but stop receiving new versions, because its maker ended support or the hardware is too slow.
+
+### Will it be compatible?
+
+Programs are written for one OS. A Windows program doesn't run on a Mac by itself. Before a company changes systems, it should check its programs, printers and file formats. A web app is easier, because it runs in any browser.
+
+<Note title="Copy fails, but there's plenty of space?">
+If one big video won't copy to a flash drive, the drive may be FAT32. Back up its files and format it as exFAT.
+</Note>
+
+### Quick check
+
+- Which file system should you use for a drive shared by Windows and a Mac?
+- What stops when an OS reaches end of life?
+- Which file system does Windows use by default?

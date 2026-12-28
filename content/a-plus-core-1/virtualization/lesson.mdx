@@ -1,0 +1,61 @@
+---
+title: "Virtualization"
+objective: "4.1"
+order: 290
+summary: "Running several computers inside one, and why companies love it."
+status: needs-review
+videos:
+  - youtubeId: "xXOIdDWUNGU"
+    title: "Virtualization Concepts - CompTIA A+ 220-1201 - 4.1"
+  - youtubeId: "wPB_C7hOY-8"
+    title: "Virtualization Services - CompTIA A+ 220-1201 - 4.1"
+---
+
+A **virtual machine (VM)** is a computer made of software. It has its own operating system, memory and drive, but it lives inside a real computer, called the **host**.
+
+### Why use one?
+
+- **Sandbox:** a safe place to open something suspicious. If it goes wrong, delete the VM and your real computer is fine.
+- **Test and development:** try an update on a copy before doing it for real. A **snapshot** saves the VM's state so you can go back.
+- **Old software:** run a program that needs an old version of Windows.
+- **Cross-platform:** run Windows programs on a Mac, or Linux on a Windows PC.
+- **Fewer servers:** one strong server can run many VMs, saving space and power.
+
+### The hypervisor
+
+The **hypervisor** is the software that creates and runs VMs. There are two types:
+
+| | Type 1 | Type 2 |
+|---|---|---|
+| Runs on | The hardware directly ("bare metal") | A normal operating system, like any program |
+| Speed | Faster | A little slower |
+| Used in | Company servers | A technician's or student's own PC |
+
+To remember it: type **1** has one layer between the VM and the hardware. Type **2** has two.
+
+### What the host needs
+
+- **CPU:** support for virtualization, turned on in the BIOS (Intel VT-x or AMD-V)
+- **Memory:** enough for the host and for every VM that's running. This usually runs out first.
+- **Storage:** each VM's drive is one or more large files on the host. An SSD helps a lot.
+- **Network:** a VM can share the host's connection, join the network as its own device, or be cut off completely.
+
+### Security
+
+A VM needs the same care as a real computer: updates, antivirus and strong passwords. For testing malware, disconnect the VM's network and turn off shared folders. In rare cases, an attacker can break out of a VM and reach the host. This is a **VM escape**, and keeping the hypervisor updated is the main defense.
+
+### Desktops, apps and containers
+
+- **Virtual desktop infrastructure (VDI):** each worker's desktop runs in a data center. They connect to it from any device, and no data stays on that device.
+- **Application virtualization:** just one program runs separately from the rest of the computer. It's handy for an old app that conflicts with others.
+- **Containers:** hold a program and everything it needs, but share the host's operating system core. They're much smaller than VMs and start in seconds.
+
+<Note title="VM or container?">
+A VM carries a whole operating system. A container carries only the app. If you need a different operating system, use a VM.
+</Note>
+
+### Quick check
+
+- Which hypervisor type runs directly on the hardware?
+- Which resource usually runs out first?
+- What's the main difference between a VM and a container?

@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-users-hard-drive-has",
+      "prompt": "A user's hard drive has started to click, but files still open. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Copy the important files to another drive",
+          "explanation": "It may stop at any moment, so save the data first."
+        },
+        {
+          "id": "b",
+          "text": "Run a long disk repair",
+          "explanation": "This makes the drive work hard and may finish it off."
+        },
+        {
+          "id": "c",
+          "text": "Defragment it",
+          "explanation": "This also puts heavy work on a dying drive."
+        },
+        {
+          "id": "d",
+          "text": "Update the graphics driver",
+          "explanation": "This isn't related to the noise."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-pc-says-bootable-device",
+      "prompt": "A PC says \"Bootable device not found.\" A USB stick is plugged in. What should you try first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the motherboard",
+          "explanation": "Try simple things first."
+        },
+        {
+          "id": "b",
+          "text": "Reinstall Windows",
+          "explanation": "This could erase files, and the drive may be fine."
+        },
+        {
+          "id": "c",
+          "text": "Replace the RAM",
+          "explanation": "The PC is already past the memory test."
+        },
+        {
+          "id": "d",
+          "text": "Remove the USB stick and restart",
+          "explanation": "The PC may be trying to start from it."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "you-add-a-second-ssd",
+      "prompt": "You add a second SSD. The BIOS sees it, but File Explorer doesn't show it. What is missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The drive needs thermal paste",
+          "explanation": "Drives don't need it to appear."
+        },
+        {
+          "id": "b",
+          "text": "The drive needs a new driver from the CPU maker",
+          "explanation": "Windows already has what it needs."
+        },
+        {
+          "id": "c",
+          "text": "It must be initialized and formatted in Disk Management",
+          "explanation": "A new drive has no volume, so File Explorer has nothing to show."
+        },
+        {
+          "id": "d",
+          "text": "The drive is broken",
+          "explanation": "The BIOS can see it, so it's probably fine."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-server-beeps-loudly-and",
+      "prompt": "A server beeps loudly, and one drive has a red light, but users can still open their files. What is happening?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The server lost all its data",
+          "explanation": "Users can still open files."
+        },
+        {
+          "id": "b",
+          "text": "One RAID drive failed, and the array is degraded",
+          "explanation": "It still works, but the bad drive should be replaced soon."
+        },
+        {
+          "id": "c",
+          "text": "The power supply failed",
+          "explanation": "The light is on a drive."
+        },
+        {
+          "id": "d",
+          "text": "The network is down",
+          "explanation": "Users are reaching their files."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "at-startup-a-pc-shows",
+      "prompt": "At startup, a PC shows a S.M.A.R.T. warning, but Windows runs normally. What should you suggest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Back up and replace the drive soon",
+          "explanation": "The drive has noticed signs that it's going to fail."
+        },
+        {
+          "id": "b",
+          "text": "Ignore it, because Windows works",
+          "explanation": "The warning comes before the failure."
+        },
+        {
+          "id": "c",
+          "text": "Turn S.M.A.R.T. off in the BIOS",
+          "explanation": "This hides the warning but doesn't fix the drive."
+        },
+        {
+          "id": "d",
+          "text": "Add more RAM",
+          "explanation": "Memory doesn't affect the drive's health."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

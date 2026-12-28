@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "you-need-to-find-every",
+      "prompt": "You need to find every line that contains \"failed\" in a log file. Which command do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`find`",
+          "explanation": "This searches for files by name."
+        },
+        {
+          "id": "b",
+          "text": "`chmod`",
+          "explanation": "This changes permissions."
+        },
+        {
+          "id": "c",
+          "text": "`df`",
+          "explanation": "This shows free disk space."
+        },
+        {
+          "id": "d",
+          "text": "`grep`",
+          "explanation": "This searches for text inside files."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-file-has-the-permission",
+      "prompt": "A file has the permission 754. What can the group do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Read, write and execute",
+          "explanation": "That's the owner, with 7."
+        },
+        {
+          "id": "b",
+          "text": "Only read",
+          "explanation": "That's everyone else, with 4."
+        },
+        {
+          "id": "c",
+          "text": "Read and execute",
+          "explanation": "The middle number is 5, which is 4 plus 1."
+        },
+        {
+          "id": "d",
+          "text": "Nothing",
+          "explanation": "That would be 0."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-linux-server-says-a",
+      "prompt": "A Linux server says a drive is full. Which command shows free space on every drive?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`du -h`",
+          "explanation": "This shows how much space a folder uses."
+        },
+        {
+          "id": "b",
+          "text": "`df -h`",
+          "explanation": "It means disk free, and `-h` makes the sizes easy to read."
+        },
+        {
+          "id": "c",
+          "text": "`ps aux`",
+          "explanation": "This lists running programs."
+        },
+        {
+          "id": "d",
+          "text": "`pwd`",
+          "explanation": "This shows the current folder."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "which-command-renames-draft-txt",
+      "prompt": "Which command renames `draft.txt` to `final.txt`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`mv draft.txt final.txt`",
+          "explanation": "Moving a file to a new name renames it."
+        },
+        {
+          "id": "b",
+          "text": "`cp draft.txt final.txt`",
+          "explanation": "This leaves the old file and makes a second one."
+        },
+        {
+          "id": "c",
+          "text": "`rm draft.txt final.txt`",
+          "explanation": "This deletes both."
+        },
+        {
+          "id": "d",
+          "text": "`cat draft.txt final.txt`",
+          "explanation": "This only shows their contents."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "you-must-repair-the-file",
+      "prompt": "You must repair the file system on a second drive. What must you do before running `fsck`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Install it with `dnf`",
+          "explanation": "It comes with Linux."
+        },
+        {
+          "id": "b",
+          "text": "Change its permissions to 777",
+          "explanation": "Permissions aren't the issue."
+        },
+        {
+          "id": "c",
+          "text": "Fill it with files",
+          "explanation": "This doesn't help."
+        },
+        {
+          "id": "d",
+          "text": "Unmount the drive",
+          "explanation": "Repairing a drive in use can damage its data."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

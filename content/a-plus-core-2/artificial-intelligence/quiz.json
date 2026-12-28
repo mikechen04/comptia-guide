@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "an-ai-gives-you-a",
+      "prompt": "An AI gives you a command with an option you've never seen. What should you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run it on the main server",
+          "explanation": "If it's wrong, you could cause a serious problem."
+        },
+        {
+          "id": "b",
+          "text": "Trust it because it sounds sure",
+          "explanation": "Confidence doesn't mean that it's right."
+        },
+        {
+          "id": "c",
+          "text": "Send it to all users",
+          "explanation": "You haven't checked it."
+        },
+        {
+          "id": "d",
+          "text": "Check the official documentation",
+          "explanation": "AI tools sometimes invent options that don't exist."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-help-desk-worker-wants",
+      "prompt": "A help desk worker wants to paste a customer's full record into a free public AI to write a reply. What's the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The reply will be too long",
+          "explanation": "This isn't the main problem."
+        },
+        {
+          "id": "b",
+          "text": "The AI can't write emails",
+          "explanation": "It can."
+        },
+        {
+          "id": "c",
+          "text": "Private data leaves the company's control",
+          "explanation": "It may be stored or used, and you can't take it back."
+        },
+        {
+          "id": "d",
+          "text": "It uses too much electricity",
+          "explanation": "This isn't the main problem."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-tool-that-sorts-job",
+      "prompt": "A tool that sorts job applications keeps giving low scores to people from one area. What is this called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A hallucination",
+          "explanation": "This is a made-up fact."
+        },
+        {
+          "id": "b",
+          "text": "Bias",
+          "explanation": "The tool repeats unfair patterns from the data it learned from."
+        },
+        {
+          "id": "c",
+          "text": "Plagiarism",
+          "explanation": "This is presenting someone else's work as your own."
+        },
+        {
+          "id": "d",
+          "text": "Encryption",
+          "explanation": "This protects data."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "what-is-the-main-benefit",
+      "prompt": "What is the main benefit of a private AI for a company?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The company's data stays under its control",
+          "explanation": "This makes it more suitable for internal information."
+        },
+        {
+          "id": "b",
+          "text": "It's never wrong",
+          "explanation": "Any AI can be wrong."
+        },
+        {
+          "id": "c",
+          "text": "It's always free",
+          "explanation": "It usually costs more."
+        },
+        {
+          "id": "d",
+          "text": "It needs no rules",
+          "explanation": "A policy is still needed."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "an-ai-wrote-a-report",
+      "prompt": "An AI wrote a report that contains a false number, and you sent it to a client. Who is responsible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The AI",
+          "explanation": "A tool can't take responsibility."
+        },
+        {
+          "id": "b",
+          "text": "The client",
+          "explanation": "They received what you sent."
+        },
+        {
+          "id": "c",
+          "text": "Nobody",
+          "explanation": "Someone always answers for work that is sent out."
+        },
+        {
+          "id": "d",
+          "text": "You",
+          "explanation": "You must check the work before you send it."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "type": "checklist",
+  "title": "Secure your own computer",
+  "instructions": "Do each step on a PC or Mac you use.",
+  "items": [
+    {
+      "id": "check-whether-the-drive-is",
+      "text": "Check whether the drive is encrypted (BitLocker, Device encryption or FileVault)"
+    },
+    {
+      "id": "set-the-screen-to-lock",
+      "text": "Set the screen to lock after 10 minutes or less"
+    },
+    {
+      "id": "lock-the-screen-now-with",
+      "text": "Lock the screen now with the keyboard shortcut"
+    },
+    {
+      "id": "check-that-updates-are-installed",
+      "text": "Check that updates are installed"
+    },
+    {
+      "id": "check-that-the-guest-account",
+      "text": "Check that the guest account is off"
+    },
+    {
+      "id": "pick-one-reused-password-and",
+      "text": "Pick one reused password and change it to a unique one"
+    },
+    {
+      "id": "turn-off-autoplay-for-usb",
+      "text": "Turn off AutoPlay for USB drives, if you use Windows"
+    }
+  ]
+}

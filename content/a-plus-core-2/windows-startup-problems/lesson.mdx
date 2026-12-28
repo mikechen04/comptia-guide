@@ -1,0 +1,64 @@
+---
+title: "Windows that won't start or crashes"
+objective: "3.1"
+order: 290
+summary: "Blue screens, \"no OS found\" and restarts: getting Windows running again."
+status: needs-review
+videos:
+  - youtubeId: "qIenQsBAg2U"
+    title: "Troubleshooting Windows - CompTIA A+ 220-1202 - 3.1"
+---
+
+When Windows won't start, users fear that everything is lost. Usually it isn't. Work from the least damaging fix to the most drastic one.
+
+### Which stage fails?
+
+1. **Nothing on the screen:** a hardware problem. Go back to the Core 1 lessons.
+2. **"No operating system found":** the hardware works, but the PC can't find Windows.
+3. **The Windows logo, then a crash or restart:** a driver, an update or a system file.
+4. **The sign-in screen works, then trouble:** the user's profile or a startup program.
+
+### No operating system found
+
+- Remove USB sticks.
+- Check in the BIOS that the drive is seen and is first in the boot order.
+- If the drive is there, run **Startup Repair** from the recovery environment.
+
+### Blue screens
+
+A **blue screen (BSOD)** shows a **stop code**. In the newest versions of Windows 11, the screen is black, but it means the same thing. Write down the code and any file name.
+
+Then ask: **what changed?** A new driver, update, program or piece of hardware is the usual cause. Undo it first.
+
+### Recovery tools
+
+If Windows fails to start a few times in a row, it opens the **recovery environment** by itself. You can also hold Shift and click Restart, or use a Windows USB stick.
+
+| Tool | Use it when |
+|---|---|
+| Startup Repair | Windows can't start at all |
+| Safe mode | You want to start with only the basic drivers |
+| System Restore | It worked last week. Keeps personal files |
+| Uninstall updates | It began right after an update |
+| Command Prompt | You need `sfc` or `chkdsk` |
+| Reset this PC | Nothing else worked. It can keep files but removes programs |
+
+If a PC works in **safe mode**, the basic parts of Windows are fine. The cause is an added driver, service or program.
+
+### Frequent shutdowns
+
+Check for heat and power first. Then look in Event Viewer. "Kernel-Power" means Windows didn't shut down properly, but it doesn't say why.
+
+### Services that don't start
+
+Open the Services window and look at the error. Many services depend on another one, so check the **Dependencies** tab. Also check the account it uses. If that account's password was changed, the service can't sign in.
+
+<Note title="Order of repair">
+Undo the last change, then Startup Repair, then safe mode, then System Restore, then Reset. Try to save the user's files before a reset.
+</Note>
+
+### Quick check
+
+- What does it tell you if a PC works in safe mode?
+- What's the first question after a blue screen?
+- Which repair keeps files but removes programs?

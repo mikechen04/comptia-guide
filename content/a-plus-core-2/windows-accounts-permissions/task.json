@@ -1,0 +1,50 @@
+{
+  "type": "fill-in",
+  "title": "Work out the access",
+  "instructions": "Answer with one word: read, change, full or none.",
+  "questions": [
+    {
+      "id": "share-read-ntfs-full-control",
+      "prompt": "Share: Read. NTFS: Full control. What does the user have over the network?",
+      "answers": [
+        "read"
+      ],
+      "hint": "The stricter one wins."
+    },
+    {
+      "id": "share-full-control-ntfs-read",
+      "prompt": "Share: Full Control. NTFS: Read. What does the user have over the network?",
+      "answers": [
+        "read"
+      ],
+      "hint": "The stricter one wins, whichever side it's on."
+    },
+    {
+      "id": "share-read-ntfs-full-control-2",
+      "prompt": "Share: Read. NTFS: Full control. What does the user have when sitting at that PC?",
+      "answers": [
+        "full",
+        "full control"
+      ],
+      "hint": "The share doesn't count locally."
+    },
+    {
+      "id": "share-change-ntfs-full-control",
+      "prompt": "Share: Change. NTFS: Full control. What does the user have over the network?",
+      "answers": [
+        "change",
+        "modify"
+      ],
+      "hint": "Compare the two and take the smaller one."
+    },
+    {
+      "id": "the-user-is-in-a",
+      "prompt": "The user is in a group with Full control and in another with Deny Full control. What do they have?",
+      "answers": [
+        "none",
+        "nothing"
+      ],
+      "hint": "Deny normally beats Allow."
+    }
+  ]
+}

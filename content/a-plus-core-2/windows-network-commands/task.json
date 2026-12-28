@@ -1,0 +1,47 @@
+{
+  "type": "fill-in",
+  "title": "Find the network problem",
+  "instructions": "Type the command for each step.",
+  "questions": [
+    {
+      "id": "show-the-full-network-settings",
+      "prompt": "Show the full network settings, including the MAC address.",
+      "answers": [
+        "ipconfig /all"
+      ],
+      "hint": "Use ipconfig with an option."
+    },
+    {
+      "id": "test-whether-the-gateway-192",
+      "prompt": "Test whether the gateway 192.168.1.1 answers.",
+      "answers": [
+        "ping 192.168.1.1"
+      ],
+      "hint": "It's named after a sonar sound."
+    },
+    {
+      "id": "ask-dns-for-the-address",
+      "prompt": "Ask DNS for the address of example.com.",
+      "answers": [
+        "nslookup example.com"
+      ],
+      "hint": "The command starts with ns, for name server."
+    },
+    {
+      "id": "list-each-router-on-the",
+      "prompt": "List each router on the way to example.com.",
+      "answers": [
+        "tracert example.com"
+      ],
+      "hint": "It's short for trace route."
+    },
+    {
+      "id": "ask-dhcp-for-an-address",
+      "prompt": "Ask DHCP for an address again.",
+      "answers": [
+        "ipconfig /renew"
+      ],
+      "hint": "It's another ipconfig option."
+    }
+  ]
+}

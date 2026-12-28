@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-newly-installed-printer-prints",
+      "prompt": "A newly installed printer prints pages of random symbols. What is the most likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The printer is out of paper",
+          "explanation": "Then nothing would print at all."
+        },
+        {
+          "id": "b",
+          "text": "Duplex is turned on",
+          "explanation": "This only prints on both sides."
+        },
+        {
+          "id": "c",
+          "text": "The wrong driver is installed",
+          "explanation": "The computer is sending a language the printer doesn't understand."
+        },
+        {
+          "id": "d",
+          "text": "The printer is too far away",
+          "explanation": "Distance doesn't garble pages."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "staff-keep-finding-private-documents",
+      "prompt": "Staff keep finding private documents left on the shared printer. Which feature solves this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Landscape orientation",
+          "explanation": "This only turns the page."
+        },
+        {
+          "id": "b",
+          "text": "Secured prints with a PIN or badge",
+          "explanation": "The job doesn't print until its owner is at the printer."
+        },
+        {
+          "id": "c",
+          "text": "A flatbed scanner",
+          "explanation": "This is for scanning."
+        },
+        {
+          "id": "d",
+          "text": "PostScript drivers",
+          "explanation": "These improve the accuracy of graphics."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "an-office-printer-works-for",
+      "prompt": "An office printer works for weeks, then no one can print until its address is fixed again. What prevents this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A DHCP reservation",
+          "explanation": "The printer then keeps the same address, so computers can always find it."
+        },
+        {
+          "id": "b",
+          "text": "A larger paper tray",
+          "explanation": "Paper isn't the problem."
+        },
+        {
+          "id": "c",
+          "text": "A shorter network cable",
+          "explanation": "The cable works, but the address changes."
+        },
+        {
+          "id": "d",
+          "text": "Printing in draft quality",
+          "explanation": "Quality doesn't affect the address."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "several-people-print-through-a",
+      "prompt": "Several people print through a PC that has a USB printer attached. Printing fails every evening. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "USB works only during the day",
+          "explanation": "USB has no such limit."
+        },
+        {
+          "id": "b",
+          "text": "The printer uses PCL",
+          "explanation": "This is a common language and works at any time."
+        },
+        {
+          "id": "c",
+          "text": "The ADF is empty",
+          "explanation": "This is for scanning."
+        },
+        {
+          "id": "d",
+          "text": "That PC is turned off in the evening",
+          "explanation": "With a printer share, the PC it's connected to must be on."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "scan-to-folder-stopped-working",
+      "prompt": "Scan to folder stopped working for the whole office this morning, but printing is fine. What do you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The toner level",
+          "explanation": "Printing works."
+        },
+        {
+          "id": "b",
+          "text": "The paper size",
+          "explanation": "This wouldn't stop scans from being saved."
+        },
+        {
+          "id": "c",
+          "text": "Whether the password of the scanning account changed",
+          "explanation": "The printer signs in to the shared folder with a saved password."
+        },
+        {
+          "id": "d",
+          "text": "The flatbed glass",
+          "explanation": "A dirty glass causes marks, not failed saves."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

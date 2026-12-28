@@ -10,8 +10,8 @@ const modes: { id: LearnMode; label: string }[] = [
   { id: "read", label: "Read" },
 ];
 
-/** Shows the video or the written lesson. The choice carries over to every lesson. */
-export function Learn({ video, children }: { video: LessonMeta["video"]; children: React.ReactNode }) {
+/** Shows the videos or the written lesson. The choice carries over to every lesson. */
+export function Learn({ videos, children }: { videos: LessonMeta["videos"]; children: React.ReactNode }) {
   const mode = useProgress().learnMode?.mode ?? "read";
 
   function choose(next: LearnMode) {
@@ -38,36 +38,50 @@ export function Learn({ video, children }: { video: LessonMeta["video"]; childre
           </button>
         ))}
       </div>
-      <div className="mt-8">{mode === "watch" ? <Video video={video} /> : <div className="prose">{children}</div>}</div>
+      <div className="mt-8">{mode === "watch" ? <Videos videos={videos} /> : <div className="prose">{children}</div>}</div>
     </section>
   );
 }
 
-function Video({ video }: { video: LessonMeta["video"] }) {
+function Videos({ videos }: { videos: LessonMeta["videos"] }) {
+  return (
+    <>
+      <div className="space-y-10">
+        {videos.map((video) => (
+          <Video key={video.title} video={video} />
+        ))}
+      </div>
+      <p className="mt-5 text-sm text-muted">
+        {videos.length === 1 ? "Video" : "Videos"} by Professor Messer. Find his full free course at{" "}
+        <a href="https://www.professormesser.com/" className="text-accent underline underline-offset-4">
+          professormesser.com
+        </a>
+        .
+      </p>
+    </>
+  );
+}
+
+function Video({ video }: { video: LessonMeta["videos"][number] }) {
   return (
     <figure>
+      <figcaption className="mb-3 font-semibold">{video.title}</figcaption>
       {video.youtubeId === "TODO" ? (
         <p className="rounded-lg border border-line bg-surface p-6 text-muted">
-          The video for this lesson isn&apos;t linked yet. The Read tab covers the whole topic.
+          This video isn&apos;t linked yet. The Read tab covers the whole topic.
         </p>
       ) : (
         // youtube-nocookie.com is YouTube's own embed address that waits to set tracking cookies.
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
           title={video.title}
+          loading="lazy"
           allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
           className="aspect-video w-full rounded-lg border border-line bg-surface"
         />
       )}
-      <figcaption className="mt-3 text-sm text-muted">
-        Video by Professor Messer. Find his full free course at{" "}
-        <a href="https://www.professormesser.com/" className="text-accent underline underline-offset-4">
-          professormesser.com
-        </a>
-        .
-      </figcaption>
     </figure>
   );
 }

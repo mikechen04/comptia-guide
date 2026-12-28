@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Choose the method",
+  "instructions": "Match each situation to the best method. Use each one once.",
+  "pairs": [
+    {
+      "id": "a-hard-drive-will-be",
+      "left": "A hard drive will be used by another department",
+      "right": "Wipe it"
+    },
+    {
+      "id": "a-box-of-old-backup",
+      "left": "A box of old backup tapes must become unreadable",
+      "right": "Degauss them"
+    },
+    {
+      "id": "broken-ssds-with-secret-data",
+      "left": "Broken SSDs with secret data must be destroyed",
+      "right": "Shred them"
+    },
+    {
+      "id": "one-old-hard-drive-must",
+      "left": "One old hard drive must be ruined today, with a simple tool",
+      "right": "Drill it"
+    },
+    {
+      "id": "a-manager-asks-for-proof",
+      "left": "A manager asks for proof that the vendor did the job",
+      "right": "Certificate of destruction"
+    },
+    {
+      "id": "an-ssd-will-be-sold",
+      "left": "An SSD will be sold and must be cleared",
+      "right": "Secure erase"
+    }
+  ]
+}

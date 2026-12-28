@@ -1,0 +1,32 @@
+{
+  "type": "match",
+  "title": "Read the symptom",
+  "instructions": "Match each symptom to the most likely cause. Use each one once.",
+  "pairs": [
+    {
+      "id": "no-lights-and-no-fan",
+      "left": "No lights and no fan when you press the button",
+      "right": "Power supply or cable"
+    },
+    {
+      "id": "the-clock-resets-each-time",
+      "left": "The clock resets each time it's unplugged",
+      "right": "Motherboard battery"
+    },
+    {
+      "id": "shuts-down-during-heavy-work",
+      "left": "Shuts down during heavy work, and the vents are full of dust",
+      "right": "Overheating"
+    },
+    {
+      "id": "many-different-programs-crash-at",
+      "left": "Many different programs crash at random",
+      "right": "Faulty RAM"
+    },
+    {
+      "id": "clicking-sounds-and-very-slow",
+      "left": "Clicking sounds and very slow file opening",
+      "right": "Failing hard drive"
+    }
+  ]
+}

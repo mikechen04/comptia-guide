@@ -1,0 +1,35 @@
+{
+  "type": "order",
+  "title": "Help a user after a fake support call",
+  "instructions": "They let a stranger connect to the PC and paid by card. Put the steps in order.",
+  "steps": [
+    {
+      "id": "disconnect-the-pc-from-the",
+      "text": "Disconnect the PC from the network"
+    },
+    {
+      "id": "have-the-user-call-their",
+      "text": "Have the user call their bank"
+    },
+    {
+      "id": "change-important-passwords-from-a",
+      "text": "Change important passwords from a clean device"
+    },
+    {
+      "id": "look-for-programs-and-accounts",
+      "text": "Look for programs and accounts the stranger added"
+    },
+    {
+      "id": "save-the-users-personal-files",
+      "text": "Save the user's personal files"
+    },
+    {
+      "id": "reinstall-windows-and-restore-the",
+      "text": "Reinstall Windows and restore the files"
+    },
+    {
+      "id": "explain-how-the-scam-works",
+      "text": "Explain how the scam works"
+    }
+  ]
+}

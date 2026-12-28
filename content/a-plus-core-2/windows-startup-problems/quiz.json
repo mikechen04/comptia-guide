@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-pc-shows-a-blue",
+      "prompt": "A PC shows a blue screen since a new graphics driver was installed yesterday. It works in safe mode. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go back to the older driver while in safe mode",
+          "explanation": "The driver is what changed, and safe mode doesn't load it."
+        },
+        {
+          "id": "b",
+          "text": "Replace the motherboard",
+          "explanation": "Safe mode works, so the hardware is probably fine."
+        },
+        {
+          "id": "c",
+          "text": "Format the drive",
+          "explanation": "This erases everything for no good reason."
+        },
+        {
+          "id": "d",
+          "text": "Buy more RAM",
+          "explanation": "Nothing points to memory."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-pc-says-no-operating",
+      "prompt": "A PC says \"No operating system found.\" The BIOS shows the drive, and no USB sticks are in. What's next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy a new drive",
+          "explanation": "The drive is seen, so try repairs first."
+        },
+        {
+          "id": "b",
+          "text": "Turn off the firewall",
+          "explanation": "Windows isn't running yet."
+        },
+        {
+          "id": "c",
+          "text": "Reset the user's password",
+          "explanation": "There's no sign-in screen yet."
+        },
+        {
+          "id": "d",
+          "text": "Check the boot order, then run Startup Repair",
+          "explanation": "The PC is either looking in the wrong place or its startup files are damaged."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-pc-had-problems-after",
+      "prompt": "A PC had problems after several program installs this week. You want last week's state without losing documents. What fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`format C:`",
+          "explanation": "This erases everything."
+        },
+        {
+          "id": "b",
+          "text": "Disk Cleanup",
+          "explanation": "This removes temporary files."
+        },
+        {
+          "id": "c",
+          "text": "System Restore",
+          "explanation": "It puts back system files and settings and leaves personal files alone."
+        },
+        {
+          "id": "d",
+          "text": "Clearing the browser cache",
+          "explanation": "This affects only websites."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-service-stopped-working-after",
+      "prompt": "A service stopped working after its account's password was changed. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The service needs more storage",
+          "explanation": "Nothing points to that."
+        },
+        {
+          "id": "b",
+          "text": "The service still has the old password saved",
+          "explanation": "It can't sign in until you enter the new one."
+        },
+        {
+          "id": "c",
+          "text": "Services can't use passwords",
+          "explanation": "They sign in with an account."
+        },
+        {
+          "id": "d",
+          "text": "The service is a virus",
+          "explanation": "Nothing suggests this."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "event-viewer-shows-kernel-power",
+      "prompt": "Event Viewer shows \"Kernel-Power\" after a PC turned off suddenly. What does it mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Windows didn't shut down properly",
+          "explanation": "It tells you that it happened, not why. Check heat and power."
+        },
+        {
+          "id": "b",
+          "text": "Windows was updated",
+          "explanation": "This isn't an update message."
+        },
+        {
+          "id": "c",
+          "text": "The kernel must be deleted",
+          "explanation": "It's the core of Windows."
+        },
+        {
+          "id": "d",
+          "text": "The battery is full",
+          "explanation": "This isn't what it reports."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

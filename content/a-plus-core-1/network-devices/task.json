@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Which box is it?",
+  "instructions": "Match each job to the device. Use each one once.",
+  "pairs": [
+    {
+      "id": "joins-the-wired-computers-in",
+      "left": "Joins the wired computers in one office",
+      "right": "Switch"
+    },
+    {
+      "id": "sends-traffic-between-the-office",
+      "left": "Sends traffic between the office and the internet",
+      "right": "Router"
+    },
+    {
+      "id": "lets-phones-and-laptops-join",
+      "left": "Lets phones and laptops join over Wi-Fi",
+      "right": "Access point"
+    },
+    {
+      "id": "blocks-traffic-that-breaks-the",
+      "left": "Blocks traffic that breaks the rules",
+      "right": "Firewall"
+    },
+    {
+      "id": "gives-the-cables-in-the",
+      "left": "Gives the cables in the walls a tidy place to end",
+      "right": "Patch panel"
+    },
+    {
+      "id": "adds-power-to-a-single",
+      "left": "Adds power to a single network cable",
+      "right": "PoE injector"
+    }
+  ]
+}

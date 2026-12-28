@@ -1,0 +1,35 @@
+{
+  "type": "order",
+  "title": "Do a clean install",
+  "instructions": "The PC has files the user wants to keep. Put the steps in order.",
+  "steps": [
+    {
+      "id": "back-up-the-users-files",
+      "text": "Back up the user's files and check that they open"
+    },
+    {
+      "id": "start-the-pc-from-the",
+      "text": "Start the PC from the Windows USB stick"
+    },
+    {
+      "id": "delete-the-old-partition-and",
+      "text": "Delete the old partition and choose the empty space"
+    },
+    {
+      "id": "let-windows-install-and-restart",
+      "text": "Let Windows install and restart"
+    },
+    {
+      "id": "install-updates-and-drivers",
+      "text": "Install updates and drivers"
+    },
+    {
+      "id": "check-device-manager-for-warnings",
+      "text": "Check Device Manager for warnings"
+    },
+    {
+      "id": "restore-the-users-files",
+      "text": "Restore the user's files"
+    }
+  ]
+}

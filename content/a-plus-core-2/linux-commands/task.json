@@ -1,0 +1,57 @@
+{
+  "type": "fill-in",
+  "title": "Type the Linux command",
+  "instructions": "Write the command for each job.",
+  "questions": [
+    {
+      "id": "show-the-folder-youre-in",
+      "prompt": "Show the folder you're in.",
+      "answers": [
+        "pwd"
+      ],
+      "hint": "It's short for print working directory."
+    },
+    {
+      "id": "list-files-including-hidden-ones",
+      "prompt": "List files, including hidden ones.",
+      "answers": [
+        "ls -a",
+        "ls -la",
+        "ls -al"
+      ],
+      "hint": "Use ls with an option for \"all.\""
+    },
+    {
+      "id": "copy-a-txt-to-b",
+      "prompt": "Copy a.txt to b.txt.",
+      "answers": [
+        "cp a.txt b.txt"
+      ],
+      "hint": "It's short for copy."
+    },
+    {
+      "id": "let-the-owner-read-and",
+      "prompt": "Let the owner read and write notes.txt, and give nobody else access.",
+      "answers": [
+        "chmod 600 notes.txt"
+      ],
+      "hint": "Read is 4 and write is 2. Everyone else gets 0."
+    },
+    {
+      "id": "open-the-manual-for-grep",
+      "prompt": "Open the manual for grep.",
+      "answers": [
+        "man grep"
+      ],
+      "hint": "It's short for manual."
+    },
+    {
+      "id": "make-ana-ana-the-owner",
+      "prompt": "Make Ana (ana) the owner of plan.txt. You're already root.",
+      "answers": [
+        "chown ana plan.txt"
+      ],
+      "hint": "It's short for change owner."
+    }
+  ]
+}

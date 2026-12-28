@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-user-shouts-this-is",
+      "prompt": "A user shouts, \"This is the third time this week!\" What is the best answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Please calm down.\"",
+          "explanation": "This often makes people angrier."
+        },
+        {
+          "id": "b",
+          "text": "\"It's not my fault.\"",
+          "explanation": "This is defensive and doesn't help."
+        },
+        {
+          "id": "c",
+          "text": "\"That's frustrating. Let's look at why it keeps coming back.\"",
+          "explanation": "It shows that you understand and moves to a solution."
+        },
+        {
+          "id": "d",
+          "text": "\"It's a small problem.\"",
+          "explanation": "It isn't small to them."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "youre-explaining-a-network-problem",
+      "prompt": "You're explaining a network problem to someone in sales. Which sentence is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Your NIC didn't get a DHCP lease.\"",
+          "explanation": "This is full of technical words."
+        },
+        {
+          "id": "b",
+          "text": "\"Your computer lost its connection to the network. I'm reconnecting it now.\"",
+          "explanation": "It's clear and says what happens next."
+        },
+        {
+          "id": "c",
+          "text": "\"You wouldn't understand it.\"",
+          "explanation": "This is insulting."
+        },
+        {
+          "id": "d",
+          "text": "\"It's complicated.\"",
+          "explanation": "This tells them nothing."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "you-need-to-test-a",
+      "prompt": "You need to test a program using the user's account. How do you handle the password?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Let the user type it",
+          "explanation": "You never need to know it."
+        },
+        {
+          "id": "b",
+          "text": "Ask them to write it down",
+          "explanation": "Anyone could find it."
+        },
+        {
+          "id": "c",
+          "text": "Ask them to email it",
+          "explanation": "This isn't safe."
+        },
+        {
+          "id": "d",
+          "text": "Guess it",
+          "explanation": "This is wrong and could lock the account."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "traffic-will-make-you-20",
+      "prompt": "Traffic will make you 20 minutes late for an appointment. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Arrive late and explain then",
+          "explanation": "They'll have waited without knowing."
+        },
+        {
+          "id": "b",
+          "text": "Cancel without calling",
+          "explanation": "This is unprofessional."
+        },
+        {
+          "id": "c",
+          "text": "Say that the previous customer was slow",
+          "explanation": "Don't blame other customers."
+        },
+        {
+          "id": "d",
+          "text": "Call now, apologize and give the new time",
+          "explanation": "They can change their plans."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-user-is-describing-a",
+      "prompt": "A user is describing a problem, and you think you know the answer already. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Interrupt to save time",
+          "explanation": "You could miss an important detail."
+        },
+        {
+          "id": "b",
+          "text": "Check your phone while they talk",
+          "explanation": "This shows that you're not listening."
+        },
+        {
+          "id": "c",
+          "text": "Let them finish, then repeat the main points back",
+          "explanation": "This confirms that you're solving the right problem."
+        },
+        {
+          "id": "d",
+          "text": "Start fixing it without a word",
+          "explanation": "They won't know what's happening."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

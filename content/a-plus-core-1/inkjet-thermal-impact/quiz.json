@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-home-inkjet-hasnt-been",
+      "prompt": "A home inkjet hasn't been used for two months, and now prints with gaps in the text. What should you try first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the rollers",
+          "explanation": "These move paper. They don't cause gaps in the ink."
+        },
+        {
+          "id": "b",
+          "text": "Run the printhead cleaning tool",
+          "explanation": "Dried ink is blocking the nozzles, and this usually clears it."
+        },
+        {
+          "id": "c",
+          "text": "Replace the fuser",
+          "explanation": "Inkjets don't have one."
+        },
+        {
+          "id": "d",
+          "text": "Install a new ribbon",
+          "explanation": "This is for impact printers."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-cashier-changed-the-receipt",
+      "prompt": "A cashier changed the receipt roll, and now every receipt is blank. What happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The paper is in backward",
+          "explanation": "Only one side is coated, and it must face the heating element."
+        },
+        {
+          "id": "b",
+          "text": "The ink ran out",
+          "explanation": "Thermal printers don't use ink."
+        },
+        {
+          "id": "c",
+          "text": "The ribbon wore out",
+          "explanation": "Thermal receipt printers like this don't use a ribbon."
+        },
+        {
+          "id": "d",
+          "text": "The driver is for PostScript",
+          "explanation": "Printing worked before the roll was changed."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-warehouse-needs-three-copies",
+      "prompt": "A warehouse needs three copies of each delivery form printed at the same moment. Which printer fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thermal",
+          "explanation": "Heat marks only one sheet."
+        },
+        {
+          "id": "b",
+          "text": "Inkjet",
+          "explanation": "Spraying ink doesn't press through to the next sheets."
+        },
+        {
+          "id": "c",
+          "text": "Laser",
+          "explanation": "This prints each page separately."
+        },
+        {
+          "id": "d",
+          "text": "Impact",
+          "explanation": "The pins press hard enough to mark every sheet of multipart paper."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "text-from-a-dot-matrix",
+      "prompt": "Text from a dot matrix printer is becoming faint everywhere on the page. What do you replace?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The toner cartridge",
+          "explanation": "This is for laser printers."
+        },
+        {
+          "id": "b",
+          "text": "The heating element",
+          "explanation": "This is for thermal printers."
+        },
+        {
+          "id": "c",
+          "text": "The ribbon",
+          "explanation": "The ink on it wears away with use."
+        },
+        {
+          "id": "d",
+          "text": "The ink cartridge",
+          "explanation": "This is for inkjets."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "colors-on-an-inkjet-photo",
+      "prompt": "Colors on an inkjet photo look slightly shifted, with blurry edges, but no color is missing. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace every cartridge",
+          "explanation": "No color is missing, so the ink is fine."
+        },
+        {
+          "id": "b",
+          "text": "Calibrate or align the printhead",
+          "explanation": "This lines the colors up again."
+        },
+        {
+          "id": "c",
+          "text": "Use thermal paper",
+          "explanation": "Inkjets don't print well on it."
+        },
+        {
+          "id": "d",
+          "text": "Lower the printer's volume",
+          "explanation": "Sound has nothing to do with it."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

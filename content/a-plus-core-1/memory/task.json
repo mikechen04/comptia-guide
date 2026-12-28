@@ -1,0 +1,31 @@
+{
+  "type": "order",
+  "title": "Install a stick of RAM",
+  "instructions": "Put the steps in a safe order.",
+  "steps": [
+    {
+      "id": "shut-down-the-computer-and",
+      "text": "Shut down the computer and unplug the power"
+    },
+    {
+      "id": "put-on-an-antistatic-strap",
+      "text": "Put on an antistatic strap"
+    },
+    {
+      "id": "open-the-clips-on-the",
+      "text": "Open the clips on the memory slot"
+    },
+    {
+      "id": "line-up-the-notch-on",
+      "text": "Line up the notch on the stick with the slot"
+    },
+    {
+      "id": "press-down-until-the-clips",
+      "text": "Press down until the clips snap shut"
+    },
+    {
+      "id": "turn-it-on-and-check",
+      "text": "Turn it on and check that the full amount shows"
+    }
+  ]
+}

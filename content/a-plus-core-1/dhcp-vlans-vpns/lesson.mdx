@@ -1,0 +1,66 @@
+---
+title: "DHCP, VLANs and VPNs"
+objective: "2.4"
+order: 110
+summary: "Handing out addresses, splitting up a network, and connecting safely from far away."
+status: needs-review
+videos:
+  - youtubeId: "HwUqCZFx6wk"
+    title: "DHCP - CompTIA A+ 220-1201 - 2.4"
+  - youtubeId: "Z1wPgxsx4GI"
+    title: "VLANs and VPNs - CompTIA A+ 220-1201 - 2.4"
+---
+
+These three show up on almost every company network. Each solves a different problem.
+
+### DHCP: automatic addresses
+
+Typing an IP address into every device would take forever. **DHCP** does it for you. When a device joins, four quick messages go back and forth:
+
+1. **Discover:** the device asks if there's a DHCP server.
+2. **Offer:** the server suggests an address.
+3. **Request:** the device asks to use it.
+4. **Acknowledge:** the server confirms.
+
+The first letters spell **DORA**. Along with the address, the device gets its subnet mask, its gateway and its DNS servers.
+
+### DHCP settings
+
+| Setting | Meaning |
+|---|---|
+| Scope | The range of addresses the server can hand out |
+| Lease | How long a device may keep its address |
+| Reservation | One device always gets the same address, matched by its MAC address |
+| Exclusion | Addresses inside the range that the server must never hand out |
+
+A printer should have a **reservation**, so people can always find it at the same address. A server with an address typed in by hand should have an **exclusion**, so DHCP doesn't give the same address to someone else.
+
+**Lease** time matters too. A café has new visitors all day, so a short lease frees up addresses quickly. An office with the same computers every day can use a longer one. If the scope runs out, new devices can't get an address.
+
+### VLANs: one switch, separate networks
+
+A **virtual LAN (VLAN)** splits one physical switch into several separate networks. Devices in one VLAN can't talk directly to devices in another, even when they're plugged into the same switch. Traffic between them has to go through a router, where you can set rules.
+
+Common reasons to use VLANs:
+
+- Keep guest Wi-Fi away from company files
+- Put phones on their own network, so calls stay clear
+- Separate accounting from everyone else
+
+The other choice is to buy a separate switch for each group, which costs more and is harder to change.
+
+### VPNs: a private tunnel
+
+A **virtual private network (VPN)** creates an encrypted tunnel across the internet. Someone at home can reach files at the office as if they were sitting there, and anyone watching the café Wi-Fi sees only scrambled data.
+
+The user runs a VPN client, signs in, and connects to a **VPN concentrator** at the office, which is often part of the firewall.
+
+<Note title="Two names, two jobs">
+A VLAN separates devices inside a building. A VPN connects someone outside the building.
+</Note>
+
+### Quick check
+
+- What do the letters in DORA stand for?
+- What's the difference between a reservation and an exclusion?
+- Which one keeps guests away from company files, a VLAN or a VPN?

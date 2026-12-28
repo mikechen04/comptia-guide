@@ -1,0 +1,32 @@
+{
+  "type": "match",
+  "title": "Pick a screen",
+  "instructions": "Match each person or clue to the right answer. Use each one once.",
+  "pairs": [
+    {
+      "id": "edits-photos-and-needs-true",
+      "left": "Edits photos and needs true colors from any angle",
+      "right": "IPS"
+    },
+    {
+      "id": "wants-the-cheapest-fast-screen",
+      "left": "Wants the cheapest fast screen and sits right in front of it",
+      "right": "TN"
+    },
+    {
+      "id": "wants-perfect-blacks-for-movies",
+      "left": "Wants perfect blacks for movies",
+      "right": "OLED"
+    },
+    {
+      "id": "wants-smoother-motion-in-games",
+      "left": "Wants smoother motion in games",
+      "right": "Higher refresh rate"
+    },
+    {
+      "id": "has-a-clear-picture-but",
+      "left": "Has a clear picture but touch doesn't respond",
+      "right": "Digitizer"
+    }
+  ]
+}

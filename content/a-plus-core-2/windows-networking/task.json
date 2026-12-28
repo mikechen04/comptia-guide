@@ -1,0 +1,47 @@
+{
+  "type": "fill-in",
+  "title": "Set up a static address",
+  "instructions": "The network is 192.168.20.0/24, the router is 192.168.20.1 and the DNS server is 192.168.20.5.",
+  "questions": [
+    {
+      "id": "what-subnet-mask-do-you",
+      "prompt": "What subnet mask do you enter?",
+      "answers": [
+        "255.255.255.0"
+      ],
+      "hint": "This is the same as /24."
+    },
+    {
+      "id": "what-default-gateway-do-you",
+      "prompt": "What default gateway do you enter?",
+      "answers": [
+        "192.168.20.1"
+      ],
+      "hint": "It's the router's address."
+    },
+    {
+      "id": "what-dns-server-do-you",
+      "prompt": "What DNS server do you enter?",
+      "answers": [
+        "192.168.20.5"
+      ],
+      "hint": "It's given in the instructions."
+    },
+    {
+      "id": "what-is-the-unc-path",
+      "prompt": "What is the UNC path for the share \"docs\" on the server \"fs1\"?",
+      "answers": [
+        "\\\\fs1\\docs"
+      ],
+      "hint": "Two backslashes, the server, one backslash, the share."
+    },
+    {
+      "id": "which-profile-do-you-choose",
+      "prompt": "Which profile do you choose for this trusted office network, public or private?",
+      "answers": [
+        "private"
+      ],
+      "hint": "You want other office devices to find this PC."
+    }
+  ]
+}

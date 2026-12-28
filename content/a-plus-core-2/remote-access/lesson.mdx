@@ -1,0 +1,63 @@
+---
+title: "Remote access"
+objective: "4.9"
+order: 420
+summary: "Helping users from far away, choosing the right tool and keeping it safe."
+status: needs-review
+videos:
+  - youtubeId: "B-xa0hjmuAs"
+    title: "Remote Access - CompTIA A+ 220-1202 - 4.9"
+---
+
+Much of support happens from another building or another country. There are several ways to connect, and each one has a different purpose.
+
+### The tools
+
+| Tool | What it's for | Port |
+|---|---|---|
+| RDP | A full Windows desktop. The PC you connect to needs Pro or higher | 3389 |
+| VNC | A desktop on almost any system | 5900 |
+| SSH | A secure command line, mostly Linux and network gear | 22 |
+| VPN | A protected tunnel to the company network | Varies |
+| WinRM | Remote commands for Windows, used by PowerShell | 5985, or 5986 with encryption |
+| SPICE | A desktop inside a virtual machine | Varies |
+| RMM | Software that watches and manages many PCs, used by IT companies | Varies |
+
+A **VPN** doesn't show you a screen. It only connects your PC to the network, so you can then use RDP, SSH or a shared folder.
+
+### Other ways
+
+- **Screen-sharing:** the user watches and can stop at any time. Best for helping and teaching.
+- **Videoconferencing:** calls that can also share a screen.
+- **File transfer:** sends files safely, for example with SFTP.
+- **Desktop management:** controls settings and software on many PCs.
+
+RDP and screen-sharing feel different to a user. With RDP to a normal Windows PC, the person sitting there is **signed out of the screen** and can't watch. With screen-sharing, you both see the same thing.
+
+### Security
+
+- **Never open RDP directly to the internet.** Attackers search for port 3389 all day. Put it behind a VPN.
+- Use **multifactor authentication**.
+- Prefer SSH to **Telnet**. Telnet sends everything as plain text, including passwords.
+- Plain VNC may not encrypt the connection, so use it inside a VPN or an SSH tunnel.
+- Keep remote tools updated. If an RMM is hacked, the attacker reaches every client.
+- Remove access when it's no longer needed.
+
+### Good manners
+
+1. Ask before you connect.
+2. Ask the user to close private things.
+3. Explain what you're doing.
+4. Say when you're finished, and disconnect.
+
+Users should learn this too: real support doesn't call out of nowhere and ask to connect.
+
+<Note title="Restarting a PC far away">
+Before you restart it or change its network settings, think about how you'll get back in. If the firewall blocks you, someone has to walk there.
+</Note>
+
+### Quick check
+
+- Which tool gives a secure command line?
+- What must a VPN be combined with to see a remote desktop?
+- Why is it dangerous to open port 3389 to the internet?

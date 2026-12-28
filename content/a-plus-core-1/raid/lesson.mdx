@@ -1,0 +1,61 @@
+---
+title: "RAID"
+objective: "3.4"
+order: 210
+summary: "Using several drives as one, for speed, safety or both."
+status: needs-review
+videos:
+  - youtubeId: "5E16qftlfRY"
+    title: "RAID - CompTIA A+ 220-1201 - 3.4"
+---
+
+Every drive fails one day. **RAID** joins several drives into one so that a failure doesn't stop the work. Some types also make things faster.
+
+### Three ideas to know
+
+- **Striping:** split data across drives, so several work at once. Fast.
+- **Mirroring:** write the same data to two drives. Safe.
+- **Parity:** extra math stored with the data. If one drive dies, the missing part can be worked out from the rest.
+
+### The levels on the exam
+
+| Level | How it works | Fewest drives | Drives that can fail | Usable space |
+|---|---|---|---|---|
+| RAID 0 | Striping | 2 | None | All of it |
+| RAID 1 | Mirroring | 2 | One | Half |
+| RAID 5 | Striping with parity | 3 | One | All but one drive |
+| RAID 6 | Striping with double parity | 4 | Two | All but two drives |
+| RAID 10 | Mirrored pairs, then striped | 4 | One in each pair | Half |
+
+### Working out the space
+
+Suppose you have four 2 TB drives:
+
+- RAID 0 gives 8 TB
+- RAID 5 gives 6 TB, because one drive's worth goes to parity
+- RAID 6 gives 4 TB, because two drives' worth goes to parity
+- RAID 10 gives 4 TB, because everything is stored twice
+
+### Choosing a level
+
+- Speed only, and you can lose the data: **RAID 0**
+- Two drives and you want safety: **RAID 1**
+- A file server with good space and safety: **RAID 5**
+- Large drives, where fixing one takes many hours: **RAID 6**, because it survives a second failure during that time
+- A busy database that needs speed and safety: **RAID 10**
+
+### When a drive fails
+
+The RAID keeps working, but it's **degraded**. That means there's less protection, and it may be slower. Replace the bad drive soon with one that is the same size or larger. The system then **rebuilds** the missing data.
+
+Many servers allow **hot swapping**, so you can change a drive without turning the server off. Check twice that you're pulling the right one. Removing a good drive from a degraded RAID 5 destroys the data.
+
+<Note title="RAID isn't a backup">
+If someone deletes a file or ransomware locks it, RAID copies that change to every drive at once. You still need a real backup somewhere else.
+</Note>
+
+### Quick check
+
+- Which level gives no protection at all?
+- How many drives can fail in RAID 6?
+- How much space do three 4 TB drives give in RAID 5?

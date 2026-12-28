@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Match the wireless term",
+  "instructions": "Match each clue to the term. Use each one once.",
+  "pairs": [
+    {
+      "id": "the-newest-and-safest-wi",
+      "left": "The newest and safest Wi-Fi security",
+      "right": "WPA3"
+    },
+    {
+      "id": "strong-encryption-used-by-wpa2",
+      "left": "Strong encryption used by WPA2",
+      "right": "AES"
+    },
+    {
+      "id": "an-old-weaker-method-made",
+      "left": "An old, weaker method made for older devices",
+      "right": "TKIP"
+    },
+    {
+      "id": "a-server-that-checks-each",
+      "left": "A server that checks each person's Wi-Fi sign-in",
+      "right": "RADIUS"
+    },
+    {
+      "id": "signs-administrators-in-to-network",
+      "left": "Signs administrators in to network equipment",
+      "right": "TACACS+"
+    },
+    {
+      "id": "gives-you-a-ticket-after",
+      "left": "Gives you a ticket after you sign in to a domain",
+      "right": "Kerberos"
+    }
+  ]
+}

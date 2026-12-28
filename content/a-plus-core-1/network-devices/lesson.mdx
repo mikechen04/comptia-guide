@@ -1,0 +1,73 @@
+---
+title: "Network devices"
+objective: "2.5"
+order: 120
+summary: "The boxes that make a network work, and which one does which job."
+status: needs-review
+videos:
+  - youtubeId: "0hd6_bx0ydo"
+    title: "Network Devices - CompTIA A+ 220-1201 - 2.5"
+---
+
+Open a network closet and you'll see shelves of similar-looking boxes. This lesson helps you tell them apart.
+
+### Connecting devices
+
+- **Switch:** joins wired devices on the same network. It learns which device is on which port, so it sends data only where it needs to go.
+- **Router:** joins different networks together. The most common one connects your home to the internet.
+- **Access point:** lets wireless devices join a wired network. It's a bridge between Wi-Fi and cable.
+- **Network interface card (NIC):** the part inside a computer that connects it to the network. Each NIC has a **MAC address**, a 48-bit hardware address written like `00:1A:2B:3C:4D:5E`.
+
+A home "router" is really several of these in one box: a router, a switch, an access point and a firewall.
+
+### Managed or unmanaged switch?
+
+| | Unmanaged | Managed |
+|---|---|---|
+| Setup | Plug it in and it works | You sign in and configure it |
+| VLANs | No | Yes |
+| Monitoring | No | Yes |
+| Price | Low | Higher |
+| Good for | A home or a tiny office | A business |
+
+If you need VLANs, or want to see how each port is doing, you need a managed switch.
+
+### Keeping order and staying safe
+
+- **Patch panel:** a panel where all the cables in the walls end. Short cables then connect it to the switch. You move the short cables and never touch the ones in the wall.
+- **Firewall:** allows or blocks traffic using rules, such as port numbers or the type of app.
+
+### Power over Ethernet
+
+**Power over Ethernet (PoE)** sends electricity through the network cable. A ceiling access point or a camera then needs only one cable and no power outlet.
+
+You can supply it in two ways:
+
+- **PoE switch:** the switch powers the devices itself.
+- **PoE injector:** a small box that adds power to one cable. Use it when your switch doesn't have PoE.
+
+| Standard | Also called | Power from the switch, per port |
+|---|---|---|
+| 802.3af | PoE | 15.4 W |
+| 802.3at | PoE+ | 30 W, of which 25.5 W reaches the device |
+| 802.3bt | PoE++ | 60 W or 100 W, depending on the type |
+
+If a camera turns on but restarts whenever its heater or motor runs, it may need more power than the port can give.
+
+### Reaching the internet
+
+Your provider's line needs a device that converts its signal into something your network understands:
+
+- **Cable modem:** for cable TV lines
+- **DSL modem:** for telephone lines
+- **Optical network terminal (ONT):** for fiber, turning light into electrical signals
+
+<Note title="Follow the path">
+A typical path is: provider's line, then modem or ONT, then router, then switch, then access point or computer. When the internet is down, check each one in that order.
+</Note>
+
+### Quick check
+
+- What does a router do that a switch doesn't?
+- When would you use a PoE injector?
+- Which device turns a fiber signal into Ethernet?

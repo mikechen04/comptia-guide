@@ -1,0 +1,90 @@
+---
+title: "Network cables and connectors"
+objective: "3.2"
+order: 170
+summary: "Copper, coax and fiber: which cable to use, and what goes on the end."
+status: needs-review
+videos:
+  - youtubeId: "29X5Ho3m2KU"
+    title: "Network Cables - CompTIA A+ 220-1201 - 3.2"
+  - youtubeId: "1w42VC2_JYo"
+    title: "568A and 568B Colors - CompTIA A+ 220-1201 - 3.2"
+  - youtubeId: "poQdq2APqic"
+    title: "Optical Fiber - CompTIA A+ 220-1201 - 3.2"
+  - youtubeId: "VO8C3lrWlVU"
+    title: "Copper Connectors - CompTIA A+ 220-1201 - 3.2"
+  - youtubeId: "Qxbp-c23cYY"
+    title: "Fiber Connectors - CompTIA A+ 220-1201 - 3.2"
+---
+
+Pick the wrong cable and the network will be slow, unreliable or unsafe. Here's how to choose.
+
+### Twisted pair copper
+
+This is the normal network cable. Inside are eight wires twisted into four pairs. The twists cancel out interference.
+
+| Category | Top speed | Distance at that speed |
+|---|---|---|
+| Cat 5 | 100 Mbps | 100 m |
+| Cat 5e | 1 Gbps | 100 m |
+| Cat 6 | 10 Gbps | Up to about 55 m. 1 Gbps to 100 m |
+| Cat 6a | 10 Gbps | 100 m |
+| Cat 8 | 40 Gbps | About 30 m, for data centers |
+
+The limit to remember is **100 meters**. Beyond that you need a switch in between, or fiber.
+
+### Special kinds of cable
+
+- **Unshielded (UTP):** the normal choice for offices. Cheap and easy to bend.
+- **Shielded (STP):** has metal foil or braid. Use it near motors, elevators or other sources of electrical noise.
+- **Plenum-rated:** required in air spaces above ceilings or under floors. In a fire it gives off less smoke and poison. Ordinary cable has a PVC cover that makes toxic smoke.
+- **Direct burial:** has a tough, waterproof cover, so it can go straight into the ground.
+
+### T568A and T568B
+
+These are two color orders for the eight wires. The only difference is that the green and orange pairs swap places.
+
+- **T568A** starts with white-green, then green
+- **T568B** starts with white-orange, then orange
+
+Both work equally well. Use the **same one at both ends**, and match what the building already uses.
+
+### Coaxial
+
+**Coax** has one thick wire in the middle with a shield around it. It carries cable TV and cable internet, and it screws on with an **F-type** connector.
+
+### Fiber
+
+**Fiber** sends light through glass. It reaches much farther than copper and ignores electrical noise.
+
+| | Single-mode | Multimode |
+|---|---|---|
+| Core | Very thin | Thicker |
+| Light | Laser | LED or a cheaper laser |
+| Distance | Many kilometers | Usually a few hundred meters, up to about 2 km at low speeds |
+| Use | Between buildings and cities | Inside a building |
+
+Never look into the end of a fiber cable. The light can be invisible and still hurt your eyes.
+
+### Connectors
+
+| Connector | Used on | How to spot it |
+|---|---|---|
+| RJ11 | Telephone and DSL | Small, usually 2 or 4 wires |
+| RJ45 | Ethernet | Wider, 8 wires |
+| F-type | Coax | Screws on |
+| ST | Fiber | Round, push and twist |
+| SC | Fiber | Square, push and pull |
+| LC | Fiber | Small, with a clip like a phone plug |
+
+A **punchdown block** is a strip where many wires are pushed into metal slots. You'll find one in wiring closets.
+
+<Note title="Remember the fiber ends">
+ST: stick and twist. SC: square connector. LC: little connector.
+</Note>
+
+### Quick check
+
+- Which cable goes in the air space above a ceiling?
+- Which category carries 10 Gbps the full 100 meters?
+- What changes between T568A and T568B?

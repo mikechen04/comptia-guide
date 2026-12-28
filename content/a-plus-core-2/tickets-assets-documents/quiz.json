@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "youve-tried-everything-you-know",
+      "prompt": "You've tried everything you know, and the user still can't work. What should you do with the ticket?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Escalate it with clear notes on what you tried",
+          "explanation": "Someone with more skill can continue without repeating your work."
+        },
+        {
+          "id": "b",
+          "text": "Close it",
+          "explanation": "The problem isn't solved."
+        },
+        {
+          "id": "c",
+          "text": "Delete your notes",
+          "explanation": "The next person needs them."
+        },
+        {
+          "id": "d",
+          "text": "Wait for the user to forget",
+          "explanation": "This is never a solution."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-server-must-be-turned",
+      "prompt": "A server must be turned off for repairs. Where do you find which services depend on it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the acceptable use policy",
+          "explanation": "This has rules for users."
+        },
+        {
+          "id": "b",
+          "text": "On the asset tag",
+          "explanation": "This only identifies the device."
+        },
+        {
+          "id": "c",
+          "text": "In the warranty",
+          "explanation": "This covers repairs."
+        },
+        {
+          "id": "d",
+          "text": "In the CMDB",
+          "explanation": "It records how systems are connected."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-customer-says-support-promised",
+      "prompt": "A customer says support promised to answer urgent problems within one hour. Where is that promise written?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the onboarding checklist",
+          "explanation": "This is for new workers."
+        },
+        {
+          "id": "b",
+          "text": "In the inventory list",
+          "explanation": "This lists equipment."
+        },
+        {
+          "id": "c",
+          "text": "In the SLA",
+          "explanation": "A service level agreement sets response times."
+        },
+        {
+          "id": "d",
+          "text": "In a knowledge base article",
+          "explanation": "This explains fixes."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "which-ticket-note-is-the",
+      "prompt": "Which ticket note is the most useful?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Fixed.\"",
+          "explanation": "This tells the next person nothing."
+        },
+        {
+          "id": "b",
+          "text": "\"Outlook wouldn't open. Repaired the profile, and the user sent a test email.\"",
+          "explanation": "It has the problem, the fix and the proof."
+        },
+        {
+          "id": "c",
+          "text": "\"User was annoying.\"",
+          "explanation": "This is unprofessional and doesn't help."
+        },
+        {
+          "id": "d",
+          "text": "\"Same as last time.\"",
+          "explanation": "Nobody knows what happened last time."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-laptops-screen-fails-what",
+      "prompt": "A laptop's screen fails. What should you check before ordering a part?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether it's still under warranty",
+          "explanation": "The repair may be free, and opening it yourself could end the coverage."
+        },
+        {
+          "id": "b",
+          "text": "The user's desktop background",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "c",
+          "text": "The knowledge base for holidays",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "d",
+          "text": "The SLA of another company",
+          "explanation": "This doesn't apply."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

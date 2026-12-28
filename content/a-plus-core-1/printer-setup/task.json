@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Pick the printer feature",
+  "instructions": "Match each request to the feature. Use each one once.",
+  "pairs": [
+    {
+      "id": "use-less-paper-by-printing",
+      "left": "Use less paper by printing on both sides",
+      "right": "Duplex"
+    },
+    {
+      "id": "know-who-printed-a-document",
+      "left": "Know who printed a document last Tuesday",
+      "right": "Audit logs"
+    },
+    {
+      "id": "scan-50-loose-pages-at",
+      "left": "Scan 50 loose pages at once",
+      "right": "ADF"
+    },
+    {
+      "id": "scan-a-page-from-an",
+      "left": "Scan a page from an old, fragile book",
+      "right": "Flatbed"
+    },
+    {
+      "id": "print-only-when-the-owner",
+      "left": "Print only when the owner is at the printer",
+      "right": "Secured prints"
+    },
+    {
+      "id": "print-detailed-designs-as-exactly",
+      "left": "Print detailed designs as exactly as possible",
+      "right": "PostScript driver"
+    }
+  ]
+}

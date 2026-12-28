@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "while-fixing-a-pc-you",
+      "prompt": "While fixing a PC, you find what look like stolen customer records. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop, leave everything as it is and tell your manager",
+          "explanation": "The right people can then protect the evidence."
+        },
+        {
+          "id": "b",
+          "text": "Delete them to protect the customers",
+          "explanation": "This destroys evidence."
+        },
+        {
+          "id": "c",
+          "text": "Copy them to your own USB drive",
+          "explanation": "This spreads private data."
+        },
+        {
+          "id": "d",
+          "text": "Ask the user why they have them",
+          "explanation": "This warns them."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-drive-is-passed-between",
+      "prompt": "A drive is passed between four people before a trial, but one handover wasn't written down. What is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The drive is now full",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "b",
+          "text": "The EULA has ended",
+          "explanation": "This is about software."
+        },
+        {
+          "id": "c",
+          "text": "The drive needs formatting",
+          "explanation": "This would destroy the evidence."
+        },
+        {
+          "id": "d",
+          "text": "The chain of custody is broken",
+          "explanation": "Nobody can prove that the evidence wasn't changed."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "an-expert-arrives-at-a",
+      "prompt": "An expert arrives at a running PC used in an attack. What should they collect first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Last month's backup tapes",
+          "explanation": "These won't change soon."
+        },
+        {
+          "id": "b",
+          "text": "The printed manuals",
+          "explanation": "These won't change."
+        },
+        {
+          "id": "c",
+          "text": "What's in memory",
+          "explanation": "It disappears when the power goes off."
+        },
+        {
+          "id": "d",
+          "text": "The files on the hard drive",
+          "explanation": "These stay after the power is off."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-small-business-installs-an",
+      "prompt": "A small business installs an office program using one employee's personal home license on 12 PCs. What is wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because it was paid for",
+          "explanation": "It was paid for one person's use."
+        },
+        {
+          "id": "b",
+          "text": "It breaks the license agreement",
+          "explanation": "A business needs corporate licenses for each user."
+        },
+        {
+          "id": "c",
+          "text": "Office programs can't run on 12 PCs",
+          "explanation": "They can, with the right licenses."
+        },
+        {
+          "id": "d",
+          "text": "It must be open-source first",
+          "explanation": "This isn't a requirement."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "an-employee-plays-online-games",
+      "prompt": "An employee plays online games all day on a work laptop. Which document covers this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The acceptable use policy",
+          "explanation": "It says how company equipment may be used."
+        },
+        {
+          "id": "b",
+          "text": "The MSDS",
+          "explanation": "This is about chemicals."
+        },
+        {
+          "id": "c",
+          "text": "The NDA",
+          "explanation": "This is about keeping secrets."
+        },
+        {
+          "id": "d",
+          "text": "The rollback plan",
+          "explanation": "This is for undoing a change."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

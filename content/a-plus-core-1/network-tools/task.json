@@ -1,0 +1,31 @@
+{
+  "type": "order",
+  "title": "Make a network cable",
+  "instructions": "Put the steps in order.",
+  "steps": [
+    {
+      "id": "cut-the-cable-to-the",
+      "text": "Cut the cable to the length you need"
+    },
+    {
+      "id": "remove-the-outer-cover-with",
+      "text": "Remove the outer cover with a cable stripper"
+    },
+    {
+      "id": "untwist-the-wires-and-line",
+      "text": "Untwist the wires and line them up in the right color order"
+    },
+    {
+      "id": "slide-the-wires-into-the",
+      "text": "Slide the wires into the RJ45 plug"
+    },
+    {
+      "id": "squeeze-the-plug-with-the",
+      "text": "Squeeze the plug with the crimper"
+    },
+    {
+      "id": "check-the-finished-cable-with",
+      "text": "Check the finished cable with a cable tester"
+    }
+  ]
+}

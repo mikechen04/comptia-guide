@@ -1,0 +1,66 @@
+---
+title: "Network services"
+objective: "2.3"
+order: 90
+summary: "What the servers and security boxes on a company network actually do."
+status: needs-review
+videos:
+  - youtubeId: "Z-9mkqi2ELI"
+    title: "Network Services - CompTIA A+ 220-1201 - 2.3"
+---
+
+A **server** is just a computer that does a job for other computers. In a small office one server may do several jobs. In a large company each job may have many servers.
+
+### Server roles
+
+| Role | What it does for people |
+|---|---|
+| DNS | Turns names such as example.com into IP addresses |
+| DHCP | Gives each device an IP address automatically |
+| File share | Keeps shared folders in one place |
+| Print server | Manages printers and lines up print jobs |
+| Mail server | Sends, receives and stores email |
+| Web server | Delivers web pages |
+| Database server | Stores organized records that other apps look up |
+| Syslog server | Collects log messages from many devices in one place |
+| NTP server | Keeps every clock on the network the same |
+| AAA server | Decides who gets in, what they can do, and records it |
+
+Two of these need a closer look.
+
+**AAA** stands for authentication, authorization and accounting:
+
+- **Authentication:** who are you? Such as a password.
+- **Authorization:** what are you allowed to do?
+- **Accounting:** what did you do, and when?
+
+**NTP** sounds minor, but wrong clocks cause real problems. Sign-in systems can reject a computer whose time is off by more than a few minutes, and logs with different times are hard to compare.
+
+### Internet appliances
+
+An **appliance** is a device built for one job. These sit between your network and the internet:
+
+- **Spam gateway:** filters junk and dangerous mail before it reaches the mail server.
+- **Unified threat management (UTM):** many protections in one box, such as a firewall, web filter and malware scanner. It's simple to manage, but busy networks can slow it down.
+- **Load balancer:** spreads visitors across several servers. If one server fails, it sends people to the others.
+- **Proxy server:** makes requests on behalf of users. It can block sites, keep copies of common pages, and hide users' addresses.
+
+### Legacy and embedded systems
+
+An **embedded system** is a computer inside something else, such as an elevator, a ticket machine or a medical scanner. Many run old software that can't easily be updated.
+
+**SCADA** systems monitor and control industrial equipment, such as power plants, water systems and factory lines. A failure can hurt people, so these should be kept on their own network, away from office computers and the internet.
+
+### Internet of Things
+
+**IoT devices** are everyday objects with a network connection: thermostats, cameras, door locks, speakers and lights. They're often cheap and rarely updated, which makes them easy targets.
+
+<Note title="What to do with devices you can't trust">
+Put legacy systems and IoT devices on a separate network. If one is broken into, the attacker can't easily reach everything else.
+</Note>
+
+### Quick check
+
+- Which server would you check if sign-ins fail because a clock is wrong?
+- What's the difference between authentication and authorization?
+- What does a load balancer do when one server goes down?
