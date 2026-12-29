@@ -1,14 +1,51 @@
 # CompTIA Guide
 
-A study site for CompTIA certifications. Pick a cert, work through its lessons in order, and track your progress. It covers every exam objective of A+ Core 1 (220-1201) and A+ Core 2 (220-1202), 79 lessons in total.
+**Study for the CompTIA A+ one short lesson at a time.** Pick an exam, follow the lessons in order, and see how far you've come.
 
-Each lesson has three parts: watch or read, a quiz (80% to pass), and a short hands-on task.
+### [Start studying at comptia-guide.vercel.app](https://comptia-guide.vercel.app/)
 
-Not affiliated with CompTIA or Professor Messer.
+It's free, and you don't need an account.
 
-## Run it
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/roadmap-dark.png">
+  <img src="docs/roadmap-light.png" alt="The A+ Core 1 page, with lessons grouped by exam domain and two of them checked off">
+</picture>
 
-You need Node 22 or newer.
+## What's covered
+
+| Exam | Code | Lessons | Topics |
+|---|---|---|---|
+| **A+ Core 1** | 220-1201 | 36 | Mobile devices, networking, hardware, cloud, troubleshooting |
+| **A+ Core 2** | 220-1202 | 43 | Operating systems, security, software troubleshooting, operational procedures |
+
+Every exam objective has at least one lesson, tagged with its objective number. To earn the A+, you need to pass both exams.
+
+## How a lesson works
+
+1. **Learn.** Read a short lesson in plain English, or watch Professor Messer's videos on the topic.
+2. **Take the quiz.** You need 80% to pass, and you can retry as often as you like. Every answer explains why it's right or wrong.
+3. **Try it.** Finish a quick hands-on task, such as matching ports or putting repair steps in order.
+
+Finish the quiz and the task, and the lesson checks itself off.
+
+## Keep track of your progress
+
+- **Pick up where you left off.** The dashboard shows your next lesson.
+- **Review your mistakes.** Questions you missed stay on the dashboard until you get them right.
+- **Study anywhere.** It works on phones, and in light or dark mode.
+
+Your progress is saved in your browser, so clearing your browser data erases it. If the site shows "Sign in", an account keeps your progress on all your devices.
+
+## Good to know
+
+- **Lessons marked "Needs review"** haven't been checked by a person yet, so they may have mistakes. Compare them with the videos and the official CompTIA exam objectives.
+- **The quiz questions are original.** They're for practice and aren't real exam questions.
+
+---
+
+## For developers
+
+Built with Next.js, TypeScript, Tailwind and Supabase. You need Node 22 or newer.
 
 ```bash
 npm install
@@ -23,7 +60,8 @@ That's all. Without an account setup, the site runs in guest mode and saves prog
 | `npm test` | Tests only |
 | `npm run build` then `npm start` | Runs the production version |
 
-## Set up accounts (Supabase)
+<details>
+<summary><strong>Set up accounts (Supabase)</strong></summary>
 
 1. Create a project at [supabase.com](https://supabase.com/dashboard).
 2. Open **SQL Editor**, paste in `supabase/migrations/20261228000000_progress.sql`, and run it. This makes the tables and their Row Level Security rules.
@@ -39,13 +77,19 @@ That's all. Without an account setup, the site runs in guest mode and saves prog
 
 **Email sign-in** sends a link instead of asking for a password. Supabase's built-in email only sends to members of your Supabase team, about 2 messages an hour. For real users, [connect an email service](https://supabase.com/docs/guides/auth/auth-smtp).
 
-## Deploy (Vercel)
+</details>
+
+<details>
+<summary><strong>Deploy (Vercel)</strong></summary>
 
 1. Import the repo at [vercel.com/new](https://vercel.com/new). The default settings work.
 2. Add the two variables from `.env.example` under **Environment Variables**, then deploy. They're built into the site, so redeploy after changing them.
 3. In Supabase, set **Site URL** to your Vercel address, and add `https://YOUR-SITE/auth/callback` to the redirect URLs.
 
-## Add content
+</details>
+
+<details>
+<summary><strong>Add a lesson or cert</strong></summary>
 
 No code changes needed. The site finds content by looking at folders, and the build stops with a clear message if a file is wrong.
 
@@ -71,7 +115,10 @@ No code changes needed. The site finds content by looking at folders, and the bu
 - Only use a YouTube ID you've confirmed on the official channel. Otherwise set `youtubeId: "TODO"`.
 - Don't rename a lesson folder or change question ids after people have used them. Saved progress refers to both.
 
-## How it works
+</details>
+
+<details>
+<summary><strong>How the code works</strong></summary>
 
 - `src/app/`: pages. All of them are built ahead of time, so they load fast. `src/app/quizzes/` serves question text to the dashboard only when someone opens it.
 - `src/lib/content/`: finds and checks the content files with Zod.
@@ -80,3 +127,9 @@ No code changes needed. The site finds content by looking at folders, and the bu
 - `supabase/migrations/`: tables and security rules.
 
 Progress is always saved in the browser first. When you sign in, guest progress moves into your account and the two are merged. Finished work is never undone, and the earliest completion date wins. The database enforces that too.
+
+</details>
+
+---
+
+Not affiliated with CompTIA or Professor Messer.
