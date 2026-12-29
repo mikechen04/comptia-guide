@@ -15,6 +15,7 @@ type StateRow = {
   last_lesson_at: string | null;
   learn_mode: "watch" | "read" | null;
   learn_mode_at: string | null;
+  erased_at: string | null;
 };
 
 /** Supabase returns at most this many rows at a time. */
@@ -48,7 +49,7 @@ export function supabaseRemote(supabase: SupabaseClient, userId: string): Remote
         allRows<AttemptRow>("quiz_attempts", "id, lesson_id, attempted_at, score, total, answers", "id"),
         supabase
           .from("user_state")
-          .select("last_lesson_id, last_lesson_at, learn_mode, learn_mode_at")
+          .select("last_lesson_id, last_lesson_at, learn_mode, learn_mode_at, erased_at")
           .eq("user_id", userId)
           .maybeSingle<StateRow>(),
       ]);
@@ -71,10 +72,27 @@ export function supabaseRemote(supabase: SupabaseClient, userId: string): Remote
         lastLesson:
           row?.last_lesson_id && row.last_lesson_at ? { lessonId: row.last_lesson_id, at: iso(row.last_lesson_at) } : null,
         learnMode: row?.learn_mode && row.learn_mode_at ? { mode: row.learn_mode, at: iso(row.learn_mode_at) } : null,
+        erasedAt: isoOrNull(row?.erased_at ?? null),
       } satisfies Progress;
     },
 
     async save(changes) {
+      // This goes first, because it also tells us if another device erased the account.
+      const state = await supabase
+        .from("user_state")
+        .upsert({
+          user_id: userId,
+          last_lesson_id: changes.lastLesson?.lessonId ?? null,
+          last_lesson_at: changes.lastLesson?.at ?? null,
+          learn_mode: changes.learnMode?.mode ?? null,
+          learn_mode_at: changes.learnMode?.at ?? null,
+        })
+        .select("erased_at")
+        .single<Pick<StateRow, "erased_at">>();
+      if (state.error) throw state.error;
+      const erasedAt = isoOrNull(state.data.erased_at);
+      if ((erasedAt ?? "") > (changes.erasedAt ?? "")) return erasedAt;
+
       const lessons = Object.entries(changes.lessons).map(([lessonId, lesson]) => ({
         user_id: userId,
         lesson_id: lessonId,
@@ -94,15 +112,15 @@ export function supabaseRemote(supabase: SupabaseClient, userId: string): Remote
         lessons.length > 0 && supabase.from("lesson_progress").upsert(lessons),
         attempts.length > 0 &&
           supabase.from("quiz_attempts").upsert(attempts, { onConflict: "user_id,id", ignoreDuplicates: true }),
-        supabase.from("user_state").upsert({
-          user_id: userId,
-          last_lesson_id: changes.lastLesson?.lessonId ?? null,
-          last_lesson_at: changes.lastLesson?.at ?? null,
-          learn_mode: changes.learnMode?.mode ?? null,
-          learn_mode_at: changes.learnMode?.at ?? null,
-        }),
       ]);
       for (const result of results) if (result && result.error) throw result.error;
+      return erasedAt;
+    },
+
+    async erase(at) {
+      const { data, error } = await supabase.rpc("erase_progress", { at });
+      if (error) throw error;
+      return iso(data as string);
     },
   };
 }

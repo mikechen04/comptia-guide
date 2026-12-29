@@ -35,6 +35,7 @@ Finish the quiz and the task, and the lesson checks itself off.
 - **Level up.** Quizzes and tasks earn XP, which raises your level, title and picture frame. Levels are just for fun and never lock a lesson.
 - **Join the leaderboard.** With an account, you can add a name and picture and choose to be listed. You're not on it unless you turn it on.
 - **Study anywhere.** It works on phones, and in light or dark mode.
+- **Start over any time.** Erase your progress from the dashboard, or delete your account from the account page.
 
 Your progress is saved in your browser, so clearing your browser data erases it. To keep it on all your devices, create an account with an email and password.
 
@@ -130,7 +131,9 @@ No code changes needed. The site finds content by looking at folders, and the bu
 - `src/lib/level.ts`: XP amounts, levels and titles. The leaderboard adds up XP in SQL, so change both together.
 - `supabase/migrations/`: tables and security rules.
 
-Progress is always saved in the browser first. When you sign in, guest progress moves into your account and the two are merged. Finished work is never undone, and the earliest completion date wins. The database enforces that too.
+Progress is always saved in the browser first. When you sign in, guest progress moves into your account and the two are merged. Finished work is never undone by a merge, and the earliest completion date wins. The database enforces that too.
+
+**Erasing** is the one exception. The account remembers when it was erased (`erased_at`), and every device and the database drop work from before that time, so an old copy can't bring it back. Erasing and deleting an account go through two database functions, `erase_progress()` and `delete_account()`, which only ever touch the caller's own data.
 
 **The leaderboard** shows only people who turned it on. To hide someone, tick `blocked` on their row in the `profiles` table in Supabase. Quizzes are graded in the browser, so someone technical could fake their XP. That's fine for fun, but don't give prizes based on it.
 

@@ -1,4 +1,5 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
+import { eraseGuestProgress, removeProgress, removeRunningExams, userKey } from "../progress/store";
 import { loadLeaderboard, loadProfile, storeProfile, type LeaderboardRow, type Profile } from "./profile";
 import { startSync, type Sync, type SyncStatus } from "./sync";
 import { supabaseRemote } from "./supabase-remote";
@@ -94,6 +95,28 @@ export async function saveProfile(profile: Profile) {
   if (!saving) throw new Error("Not signed in");
   await storeProfile(supabase, saving.userId, profile);
   if (current === saving && account.status === "signed-in") setAccount({ ...account, profile });
+}
+
+/** Erases all progress: the account's if signed in, or else the guest's in this browser. */
+export async function eraseProgress() {
+  if (account.status === "guest") return eraseGuestProgress();
+  if (!current?.sync) throw new Error("The account is still opening");
+  await current.sync.erase();
+  removeRunningExams();
+}
+
+/** Deletes the account and everything saved with it, then signs this browser out. */
+export async function deleteAccount() {
+  const supabase = await connect();
+  const leaving = current;
+  if (!leaving) throw new Error("Not signed in");
+  const { error } = await supabase.rpc("delete_account");
+  if (error) throw error;
+  // The account is gone, so there's nobody to sign out on the server. This clears the sign-in saved here.
+  await supabase.auth.signOut({ scope: "local" }).catch(() => {});
+  // Signing out keeps unsaved work for next time, but there is no next time.
+  removeProgress(userKey(leaving.userId));
+  removeRunningExams();
 }
 
 export async function getLeaderboard(): Promise<LeaderboardRow[]> {

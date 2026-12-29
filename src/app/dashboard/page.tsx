@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AccountNote } from "@/components/account-note";
 import { Dashboard, type DashboardCert } from "@/components/dashboard";
+import { EraseProgress } from "@/components/erase-progress";
 import { LevelCard } from "@/components/level-card";
 import { getCerts, loadLessonContent } from "@/lib/content/load";
 import { lessonIdOf } from "@/lib/progress/progress";
@@ -29,6 +30,7 @@ export default function DashboardPage() {
       <AccountNote />
       <LevelCard />
       <Dashboard certs={certs} />
+      <EraseProgress />
     </>
   );
 }
