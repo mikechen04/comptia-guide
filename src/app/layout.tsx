@@ -15,6 +15,13 @@ const atkinson = Atkinson_Hyperlegible_Next({
   adjustFontFallback: false,
 });
 
+const legalPages = [
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  { href: "/cookies", label: "Cookies" },
+  { href: "/legal", label: "Legal" },
+];
+
 export const metadata: Metadata = {
   title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
@@ -56,9 +63,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <footer className="border-t border-line">
-          <p className="mx-auto max-w-5xl px-5 py-8 text-sm text-muted">
-            Not affiliated with CompTIA or Professor Messer.
-          </p>
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-6 text-sm text-muted">
+            <p>Not affiliated with CompTIA or Professor Messer.</p>
+            <nav aria-label="Legal" className="flex gap-5">
+              {legalPages.map((page) => (
+                <Link key={page.href} href={page.href} className="py-2.5 hover:text-ink">
+                  {page.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
         </footer>
       </body>
     </html>
