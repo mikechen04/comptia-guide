@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { secondaryButton } from "@/components/button";
+import { ReportMistake } from "@/components/feedback";
 import { InlineCode } from "@/components/inline-code";
 import type { Exam, ExamQuestion } from "@/lib/content/schema";
 import { isAnswered, isRight, pickedMatches, pickedOptions, pickedOrder, questionOrder, scaledScore, scoreExam } from "@/lib/exam";
@@ -109,6 +110,7 @@ export function ExamResult({ exam, attempt, timeUp, domains, lessons, onClose }:
                   </span>
                 ))}
               </p>
+              <ReportMistake questionId={question.id} />
             </li>
           ))}
         </ol>
