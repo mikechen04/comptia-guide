@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { primaryButton, secondaryButton } from "@/components/button";
+import { ReportMistake } from "@/components/feedback";
 import { InlineCode } from "@/components/inline-code";
 import type { Question } from "@/lib/content/schema";
 import { newId } from "@/lib/new-id";
@@ -94,6 +95,11 @@ export function Quiz({ lessonId, questions: original }: { lessonId: string; ques
                   ))}
                 </div>
               </fieldset>
+              {result && (
+                <div className="mt-2">
+                  <ReportMistake questionId={question.id} />
+                </div>
+              )}
             </li>
           ))}
         </ol>
