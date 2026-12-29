@@ -34,7 +34,7 @@ Finish the quiz and the task, and the lesson checks itself off.
 - **Review your mistakes.** Questions you missed stay on the dashboard until you get them right.
 - **Study anywhere.** It works on phones, and in light or dark mode.
 
-Your progress is saved in your browser, so clearing your browser data erases it. If the site shows "Sign in", an account keeps your progress on all your devices.
+Your progress is saved in your browser, so clearing your browser data erases it. To keep it on all your devices, create an account with an email and password.
 
 ## Good to know
 
@@ -66,16 +66,17 @@ That's all. Without an account setup, the site runs in guest mode and saves prog
 1. Create a project at [supabase.com](https://supabase.com/dashboard).
 2. Open **SQL Editor**, paste in `supabase/migrations/20261228000000_progress.sql`, and run it. This makes the tables and their Row Level Security rules.
 3. Copy `.env.example` to `.env.local` and fill in the project URL and the **publishable** key. Never use a secret or `service_role` key here.
-4. Under **Authentication > URL Configuration**, add `http://localhost:3000/auth/callback` to the redirect URLs.
+4. Under **Authentication > Sign In / Providers > Email**, turn off **Confirm email**. New accounts then work right away. See below for what that means.
 5. Restart `npm run dev`. "Sign in" now shows in the header.
 
-**Google sign-in**
+**Why turn off "Confirm email"?** Supabase's built-in email only sends to members of your Supabase team, so other people would never get the confirmation link. With it off, nobody proves that they own the email they typed, and the site can't reset forgotten passwords. To add both later, [connect an email service](https://supabase.com/docs/guides/auth/auth-smtp) first.
 
-1. In the [Google Auth Platform console](https://console.cloud.google.com/auth/clients), create an OAuth client of type **Web application**.
-2. Add `https://YOUR-PROJECT-REF.supabase.co/auth/v1/callback` as an authorized redirect URI.
-3. In Supabase, open **Authentication > Sign In / Providers > Google**, turn it on, and paste in the client ID and secret.
+**Google sign-in.** The button appears by itself once this is done.
 
-**Email sign-in** sends a link instead of asking for a password. Supabase's built-in email only sends to members of your Supabase team, about 2 messages an hour. For real users, [connect an email service](https://supabase.com/docs/guides/auth/auth-smtp).
+1. Under **Authentication > URL Configuration**, add `http://localhost:3000/auth/callback` to the redirect URLs.
+2. In the [Google Auth Platform console](https://console.cloud.google.com/auth/clients), create an OAuth client of type **Web application**.
+3. Add `https://YOUR-PROJECT-REF.supabase.co/auth/v1/callback` as an authorized redirect URI.
+4. In Supabase, open **Authentication > Sign In / Providers > Google**, turn it on, and paste in the client ID and secret.
 
 </details>
 

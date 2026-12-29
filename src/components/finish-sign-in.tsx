@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { finishSignIn } from "@/lib/account/account";
 import { primaryButton } from "./button";
 
-/** Google and the email link send people here with a one-time code in the URL. */
+/** Google and confirmation emails send people here with a one-time code in the URL. */
 export function FinishSignIn() {
   const router = useRouter();
   const [failed, setFailed] = useState(false);
