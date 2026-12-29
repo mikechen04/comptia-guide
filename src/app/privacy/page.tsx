@@ -1,0 +1,99 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { TextPage } from "@/components/text-page";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Privacy policy",
+  description: `What ${site.name} saves about you, and what it's used for.`,
+};
+
+// Keep this page true. Update it, and its date, when the site starts saving or sharing something new.
+const sections = [
+  {
+    title: "Without an account",
+    body: (
+      <p>
+        Your lesson progress, quiz answers and light or dark setting are saved in your own browser. They aren&apos;t sent
+        to this site. Clearing your browser&apos;s data for this site removes them. The{" "}
+        <Link href="/cookies">cookies page</Link> has the details.
+      </p>
+    ),
+  },
+  {
+    title: "With an account",
+    body: (
+      <>
+        <p>If you make an account, these are saved so your progress works on every device:</p>
+        <ul>
+          <li>Your email address.</li>
+          <li>Your password, if you made one. It&apos;s stored scrambled (hashed), so it can&apos;t be read back.</li>
+          <li>Your progress: finished lessons, ticked tasks, quiz answers and scores, and the last lesson you opened.</li>
+          <li>Sign-in records, such as the time, IP address and browser, which help keep accounts secure.</li>
+        </ul>
+        <p>
+          Progress you made in this browser before signing in moves to your account. Other users can&apos;t see your data.
+          The person who runs this site can see it, except your password.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "If you sign in with Google",
+    body: (
+      <>
+        <p>
+          Google shares your name, email address, profile picture and Google account ID. They&apos;re stored with your
+          account and used only to sign you in and show which account you&apos;re using.
+        </p>
+        <p>
+          This site never sees your Google password, and it doesn&apos;t ask for your Gmail, Drive, contacts or anything
+          else in your Google account. You can remove its access at any time in your{" "}
+          <a href="https://myaccount.google.com/connections">Google account settings</a>.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "Who else handles data",
+    body: (
+      <>
+        <p>Your data isn&apos;t sold, and this site has no ads or tracking of its own. It relies on these services:</p>
+        <ul>
+          <li>
+            <a href="https://supabase.com/privacy">Supabase</a> stores accounts and progress, in the United States.
+          </li>
+          <li>
+            <a href="https://vercel.com/legal/privacy-policy">Vercel</a> hosts the site. Like most hosts, it gets your IP
+            address and browser details when you visit.
+          </li>
+          <li>
+            <a href="https://policies.google.com/privacy">YouTube</a>, part of Google, plays the lesson videos. It gets
+            your IP address and browser details when a video loads, and may set cookies when you play one. The Read tab
+            has no videos.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    title: "Deleting your data",
+    body: (
+      <>
+        <p>
+          Account data is kept until the account is deleted. Deleting an account also deletes its progress. There
+          isn&apos;t a delete button yet.
+        </p>
+        {site.contactUrl && (
+          <p>
+            To have your account deleted, or to ask about your data, <a href={site.contactUrl}>get in touch</a>.
+          </p>
+        )}
+      </>
+    ),
+  },
+];
+
+export default function PrivacyPage() {
+  return <TextPage title="Privacy policy" updated="December 28, 2026" sections={sections} />;
+}

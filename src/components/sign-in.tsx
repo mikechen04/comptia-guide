@@ -189,6 +189,19 @@ function SignInForm() {
           </button>
         </div>
       )}
+
+      <p className="mt-8 text-sm text-muted">
+        Read the <LegalLink href="/terms">terms of service</LegalLink> and{" "}
+        <LegalLink href="/privacy">privacy policy</LegalLink>.
+      </p>
     </div>
+  );
+}
+
+function LegalLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link href={href} className="text-accent underline underline-offset-4">
+      {children}
+    </Link>
   );
 }
