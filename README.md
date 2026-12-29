@@ -64,7 +64,7 @@ That's all. Without an account setup, the site runs in guest mode and saves prog
 <summary><strong>Set up accounts (Supabase)</strong></summary>
 
 1. Create a project at [supabase.com](https://supabase.com/dashboard).
-2. Open **SQL Editor**, paste in `supabase/migrations/20261228000000_progress.sql`, and run it. This makes the tables and their Row Level Security rules.
+2. Open **SQL Editor**, paste in `supabase/migrations/20261229001406_progress.sql`, and run it. This makes the tables and their Row Level Security rules.
 3. Copy `.env.example` to `.env.local` and fill in the project URL and the **publishable** key. Never use a secret or `service_role` key here.
 4. Under **Authentication > Sign In / Providers > Email**, turn off **Confirm email**. New accounts then work right away. See below for what that means.
 5. Restart `npm run dev`. "Sign in" now shows in the header.
