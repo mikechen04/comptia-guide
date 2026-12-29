@@ -7,7 +7,7 @@ import { getCerts } from "@/lib/content/load";
 import { loadAnswerKeys } from "@/lib/content/practice";
 import { lessonIdOf } from "@/lib/progress/progress";
 
-export const metadata: Metadata = { title: "Dashboard" };
+export const metadata: Metadata = { title: "Dashboard", robots: { index: false } };
 
 export default function DashboardPage() {
   const certs: DashboardCert[] = getCerts().map((cert) => ({

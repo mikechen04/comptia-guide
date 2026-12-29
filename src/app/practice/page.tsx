@@ -6,6 +6,7 @@ import { loadAnswerKeys } from "@/lib/content/practice";
 
 export const metadata: Metadata = {
   title: "Practice missed questions",
+  robots: { index: false },
   description: "Go over the quiz and mock exam questions you got wrong until you get each one right.",
 };
 
