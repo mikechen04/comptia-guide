@@ -31,8 +31,9 @@ const sections = [
     title: "Fair use",
     body: (
       <p>
-        Don&apos;t try to break the site, overload it, or get into someone else&apos;s account. Accounts used that way can
-        be removed.
+        Don&apos;t try to break the site, overload it, or get into someone else&apos;s account. Don&apos;t fake your
+        XP, pretend to be someone else, or use an offensive name or picture. Accounts used that way can be hidden from the
+        leaderboard or removed.
       </p>
     ),
   },
