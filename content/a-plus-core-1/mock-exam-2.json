@@ -1,0 +1,2545 @@
+{
+  "title": "Mock exam 2",
+  "status": "needs-review",
+  "minutes": 90,
+  "passingScore": 675,
+  "questions": [
+    {
+      "id": "a-technician-replaces-a-laptops",
+      "objective": "1.1",
+      "type": "choice",
+      "prompt": "A technician replaces a laptop's Wi-Fi card. The laptop sees no networks until it's moved right beside the access point. Which of the following was MOST likely missed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Attaching the antenna leads to the card"
+        },
+        {
+          "id": "b",
+          "text": "Setting a static IP address"
+        },
+        {
+          "id": "c",
+          "text": "Calibrating the battery"
+        },
+        {
+          "id": "d",
+          "text": "Entering a new product key for Windows"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The antennas run around the screen and clip onto the card with tiny connectors. Without them, only a very strong signal gets through. A static address or a product key wouldn't change the range."
+    },
+    {
+      "id": "a-user-wants-to-upgrade",
+      "objective": "1.1",
+      "type": "choice",
+      "prompt": "A user wants to upgrade the storage in a thin laptop. The existing drive is a small circuit board, 22 mm wide and 80 mm long, held by one screw. Which of the following should the technician order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A 2.5-inch SATA SSD"
+        },
+        {
+          "id": "b",
+          "text": "An mSATA to USB adapter"
+        },
+        {
+          "id": "c",
+          "text": "An M.2 2280 SSD"
+        },
+        {
+          "id": "d",
+          "text": "A 3.5-inch hard drive"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The numbers in 2280 are the width and length in millimeters. The technician must also check whether the slot takes NVMe or SATA. The 2.5-inch and 3.5-inch drives won't fit in that space."
+    },
+    {
+      "id": "a-laptop-has-a-cracked",
+      "objective": "1.1",
+      "type": "choice",
+      "prompt": "A laptop has a cracked screen but works normally with an external monitor. Which of the following should the technician do before ordering a replacement panel?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the video cable inside the lid"
+        },
+        {
+          "id": "b",
+          "text": "Reinstall the operating system"
+        },
+        {
+          "id": "c",
+          "text": "Update the graphics driver"
+        },
+        {
+          "id": "d",
+          "text": "Find the exact panel or laptop model number"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Panels differ in size, resolution, connector and mounting, even within one laptop series. The external monitor proves that the graphics work, so drivers and Windows aren't involved."
+    },
+    {
+      "id": "before-opening-a-laptop-for",
+      "objective": "1.1",
+      "type": "choice",
+      "prompt": "Before opening a laptop for a repair, a technician takes photos and sorts the screws into labeled trays. Which of the following is the MAIN reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Screws of the wrong length can damage the laptop"
+        },
+        {
+          "id": "b",
+          "text": "Screws lose their magnetism when mixed"
+        },
+        {
+          "id": "c",
+          "text": "Photos are needed to register the warranty"
+        },
+        {
+          "id": "d",
+          "text": "Labeled trays keep static away from the motherboard"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Laptops use several screw lengths, and a long one in the wrong hole can press into the board or the screen. Photos help put cables back. Preventing static takes an ESD strap."
+    },
+    {
+      "id": "a-users-laptop-has-one",
+      "objective": "1.2",
+      "type": "choice",
+      "prompt": "A user's laptop has one USB-C port that supports data and charging only. A USB-C to HDMI adapter shows nothing. The adapter works on a coworker's laptop. Which of the following explains the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The adapter needs a new driver each time"
+        },
+        {
+          "id": "b",
+          "text": "The HDMI cable is too short"
+        },
+        {
+          "id": "c",
+          "text": "The laptop's battery is too low for video"
+        },
+        {
+          "id": "d",
+          "text": "The port doesn't support video output"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "USB-C is only the shape of the plug. Video needs a port that supports DisplayPort Alt Mode, Thunderbolt or USB4. A USB adapter with its own graphics chip could be a workaround."
+    },
+    {
+      "id": "a-warehouse-worker-needs-to",
+      "objective": "1.2",
+      "type": "choice",
+      "prompt": "A warehouse worker needs to enter signatures and handwritten notes on a tablet while wearing thin gloves. Which of the following accessories would help the MOST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A trackpad"
+        },
+        {
+          "id": "b",
+          "text": "A Bluetooth headset"
+        },
+        {
+          "id": "c",
+          "text": "An active stylus"
+        },
+        {
+          "id": "d",
+          "text": "A webcam"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "An active stylus works without skin contact and gives a fine line for writing. A trackpad moves a pointer, which is awkward for signatures."
+    },
+    {
+      "id": "a-smartwatch-no-longer-receives",
+      "objective": "1.2",
+      "type": "choice",
+      "prompt": "A smartwatch no longer receives notifications from a phone. Both devices are charged, and the user turned on airplane mode during a flight that ended an hour ago. Which of the following should the user check FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The phone's SIM card"
+        },
+        {
+          "id": "b",
+          "text": "The watch's strap sensor"
+        },
+        {
+          "id": "c",
+          "text": "Bluetooth on the phone"
+        },
+        {
+          "id": "d",
+          "text": "The phone's NFC reader"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Airplane mode can turn Bluetooth off, and the watch uses it to talk to the phone. A SIM matters for calls, and NFC is for payments and short taps."
+    },
+    {
+      "id": "a-presenter-must-connect-a",
+      "objective": "1.2",
+      "type": "choice",
+      "prompt": "A presenter must connect a phone that has a Lightning port to a projector that has only HDMI. Which of the following is needed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A micro-USB to HDMI cable"
+        },
+        {
+          "id": "b",
+          "text": "An HDMI to VGA adapter"
+        },
+        {
+          "id": "c",
+          "text": "A Lightning to HDMI adapter"
+        },
+        {
+          "id": "d",
+          "text": "A Lightning to USB-A cable"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The adapter has to match the phone on one side and the projector on the other. A USB-A cable is for charging and syncing, and VGA isn't used by either device."
+    },
+    {
+      "id": "a-travelers-phone-shows-no",
+      "objective": "1.3",
+      "type": "choice",
+      "prompt": "A traveler's phone shows \"No Service\" after landing in another country. It worked at home that morning. Which of the following should be checked FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The photo sync setting"
+        },
+        {
+          "id": "b",
+          "text": "The roaming setting"
+        },
+        {
+          "id": "c",
+          "text": "The phone's Bluetooth version"
+        },
+        {
+          "id": "d",
+          "text": "The screen timeout setting"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Outside the home network, a phone needs roaming turned on, and the plan must include it. The other settings don't affect the cellular network."
+    },
+    {
+      "id": "a-user-wants-to-use",
+      "objective": "1.3",
+      "type": "choice",
+      "prompt": "A user wants to use a second phone number for work on the same phone without carrying a second SIM card. Which of the following should the user ask the carrier for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A SIM lock"
+        },
+        {
+          "id": "b",
+          "text": "An eSIM"
+        },
+        {
+          "id": "c",
+          "text": "A new IMEI"
+        },
+        {
+          "id": "d",
+          "text": "A mobile hotspot plan"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "An eSIM is built into the phone and is set up by software, so many phones can hold one next to a physical SIM. The IMEI identifies the phone itself and isn't issued by a carrier."
+    },
+    {
+      "id": "an-employees-phone-syncs-email",
+      "objective": "1.3",
+      "type": "choice",
+      "prompt": "An employee's phone syncs email but uses up the monthly data plan in a week. The employee wants to keep email working everywhere. Which of the following settings should be changed? (Choose two.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete the email account"
+        },
+        {
+          "id": "b",
+          "text": "Turn off the screen lock"
+        },
+        {
+          "id": "c",
+          "text": "Update apps only on Wi-Fi"
+        },
+        {
+          "id": "d",
+          "text": "Back up photos only on Wi-Fi"
+        },
+        {
+          "id": "e",
+          "text": "Turn off cellular data completely"
+        }
+      ],
+      "answers": [
+        "c",
+        "d"
+      ],
+      "explanation": "Photo backups and app updates move large amounts of data, and email uses very little. Turning off cellular data would also stop email away from Wi-Fi."
+    },
+    {
+      "id": "a-user-pairs-a-phone",
+      "objective": "1.3",
+      "type": "choice",
+      "prompt": "A user pairs a phone with a rental car to play music. Before returning the car, which of the following should the user do to protect personal data?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off the car's headlights"
+        },
+        {
+          "id": "b",
+          "text": "Raise the phone's volume limit for the next trip"
+        },
+        {
+          "id": "c",
+          "text": "Remove the phone from the car's Bluetooth list"
+        },
+        {
+          "id": "d",
+          "text": "Change the phone's wallpaper"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Many cars copy contacts and call history from a paired phone. Deleting the pairing in the car, and its saved data, keeps the next driver from seeing them."
+    },
+    {
+      "id": "a-technician-must-allow-a",
+      "objective": "2.1",
+      "type": "choice",
+      "prompt": "A technician must allow a printer to email scanned documents through the company's mail server, using encryption. Which of the following ports is used for sending mail this way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "587"
+        },
+        {
+          "id": "b",
+          "text": "110"
+        },
+        {
+          "id": "c",
+          "text": "143"
+        },
+        {
+          "id": "d",
+          "text": "389"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Port 587 is for sending mail with encryption and sign-in. POP3 uses 110 and IMAP uses 143, and both are for reading mail. LDAP uses 389."
+    },
+    {
+      "id": "protocols-lets-network-monitoring-system",
+      "objective": "2.1",
+      "type": "choice",
+      "prompt": "Which of the following protocols lets a network monitoring system collect status information from switches and printers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "RDP"
+        },
+        {
+          "id": "b",
+          "text": "SNMP"
+        },
+        {
+          "id": "c",
+          "text": "DHCP"
+        },
+        {
+          "id": "d",
+          "text": "SFTP"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "SNMP is made for monitoring and managing network devices, and it uses UDP 161 and 162. SFTP moves files, RDP controls desktops, and DHCP gives out addresses."
+    },
+    {
+      "id": "a-firewall-log-shows-blocked",
+      "objective": "2.1",
+      "type": "choice",
+      "prompt": "A firewall log shows blocked traffic on UDP ports 67 and 68, and new laptops can't get on the network. Which of the following services is being blocked?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DNS"
+        },
+        {
+          "id": "b",
+          "text": "SMB"
+        },
+        {
+          "id": "c",
+          "text": "HTTPS"
+        },
+        {
+          "id": "d",
+          "text": "DHCP"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "DHCP servers listen on UDP 67, and clients use 68. Without it, laptops don't receive an IP address. DNS uses 53, SMB uses 445 and HTTPS uses 443."
+    },
+    {
+      "id": "wireless-technology-its-best-use",
+      "objective": "2.2",
+      "type": "match",
+      "prompt": "Match each wireless technology to its BEST use.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Pay by holding a card near a reader",
+          "right": "NFC"
+        },
+        {
+          "id": "b",
+          "left": "Track pallets through a warehouse gate",
+          "right": "RFID"
+        },
+        {
+          "id": "c",
+          "left": "Connect a wireless mouse to a laptop",
+          "right": "Bluetooth"
+        },
+        {
+          "id": "d",
+          "left": "Stream video to many laptops in an office",
+          "right": "Wi-Fi"
+        }
+      ],
+      "explanation": "NFC works at a few centimeters. RFID tags can be read from several meters away without a line of sight. Bluetooth suits small accessories, and Wi-Fi carries much more data."
+    },
+    {
+      "id": "an-older-barcode-scanner-supports",
+      "objective": "2.2",
+      "type": "choice",
+      "prompt": "An older barcode scanner supports only 802.11g. Which of the following bands must the access point offer for the scanner to connect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 GHz"
+        },
+        {
+          "id": "b",
+          "text": "60 GHz"
+        },
+        {
+          "id": "c",
+          "text": "2.4 GHz"
+        },
+        {
+          "id": "d",
+          "text": "6 GHz"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "802.11b and 802.11g use only 2.4 GHz. 802.11a and 802.11ac use 5 GHz, and 6 GHz began with Wi-Fi 6E."
+    },
+    {
+      "id": "an-access-point-on-5",
+      "objective": "2.2",
+      "type": "choice",
+      "prompt": "An access point on 5 GHz sometimes changes its channel by itself, and users near an airport drop off for a moment. Which of the following is the MOST likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its password expired"
+        },
+        {
+          "id": "b",
+          "text": "It ran out of IP addresses"
+        },
+        {
+          "id": "c",
+          "text": "Its Ethernet cable is unshielded"
+        },
+        {
+          "id": "d",
+          "text": "It detected radar on a shared channel"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Some 5 GHz channels are shared with radar, and access points must leave them when they detect it. Picking a channel outside that range avoids the problem."
+    },
+    {
+      "id": "a-company-wants-its-two",
+      "objective": "2.3",
+      "type": "choice",
+      "prompt": "A company wants its two web servers to appear as one address and share the visitors evenly. Which of the following should be installed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Load balancer"
+        },
+        {
+          "id": "b",
+          "text": "Syslog server"
+        },
+        {
+          "id": "c",
+          "text": "Print server"
+        },
+        {
+          "id": "d",
+          "text": "Spam gateway"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "A load balancer takes the incoming requests and passes them to whichever server is free. It can also stop using a server that fails."
+    },
+    {
+      "id": "a-power-company-runs-pumps",
+      "objective": "2.3",
+      "type": "choice",
+      "prompt": "A power company runs pumps and valves with networked control equipment. Which of the following terms describes this type of system?",
+      "options": [
+        {
+          "id": "a",
+          "text": "NAS"
+        },
+        {
+          "id": "b",
+          "text": "UTM"
+        },
+        {
+          "id": "c",
+          "text": "VDI"
+        },
+        {
+          "id": "d",
+          "text": "SCADA"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "SCADA systems monitor and control industrial equipment. A UTM is a security appliance, a NAS stores files, and VDI provides virtual desktops."
+    },
+    {
+      "id": "a-technician-notices-that-log",
+      "objective": "2.3",
+      "type": "choice",
+      "prompt": "A technician notices that log entries from two servers can't be compared, because their times are seven minutes apart. Which of the following should be configured?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SMTP"
+        },
+        {
+          "id": "b",
+          "text": "FTP"
+        },
+        {
+          "id": "c",
+          "text": "LDAP"
+        },
+        {
+          "id": "d",
+          "text": "NTP"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "NTP keeps clocks on all devices in step. Matching times matter for logs, certificates and domain sign-in. The other protocols send mail, look up directories and move files."
+    },
+    {
+      "id": "a-web-server-must-always",
+      "objective": "2.4",
+      "type": "choice",
+      "prompt": "A web server must always have the same address, and the network team wants to manage every address from the DHCP server. Which of the following should be configured?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A shorter lease time"
+        },
+        {
+          "id": "b",
+          "text": "An APIPA address"
+        },
+        {
+          "id": "c",
+          "text": "A second default gateway"
+        },
+        {
+          "id": "d",
+          "text": "A DHCP reservation"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A reservation ties one address to the server's MAC address, so it stays the same and is still managed in one place. APIPA addresses start with 169.254 and appear when DHCP fails."
+    },
+    {
+      "id": "a-companys-old-web-address",
+      "objective": "2.4",
+      "type": "choice",
+      "prompt": "A company's old web address must always lead to the same place as its new one, even when the server's IP address changes. Which of the following DNS record types should be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A"
+        },
+        {
+          "id": "b",
+          "text": "MX"
+        },
+        {
+          "id": "c",
+          "text": "TXT"
+        },
+        {
+          "id": "d",
+          "text": "CNAME"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A CNAME points one name at another name, so only the new name's address has to be kept current. An A record would need its own update each time."
+    },
+    {
+      "id": "an-employee-connects-from-home",
+      "objective": "2.4",
+      "type": "choice",
+      "prompt": "An employee connects from home and must appear as if they are on the office network, with all traffic encrypted. Which of the following is required?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DMARC"
+        },
+        {
+          "id": "b",
+          "text": "VPN"
+        },
+        {
+          "id": "c",
+          "text": "VLAN"
+        },
+        {
+          "id": "d",
+          "text": "DHCP relay"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A VPN builds an encrypted tunnel over the internet to the office. A VLAN splits a local network into parts, and DMARC protects a domain's email."
+    },
+    {
+      "id": "a-technician-is-mounting-a",
+      "objective": "2.5",
+      "type": "choice",
+      "prompt": "A technician is mounting a rack in a wiring closet. Cables from 48 wall jacks need to end in one tidy place, where short cables link them to the switch. Which of the following should be installed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Media converter"
+        },
+        {
+          "id": "b",
+          "text": "Patch panel"
+        },
+        {
+          "id": "c",
+          "text": "PoE injector"
+        },
+        {
+          "id": "d",
+          "text": "Network tap"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A patch panel is where the building's permanent cables end. Changes are then made with short patch cables, without touching the wiring in the walls."
+    },
+    {
+      "id": "a-small-office-has-cable",
+      "objective": "2.5",
+      "type": "choice",
+      "prompt": "A small office has cable internet. A technician connects a new wireless router directly to the coaxial wall outlet, but the plug doesn't fit. Which of the following is missing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An access point"
+        },
+        {
+          "id": "b",
+          "text": "A cable modem"
+        },
+        {
+          "id": "c",
+          "text": "A SIM card"
+        },
+        {
+          "id": "d",
+          "text": "An optical network terminal"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "The modem turns the cable company's signal into Ethernet for the router. An optical network terminal does that job for fiber, not coaxial cable."
+    },
+    {
+      "id": "a-technician-sets-a-static",
+      "objective": "2.6",
+      "type": "choice",
+      "prompt": "A technician sets a static address of 192.168.20.15 on a printer. PCs on the same switch use 192.168.10.0 with the mask 255.255.255.0 and can't reach it. There is no router between them. Which of the following should be changed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The printer's host name"
+        },
+        {
+          "id": "b",
+          "text": "The switch's power supply"
+        },
+        {
+          "id": "c",
+          "text": "The printer's IP address"
+        },
+        {
+          "id": "d",
+          "text": "The PCs' DNS server"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "With that mask, 192.168.20 and 192.168.10 are different networks, and devices need a router to talk across them. Giving the printer a free 192.168.10 address fixes it."
+    },
+    {
+      "id": "addresses-can-be-reached-directly",
+      "objective": "2.6",
+      "type": "choice",
+      "prompt": "Which of the following addresses can be reached directly from the internet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8.20.15.4"
+        },
+        {
+          "id": "b",
+          "text": "10.20.15.4"
+        },
+        {
+          "id": "c",
+          "text": "192.168.15.4"
+        },
+        {
+          "id": "d",
+          "text": "172.20.15.4"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The private ranges are 10.0.0.0/8, 172.16 through 172.31, and 192.168. Those addresses are used inside networks and need a router with NAT to reach the internet."
+    },
+    {
+      "id": "a-company-connects-its-computers",
+      "objective": "2.7",
+      "type": "choice",
+      "prompt": "A company connects its computers inside one building with switches and access points. Which of the following network types is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SAN"
+        },
+        {
+          "id": "b",
+          "text": "MAN"
+        },
+        {
+          "id": "c",
+          "text": "WAN"
+        },
+        {
+          "id": "d",
+          "text": "LAN"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A local area network covers one site. A WAN joins distant sites, a MAN covers a city, and a SAN connects servers to storage."
+    },
+    {
+      "id": "a-business-upgrades-to-an",
+      "objective": "2.7",
+      "type": "choice",
+      "prompt": "A business upgrades to an internet service that carries data as light. Which of the following would the technician expect to find where the line enters the building?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An optical network terminal"
+        },
+        {
+          "id": "b",
+          "text": "A splitter for the coaxial TV line"
+        },
+        {
+          "id": "c",
+          "text": "A DSL filter"
+        },
+        {
+          "id": "d",
+          "text": "A satellite dish"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Fiber service ends at an optical network terminal, which changes light into an electrical signal. DSL filters are used on phone lines, and splitters on coaxial cable."
+    },
+    {
+      "id": "a-technician-strips-the-outer",
+      "objective": "2.8",
+      "type": "choice",
+      "prompt": "A technician strips the outer jacket from a network cable before adding a connector. Which of the following is the MOST important thing to check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "That the cable is still in its box"
+        },
+        {
+          "id": "b",
+          "text": "That the wires are all the same length as the PC"
+        },
+        {
+          "id": "c",
+          "text": "That the jacket's color is blue"
+        },
+        {
+          "id": "d",
+          "text": "That the inner wires have no cuts"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A blade that goes too deep nicks the copper, and the cable may fail later. Cut the end off and start again if a wire is damaged."
+    },
+    {
+      "id": "a-technician-suspects-that-a",
+      "objective": "2.8",
+      "type": "choice",
+      "prompt": "A technician suspects that a PC's network port is faulty. Which of the following can test the port without any other network equipment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Punchdown tool"
+        },
+        {
+          "id": "b",
+          "text": "Wi-Fi analyzer"
+        },
+        {
+          "id": "c",
+          "text": "Cable stripper"
+        },
+        {
+          "id": "d",
+          "text": "Loopback plug"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A loopback plug sends the port's own signal back to it, so the port can be tested alone. A Wi-Fi analyzer only looks at wireless signals."
+    },
+    {
+      "id": "a-technician-must-put-rj45",
+      "objective": "2.8",
+      "type": "choice",
+      "prompt": "A technician must put RJ45 connectors on the ends of 30 bulk network cables. Which of the following tools presses the connector's contacts into the wires?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Punchdown tool"
+        },
+        {
+          "id": "b",
+          "text": "Crimper"
+        },
+        {
+          "id": "c",
+          "text": "Loopback plug"
+        },
+        {
+          "id": "d",
+          "text": "Toner probe"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A crimper closes the plug around the wires. A punchdown tool is for jacks and patch panels. Test each finished cable before using it."
+    },
+    {
+      "id": "a-technician-is-comparing-monitors",
+      "objective": "3.1",
+      "type": "choice",
+      "prompt": "A technician is comparing monitors for a call center. Staff look at the screens straight on, and the budget is the main concern. Which of the following panel types is usually the cheapest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "TN"
+        },
+        {
+          "id": "b",
+          "text": "IPS"
+        },
+        {
+          "id": "c",
+          "text": "OLED"
+        },
+        {
+          "id": "d",
+          "text": "Mini-LED"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "TN panels cost little and respond fast, but their colors shift when seen from the side. IPS has better angles, and OLED and Mini-LED cost much more."
+    },
+    {
+      "id": "a-laptops-picture-has-the",
+      "objective": "3.1",
+      "type": "choice",
+      "prompt": "A laptop's picture has the same thin colored line from top to bottom, even in the UEFI settings. An external monitor shows no line. Which of the following has MOST likely failed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The graphics driver"
+        },
+        {
+          "id": "b",
+          "text": "The Wi-Fi antenna"
+        },
+        {
+          "id": "c",
+          "text": "The LCD panel"
+        },
+        {
+          "id": "d",
+          "text": "The hard drive"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The line appears before any driver loads, and the graphics chip draws a clean picture on another screen. That leaves the panel or its cable."
+    },
+    {
+      "id": "a-design-team-prints-brochures",
+      "objective": "3.1",
+      "type": "choice",
+      "prompt": "A design team prints brochures, and the printed colors don't match what they see on their new monitors. Which of the following should be checked when choosing monitors for this work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Built-in speakers"
+        },
+        {
+          "id": "b",
+          "text": "Number of USB ports"
+        },
+        {
+          "id": "c",
+          "text": "Color gamut"
+        },
+        {
+          "id": "d",
+          "text": "Refresh rate"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The gamut is the range of colors that a monitor can show, and calibration keeps them accurate. The refresh rate matters for motion, not color."
+    },
+    {
+      "id": "a-technician-finds-an-older",
+      "objective": "3.2",
+      "type": "choice",
+      "prompt": "A technician finds an older server with drives connected through 68-pin and 80-pin connectors on a shared ribbon cable. Which of the following interfaces is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SATA"
+        },
+        {
+          "id": "b",
+          "text": "SCSI"
+        },
+        {
+          "id": "c",
+          "text": "HDMI"
+        },
+        {
+          "id": "d",
+          "text": "Thunderbolt"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Parallel SCSI used wide connectors and let several drives share one cable. SATA uses a thin seven-pin data cable for each drive."
+    },
+    {
+      "id": "a-user-needs-to-copy",
+      "objective": "3.2",
+      "type": "choice",
+      "prompt": "A user needs to copy large video files between an external SSD and a laptop as fast as possible. Both have Thunderbolt 4 ports. Which of the following cables should be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Lightning cable"
+        },
+        {
+          "id": "b",
+          "text": "A USB-C cable rated for USB 2.0"
+        },
+        {
+          "id": "c",
+          "text": "A USB-A to USB-B cable"
+        },
+        {
+          "id": "d",
+          "text": "A Thunderbolt 4 cable"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "The cable must support the same speed as the ports. Many USB-C cables look identical but only carry USB 2.0, which is about 80 times slower than Thunderbolt 4."
+    },
+    {
+      "id": "a-technician-must-connect-a",
+      "objective": "3.2",
+      "type": "choice",
+      "prompt": "A technician must connect a server to a switch in the same rack, 2 meters away, at 10 Gbps and low cost. Which of the following should be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A direct attach copper cable"
+        },
+        {
+          "id": "b",
+          "text": "A telephone cable"
+        },
+        {
+          "id": "c",
+          "text": "A coaxial TV cable"
+        },
+        {
+          "id": "d",
+          "text": "A single-mode fiber run"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Direct attach cables have the connectors built in and are cheap over a few meters. Single-mode fiber works but is meant for long distances."
+    },
+    {
+      "id": "a-technician-moves-two-16",
+      "objective": "3.3",
+      "type": "choice",
+      "prompt": "A technician moves two 16 GB modules from an old PC to a new one. The modules' notch doesn't line up with the slot. Which of the following is the MOST likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The modules must be formatted first"
+        },
+        {
+          "id": "b",
+          "text": "The modules hold too much memory"
+        },
+        {
+          "id": "c",
+          "text": "The new PC uses another DDR type"
+        },
+        {
+          "id": "d",
+          "text": "The slots need thermal paste"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The notch sits in a different place on each DDR generation so that the wrong type can't be fitted. Never force a module into a slot."
+    },
+    {
+      "id": "a-desktop-has-four-memory",
+      "objective": "3.3",
+      "type": "choice",
+      "prompt": "A desktop has four memory slots and two 8 GB modules in dual-channel mode. The user wants 32 GB while keeping dual channel. Which of the following is the BEST upgrade?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add two matching 8 GB modules"
+        },
+        {
+          "id": "b",
+          "text": "Move both modules to the same channel"
+        },
+        {
+          "id": "c",
+          "text": "Add one 16 GB module"
+        },
+        {
+          "id": "d",
+          "text": "Replace one module with 24 GB"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Two more matching modules fill both channels evenly and bring the total to 32 GB. One extra module leaves the channels uneven. Check that the board accepts the modules at their rated speed."
+    },
+    {
+      "id": "a-company-archives-60-tb",
+      "objective": "3.4",
+      "type": "choice",
+      "prompt": "A company archives 60 TB of data once a month and stores it off-site for ten years at the lowest cost. Which of the following storage types is the BEST fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "NVMe SSD"
+        },
+        {
+          "id": "b",
+          "text": "SD cards"
+        },
+        {
+          "id": "c",
+          "text": "Tape"
+        },
+        {
+          "id": "d",
+          "text": "Optical discs"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Tape is cheap for each terabyte and lasts for decades on a shelf. It's slow to search, which matters little for archives. SSDs cost more and can lose data when left without power for a long time."
+    },
+    {
+      "id": "a-technician-replaces-a-hard",
+      "objective": "3.4",
+      "type": "choice",
+      "prompt": "A technician replaces a hard drive with an SSD in a desktop, but the 2.5-inch drive is too small for the 3.5-inch bay. Which of the following is needed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An optical drive"
+        },
+        {
+          "id": "b",
+          "text": "A longer power cord"
+        },
+        {
+          "id": "c",
+          "text": "A RAID controller"
+        },
+        {
+          "id": "d",
+          "text": "A mounting bracket"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A bracket holds the smaller drive in the larger bay. The data and power connectors are the same on both SATA drives."
+    },
+    {
+      "id": "a-technician-installs-two-6",
+      "objective": "3.4",
+      "type": "choice",
+      "prompt": "A technician installs two 6 TB drives in a RAID 1 array. How much usable space will the array have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 TB"
+        },
+        {
+          "id": "b",
+          "text": "9 TB"
+        },
+        {
+          "id": "c",
+          "text": "3 TB"
+        },
+        {
+          "id": "d",
+          "text": "12 TB"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "RAID 1 keeps the same data on both drives, so two 6 TB drives give the space of one. RAID 0 would give 12 TB, with no protection."
+    },
+    {
+      "id": "a-technician-installs-a-new",
+      "objective": "3.5",
+      "type": "order",
+      "prompt": "A technician installs a new CPU and cooler. Put the steps in the right order.",
+      "steps": [
+        {
+          "id": "a",
+          "text": "Open the socket and set the CPU in by its alignment marks"
+        },
+        {
+          "id": "b",
+          "text": "Lock the CPU in place"
+        },
+        {
+          "id": "c",
+          "text": "Apply thermal paste"
+        },
+        {
+          "id": "d",
+          "text": "Mount the heat sink"
+        },
+        {
+          "id": "e",
+          "text": "Plug the fan into the CPU fan header"
+        }
+      ],
+      "explanation": "The CPU drops in without force and is locked before anything presses on it. The paste goes between the CPU and the heat sink, and the fan is plugged in last, before the first start."
+    },
+    {
+      "id": "a-user-wants-a-password",
+      "objective": "3.5",
+      "type": "choice",
+      "prompt": "A user wants a password required before the PC can load any operating system. Which of the following should the technician set?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A screen saver password"
+        },
+        {
+          "id": "b",
+          "text": "A BitLocker recovery key for the main drive"
+        },
+        {
+          "id": "c",
+          "text": "A boot password in the UEFI settings"
+        },
+        {
+          "id": "d",
+          "text": "A Wi-Fi password"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The firmware asks for its password before it starts a drive. A screen saver password works only after Windows is running. A recovery key is a backup way to unlock an encrypted drive."
+    },
+    {
+      "id": "a-company-needs-a-workstation",
+      "objective": "3.5",
+      "type": "choice",
+      "prompt": "A company needs a workstation motherboard for two processors. Which of the following should the technician look for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A dual-socket board"
+        },
+        {
+          "id": "b",
+          "text": "A board with two M.2 slots"
+        },
+        {
+          "id": "c",
+          "text": "A Mini-ITX board"
+        },
+        {
+          "id": "d",
+          "text": "A board with two network ports"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Each processor needs its own socket, and such boards are made for servers and workstations. Mini-ITX boards are too small for two sockets."
+    },
+    {
+      "id": "a-pcs-built-in-network",
+      "objective": "3.5",
+      "type": "choice",
+      "prompt": "A PC's built-in network port has failed. The motherboard has a free PCIe x1 slot. Which of the following is the MOST cost-effective fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Install a capture card"
+        },
+        {
+          "id": "b",
+          "text": "Install a network interface card"
+        },
+        {
+          "id": "c",
+          "text": "Replace the CPU"
+        },
+        {
+          "id": "d",
+          "text": "Replace the motherboard"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A network card fits a PCIe x1 slot and costs little. A new motherboard would work, but it's far more expensive and takes longer. A capture card records video."
+    },
+    {
+      "id": "a-server-must-stay-on",
+      "objective": "3.6",
+      "type": "choice",
+      "prompt": "A server must stay on if one of its power supplies fails. Which of the following should be installed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A modular power supply"
+        },
+        {
+          "id": "b",
+          "text": "An 80 Plus Titanium supply"
+        },
+        {
+          "id": "c",
+          "text": "Redundant power supplies"
+        },
+        {
+          "id": "d",
+          "text": "A higher-wattage single supply"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Two supplies share the load, and one can be replaced while the server runs. A single supply is one point of failure, however powerful or efficient it is."
+    },
+    {
+      "id": "voltages-does-an-atx-power",
+      "objective": "3.6",
+      "type": "choice",
+      "prompt": "Which of the following voltages does an ATX power supply provide to a desktop's components? (Choose two.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "230 V"
+        },
+        {
+          "id": "b",
+          "text": "12 V"
+        },
+        {
+          "id": "c",
+          "text": "48 V"
+        },
+        {
+          "id": "d",
+          "text": "120 V"
+        },
+        {
+          "id": "e",
+          "text": "5 V"
+        }
+      ],
+      "answers": [
+        "b",
+        "e"
+      ],
+      "explanation": "ATX supplies provide 3.3, 5 and 12 volts DC. The 120 and 230 volt figures are what the wall outlet delivers, and 48 volts is used by telecom equipment."
+    },
+    {
+      "id": "a-technician-must-connect-a-printer",
+      "objective": "3.7",
+      "type": "choice",
+      "prompt": "A technician must connect a printer in an office where several people print from laptops and phones. There's no network jack near it. Which of the following is the BEST choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pair it by Bluetooth with each phone"
+        },
+        {
+          "id": "b",
+          "text": "Carry files to it on a USB drive"
+        },
+        {
+          "id": "c",
+          "text": "Join the printer to the Wi-Fi network"
+        },
+        {
+          "id": "d",
+          "text": "Connect it to one user's laptop by USB"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "On Wi-Fi, everyone can print directly. A USB connection depends on one laptop being on, and Bluetooth has a short range and usually serves one device at a time."
+    },
+    {
+      "id": "a-company-wants-to-know",
+      "objective": "3.7",
+      "type": "choice",
+      "prompt": "A company wants to know who prints what, and to require an ID badge at the printer. Which of the following should be enabled? (Choose two.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Draft mode"
+        },
+        {
+          "id": "b",
+          "text": "Badge authentication"
+        },
+        {
+          "id": "c",
+          "text": "Audit logs"
+        },
+        {
+          "id": "d",
+          "text": "Duplex mode"
+        },
+        {
+          "id": "e",
+          "text": "Tray switching"
+        }
+      ],
+      "answers": [
+        "b",
+        "c"
+      ],
+      "explanation": "Logs record each job and its owner, and a badge reader makes users identify themselves. Duplex and draft modes save paper and toner."
+    },
+    {
+      "id": "a-laser-printer-shows-a",
+      "objective": "3.8",
+      "type": "choice",
+      "prompt": "A laser printer shows a message that the maintenance kit is due. Which of the following parts does a kit usually contain?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fuser and rollers"
+        },
+        {
+          "id": "b",
+          "text": "Ribbon and tractor feed"
+        },
+        {
+          "id": "c",
+          "text": "Ink cartridges and print head"
+        },
+        {
+          "id": "d",
+          "text": "Heating element and thermal paper"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Laser maintenance kits replace the parts that wear out, usually the fuser, transfer roller and pickup rollers. Reset the page counter afterward. The other pairs belong to inkjet, impact and thermal printers."
+    },
+    {
+      "id": "an-impact-printer-produces-light",
+      "objective": "3.8",
+      "type": "choice",
+      "prompt": "An impact printer produces light text on every copy of a multipart form. Which of the following should be replaced?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The thermal paper"
+        },
+        {
+          "id": "b",
+          "text": "The toner cartridge"
+        },
+        {
+          "id": "c",
+          "text": "The fuser"
+        },
+        {
+          "id": "d",
+          "text": "The ribbon"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Impact printers strike an inked ribbon, and it fades with use. Toner and fusers are laser parts, and thermal paper is for receipt printers."
+    },
+    {
+      "id": "a-new-laser-cartridge-prints",
+      "objective": "3.8",
+      "type": "choice",
+      "prompt": "A new laser cartridge prints blank pages. The old one still prints faintly. Which of the following did the technician MOST likely forget?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To pull out the sealing strip"
+        },
+        {
+          "id": "b",
+          "text": "To install a larger paper tray"
+        },
+        {
+          "id": "c",
+          "text": "To set the printer as shared"
+        },
+        {
+          "id": "d",
+          "text": "To change the printer's name"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "New cartridges have a strip that keeps the toner in during shipping. Until it's removed, no toner can reach the drum."
+    },
+    {
+      "id": "a-technician-opens-a-suspicious",
+      "objective": "4.1",
+      "type": "choice",
+      "prompt": "A technician opens a suspicious file in a virtual machine to see what it does. Which of the following should be done FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Share the host's folders with the VM"
+        },
+        {
+          "id": "b",
+          "text": "Give the VM more processors"
+        },
+        {
+          "id": "c",
+          "text": "Sign in to the company's email in the VM"
+        },
+        {
+          "id": "d",
+          "text": "Cut the VM's network connection"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A sandbox should be cut off from everything that malware could reach. Shared folders and signed-in accounts would open a path out of the VM."
+    },
+    {
+      "id": "a-data-center-installs-a",
+      "objective": "4.1",
+      "type": "choice",
+      "prompt": "A data center installs a hypervisor directly on server hardware, with no other operating system. Which of the following describes it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remote desktop"
+        },
+        {
+          "id": "b",
+          "text": "Type 1"
+        },
+        {
+          "id": "c",
+          "text": "Container engine"
+        },
+        {
+          "id": "d",
+          "text": "Type 2"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A Type 1, or bare-metal, hypervisor runs right on the hardware and wastes less power on extra software. Type 2 runs as a program inside another operating system."
+    },
+    {
+      "id": "a-developer-packages-an-application",
+      "objective": "4.1",
+      "type": "choice",
+      "prompt": "A developer packages an application with its libraries so that it runs the same on every server, while sharing the host's kernel. Which of the following is being used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Type 1 hypervisor"
+        },
+        {
+          "id": "b",
+          "text": "A virtual desktop"
+        },
+        {
+          "id": "c",
+          "text": "A thin client"
+        },
+        {
+          "id": "d",
+          "text": "A container"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Containers bundle an application with what it needs but not a whole operating system, so they start fast and stay small. A virtual machine includes its own operating system."
+    },
+    {
+      "id": "virtual-machines-on-one-host",
+      "objective": "4.1",
+      "type": "choice",
+      "prompt": "Virtual machines on one host need to reach the internet, but the security team wants each one protected as well as a physical PC. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Install updates and security software in each one"
+        },
+        {
+          "id": "b",
+          "text": "Give every machine the same administrator password"
+        },
+        {
+          "id": "c",
+          "text": "Rely on the host's antivirus alone"
+        },
+        {
+          "id": "d",
+          "text": "Turn off the host's firewall"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Each virtual machine is a full computer with its own operating system and its own weaknesses. The host's tools don't look inside the guests, and shared passwords help an attacker spread."
+    },
+    {
+      "id": "a-tax-company-needs-ten",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "A tax company needs ten times its usual computing power for three weeks each year. Which of the following cloud characteristics helps the MOST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Offline access"
+        },
+        {
+          "id": "b",
+          "text": "Rapid elasticity"
+        },
+        {
+          "id": "c",
+          "text": "Single tenancy"
+        },
+        {
+          "id": "d",
+          "text": "Dedicated hardware"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Elasticity means adding resources when demand rises and dropping them afterward, so the company pays for the extra power only when needed. Buying hardware would leave it idle most of the year."
+    },
+    {
+      "id": "a-companys-staff-use-an",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "A company's staff use an email service in a web browser. The company installs nothing and manages only its own accounts. Which of the following cloud models is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "IaaS"
+        },
+        {
+          "id": "b",
+          "text": "On-premises"
+        },
+        {
+          "id": "c",
+          "text": "PaaS"
+        },
+        {
+          "id": "d",
+          "text": "SaaS"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "With software as a service, the provider runs everything up to the application. IaaS would leave the operating system to the company."
+    },
+    {
+      "id": "a-startup-expects-its-number",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "A startup expects its number of users to jump without warning during a TV show and to fall again an hour later. Which of the following cloud features handles this automatically?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rapid elasticity"
+        },
+        {
+          "id": "b",
+          "text": "File synchronization"
+        },
+        {
+          "id": "c",
+          "text": "Metered use"
+        },
+        {
+          "id": "d",
+          "text": "Dedicated hardware"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Elasticity adds resources when demand rises and removes them when it falls. Metered use means that the company pays only for what it used."
+    },
+    {
+      "id": "a-company-compares-cloud-storage",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "A company compares cloud storage prices and finds one with very low storage fees but high egress fees. Which of the following uses would cost the MOST there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Storing archives that are never opened"
+        },
+        {
+          "id": "b",
+          "text": "Downloading large files from it daily"
+        },
+        {
+          "id": "c",
+          "text": "Uploading backups to it weekly"
+        },
+        {
+          "id": "d",
+          "text": "Deleting old files from it"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Egress means data leaving the cloud. Uploading, or ingress, is often free. This service would suit archives and be expensive for files that are read all the time."
+    },
+    {
+      "id": "employees-edit-documents-on-trains",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "Employees edit documents on trains without a connection, and the changes appear for coworkers later. Which of the following cloud features makes this possible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Metered utilization"
+        },
+        {
+          "id": "b",
+          "text": "File synchronization"
+        },
+        {
+          "id": "c",
+          "text": "Resource pooling"
+        },
+        {
+          "id": "d",
+          "text": "Load balancing"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A sync client keeps local copies and uploads changes once there's a connection. Two people changing the same file offline can still cause a conflict."
+    },
+    {
+      "id": "reason-that-company-might-keep",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "Which of the following is a reason that a company might keep a system on-premises and not move it to a public cloud?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It must work even when the internet is down"
+        },
+        {
+          "id": "b",
+          "text": "It needs less physical space"
+        },
+        {
+          "id": "c",
+          "text": "It has demand that changes every hour"
+        },
+        {
+          "id": "d",
+          "text": "It should have no hardware to buy"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Cloud systems depend on the connection, so a factory or hospital may keep critical systems on site. The other three points are reasons to choose the cloud."
+    },
+    {
+      "id": "a-pc-turns-on-for",
+      "objective": "5.1",
+      "type": "choice",
+      "prompt": "A PC turns on for two seconds, turns off, and repeats this. The technician just installed a new CPU cooler. Which of the following should be checked FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The monitor's input setting"
+        },
+        {
+          "id": "b",
+          "text": "The CPU power and fan connections"
+        },
+        {
+          "id": "c",
+          "text": "The printer driver"
+        },
+        {
+          "id": "d",
+          "text": "The Windows startup programs"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Look first at what was just touched. A missing CPU power plug, or a fan that isn't detected, can make the board shut off within seconds. Software hasn't loaded at that point."
+    },
+    {
+      "id": "a-user-says-the-computer",
+      "objective": "5.1",
+      "type": "choice",
+      "prompt": "A user says the computer is \"dead.\" The technician sees that the power light is on and hears the fans, but the monitor is black. Which of the following should be done FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the power supply"
+        },
+        {
+          "id": "b",
+          "text": "Reset the user's password"
+        },
+        {
+          "id": "c",
+          "text": "Check the monitor's power and cable"
+        },
+        {
+          "id": "d",
+          "text": "Replace the motherboard"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The PC has power, so begin with the simplest cause of a black screen. Parts are replaced only after the easy checks fail."
+    },
+    {
+      "id": "a-desktop-runs-normally-but",
+      "objective": "5.1",
+      "type": "choice",
+      "prompt": "A desktop runs normally but restarts by itself during heavy storms, when the lights in the office flicker. Other PCs that are on a UPS stay on. Which of the following is the BEST solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the RAM"
+        },
+        {
+          "id": "b",
+          "text": "Update the BIOS"
+        },
+        {
+          "id": "c",
+          "text": "Connect the desktop to a UPS"
+        },
+        {
+          "id": "d",
+          "text": "Reinstall Windows"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The restarts match the dips in power, and the PCs with battery backup are fine. Nothing points to a fault inside the desktop."
+    },
+    {
+      "id": "a-desktop-makes-a-loud",
+      "objective": "5.1",
+      "type": "choice",
+      "prompt": "A desktop makes a loud rattling noise. With the case open, the technician sees that the front fan's blades wobble as they spin. Temperatures are still normal. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the hard drive"
+        },
+        {
+          "id": "b",
+          "text": "Lower the screen brightness"
+        },
+        {
+          "id": "c",
+          "text": "Tighten the CPU cooler"
+        },
+        {
+          "id": "d",
+          "text": "Replace the case fan"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Wobbling blades mean that the fan's bearing is worn, and it will get worse. Replace it before it stops and the case heats up. Turn the PC off first, and never stop a running fan by hand."
+    },
+    {
+      "id": "after-a-power-surge-a",
+      "objective": "5.1",
+      "type": "choice",
+      "prompt": "After a power surge, a PC doesn't start. A known good power supply is connected, and the PC still shows no sign of power. Which of the following is the MOST likely cause now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A damaged motherboard"
+        },
+        {
+          "id": "b",
+          "text": "A corrupted user profile"
+        },
+        {
+          "id": "c",
+          "text": "A full hard drive"
+        },
+        {
+          "id": "d",
+          "text": "An expired antivirus license"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The new supply rules out the old one. A surge can pass through to the motherboard, and a dead board shows no lights or fans. The other causes need a PC that turns on."
+    },
+    {
+      "id": "a-technician-must-find-out",
+      "objective": "5.2",
+      "type": "choice",
+      "prompt": "A technician must find out whether a drive is likely to fail soon. Which of the following should be checked?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S.M.A.R.T. data"
+        },
+        {
+          "id": "b",
+          "text": "DNS records"
+        },
+        {
+          "id": "c",
+          "text": "The CPU temperature"
+        },
+        {
+          "id": "d",
+          "text": "The page file size"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Drives record their own health, such as reallocated sectors and hours of use, in S.M.A.R.T. data. A warning there is a reason to back up and replace the drive."
+    },
+    {
+      "id": "a-user-reports-that-some",
+      "objective": "5.2",
+      "type": "choice",
+      "prompt": "A user reports that some files open with errors and Windows is slow. The drive's activity light stays on constantly. Which of the following should the technician do FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the network cable"
+        },
+        {
+          "id": "b",
+          "text": "Add more RAM"
+        },
+        {
+          "id": "c",
+          "text": "Format the drive"
+        },
+        {
+          "id": "d",
+          "text": "Back up the data"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "File errors and constant activity point to a failing drive, so save the data before testing. A long scan or a format could finish the drive off."
+    },
+    {
+      "id": "after-a-power-failure-a",
+      "objective": "5.2",
+      "type": "choice",
+      "prompt": "After a power failure, a server shows \"RAID not found\" at startup. Both drives look healthy. Which of the following should be checked FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The RAID controller and its settings"
+        },
+        {
+          "id": "b",
+          "text": "The keyboard layout"
+        },
+        {
+          "id": "c",
+          "text": "The DNS server address"
+        },
+        {
+          "id": "d",
+          "text": "The server's display resolution"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The controller holds the array's configuration, and a loose cable, a reset setting or a failed controller hides the array. Don't create a new array, because that can erase the old one."
+    },
+    {
+      "id": "a-technician-hears-repeated-clicking",
+      "objective": "5.2",
+      "type": "choice",
+      "prompt": "A technician hears repeated clicking from an external hard drive that the PC no longer detects. The data is very valuable, and there's no backup. Which of the following is the BEST advice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run `chkdsk` on it overnight"
+        },
+        {
+          "id": "b",
+          "text": "Unplug it and use a data recovery service"
+        },
+        {
+          "id": "c",
+          "text": "Open it and move the heads by hand"
+        },
+        {
+          "id": "d",
+          "text": "Reformat it and copy the files back"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Clicking means a mechanical fault, and each minute of use can destroy more data. Recovery services work on drives in clean rooms. Dust from opening one at a desk would ruin it."
+    },
+    {
+      "id": "a-users-external-monitor-flickers",
+      "objective": "5.3",
+      "type": "choice",
+      "prompt": "A user's external monitor flickers only when it's set to 144 Hz. At 60 Hz the picture is steady. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The monitor's stand is loose"
+        },
+        {
+          "id": "b",
+          "text": "The PC has too little storage"
+        },
+        {
+          "id": "c",
+          "text": "The desktop background is too bright"
+        },
+        {
+          "id": "d",
+          "text": "The cable can't carry the higher rate"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A higher refresh rate needs more bandwidth. Try a cable that is certified for the resolution and rate, and check that the port supports them too."
+    },
+    {
+      "id": "a-monitor-shows-a-blurry",
+      "objective": "5.3",
+      "type": "choice",
+      "prompt": "A monitor shows a blurry picture after a user changed the display settings. The monitor's specifications list 2560 x 1440. Which of the following should the technician do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the monitor's power cord"
+        },
+        {
+          "id": "b",
+          "text": "Turn on HDR"
+        },
+        {
+          "id": "c",
+          "text": "Lower the refresh rate to 30 Hz"
+        },
+        {
+          "id": "d",
+          "text": "Set the resolution to 2560 x 1440"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Flat panels look sharp only at their native resolution. At any other setting, the picture is stretched to fit. The refresh rate affects motion."
+    },
+    {
+      "id": "a-meeting-room-display-has",
+      "objective": "5.3",
+      "type": "choice",
+      "prompt": "A meeting room display has a picture but no sound from a laptop connected by HDMI. The laptop's own speakers still play the sound. Which of the following should be done FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Raise the laptop's resolution"
+        },
+        {
+          "id": "b",
+          "text": "Replace the HDMI cable"
+        },
+        {
+          "id": "c",
+          "text": "Replace the backlight inside the display"
+        },
+        {
+          "id": "d",
+          "text": "Select the display as the audio output"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "HDMI carries sound, but the laptop is sending it to its own speakers. The picture shows that the cable works."
+    },
+    {
+      "id": "a-phone-was-dropped-and",
+      "objective": "5.4",
+      "type": "choice",
+      "prompt": "A phone was dropped, and now the bottom third of the screen doesn't respond to touch. The picture is normal. Which of the following is the MOST likely fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on battery saver"
+        },
+        {
+          "id": "b",
+          "text": "Replace the battery"
+        },
+        {
+          "id": "c",
+          "text": "Replace the screen assembly"
+        },
+        {
+          "id": "d",
+          "text": "Update the apps"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The touch layer was damaged by the drop, and on most phones it's bonded to the display, so both are replaced together. Software rarely affects just one part of the screen."
+    },
+    {
+      "id": "a-laptop-gets-very-hot",
+      "objective": "5.4",
+      "type": "choice",
+      "prompt": "A laptop gets very hot and slow when used on a bed. At a desk, it works well. Which of the following should the technician tell the user?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The hard drive must be replaced"
+        },
+        {
+          "id": "b",
+          "text": "The Wi-Fi is weaker in the bedroom"
+        },
+        {
+          "id": "c",
+          "text": "The laptop needs more RAM"
+        },
+        {
+          "id": "d",
+          "text": "The bedding blocks the air vents"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Soft surfaces cover the vents, and the CPU slows itself down to stay safe. A hard, flat surface solves it."
+    },
+    {
+      "id": "a-tablet-connects-to-wi",
+      "objective": "5.4",
+      "type": "choice",
+      "prompt": "A tablet connects to Wi-Fi only within two meters of the access point since it was repaired by a street vendor. Other tablets work across the room. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A full storage drive"
+        },
+        {
+          "id": "b",
+          "text": "A disconnected or damaged antenna"
+        },
+        {
+          "id": "c",
+          "text": "An expired Wi-Fi password"
+        },
+        {
+          "id": "d",
+          "text": "A wrong time zone"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A very short range right after a repair suggests that the antenna wasn't reattached. A wrong password would block the connection at any distance."
+    },
+    {
+      "id": "a-laptop-shows-full-wi",
+      "objective": "5.5",
+      "type": "choice",
+      "prompt": "A laptop shows full Wi-Fi signal but \"No internet.\" Other devices on the same Wi-Fi have the same problem. Which of the following should the technician check NEXT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The laptop's battery level"
+        },
+        {
+          "id": "b",
+          "text": "The router's internet connection"
+        },
+        {
+          "id": "c",
+          "text": "The access point's network name"
+        },
+        {
+          "id": "d",
+          "text": "The laptop's wireless driver"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "All the devices are affected, so the fault is beyond any one of them. The Wi-Fi works, and what's missing is the link from the router or modem to the provider."
+    },
+    {
+      "id": "a-wired-pc-has-an",
+      "objective": "5.5",
+      "type": "choice",
+      "prompt": "A wired PC has an intermittent connection. The technician sees that an office chair has been rolling over the network cable. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Assign a static IP address"
+        },
+        {
+          "id": "b",
+          "text": "Turn off the firewall"
+        },
+        {
+          "id": "c",
+          "text": "Replace and reroute the cable"
+        },
+        {
+          "id": "d",
+          "text": "Change the DNS server"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Crushed wires make contact only some of the time. A new cable solves the fault, and a different path or a cable cover keeps it from happening again."
+    },
+    {
+      "id": "users-say-the-network-is",
+      "objective": "5.5",
+      "type": "choice",
+      "prompt": "Users say the network is slow every day from 12:00 to 1:00 PM. The rest of the day is fine. Which of the following should the technician do FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace all the network cables in the office"
+        },
+        {
+          "id": "b",
+          "text": "Reinstall Windows on the slowest PC"
+        },
+        {
+          "id": "c",
+          "text": "Check what is using the bandwidth at that time"
+        },
+        {
+          "id": "d",
+          "text": "Buy a new router"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "A pattern tied to the clock points to usage, such as streaming at lunch or a scheduled backup. Find the cause first, and then limit it or move it to another time."
+    },
+    {
+      "id": "a-voip-phone-has-choppy",
+      "objective": "5.5",
+      "type": "choice",
+      "prompt": "A VoIP phone has choppy calls while the PCs on the same network download large files. Which of the following should be configured on the network equipment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "MAC filtering"
+        },
+        {
+          "id": "b",
+          "text": "QoS"
+        },
+        {
+          "id": "c",
+          "text": "A guest network"
+        },
+        {
+          "id": "d",
+          "text": "Port forwarding"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Quality of service lets voice traffic go ahead of downloads. MAC filtering controls which devices connect, and port forwarding lets outside traffic in."
+    },
+    {
+      "id": "a-pc-gets-an-ip",
+      "objective": "5.5",
+      "type": "choice",
+      "prompt": "A PC gets an IP address from an unknown server, and its default gateway is wrong. The company's DHCP server is working. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The company's website is down for maintenance"
+        },
+        {
+          "id": "b",
+          "text": "The PC's cable is too long"
+        },
+        {
+          "id": "c",
+          "text": "The PC's DNS cache is full"
+        },
+        {
+          "id": "d",
+          "text": "Someone connected an unauthorized router"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Home routers hand out addresses, so one plugged into the office network acts as a rogue DHCP server. Find it by its MAC address on the switch and remove it."
+    },
+    {
+      "id": "a-user-prints-on-both",
+      "objective": "5.6",
+      "type": "choice",
+      "prompt": "A user prints on both sides of the paper, and pages jam only during two-sided printing. One-sided jobs work. Which of the following should be checked FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The toner cartridge"
+        },
+        {
+          "id": "b",
+          "text": "The duplexing unit"
+        },
+        {
+          "id": "c",
+          "text": "The network cable"
+        },
+        {
+          "id": "d",
+          "text": "The print server's memory"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Only the duplexer turns the page over, so a fault that appears only in two-sided jobs is there. Paper that is too thick or thin can also cause it."
+    },
+    {
+      "id": "a-laser-printers-pages-show",
+      "objective": "5.6",
+      "type": "choice",
+      "prompt": "A laser printer's pages show a thin white line from top to bottom in the same place each time. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The network cable is loose"
+        },
+        {
+          "id": "b",
+          "text": "Something is blocking the toner there"
+        },
+        {
+          "id": "c",
+          "text": "The page is set to landscape"
+        },
+        {
+          "id": "d",
+          "text": "The printer's memory is full"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Debris in the cartridge or on the laser's glass keeps toner from reaching that strip. Try another cartridge first, then clean the printer."
+    },
+    {
+      "id": "a-printer-prints-envelopes-with",
+      "objective": "5.6",
+      "type": "choice",
+      "prompt": "A printer prints envelopes with wrinkles. The envelopes are in a tray set to plain paper. Which of the following should be done FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Install more printer memory"
+        },
+        {
+          "id": "b",
+          "text": "Replace the imaging drum"
+        },
+        {
+          "id": "c",
+          "text": "Lower the print resolution"
+        },
+        {
+          "id": "d",
+          "text": "Set the paper type to envelope"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "The paper type changes the heat, speed and pressure that the printer uses. Many printers also have a straight path for envelopes that avoids tight bends."
+    },
+    {
+      "id": "a-user-prints-from-a",
+      "objective": "5.6",
+      "type": "choice",
+      "prompt": "A user prints from a tablet, and nothing comes out. The printer's own test page prints. The tablet is on the guest Wi-Fi. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The guest network can't reach the printer"
+        },
+        {
+          "id": "b",
+          "text": "The printer is out of toner"
+        },
+        {
+          "id": "c",
+          "text": "The paper was loaded upside down in the tray"
+        },
+        {
+          "id": "d",
+          "text": "The fuser is too cold"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Guest networks are kept apart from office devices on purpose. The test page shows that the printer itself works. The tablet needs the internal network or another approved way to print."
+    },
+    {
+      "id": "a-label-printer-feeds-three",
+      "objective": "5.6",
+      "type": "choice",
+      "prompt": "A label printer feeds three blank labels between each printed one. The label size was changed this morning. Which of the following should the technician do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Install a new network card in the printer"
+        },
+        {
+          "id": "b",
+          "text": "Replace the print head"
+        },
+        {
+          "id": "c",
+          "text": "Calibrate the printer for the new labels"
+        },
+        {
+          "id": "d",
+          "text": "Clean the imaging drum"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The printer needs to learn where each label starts and ends. Printing itself works, so the print head is fine, and label printers of this type have no imaging drum."
+    }
+  ]
+}

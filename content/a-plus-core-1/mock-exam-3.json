@@ -1,0 +1,2539 @@
+{
+  "title": "Mock exam 3",
+  "status": "needs-review",
+  "minutes": 90,
+  "passingScore": 675,
+  "questions": [
+    {
+      "id": "a-company-buys-laptops-for",
+      "objective": "1.1",
+      "type": "choice",
+      "prompt": "A company buys laptops for a hospital. Staff must sign in by tapping their ID badge on the laptop. Which of the following components is required?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An NFC reader"
+        },
+        {
+          "id": "b",
+          "text": "An infrared camera"
+        },
+        {
+          "id": "c",
+          "text": "A fingerprint sensor"
+        },
+        {
+          "id": "d",
+          "text": "A numeric keypad"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Tap badges are read by a short-range radio reader built into the laptop or attached to it. Fingerprint sensors and infrared cameras check the person's body, not a badge."
+    },
+    {
+      "id": "a-user-spilled-coffee-on",
+      "objective": "1.1",
+      "type": "choice",
+      "prompt": "A user spilled coffee on a laptop's keyboard, and several keys no longer work. The rest of the laptop is fine. Which of the following is the BEST repair?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the touchpad"
+        },
+        {
+          "id": "b",
+          "text": "Replace the motherboard"
+        },
+        {
+          "id": "c",
+          "text": "Reinstall the keyboard driver"
+        },
+        {
+          "id": "d",
+          "text": "Replace the keyboard"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Dried liquid damages the contacts under the keys. A driver fault would affect every key. While it's open, the technician should look for liquid that reached other parts."
+    },
+    {
+      "id": "a-user-moves-from-an",
+      "objective": "1.1",
+      "type": "choice",
+      "prompt": "A user moves from an old laptop hard drive to a new SSD and wants a fresh copy of Windows, with only the documents carried over. Which of the following should the technician do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Install Windows, then copy the documents"
+        },
+        {
+          "id": "b",
+          "text": "Swap the drives' circuit boards"
+        },
+        {
+          "id": "c",
+          "text": "Clone the old drive to the SSD"
+        },
+        {
+          "id": "d",
+          "text": "Convert the old drive to RAID 1 with the SSD"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "A clean installation gives a fresh system, and the files come over afterward. Cloning would copy everything, including the old clutter and any problems."
+    },
+    {
+      "id": "after-a-technician-replaced-a",
+      "objective": "1.1",
+      "type": "choice",
+      "prompt": "After a technician replaced a laptop's display lid, the webcam image is missing in every application, but the screen works. Which of the following should be checked FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Wi-Fi password"
+        },
+        {
+          "id": "b",
+          "text": "The laptop's charging port"
+        },
+        {
+          "id": "c",
+          "text": "The webcam's cable in the lid"
+        },
+        {
+          "id": "d",
+          "text": "The memory modules"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The webcam sits in the lid with its own small cable, which is easy to leave loose. The screen uses a different cable, so it can still work."
+    },
+    {
+      "id": "a-user-bought-a-laptop",
+      "objective": "1.2",
+      "type": "choice",
+      "prompt": "A user bought a laptop with only USB-C ports and needs to use a USB-A flash drive and an HDMI monitor at the same time. Which of the following is the LEAST expensive solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A desktop docking station"
+        },
+        {
+          "id": "b",
+          "text": "A small USB-C hub"
+        },
+        {
+          "id": "c",
+          "text": "A new laptop with more ports"
+        },
+        {
+          "id": "d",
+          "text": "A new monitor with USB-C"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A simple hub adds both connectors for little money. A dock would also work, but it costs more and adds features that the user doesn't need."
+    },
+    {
+      "id": "an-office-workers-wireless-mouse",
+      "objective": "1.2",
+      "type": "choice",
+      "prompt": "An office worker's wireless mouse stutters. Its USB receiver is plugged into the back of a metal PC case under the desk. Which of the following should be tried FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the desk"
+        },
+        {
+          "id": "b",
+          "text": "Lower the mouse's DPI in its software"
+        },
+        {
+          "id": "c",
+          "text": "Move the receiver to a front USB port"
+        },
+        {
+          "id": "d",
+          "text": "Reinstall Windows"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Metal and distance weaken the small receiver's signal. Moving it closer is free. A fresh battery is another quick check."
+    },
+    {
+      "id": "a-user-connects-a-phone",
+      "objective": "1.2",
+      "type": "choice",
+      "prompt": "A user connects a phone to a car by USB. The phone charges, but music and maps don't appear on the car's screen. Another phone works with its own cable. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The car's antenna is broken"
+        },
+        {
+          "id": "b",
+          "text": "The cable carries only power"
+        },
+        {
+          "id": "c",
+          "text": "The phone's NFC is turned off"
+        },
+        {
+          "id": "d",
+          "text": "The phone's SIM is inactive"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Some cheap cables leave out the data wires. The phone charges, but the car never sees it. A cable that supports data solves it."
+    },
+    {
+      "id": "a-technician-must-give-a",
+      "objective": "1.2",
+      "type": "choice",
+      "prompt": "A technician must give a shared meeting room one keyboard, mouse and monitor for two PCs that stay in a cabinet. Which of the following devices should be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A KVM switch"
+        },
+        {
+          "id": "b",
+          "text": "A docking station"
+        },
+        {
+          "id": "c",
+          "text": "A port replicator"
+        },
+        {
+          "id": "d",
+          "text": "A USB hub"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "KVM stands for keyboard, video and mouse. The switch moves one set between computers with a button. A hub adds ports to a single PC."
+    },
+    {
+      "id": "a-users-phone-is-lost",
+      "objective": "1.3",
+      "type": "choice",
+      "prompt": "A user's phone is lost, and the company needs to know where it is. The phone is enrolled in MDM. Which of the following must be on for the phone to report an accurate position outdoors?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dark mode"
+        },
+        {
+          "id": "b",
+          "text": "GPS"
+        },
+        {
+          "id": "c",
+          "text": "Auto-rotate"
+        },
+        {
+          "id": "d",
+          "text": "NFC"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "GPS gives an outdoor position within a few meters. Cell towers and Wi-Fi can also help, but they're less exact. The phone also needs a connection to send its location."
+    },
+    {
+      "id": "a-users-company-phone-sends",
+      "objective": "1.3",
+      "type": "choice",
+      "prompt": "A user's company phone sends email but receives nothing new until the mail app is opened. Which of the following settings should be checked FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The language of the keyboard"
+        },
+        {
+          "id": "b",
+          "text": "The phone's ringtone"
+        },
+        {
+          "id": "c",
+          "text": "The size of the text on the screen"
+        },
+        {
+          "id": "d",
+          "text": "How often the app fetches mail"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A phone can get mail by push, on a schedule or only by hand. Battery saving can also stop an app from working in the background."
+    },
+    {
+      "id": "a-company-gives-employees-phones",
+      "objective": "1.3",
+      "type": "choice",
+      "prompt": "A company gives employees phones that it buys and owns, and lets them use the phones for personal calls too. Which of the following terms describes this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "COPE"
+        },
+        {
+          "id": "b",
+          "text": "BYOD"
+        },
+        {
+          "id": "c",
+          "text": "VDI"
+        },
+        {
+          "id": "d",
+          "text": "SSO"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "COPE stands for corporate-owned, personally enabled. In BYOD, the employee owns the device. VDI is about virtual desktops, and SSO is about signing in."
+    },
+    {
+      "id": "a-user-cant-pair-a",
+      "objective": "1.3",
+      "type": "choice",
+      "prompt": "A user can't pair a new Bluetooth speaker with a tablet. The tablet asks for a PIN, and the user has none. Which of the following should the user do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Look for the PIN in the speaker's manual"
+        },
+        {
+          "id": "b",
+          "text": "Reset the Wi-Fi router"
+        },
+        {
+          "id": "c",
+          "text": "Enter the tablet's screen lock code"
+        },
+        {
+          "id": "d",
+          "text": "Replace the tablet's battery"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Some accessories use a fixed code from the maker, often 0000 or 1234, which the manual lists. The tablet's own unlock code is never used for pairing."
+    },
+    {
+      "id": "a-technician-sets-up-secure",
+      "objective": "2.1",
+      "type": "choice",
+      "prompt": "A technician sets up secure sign-in to a company directory. The directory traffic must be encrypted. Which of the following protocols and ports should be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Telnet on 23"
+        },
+        {
+          "id": "b",
+          "text": "LDAPS on 636"
+        },
+        {
+          "id": "c",
+          "text": "LDAP on 389"
+        },
+        {
+          "id": "d",
+          "text": "FTP on 21"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "LDAPS wraps directory lookups in encryption and uses 636. Plain LDAP on 389 can be read on the way, unless it's upgraded with TLS. Telnet and FTP aren't directory protocols."
+    },
+    {
+      "id": "protocol-statement-that-describes",
+      "objective": "2.1",
+      "type": "match",
+      "prompt": "Match each protocol to the statement that describes it.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "TCP",
+          "right": "Checks that data arrived and sends it again if needed"
+        },
+        {
+          "id": "b",
+          "left": "UDP",
+          "right": "Sends data without checking that it arrived"
+        },
+        {
+          "id": "c",
+          "left": "DHCP",
+          "right": "Gives out IP addresses"
+        },
+        {
+          "id": "d",
+          "left": "DNS",
+          "right": "Turns names into IP addresses"
+        }
+      ],
+      "explanation": "TCP is used where nothing may be lost, such as web pages and files. UDP is used where speed matters more, such as calls. DHCP and DNS both use UDP for most of their work."
+    },
+    {
+      "id": "a-user-moves-files-to",
+      "objective": "2.1",
+      "type": "choice",
+      "prompt": "A user moves files to a server with FTP. A security audit says that passwords are sent as readable text. Which of the following should replace it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SFTP on port 22"
+        },
+        {
+          "id": "b",
+          "text": "POP3 on port 110"
+        },
+        {
+          "id": "c",
+          "text": "HTTP on port 80"
+        },
+        {
+          "id": "d",
+          "text": "SMTP on port 25"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "SFTP moves files inside an encrypted SSH connection, so it uses port 22. The others send readable text by default, and two of them are for mail."
+    },
+    {
+      "id": "a-technician-must-choose-the",
+      "objective": "2.2",
+      "type": "choice",
+      "prompt": "A technician must choose the standard for a stadium where thousands of phones share the Wi-Fi. Which of the following was designed to work well with many devices at once?",
+      "options": [
+        {
+          "id": "a",
+          "text": "802.11a"
+        },
+        {
+          "id": "b",
+          "text": "802.11ax"
+        },
+        {
+          "id": "c",
+          "text": "802.11g"
+        },
+        {
+          "id": "d",
+          "text": "802.11n"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "802.11ax, known as Wi-Fi 6, splits each channel between several devices at the same time. The older standards mostly serve one device at a time on a channel."
+    },
+    {
+      "id": "an-access-points-channel-width",
+      "objective": "2.2",
+      "type": "choice",
+      "prompt": "An access point's channel width is changed from 80 MHz to 20 MHz in an apartment block with many networks. Which of the following results should be expected?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No change in speed or interference"
+        },
+        {
+          "id": "b",
+          "text": "Older devices can no longer connect"
+        },
+        {
+          "id": "c",
+          "text": "Lower top speed, but less interference"
+        },
+        {
+          "id": "d",
+          "text": "Higher top speed and more range"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "A narrow channel overlaps with fewer neighbors but carries less data. In a crowded building, that often makes the connection steadier."
+    },
+    {
+      "id": "users-report-that-bluetooth-keyboards",
+      "objective": "2.2",
+      "type": "choice",
+      "prompt": "Users report that Bluetooth keyboards lag in a lab where dozens of them are used beside 2.4 GHz access points. Which of the following would MOST likely help?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on WEP encryption"
+        },
+        {
+          "id": "b",
+          "text": "Increase the DHCP lease time"
+        },
+        {
+          "id": "c",
+          "text": "Move the laptops' Wi-Fi to 5 GHz"
+        },
+        {
+          "id": "d",
+          "text": "Replace the keyboards' key caps"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Bluetooth shares the 2.4 GHz band with Wi-Fi. Moving Wi-Fi traffic to another band leaves more room. Encryption and leases don't affect interference."
+    },
+    {
+      "id": "a-company-wants-one-appliance",
+      "objective": "2.3",
+      "type": "choice",
+      "prompt": "A company wants one appliance at the edge of its network that acts as a firewall, filters websites and scans for malware. Which of the following should be installed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A NAS"
+        },
+        {
+          "id": "b",
+          "text": "A UPS"
+        },
+        {
+          "id": "c",
+          "text": "A KVM"
+        },
+        {
+          "id": "d",
+          "text": "A UTM"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Unified threat management combines several security functions in one box. A NAS stores files, a KVM shares a keyboard and monitor, and a UPS supplies backup power."
+    },
+    {
+      "id": "a-user-can-sign-in",
+      "objective": "2.3",
+      "type": "choice",
+      "prompt": "A user can sign in to the network but is refused when opening the HR folder. The system also recorded the attempt. Which of the following parts of AAA made the record?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Authorization"
+        },
+        {
+          "id": "b",
+          "text": "Authentication"
+        },
+        {
+          "id": "c",
+          "text": "Accounting"
+        },
+        {
+          "id": "d",
+          "text": "Availability"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Authentication proves who someone is, authorization decides what they may do, and accounting records what they did. Availability isn't part of AAA."
+    },
+    {
+      "id": "an-offices-old-door-controller",
+      "objective": "2.3",
+      "type": "choice",
+      "prompt": "An office's old door controller works only through a serial port that needs a dedicated computer. Its maker no longer exists, and it can't be updated. Which of the following is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A spam gateway"
+        },
+        {
+          "id": "b",
+          "text": "A hypervisor"
+        },
+        {
+          "id": "c",
+          "text": "A legacy system"
+        },
+        {
+          "id": "d",
+          "text": "A load balancer"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Legacy systems still do a needed job but get no updates. Keep them on a separate network so that a weakness can't spread to other devices."
+    },
+    {
+      "id": "a-technician-sees-the-address",
+      "objective": "2.4",
+      "type": "choice",
+      "prompt": "A technician sees the address `fe80::1c2b:9a4f` on a PC's network adapter. Which of the following describes this address?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It belongs to a web server"
+        },
+        {
+          "id": "b",
+          "text": "It works only on the local link"
+        },
+        {
+          "id": "c",
+          "text": "It is a wrong IPv4 address"
+        },
+        {
+          "id": "d",
+          "text": "It was bought from the provider"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Every IPv6 adapter gives itself a link-local address that starts with fe80. It can't be used on the internet, so a global address is needed as well."
+    },
+    {
+      "id": "a-user-in-the-office",
+      "objective": "2.4",
+      "type": "choice",
+      "prompt": "A user in the office can open the company's website, but a home user can't since the site moved to a new server an hour ago. Which of the following is the MOST likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The company's VLANs are wrong"
+        },
+        {
+          "id": "b",
+          "text": "The home user's PC has a duplicate address"
+        },
+        {
+          "id": "c",
+          "text": "The home user's DNS still has the old address"
+        },
+        {
+          "id": "d",
+          "text": "The home user's DHCP scope is full"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "DNS answers are kept for a set time, so changes don't reach everyone at once. Flushing the PC's cache can help, or the user can wait until the old answer expires."
+    },
+    {
+      "id": "a-caf-s-guests-get",
+      "objective": "2.4",
+      "type": "choice",
+      "prompt": "A café's guests get \"no address available\" in the afternoon, although only 20 are present. The DHCP scope has 200 addresses. Which of the following should be changed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off the DHCP service"
+        },
+        {
+          "id": "b",
+          "text": "Rename the wireless network"
+        },
+        {
+          "id": "c",
+          "text": "Add a second DNS server"
+        },
+        {
+          "id": "d",
+          "text": "Shorten the lease time"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Guests who left still hold their addresses until the lease ends. A lease of an hour or two frees them for the next visitors."
+    },
+    {
+      "id": "a-technician-needs-to-connect",
+      "objective": "2.5",
+      "type": "choice",
+      "prompt": "A technician needs to connect an old device with a fiber port to a switch that has only copper ports. Which of the following should be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A cable modem"
+        },
+        {
+          "id": "b",
+          "text": "A PoE injector"
+        },
+        {
+          "id": "c",
+          "text": "A media converter"
+        },
+        {
+          "id": "d",
+          "text": "A patch panel"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "A media converter changes light signals to electrical ones and back. A PoE injector adds power to a copper cable, and a cable modem works with coaxial lines."
+    },
+    {
+      "id": "a-new-security-camera-needs",
+      "objective": "2.5",
+      "type": "choice",
+      "prompt": "A new security camera needs 802.3at power (PoE+). The switch supplies only 802.3af. Which of the following is the MOST likely result?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The camera may not start or may restart"
+        },
+        {
+          "id": "b",
+          "text": "The switch will catch fire"
+        },
+        {
+          "id": "c",
+          "text": "The camera will use Wi-Fi for power"
+        },
+        {
+          "id": "d",
+          "text": "The cable will carry data more slowly"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "802.3af gives up to about 15 watts at the switch, and 802.3at gives about 30. Devices that need more than they get fail or restart under load. A PoE+ injector or switch solves it."
+    },
+    {
+      "id": "a-home-routers-status-page",
+      "objective": "2.6",
+      "type": "choice",
+      "prompt": "A home router's status page shows the address 192.168.1.1 for the inside and 203.0.113.25 for the outside. Which of the following functions lets every home device share the outside address?",
+      "options": [
+        {
+          "id": "a",
+          "text": "NTP"
+        },
+        {
+          "id": "b",
+          "text": "PoE"
+        },
+        {
+          "id": "c",
+          "text": "QoS"
+        },
+        {
+          "id": "d",
+          "text": "NAT"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Network address translation swaps private addresses for the router's public one and keeps track of which reply belongs to whom."
+    },
+    {
+      "id": "a-companys-emails-are-often",
+      "objective": "2.6",
+      "type": "choice",
+      "prompt": "A company's emails are often marked as spam because servers can't tell which systems may send mail for its domain. Which of the following DNS entries fixes this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A CNAME record"
+        },
+        {
+          "id": "b",
+          "text": "A PTR record for the PC"
+        },
+        {
+          "id": "c",
+          "text": "An AAAA record"
+        },
+        {
+          "id": "d",
+          "text": "An SPF record"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "SPF is a TXT record that lists the servers allowed to send mail for the domain. DKIM and DMARC records add more proof."
+    },
+    {
+      "id": "an-office-shares-one-internet",
+      "objective": "2.7",
+      "type": "choice",
+      "prompt": "An office shares one internet line with a neighbor's homes on the same coaxial segment. Speeds fall every evening. Which of the following connection types is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fiber to the premises"
+        },
+        {
+          "id": "b",
+          "text": "Cable"
+        },
+        {
+          "id": "c",
+          "text": "Dial-up"
+        },
+        {
+          "id": "d",
+          "text": "Leased line"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Cable providers share part of the line among a neighborhood, so busy hours are slower. Dedicated services such as leased lines don't have this problem."
+    },
+    {
+      "id": "a-laptop-connects-to-a",
+      "objective": "2.7",
+      "type": "choice",
+      "prompt": "A laptop connects to a headset, a phone and a smartwatch over Bluetooth. Which of the following network types is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "WAN"
+        },
+        {
+          "id": "b",
+          "text": "LAN"
+        },
+        {
+          "id": "c",
+          "text": "WLAN"
+        },
+        {
+          "id": "d",
+          "text": "PAN"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A personal area network links devices around one person. A WLAN is a local network over Wi-Fi, and a WAN covers long distances."
+    },
+    {
+      "id": "a-technician-crimped-a-new",
+      "objective": "2.8",
+      "type": "choice",
+      "prompt": "A technician crimped a new cable. The link light stays off. A cable tester shows that wires 3 and 6 are swapped at one end. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Update the PC's network driver and restart"
+        },
+        {
+          "id": "b",
+          "text": "Set a static IP address"
+        },
+        {
+          "id": "c",
+          "text": "Use the toner probe on it"
+        },
+        {
+          "id": "d",
+          "text": "Cut off that end and crimp it again"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "The tester found a wiring fault, and a crimped plug can't be reused. Both ends should follow the same standard, T568A or T568B."
+    },
+    {
+      "id": "tools-removes-outer-jacket-network",
+      "objective": "2.8",
+      "type": "choice",
+      "prompt": "Which of the following tools removes the outer jacket of a network cable without cutting the wires inside?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Toner probe"
+        },
+        {
+          "id": "b",
+          "text": "Cable stripper"
+        },
+        {
+          "id": "c",
+          "text": "Crimper"
+        },
+        {
+          "id": "d",
+          "text": "Punchdown tool"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A stripper scores the jacket to a set depth. Some crimpers include a stripping blade, but the crimper's own job is pressing plugs onto cable."
+    },
+    {
+      "id": "a-technician-surveys-an-office",
+      "objective": "2.8",
+      "type": "choice",
+      "prompt": "A technician surveys an office before installing access points and wants to see where neighbors' networks are strongest. Which of the following should be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wi-Fi analyzer"
+        },
+        {
+          "id": "b",
+          "text": "Loopback plug"
+        },
+        {
+          "id": "c",
+          "text": "Network tap"
+        },
+        {
+          "id": "d",
+          "text": "Cable tester"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "A Wi-Fi analyzer maps signal strength and channels, which helps in choosing places and channels for the new access points."
+    },
+    {
+      "id": "a-technician-is-choosing-a",
+      "objective": "3.1",
+      "type": "choice",
+      "prompt": "A technician is choosing a screen for a sunny shop window. Which of the following specifications matters the MOST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Refresh rate"
+        },
+        {
+          "id": "b",
+          "text": "Response time"
+        },
+        {
+          "id": "c",
+          "text": "Brightness in nits"
+        },
+        {
+          "id": "d",
+          "text": "Number of speakers"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "A display must outshine daylight to be readable, so windows need a high brightness. Response time and refresh rate matter for games and video."
+    },
+    {
+      "id": "a-user-complains-that-colors",
+      "objective": "3.1",
+      "type": "choice",
+      "prompt": "A user complains that colors on a laptop look washed out and inverted when a coworker looks from the side. Which of the following panel types would solve this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "IPS"
+        },
+        {
+          "id": "b",
+          "text": "TN"
+        },
+        {
+          "id": "c",
+          "text": "A smaller TN panel"
+        },
+        {
+          "id": "d",
+          "text": "A TN panel with touch"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "IPS panels keep their colors from wide angles. TN panels shift color from the side, whatever their size or features."
+    },
+    {
+      "id": "describes-pixel-density",
+      "objective": "3.1",
+      "type": "choice",
+      "prompt": "Which of the following describes pixel density?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The number of pixels in each inch"
+        },
+        {
+          "id": "b",
+          "text": "The time a pixel takes to change"
+        },
+        {
+          "id": "c",
+          "text": "The number of pictures each second"
+        },
+        {
+          "id": "d",
+          "text": "The number of colors shown"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "More pixels per inch make text sharper. The number of colors is about color depth and gamut, and the other two are response time and refresh rate."
+    },
+    {
+      "id": "a-technician-must-connect-a",
+      "objective": "3.2",
+      "type": "choice",
+      "prompt": "A technician must connect a management laptop to an old router's DB9 console port. The laptop has only USB. Which of the following is needed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A USB to serial adapter"
+        },
+        {
+          "id": "b",
+          "text": "A Lightning cable"
+        },
+        {
+          "id": "c",
+          "text": "A DVI to VGA adapter"
+        },
+        {
+          "id": "d",
+          "text": "A SATA to USB adapter"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "DB9 is a serial connector, and a USB to serial adapter gives the laptop a serial port. The other adapters are for video, drives and phones."
+    },
+    {
+      "id": "a-technician-needs-to-run",
+      "objective": "3.2",
+      "type": "choice",
+      "prompt": "A technician needs to run 1 Gbps network links of about 60 meters at the lowest cost. Which of the following cable categories is the lowest that works?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cat 5"
+        },
+        {
+          "id": "b",
+          "text": "Cat 3"
+        },
+        {
+          "id": "c",
+          "text": "Cat 5e"
+        },
+        {
+          "id": "d",
+          "text": "Cat 8"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Cat 5e is rated for 1 Gbps over 100 meters. Cat 5 was made for 100 Mbps and Cat 3 for 10 Mbps. Cat 8 is much faster but costs more and is limited to 30 meters at full speed."
+    },
+    {
+      "id": "a-fiber-technician-finds-a",
+      "objective": "3.2",
+      "type": "choice",
+      "prompt": "A fiber technician finds a square connector that is pushed in and pulled out, about twice as large as an LC connector. Which of the following is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ST"
+        },
+        {
+          "id": "b",
+          "text": "F-type"
+        },
+        {
+          "id": "c",
+          "text": "RJ45"
+        },
+        {
+          "id": "d",
+          "text": "SC"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "SC connectors are square and click in with a push. ST connectors are round and twist to lock. RJ45 is for copper network cable, and F-type is for coaxial cable."
+    },
+    {
+      "id": "a-technician-orders-laptop-memory",
+      "objective": "3.3",
+      "type": "choice",
+      "prompt": "A technician orders laptop memory. The old module's label says \"DDR4-3200 SODIMM.\" Which of the following is a suitable replacement?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DDR5 SODIMM, 4800 MT/s"
+        },
+        {
+          "id": "b",
+          "text": "DDR4 SODIMM, 3200 MT/s"
+        },
+        {
+          "id": "c",
+          "text": "DDR4 UDIMM, 3200 MT/s"
+        },
+        {
+          "id": "d",
+          "text": "DDR3 SODIMM, 1600 MT/s"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "The generation and the shape must both match. DDR5 and DDR3 modules have the notch in a different place, and a UDIMM is too long for a laptop."
+    },
+    {
+      "id": "a-pc-with-8-gb",
+      "objective": "3.3",
+      "type": "choice",
+      "prompt": "A PC with 8 GB of RAM uses much of its SSD as extra memory when many programs are open. Which of the following terms describes this space on the drive?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cache memory"
+        },
+        {
+          "id": "b",
+          "text": "Virtual memory"
+        },
+        {
+          "id": "c",
+          "text": "Video memory"
+        },
+        {
+          "id": "d",
+          "text": "ECC memory"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Windows moves data that isn't in use to a page file on the drive. It prevents crashes, but it's much slower than RAM. Adding RAM is the real fix."
+    },
+    {
+      "id": "a-photographer-needs-removable-storage",
+      "objective": "3.4",
+      "type": "choice",
+      "prompt": "A photographer needs removable storage for a camera that uses small cards about the size of a stamp. Which of the following should be recommended?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A hybrid drive"
+        },
+        {
+          "id": "b",
+          "text": "A tape cartridge"
+        },
+        {
+          "id": "c",
+          "text": "An SD card"
+        },
+        {
+          "id": "d",
+          "text": "A SATA SSD"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "SD cards are the common removable flash storage for cameras, and phones use the smaller microSD. The others are for computers and archives."
+    },
+    {
+      "id": "a-technician-must-build-an",
+      "objective": "3.4",
+      "type": "choice",
+      "prompt": "A technician must build an array from four 3 TB drives with the most usable space that still survives one drive failure. Which of the following gives the correct level and space?",
+      "options": [
+        {
+          "id": "a",
+          "text": "RAID 5 with 9 TB"
+        },
+        {
+          "id": "b",
+          "text": "RAID 0 with 12 TB"
+        },
+        {
+          "id": "c",
+          "text": "RAID 6 with 6 TB"
+        },
+        {
+          "id": "d",
+          "text": "RAID 10 with 6 TB"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "RAID 5 uses one drive's space for parity, which leaves three drives of 3 TB. RAID 0 has no protection. RAID 6 and RAID 10 are safer but leave less space."
+    },
+    {
+      "id": "a-user-wants-a-second",
+      "objective": "3.4",
+      "type": "choice",
+      "prompt": "A user wants a second drive for a desktop that has no free M.2 slot but has free SATA ports. Which of the following fits and is fast?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A SAS drive"
+        },
+        {
+          "id": "b",
+          "text": "An NVMe M.2 SSD"
+        },
+        {
+          "id": "c",
+          "text": "An eMMC chip"
+        },
+        {
+          "id": "d",
+          "text": "A 2.5-inch SATA SSD"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A SATA SSD uses the free ports and is far faster than a hard drive. SAS needs a SAS controller, and eMMC storage is soldered into devices."
+    },
+    {
+      "id": "a-technician-installs-windows-11",
+      "objective": "3.5",
+      "type": "choice",
+      "prompt": "A technician installs Windows 11 on an older PC, and the installer says that a TPM is missing. The board has one in its firmware. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on Wake-on-LAN in the UEFI settings"
+        },
+        {
+          "id": "b",
+          "text": "Turn on the TPM in the UEFI settings"
+        },
+        {
+          "id": "c",
+          "text": "Install a new graphics card"
+        },
+        {
+          "id": "d",
+          "text": "Replace the hard drive"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Many boards have a firmware TPM that is off by default. Intel calls it PTT and AMD calls it fTPM. Windows 11 requires TPM 2.0."
+    },
+    {
+      "id": "statements-about-cpu-sockets-correct",
+      "objective": "3.5",
+      "type": "choice",
+      "prompt": "Which of the following statements about CPU sockets is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Any AMD CPU fits any AMD board"
+        },
+        {
+          "id": "b",
+          "text": "The socket decides only the fan size"
+        },
+        {
+          "id": "c",
+          "text": "An Intel CPU fits an AMD board with an adapter"
+        },
+        {
+          "id": "d",
+          "text": "The CPU must match the board's socket"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Sockets differ in shape and pin layout between brands and between generations. The board's list of supported CPUs is the final word, since the firmware must support the chip too."
+    },
+    {
+      "id": "a-musician-needs-lower-noise",
+      "objective": "3.5",
+      "type": "choice",
+      "prompt": "A musician needs lower noise and better microphone inputs than a desktop's built-in audio offers. Which of the following should be installed? (Choose two.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "A capture card"
+        },
+        {
+          "id": "b",
+          "text": "A dedicated sound card"
+        },
+        {
+          "id": "c",
+          "text": "An external USB audio interface"
+        },
+        {
+          "id": "d",
+          "text": "A second CPU fan"
+        },
+        {
+          "id": "e",
+          "text": "A network card"
+        }
+      ],
+      "answers": [
+        "b",
+        "c"
+      ],
+      "explanation": "Either one moves the audio away from the motherboard's basic chip, and the external type also avoids electrical noise inside the case. A capture card records video."
+    },
+    {
+      "id": "a-pc-has-a-liquid",
+      "objective": "3.5",
+      "type": "choice",
+      "prompt": "A PC has a liquid cooling system. Temperatures are rising, and the technician finds a small puddle at the bottom of the case. Which of the following should be done FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Update the BIOS"
+        },
+        {
+          "id": "b",
+          "text": "Turn off and unplug the PC"
+        },
+        {
+          "id": "c",
+          "text": "Add more thermal paste"
+        },
+        {
+          "id": "d",
+          "text": "Raise the fan speed"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Leaking coolant can short parts, so the power goes off before anything else. Then the cooler is replaced and the parts are checked and dried."
+    },
+    {
+      "id": "a-technician-moves-a-pc",
+      "objective": "3.6",
+      "type": "choice",
+      "prompt": "A technician moves a PC from Japan, which uses 100 V, to Germany, which uses 230 V. The power supply has a small red switch on the back. Which of the following should be done before plugging it in?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off Secure Boot"
+        },
+        {
+          "id": "b",
+          "text": "Replace the 24-pin cable"
+        },
+        {
+          "id": "c",
+          "text": "Set the switch to 230 V"
+        },
+        {
+          "id": "d",
+          "text": "Remove the CMOS battery"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The switch must match the wall voltage. Plugging a supply set to the low range into 230 volts can destroy it. Many newer supplies adjust by themselves and have no switch."
+    },
+    {
+      "id": "a-technician-connects-a-new",
+      "objective": "3.6",
+      "type": "choice",
+      "prompt": "A technician connects a new power supply. Which of the following connectors supplies the motherboard's main power?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8-pin PCIe"
+        },
+        {
+          "id": "b",
+          "text": "24-pin ATX"
+        },
+        {
+          "id": "c",
+          "text": "15-pin SATA"
+        },
+        {
+          "id": "d",
+          "text": "4-pin fan"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "The 24-pin plug feeds the board, and a separate 4 or 8-pin plug feeds the CPU. PCIe plugs are for graphics cards, and SATA plugs are for drives."
+    },
+    {
+      "id": "a-technician-unpacks-a-large",
+      "objective": "3.7",
+      "type": "choice",
+      "prompt": "A technician unpacks a large office printer. Which of the following should be done before turning it on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Create badges for all the printer's users"
+        },
+        {
+          "id": "b",
+          "text": "Remove the packing tape and shipping locks"
+        },
+        {
+          "id": "c",
+          "text": "Install a maintenance kit"
+        },
+        {
+          "id": "d",
+          "text": "Print a calibration page"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Tape and plastic locks hold moving parts during transport and can break them when the printer starts. Calibration and user setup come after the first start."
+    },
+    {
+      "id": "a-users-new-printer-works",
+      "objective": "3.7",
+      "type": "choice",
+      "prompt": "A user's new printer works, but the option for two-sided printing is missing, although the printer has a duplex unit. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on the unit in the driver's settings"
+        },
+        {
+          "id": "b",
+          "text": "Clean the duplex unit with compressed air"
+        },
+        {
+          "id": "c",
+          "text": "Connect the printer with a longer cable"
+        },
+        {
+          "id": "d",
+          "text": "Buy paper that is printed on one side"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The driver has to know which extras are installed. A generic driver may not list them, so use the maker's own if the option isn't there."
+    },
+    {
+      "id": "a-laser-printer-has-just",
+      "objective": "3.8",
+      "type": "choice",
+      "prompt": "A laser printer has just finished a large job, and a technician must replace the fuser. Which of the following should be done FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clean the glass"
+        },
+        {
+          "id": "b",
+          "text": "Remove the paper tray"
+        },
+        {
+          "id": "c",
+          "text": "Turn it off and let it cool"
+        },
+        {
+          "id": "d",
+          "text": "Reset the page counter"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The fuser reaches about 200 °C and can cause burns. The counter is reset after the parts are replaced."
+    },
+    {
+      "id": "a-thermal-receipt-printers-paper",
+      "objective": "3.8",
+      "type": "choice",
+      "prompt": "A thermal receipt printer's paper rolls stored beside a sunny window have turned gray. Which of the following should the store do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy a new ribbon"
+        },
+        {
+          "id": "b",
+          "text": "Lower the print speed"
+        },
+        {
+          "id": "c",
+          "text": "Clean the rollers with toner"
+        },
+        {
+          "id": "d",
+          "text": "Keep the rolls in a cool, dark place"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Thermal paper darkens with heat and light. Old receipts fade for the same reason, so important ones should be scanned. This type of printer has no ribbon or toner."
+    },
+    {
+      "id": "an-inkjet-printer-doesnt-pick",
+      "objective": "3.8",
+      "type": "choice",
+      "prompt": "An inkjet printer doesn't pick up paper. The tray is full of clean, dry paper that fits the guides. Which of the following should be done NEXT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the fuser"
+        },
+        {
+          "id": "b",
+          "text": "Replace the black cartridge"
+        },
+        {
+          "id": "c",
+          "text": "Align the print head"
+        },
+        {
+          "id": "d",
+          "text": "Clean the pickup rollers"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Dusty rollers slip on the paper. A lint-free cloth with a little water usually restores the grip. Cartridges and alignment affect the picture, not the paper path."
+    },
+    {
+      "id": "a-technician-cant-start-a",
+      "objective": "4.1",
+      "type": "choice",
+      "prompt": "A technician can't start a 64-bit virtual machine. The software reports that VT-x is disabled. Which of the following should be changed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The host's screen resolution"
+        },
+        {
+          "id": "b",
+          "text": "The virtual machine's name"
+        },
+        {
+          "id": "c",
+          "text": "A setting in the PC's firmware"
+        },
+        {
+          "id": "d",
+          "text": "The guest's time zone"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "VT-x is Intel's hardware support for virtualization, and it's turned on in the BIOS or UEFI settings. AMD's version is called AMD-V or SVM."
+    },
+    {
+      "id": "a-security-analyst-must-open",
+      "objective": "4.1",
+      "type": "choice",
+      "prompt": "A security analyst must open a suspicious attachment. Which of the following virtual machine settings makes this safest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The same password as the host"
+        },
+        {
+          "id": "b",
+          "text": "No network connection or shared folders"
+        },
+        {
+          "id": "c",
+          "text": "Full access to the company network"
+        },
+        {
+          "id": "d",
+          "text": "A shared clipboard with the host"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A sandbox works because nothing can get out. Shared folders, a shared clipboard and network access all give malware a way to reach other systems."
+    },
+    {
+      "id": "a-company-runs-30-lightly",
+      "objective": "4.1",
+      "type": "choice",
+      "prompt": "A company runs 30 lightly used servers on 30 physical machines. Which of the following is the MAIN benefit of moving them to three virtualization hosts?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Free software licenses"
+        },
+        {
+          "id": "b",
+          "text": "Less hardware, power and space"
+        },
+        {
+          "id": "c",
+          "text": "No more need for software updates"
+        },
+        {
+          "id": "d",
+          "text": "No more need for backups"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "One host can run many quiet servers at once. Backups, licenses and updates are still needed for each virtual machine, and the hosts need spare capacity in case one fails."
+    },
+    {
+      "id": "users-connect-to-virtual-desktops",
+      "objective": "4.1",
+      "type": "choice",
+      "prompt": "Users connect to virtual desktops from thin clients. The desktops become unusable whenever the network goes down. Which of the following explains this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The thin clients have too little storage"
+        },
+        {
+          "id": "b",
+          "text": "The desktops run on servers, not locally"
+        },
+        {
+          "id": "c",
+          "text": "The thin clients' screens are too small"
+        },
+        {
+          "id": "d",
+          "text": "The users' profiles are corrupted"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A thin client only shows the picture and sends input. Without the network, there's nothing to show, so virtual desktops need a reliable connection."
+    },
+    {
+      "id": "a-company-rents-cloud-servers",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "A company rents cloud servers that run on hardware shared with other customers. Which of the following is the MAIN reason that this costs less than dedicated hardware?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The servers never need updates"
+        },
+        {
+          "id": "b",
+          "text": "The provider spreads the cost"
+        },
+        {
+          "id": "c",
+          "text": "The servers have no operating system"
+        },
+        {
+          "id": "d",
+          "text": "The data isn't backed up"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Many customers use the same physical machines, each kept apart by virtualization. Some companies still pay for dedicated hardware because of strict rules."
+    },
+    {
+      "id": "a-company-wants-to-know",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "A company wants to know how much each department spends on cloud servers. Which of the following cloud features makes this possible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "File synchronization"
+        },
+        {
+          "id": "b",
+          "text": "Rapid elasticity"
+        },
+        {
+          "id": "c",
+          "text": "Metered utilization"
+        },
+        {
+          "id": "d",
+          "text": "High availability"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The provider measures what is used and bills for it, so the cost can be split by department. High availability is about staying online."
+    },
+    {
+      "id": "a-company-runs-its-website",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "A company runs its website on its own servers and sends extra visitors to a public cloud on busy days. Which of the following describes this setup?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Community cloud"
+        },
+        {
+          "id": "b",
+          "text": "SaaS"
+        },
+        {
+          "id": "c",
+          "text": "Hybrid cloud"
+        },
+        {
+          "id": "d",
+          "text": "Single-tenant hosting"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Combining private systems with a public cloud makes a hybrid. Using the public side only for overflow is sometimes called cloud bursting."
+    },
+    {
+      "id": "an-example-saas",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "Which of the following is an example of SaaS?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A webmail service"
+        },
+        {
+          "id": "b",
+          "text": "A rack in a data center"
+        },
+        {
+          "id": "c",
+          "text": "A place to deploy custom code"
+        },
+        {
+          "id": "d",
+          "text": "A rented virtual server"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "SaaS is a finished application, used through a browser. A rented server is IaaS, a place to run code is PaaS, and a rack is just space for the customer's own hardware."
+    },
+    {
+      "id": "a-cloud-provider-promises-that",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "A cloud provider promises that a service will be reachable 99.9% of the time. Which of the following does this number describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bandwidth"
+        },
+        {
+          "id": "b",
+          "text": "Availability"
+        },
+        {
+          "id": "c",
+          "text": "Encryption strength"
+        },
+        {
+          "id": "d",
+          "text": "Elasticity"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Availability is the share of time that a service works. At 99.9%, it could still be down for almost nine hours a year."
+    },
+    {
+      "id": "a-providers-large-pool-of",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "A provider's large pool of servers is divided among its customers as they need it, and customers don't know which machine they're on. Which of the following terms fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dedicated resources"
+        },
+        {
+          "id": "b",
+          "text": "Local hosting"
+        },
+        {
+          "id": "c",
+          "text": "Offline files"
+        },
+        {
+          "id": "d",
+          "text": "Shared resources"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Sharing one pool keeps costs low, since customers rarely all need full power at once. Companies that can't share may pay more for dedicated resources."
+    },
+    {
+      "id": "a-pc-makes-one-short",
+      "objective": "5.1",
+      "type": "choice",
+      "prompt": "A PC makes one short beep, but the screen stays black. The monitor works with another PC. The graphics card was moved to a new slot yesterday. Which of the following should be done FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the CPU"
+        },
+        {
+          "id": "b",
+          "text": "Reseat the graphics card"
+        },
+        {
+          "id": "c",
+          "text": "Reinstall Windows"
+        },
+        {
+          "id": "d",
+          "text": "Replace the CMOS battery"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "One short beep often means that the startup test passed, so the board and memory seem fine. The card was moved recently and may not be fully seated or powered."
+    },
+    {
+      "id": "a-desktop-gets-slower-the",
+      "objective": "5.1",
+      "type": "choice",
+      "prompt": "A desktop gets slower the longer it runs, and a monitoring tool says \"thermal throttling.\" Which of the following should the technician do FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the hard drive with a faster one"
+        },
+        {
+          "id": "b",
+          "text": "Clean dust from the fans and heat sink"
+        },
+        {
+          "id": "c",
+          "text": "Update the sound driver"
+        },
+        {
+          "id": "d",
+          "text": "Install more RAM"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "The CPU is slowing itself to stay cool. Dust is the most common reason, and cleaning is cheap. If that doesn't help, renew the thermal paste."
+    },
+    {
+      "id": "a-technician-smells-something-burnt",
+      "objective": "5.1",
+      "type": "choice",
+      "prompt": "A technician smells something burnt near a PC that no longer turns on. The PC is unplugged. Which of the following should be done NEXT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Open the power supply and touch its parts"
+        },
+        {
+          "id": "b",
+          "text": "Run a virus scan"
+        },
+        {
+          "id": "c",
+          "text": "Plug it back in to see if it smokes"
+        },
+        {
+          "id": "d",
+          "text": "Look inside for burnt or swollen parts"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A look inside can show whether a cable, the board or the supply failed. Never open a power supply, because its capacitors can hold a dangerous charge."
+    },
+    {
+      "id": "a-pc-freezes-at-random",
+      "objective": "5.1",
+      "type": "choice",
+      "prompt": "A PC freezes at random. A memory test shows errors. The PC has two modules. Which of the following should be done NEXT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reinstall every application"
+        },
+        {
+          "id": "b",
+          "text": "Test each module alone"
+        },
+        {
+          "id": "c",
+          "text": "Turn off the page file"
+        },
+        {
+          "id": "d",
+          "text": "Replace the motherboard"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Testing one module at a time shows which one is bad. If both fail in the same slot but pass in another, the slot is the problem."
+    },
+    {
+      "id": "a-user-added-a-third",
+      "objective": "5.1",
+      "type": "choice",
+      "prompt": "A user added a third hard drive and a new graphics card to a PC with a 350 W power supply. The PC now restarts under heavy load. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The monitor cable is too long"
+        },
+        {
+          "id": "b",
+          "text": "The page file is too small"
+        },
+        {
+          "id": "c",
+          "text": "The power supply is too weak"
+        },
+        {
+          "id": "d",
+          "text": "The drives use the wrong file system"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "New parts draw more power, and an overloaded supply shuts off or drops its voltage under load. Add up what the parts need and choose a supply with some room to spare."
+    },
+    {
+      "id": "a-technician-swaps-a-failed",
+      "objective": "5.2",
+      "type": "choice",
+      "prompt": "A technician swaps a failed drive in a RAID 1 array. Which of the following should be done before pulling the drive out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off the array's mirroring for good"
+        },
+        {
+          "id": "b",
+          "text": "Confirm which drive has failed"
+        },
+        {
+          "id": "c",
+          "text": "Format the working drive"
+        },
+        {
+          "id": "d",
+          "text": "Delete the array in the controller"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Pulling the healthy drive by mistake would take the array down or lose data. Check the controller's software and the warning lights. A current backup is wise before any array work."
+    },
+    {
+      "id": "an-ssd-in-a-three",
+      "objective": "5.2",
+      "type": "choice",
+      "prompt": "An SSD in a three-year-old workstation has become read-only. Files can be opened but not saved. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The monitor is set to grayscale"
+        },
+        {
+          "id": "b",
+          "text": "The RAM is faster than the drive can accept"
+        },
+        {
+          "id": "c",
+          "text": "The user's screen saver is on"
+        },
+        {
+          "id": "d",
+          "text": "The drive has reached the end of its write life"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Flash cells wear out with writing, and some SSDs switch to read-only so that data can still be copied. Copy everything now and replace the drive."
+    },
+    {
+      "id": "a-pcs-bios-doesnt-list",
+      "objective": "5.2",
+      "type": "choice",
+      "prompt": "A PC's BIOS doesn't list the only hard drive. Which of the following should be tried FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reseat the data and power cables"
+        },
+        {
+          "id": "b",
+          "text": "Run a defragmentation tool"
+        },
+        {
+          "id": "c",
+          "text": "Reinstall Windows"
+        },
+        {
+          "id": "d",
+          "text": "Change the desktop background"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "If the firmware can't see the drive, no operating system tool can help. Next steps are another cable, another port and then another drive."
+    },
+    {
+      "id": "a-servers-drives-show-slow",
+      "objective": "5.2",
+      "type": "choice",
+      "prompt": "A server's drives show slow response times. The controller reports that the array is \"degraded.\" Which of the following does this mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A drive has failed, but data is still available"
+        },
+        {
+          "id": "b",
+          "text": "The drives need new names"
+        },
+        {
+          "id": "c",
+          "text": "The array is running faster than its rated speed"
+        },
+        {
+          "id": "d",
+          "text": "All the data has been lost"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "A degraded array has lost its spare protection and works harder to rebuild missing data. Replace the drive quickly, since another failure could lose everything."
+    },
+    {
+      "id": "a-users-screen-shows-everything",
+      "objective": "5.3",
+      "type": "choice",
+      "prompt": "A user's screen shows everything in very large letters after a cat walked over the keyboard. The user has restarted the PC. Which of the following should be checked FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The monitor's backlight"
+        },
+        {
+          "id": "b",
+          "text": "The video cable"
+        },
+        {
+          "id": "c",
+          "text": "The display scaling and resolution"
+        },
+        {
+          "id": "d",
+          "text": "The graphics card's fan"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The picture is clean and just too large, so a setting was changed. Hardware faults cause flicker, lines or a dark screen."
+    },
+    {
+      "id": "a-projector-turns-off-by",
+      "objective": "5.3",
+      "type": "choice",
+      "prompt": "A projector turns off by itself during long meetings, and its vent is covered with dust. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clean the air filter"
+        },
+        {
+          "id": "b",
+          "text": "Replace the remote's batteries"
+        },
+        {
+          "id": "c",
+          "text": "Use a longer HDMI cable"
+        },
+        {
+          "id": "d",
+          "text": "Raise the contrast"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Blocked airflow makes the projector overheat, and it shuts off to protect the lamp. Clean or replace the filter, and leave space around the vents."
+    },
+    {
+      "id": "a-monitor-shows-a-pink",
+      "objective": "5.3",
+      "type": "choice",
+      "prompt": "A monitor shows a pink tint. The technician wiggles the VGA cable, and the color returns to normal for a moment. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reinstall the operating system"
+        },
+        {
+          "id": "b",
+          "text": "Replace the cable"
+        },
+        {
+          "id": "c",
+          "text": "Lower the brightness"
+        },
+        {
+          "id": "d",
+          "text": "Replace the graphics card"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "VGA uses separate wires for red, green and blue, so one bad contact changes the color of everything. The change while moving the cable points straight at it."
+    },
+    {
+      "id": "a-phone-got-wet-yesterday",
+      "objective": "5.4",
+      "type": "choice",
+      "prompt": "A phone got wet yesterday. It works, but the speaker sounds muffled, and a white dot under the SIM tray has turned red. Which of the following does the red dot show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Liquid entered the phone"
+        },
+        {
+          "id": "b",
+          "text": "The SIM card is locked"
+        },
+        {
+          "id": "c",
+          "text": "The warranty was renewed"
+        },
+        {
+          "id": "d",
+          "text": "The battery is fully charged"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Phones have small indicators that change color when they get wet. Corrosion can cause faults weeks later, so the data should be backed up now."
+    },
+    {
+      "id": "a-user-says-their-laptops",
+      "objective": "5.4",
+      "type": "choice",
+      "prompt": "A user says their laptop's pointer drifts to one side when nobody touches it. An external mouse does the same thing when plugged in. Which of the following should the technician do FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the external mouse"
+        },
+        {
+          "id": "b",
+          "text": "Turn off or clean the touchpad"
+        },
+        {
+          "id": "c",
+          "text": "Remove the battery"
+        },
+        {
+          "id": "d",
+          "text": "Replace the display"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Dirt, moisture or a fault on the touchpad can move the pointer even while a mouse is connected. Turning it off is a quick test."
+    },
+    {
+      "id": "a-technician-must-return-a",
+      "objective": "5.4",
+      "type": "choice",
+      "prompt": "A technician must return a phone that shuts down at 40% charge to normal use. The phone is four years old. Which of the following is the BEST solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the battery"
+        },
+        {
+          "id": "b",
+          "text": "Replace the charging cable"
+        },
+        {
+          "id": "c",
+          "text": "Change the ringtone"
+        },
+        {
+          "id": "d",
+          "text": "Close all apps"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Old batteries can't hold their voltage and drop out while the meter still shows charge. A cable only affects charging."
+    },
+    {
+      "id": "a-user-can-open-websites",
+      "objective": "5.5",
+      "type": "choice",
+      "prompt": "A user can open websites, but a file server in the same building is reachable only by its IP address, not by its name. Which of the following should be checked FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The file server's power supply"
+        },
+        {
+          "id": "b",
+          "text": "The PC's network cable"
+        },
+        {
+          "id": "c",
+          "text": "The PC's DNS server setting"
+        },
+        {
+          "id": "d",
+          "text": "The PC's default gateway"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The connection works by address, so only the name lookup fails. A PC that uses a public DNS server can't find names that exist only inside the company."
+    },
+    {
+      "id": "a-technician-replaces-an-old",
+      "objective": "5.5",
+      "type": "choice",
+      "prompt": "A technician replaces an old switch with a new one. One PC now gets an address from the guest network. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The internet provider is down"
+        },
+        {
+          "id": "b",
+          "text": "The port is in the wrong VLAN"
+        },
+        {
+          "id": "c",
+          "text": "The PC's monitor is unplugged"
+        },
+        {
+          "id": "d",
+          "text": "The PC's RAM is faulty"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "On a managed switch, each port belongs to a VLAN, and the PC gets an address from whichever one it's in. The settings must be copied from the old switch."
+    },
+    {
+      "id": "a-users-wi-fi-drops",
+      "objective": "5.5",
+      "type": "choice",
+      "prompt": "A user's Wi-Fi drops every few minutes in one meeting room. The room's wall was recently covered with a metal whiteboard. Which of the following is the BEST solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add an access point in the room"
+        },
+        {
+          "id": "b",
+          "text": "Change the user's password"
+        },
+        {
+          "id": "c",
+          "text": "Replace the internet line"
+        },
+        {
+          "id": "d",
+          "text": "Shorten the DHCP lease"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Metal blocks and reflects radio waves. Moving the board or adding an access point inside the room restores the signal. Passwords and leases don't affect it."
+    },
+    {
+      "id": "a-technician-replaces-a-users",
+      "objective": "5.5",
+      "type": "choice",
+      "prompt": "A technician replaces a user's network cable, but the port light stays off. The same cable and PC work at another desk. Which of the following should be checked NEXT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The web browser's version"
+        },
+        {
+          "id": "b",
+          "text": "The user's password"
+        },
+        {
+          "id": "c",
+          "text": "The PC's network driver"
+        },
+        {
+          "id": "d",
+          "text": "The wall jack and the switch port"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "The PC and the cable are proven good. The fault must be between the wall and the switch, or the switch port is turned off."
+    },
+    {
+      "id": "a-link-between-two-switches",
+      "objective": "5.5",
+      "type": "choice",
+      "prompt": "A link between two switches shows many errors and works at only 100 Mbps. Both switches support 1 Gbps. Which of the following should be tried FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace both switches with faster models"
+        },
+        {
+          "id": "b",
+          "text": "Replace the cable between them"
+        },
+        {
+          "id": "c",
+          "text": "Add a DNS record"
+        },
+        {
+          "id": "d",
+          "text": "Change the Wi-Fi channel"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Gigabit Ethernet needs all four wire pairs, and a link often falls back to 100 Mbps when one pair is damaged. A cable is cheap and quick to swap."
+    },
+    {
+      "id": "a-laser-printers-pages-come",
+      "objective": "5.6",
+      "type": "choice",
+      "prompt": "A laser printer's pages come out completely black. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The drum isn't being charged"
+        },
+        {
+          "id": "b",
+          "text": "The tray is set to the wrong size"
+        },
+        {
+          "id": "c",
+          "text": "The toner is empty"
+        },
+        {
+          "id": "d",
+          "text": "The paper is too thin"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Without a charge, toner sticks to the whole drum. The charging roller is often part of the drum or toner unit. An empty cartridge would give blank or faint pages."
+    },
+    {
+      "id": "a-users-print-jobs-come",
+      "objective": "5.6",
+      "type": "choice",
+      "prompt": "A user's print jobs come out of the wrong printer, on a different floor. Which of the following should the technician check FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The toner level"
+        },
+        {
+          "id": "b",
+          "text": "The default printer setting"
+        },
+        {
+          "id": "c",
+          "text": "The paper type"
+        },
+        {
+          "id": "d",
+          "text": "The fuser temperature"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Windows sends jobs to the default printer unless another is picked, and it can change the default to the last one used. That option can be turned off."
+    },
+    {
+      "id": "a-printer-makes-a-loud",
+      "objective": "5.6",
+      "type": "choice",
+      "prompt": "A printer makes a loud grinding sound when it pulls paper from the tray. Which of the following should be checked FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The user's print permissions"
+        },
+        {
+          "id": "b",
+          "text": "The font that the document uses in its text"
+        },
+        {
+          "id": "c",
+          "text": "The printer's IP address"
+        },
+        {
+          "id": "d",
+          "text": "Something stuck or worn in the feed path"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Torn paper, a paper clip or a worn gear makes noise as the rollers turn. Turn the printer off before looking inside. Network and document settings are silent."
+    },
+    {
+      "id": "a-shared-printer-prints-letters",
+      "objective": "5.6",
+      "type": "choice",
+      "prompt": "A shared printer prints letters on legal-size paper, and the bottom of each page is empty. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The network cable is loose"
+        },
+        {
+          "id": "b",
+          "text": "The wrong paper size is selected"
+        },
+        {
+          "id": "c",
+          "text": "The spooler has stopped"
+        },
+        {
+          "id": "d",
+          "text": "The drum has a scratch along one side"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "The size in the print settings and on the tray must match the document. Print quality and the connection are fine, because the text comes out clean."
+    },
+    {
+      "id": "a-200-page-report-with",
+      "objective": "5.6",
+      "type": "choice",
+      "prompt": "A 200-page report with large pictures prints two pages and then stops with a memory error. Small jobs print. Which of the following should be done? (Choose two.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Print the report in smaller parts"
+        },
+        {
+          "id": "b",
+          "text": "Add memory to the printer"
+        },
+        {
+          "id": "c",
+          "text": "Clean the fuser"
+        },
+        {
+          "id": "d",
+          "text": "Replace the pickup rollers"
+        },
+        {
+          "id": "e",
+          "text": "Change the printer's host name"
+        }
+      ],
+      "answers": [
+        "a",
+        "b"
+      ],
+      "explanation": "The printer can't hold such a large job at once. Splitting the job or lowering its resolution helps now, and more memory is the lasting fix."
+    }
+  ]
+}
