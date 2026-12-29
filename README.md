@@ -2,7 +2,7 @@
 
 **Study for the CompTIA A+ one short lesson at a time.** Pick an exam, follow the lessons in order, and see how far you've come.
 
-### [Start studying at comptia-guide.vercel.app](https://comptia-guide.vercel.app/)
+### [Start studying at itfastpass.vercel.app](https://itfastpass.vercel.app/)
 
 It's free, and you don't need an account.
 
