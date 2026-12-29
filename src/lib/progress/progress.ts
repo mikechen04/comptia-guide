@@ -1,5 +1,4 @@
 import * as z from "zod/mini";
-import type { Answers } from "../quiz";
 
 /** Times are ISO strings in UTC, such as "2026-01-31T09:00:00.000Z", so they sort as text. */
 const time = z.string();
@@ -15,7 +14,10 @@ const lessonProgressSchema = z.object({
 
 const attemptSchema = z.object({
   id: z.string(),
-  /** A lesson's quiz, a section quiz such as "a-plus-core-1/section-quiz-1", or a mock exam such as "a-plus-core-1/mock-exam-1". */
+  /**
+   * A lesson's quiz, a section quiz such as "a-plus-core-1/section-quiz-1", a mock exam
+   * such as "a-plus-core-1/mock-exam-1", or practice (see review.ts).
+   */
   lessonId: z.string(),
   at: time,
   score: z.number(),
@@ -64,7 +66,7 @@ export function addAttempt(progress: Progress, attempt: Attempt, passed: boolean
   return changeLesson(next, attempt.lessonId, { quizPassedAt: attempt.at });
 }
 
-/** Saves a mock exam result. Exams don't belong to a lesson, so no lesson changes. */
+/** Saves a mock exam result or a practice answer. They don't pass a lesson's quiz, so no lesson changes. */
 export function addExamAttempt(progress: Progress, attempt: Attempt): Progress {
   // The same exam can finish twice when it's open in two tabs.
   if (progress.attempts.some(({ id }) => id === attempt.id)) return progress;
@@ -172,20 +174,4 @@ export function nextUp(progress: Progress, lessonIds: string[]): string | null {
   const start = Math.max(0, lessonIds.indexOf(progress.lastLesson?.lessonId ?? ""));
   const fromLast = [...lessonIds.slice(start), ...lessonIds.slice(0, start)];
   return fromLast.find((lessonId) => !isComplete(progress, lessonId)) ?? null;
-}
-
-/** Questions that were wrong the last time they were answered, with the option picked. */
-export function missedQuestions(
-  progress: Progress,
-  lessonId: string,
-  questions: { id: string; answer: string }[],
-): { questionId: string; picked: string }[] {
-  const latest: Answers = {};
-  for (const attempt of progress.attempts) {
-    if (attempt.lessonId === lessonId) Object.assign(latest, attempt.answers);
-  }
-  return questions.flatMap(({ id, answer }) => {
-    const picked = latest[id];
-    return picked !== undefined && picked !== answer ? [{ questionId: id, picked }] : [];
-  });
 }

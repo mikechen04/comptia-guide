@@ -111,7 +111,7 @@ const sections = [
       <>
         <p>
           <strong>To erase your progress,</strong> use &ldquo;Erase all progress&rdquo; on your{" "}
-          <Link href="/dashboard">dashboard</Link>. It removes finished lessons, ticked tasks, and quiz and exam results.
+          <Link href="/dashboard">dashboard</Link>. It removes finished lessons, ticked tasks, and quiz, exam and practice results.
           If you&apos;re signed in, it clears them from your account, and your other devices drop their copies the next
           time they connect. Your account and profile stay.
         </p>

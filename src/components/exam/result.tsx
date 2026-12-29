@@ -119,7 +119,7 @@ export function ExamResult({ exam, attempt, timeUp, domains, lessons, onClose }:
   );
 }
 
-function AnswerReview({ question, answer }: { question: ExamQuestion; answer: string | undefined }) {
+export function AnswerReview({ question, answer }: { question: ExamQuestion; answer: string | undefined }) {
   const right = isRight(question, answer);
 
   if (question.type === "match") {

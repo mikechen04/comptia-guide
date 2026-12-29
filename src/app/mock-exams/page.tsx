@@ -5,7 +5,7 @@ import { getCerts, loadExams } from "@/lib/content/load";
 import { lessonIdOf } from "@/lib/progress/progress";
 
 export const metadata: Metadata = {
-  title: "CompTIA A+ Mock Exams",
+  title: "Mock Exams",
   description: "Full-length, timed practice exams for the CompTIA A+, with explanations for every answer.",
 };
 

@@ -24,11 +24,8 @@ const footerPages = [
 ];
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: { default: `${site.name}: Free CompTIA A+ lessons and mock exams`, template: `%s | ${site.name}` },
+  title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
-  // "./" means "this page at the main address", so search engines treat other addresses as copies of it.
-  alternates: { canonical: "./" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

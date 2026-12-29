@@ -1,9 +1,5 @@
 import Link from "next/link";
 import { getCerts } from "@/lib/content/load";
-import { site } from "@/lib/site";
-
-// Tells Google what name to show for the site in results.
-const siteData = JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: `${site.url}/` });
 
 const steps = [
   { title: "Learn", text: "Watch the Professor Messer video or read a written lesson. Either one covers the topic." },
@@ -17,7 +13,6 @@ export default function LandingPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: siteData }} />
       <section className="max-w-2xl">
         <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl">
           Study for CompTIA exams, one lesson at a time
