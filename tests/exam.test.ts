@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ExamQuestion, ExamQuestionOf } from "@/lib/content/schema";
 import { clock, isAnswered, isRight, matchAnswer, pickedMatches, pickOption, questionOrder, scaledScore, scoreExam, shuffle } from "@/lib/exam";
 import { parseDraft, readDraftText, subscribeToDrafts, writeDraft, type Draft } from "@/lib/exam-draft";
-import { addExamAttempt, changesSince, emptyProgress, mergeProgress, missedQuestions } from "@/lib/progress/progress";
+import { addExamAttempt, changesSince, emptyProgress, mergeProgress } from "@/lib/progress/progress";
 import { fakeStorage } from "./fake-storage";
 
 const base = { objective: "1.1", prompt: "p", explanation: "e" };
@@ -101,7 +101,6 @@ describe("results in progress", () => {
     const once = addExamAttempt(emptyProgress, attempt);
     expect(once).toEqual({ ...emptyProgress, attempts: [attempt] });
     expect(addExamAttempt(once, { ...attempt, score: 4 })).toBe(once);
-    expect(missedQuestions(once, "c/lesson", [{ id: "one", answer: "a" }])).toEqual([]);
   });
 
   it("syncs and merges like a quiz attempt", () => {

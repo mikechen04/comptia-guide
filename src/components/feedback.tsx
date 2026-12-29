@@ -5,8 +5,11 @@ import { sendFeedback, signInAvailable } from "@/lib/account/account";
 import { feedbackProblem, MESSAGE_MAX, MESSAGE_MIN, type Feedback } from "@/lib/account/feedback";
 import { primaryButton, secondaryButton } from "./button";
 
-/** A "Report a mistake" link that opens a small form in place. Give it a question id when it's about one question. */
-export function ReportMistake({ questionId }: { questionId?: string }) {
+/**
+ * A "Report a mistake" link that opens a small form in place. Give it a question id when it's about one question,
+ * and a page when the question belongs to a different page than this one.
+ */
+export function ReportMistake({ questionId, page }: { questionId?: string; page?: string }) {
   const [state, setState] = useState<"closed" | "open" | "sent">("closed");
   const opener = useRef<HTMLButtonElement>(null);
   if (!signInAvailable) return null;
@@ -33,6 +36,7 @@ export function ReportMistake({ questionId }: { questionId?: string }) {
         <MessageBox
           kind="mistake"
           questionId={questionId}
+          page={page}
           label="What's wrong?"
           autoFocus
           onSent={() => setState("sent")}
@@ -61,6 +65,7 @@ export function SuggestionBox() {
 }
 
 type Props = Pick<Feedback, "kind" | "questionId"> & {
+  page?: string;
   label: string;
   autoFocus?: boolean;
   onSent: () => void;
@@ -68,7 +73,7 @@ type Props = Pick<Feedback, "kind" | "questionId"> & {
 };
 
 // Not a <form>, because reports open inside the quiz's form, and forms can't be nested.
-function MessageBox({ kind, questionId, label, autoFocus, onSent, onCancel }: Props) {
+function MessageBox({ kind, questionId, page, label, autoFocus, onSent, onCancel }: Props) {
   const id = useId();
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -80,7 +85,7 @@ function MessageBox({ kind, questionId, label, autoFocus, onSent, onCancel }: Pr
     setBusy(true);
     setProblem("");
     try {
-      await sendFeedback({ kind, message: text, page: window.location.pathname, questionId });
+      await sendFeedback({ kind, message: text, page: page ?? window.location.pathname, questionId });
       onSent();
     } catch (error) {
       setProblem(feedbackProblem(error));

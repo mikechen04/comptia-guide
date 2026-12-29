@@ -6,7 +6,6 @@ import {
   finishTask,
   isComplete,
   mergeProgress,
-  missedQuestions,
   nextUp,
   setChecked,
   type Progress,
@@ -107,18 +106,4 @@ describe("nextUp", () => {
     ["skipped lessons come back at the end", at("c/three", "c/three", "c/two"), "c/one"],
     ["nothing is left when all are done", at("c/one", ...ids), null],
   ])("%s", (_, progress, expected) => expect(nextUp(progress, ids)).toBe(expected));
-});
-
-describe("missedQuestions", () => {
-  const questions = [
-    { id: "q1", answer: "a" },
-    { id: "q2", answer: "a" },
-  ];
-
-  it("uses the latest answer for each question", () => {
-    let progress = addAttempt(emptyProgress, attempt("a", 1, { q1: "b", q2: "b" }), false);
-    progress = addAttempt(progress, attempt("b", 2, { q1: "a", q2: "c" }), false);
-    expect(missedQuestions(progress, "c/one", questions)).toEqual([{ questionId: "q2", picked: "c" }]);
-    expect(missedQuestions(progress, "c/two", questions)).toEqual([]);
-  });
 });

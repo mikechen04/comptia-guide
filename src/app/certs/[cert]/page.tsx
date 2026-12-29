@@ -59,7 +59,7 @@ export default async function CertPage({ params }: Props) {
 
       <div className="mt-12 space-y-4">
         {cert.domains.map((domain) => (
-          <DomainSection key={domain.number} lessonIds={idsOf(domain.lessons)} certLessonIds={idsOf(cert.lessons)}>
+          <DomainSection key={domain.number} id={`domain-${domain.number}`} lessonIds={idsOf(domain.lessons)} certLessonIds={idsOf(cert.lessons)}>
             <summary className="flex list-none items-center gap-4 rounded-lg p-5">
               <svg
                 viewBox="0 0 24 24"

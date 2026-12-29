@@ -1,22 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import type { Question } from "@/lib/content/schema";
-import { loadQuestions } from "@/lib/load-questions";
-import { missedQuestions, nextUp } from "@/lib/progress/progress";
+import { nextUp } from "@/lib/progress/progress";
 import { useProgress } from "@/lib/progress/use-progress";
+import { missedQuestions, type AnswerKey } from "@/lib/review";
 import { primaryButton } from "./button";
 import { CertProgress } from "./cert-progress";
-import { InlineCode } from "./inline-code";
-
-type AnswerKey = { id: string; answer: string }[];
+import { DomainScores } from "./domain-scores";
 
 export type DashboardCert = {
   slug: string;
   title: string;
-  lessons: { id: string; title: string; written: boolean; answers: AnswerKey }[];
-  sectionQuizzes: { id: string; title: string; answers: AnswerKey }[];
+  lessons: { id: string; title: string; written: boolean }[];
+  domains: { number: number; title: string }[];
+  keys: AnswerKey[];
 };
 
 export function Dashboard({ certs }: { certs: DashboardCert[] }) {
@@ -32,13 +29,12 @@ export function Dashboard({ certs }: { certs: DashboardCert[] }) {
   const activeCert = [lastCert, ...certs].find(nextIn);
   const upNext = lessons.find((lesson) => lesson.id === nextIn(activeCert));
 
-  const quizzes = [
-    ...lessons.map((lesson) => ({ ...lesson, href: `/certs/${lesson.id}#quiz` })),
-    ...certs.flatMap((cert) => cert.sectionQuizzes).map((quiz) => ({ ...quiz, href: `/section-quizzes/${quiz.id}` })),
-  ];
-  const missed = quizzes
-    .map((quiz) => ({ quiz, questions: missedQuestions(progress, quiz.id, quiz.answers) }))
-    .filter(({ questions }) => questions.length > 0);
+  const missed = missedQuestions(progress, certs.flatMap((cert) => cert.keys));
+  // Both certs have a "Mock exam 1", so each line names its cert too.
+  const missedIn = certs
+    .flatMap((cert) => cert.keys.map((key) => ({ key, title: `${cert.title}, ${key.title}` })))
+    .map(({ key, title }) => ({ key, title, count: missed.filter(({ quizId }) => quizId === key.id).length }))
+    .filter(({ count }) => count > 0);
 
   return (
     <>
@@ -83,84 +79,46 @@ export function Dashboard({ certs }: { certs: DashboardCert[] }) {
         <h2 id="missed" className="text-2xl font-bold">
           Missed questions
         </h2>
+        {missed.length > 0 ? (
+          <div className="mt-5 rounded-lg border border-line bg-surface p-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="text-lg font-semibold">
+                  {missed.length} {missed.length === 1 ? "question" : "questions"} to practice
+                </p>
+                <p className="text-muted">Each one comes back until you get it right.</p>
+              </div>
+              <Link href="/practice" className={primaryButton}>
+                Practice
+              </Link>
+            </div>
+            <ul className="mt-5 space-y-1 text-muted">
+              {missedIn.map(({ key, title, count }) => (
+                <li key={key.id}>
+                  {title}: <span className="tabular-nums">{count}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <p className="mt-2 text-muted">None right now. Questions you get wrong in a quiz or mock exam show up here.</p>
+        )}
+      </section>
+
+      <section className="mt-16" aria-labelledby="domains">
+        <h2 id="domains" className="text-2xl font-bold">
+          Scores by exam domain
+        </h2>
         <p className="mt-2 text-muted">
-          {missed.length > 0
-            ? "Get a question right on your next try and it leaves this list."
-            : "None right now. Questions you get wrong in a quiz show up here."}
+          These use your latest answer to each quiz and mock exam question. Practice doesn&apos;t change them, so they show
+          what you know without a second look.
         </p>
-        <ul className="mt-6 space-y-5">
-          {missed.map(({ quiz, questions }) => (
-            <MissedInQuiz key={quiz.id} quizId={quiz.id} title={quiz.title} href={quiz.href} missed={questions} />
+        <div className="mt-6 space-y-10">
+          {certs.map((cert) => (
+            <DomainScores key={cert.slug} certSlug={cert.slug} certTitle={cert.title} domains={cert.domains} keys={cert.keys} />
           ))}
-        </ul>
+        </div>
       </section>
     </>
   );
-}
-
-type MissedProps = { quizId: string; title: string; href: string; missed: { questionId: string; picked: string }[] };
-
-function MissedInQuiz({ quizId, title, href, missed }: MissedProps) {
-  const [questions, setQuestions] = useState<Question[] | "failed" | null>(null);
-
-  useEffect(() => {
-    let current = true;
-    loadQuestions(quizId).then(
-      (loaded) => current && setQuestions(loaded),
-      () => current && setQuestions("failed"),
-    );
-    return () => {
-      current = false;
-    };
-  }, [quizId]);
-
-  const retake = (
-    <Link href={href} className="mt-4 inline-block text-accent underline underline-offset-4">
-      Retake the {title} quiz
-    </Link>
-  );
-
-  if (!questions || questions === "failed") {
-    return (
-      <li className="rounded-lg border border-line bg-surface p-6">
-        <p className="text-muted">
-          {questions ? `${missed.length} to review in ${title}. The questions didn't load.` : "Loading questions…"}
-        </p>
-        {questions && retake}
-      </li>
-    );
-  }
-  return missed.map(({ questionId, picked }) => {
-    const question = questions.find((q) => q.id === questionId);
-    const right = question?.options.find((option) => option.id === question.answer);
-    const wrong = question?.options.find((option) => option.id === picked);
-    if (!question || !right) return null;
-    return (
-      <li key={questionId} className="rounded-lg border border-line bg-surface p-6">
-        <h3 className="font-semibold">
-          <InlineCode text={question.prompt} />
-        </h3>
-        <dl className="mt-3 space-y-2">
-          {wrong && (
-            <div>
-              <dt className="inline font-semibold text-wrong">Your answer: </dt>
-              <dd className="inline">
-                <InlineCode text={wrong.text} />
-              </dd>
-            </div>
-          )}
-          <div>
-            <dt className="inline font-semibold text-right-answer">Correct answer: </dt>
-            <dd className="inline">
-              <InlineCode text={right.text} />
-            </dd>
-          </div>
-        </dl>
-        <p className="mt-2 text-muted">
-          <InlineCode text={right.explanation} />
-        </p>
-        {retake}
-      </li>
-    );
-  });
 }

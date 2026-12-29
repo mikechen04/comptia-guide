@@ -45,7 +45,8 @@ The score out of 900 is an estimate, because CompTIA doesn't publish how it work
 ## Keep track of your progress
 
 - **Pick up where you left off.** The dashboard shows your next lesson.
-- **Review your mistakes.** Questions you missed stay on the dashboard until you get them right.
+- **Practice your mistakes.** Questions you missed in any quiz or mock exam become a practice quiz. Each one comes back until you get it right.
+- **Find your weak spots.** The dashboard shows your score in each exam domain and which one to study next.
 - **Level up.** Lesson quizzes, section quizzes and tasks earn XP, which raises your level, title and picture frame. Levels are just for fun and never lock a lesson.
 - **Join the leaderboard.** With an account, you can add a name and picture and choose to be listed. You're not on it unless you turn it on.
 - **Speak up.** Report a mistake from any lesson or quiz question, or send an idea from the Suggestions page. No account needed.
@@ -143,10 +144,11 @@ No code changes needed. The site finds content by looking at folders, and the bu
 <details>
 <summary><strong>How the code works</strong></summary>
 
-- `src/app/`: pages. All of them are built ahead of time, so they load fast. `src/app/quizzes/` serves question text to the dashboard only when someone opens it.
+- `src/app/`: pages. All of them are built ahead of time, so they load fast. `src/app/quizzes/` serves question text to the practice page only when someone needs it.
 - `src/app/sitemap.ts` and `src/app/robots.ts`: help search engines find the pages. New lessons, exams and certs join the sitemap by themselves. The main address is `url` in `src/lib/site.ts`, so change it there if the site moves.
 - `src/lib/content/`: finds and checks the content files with Zod.
 - `src/lib/progress/`: progress rules, merging, and saving in the browser.
+- `src/lib/review.ts`: missed questions, practice and domain scores, all worked out from saved attempts. A practice answer is saved as an attempt under `practice:<quiz id>`, so it syncs and erases like the rest. It gives no XP and doesn't change domain scores.
 - `src/lib/exam.ts` and `src/lib/exam-draft.ts`: mock exam scoring, and the exam in progress. Results are saved as quiz attempts, so they sync the same way.
 - `src/lib/account/`: sign-in, and syncing with Supabase.
 - `src/lib/level.ts`: XP amounts, levels and titles. The leaderboard adds up XP in SQL, so change both together.
