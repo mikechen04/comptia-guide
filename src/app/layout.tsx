@@ -47,9 +47,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Logo className="size-7" />
               <span className="sr-only sm:not-sr-only">{site.name}</span>
             </Link>
-            <nav aria-label="Main" className="flex items-center gap-5">
+            <nav aria-label="Main" className="flex items-center gap-2.5 whitespace-nowrap text-sm sm:gap-5 sm:text-base">
               <Link href="/dashboard" className="py-2.5 text-muted hover:text-ink">
                 Dashboard
+              </Link>
+              <Link href="/leaderboard" className="py-2.5 text-muted hover:text-ink">
+                Leaderboard
               </Link>
               <AccountLink />
               <ThemeToggle />

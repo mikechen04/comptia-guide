@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { primaryButton, secondaryButton } from "@/components/button";
+import { levelOf, xpOf } from "@/lib/level";
 import { isComplete } from "@/lib/progress/progress";
 import { updateProgress } from "@/lib/progress/store";
 import { useProgress } from "@/lib/progress/use-progress";
@@ -14,6 +15,8 @@ type Props = { lessonId: string; certHref: string; previous?: Target; next?: Tar
 export function LessonEnd({ lessonId, certHref, previous, next }: Props) {
   const progress = useProgress();
   const done = isComplete(progress, lessonId);
+  const xp = xpOf(progress);
+  const { level, title } = levelOf(xp);
   const lesson = progress.lessons[lessonId];
   const left = [!lesson?.quizPassedAt && "pass the quiz", !lesson?.taskDoneAt && "finish the hands-on task"].filter(Boolean);
 
@@ -25,7 +28,12 @@ export function LessonEnd({ lessonId, certHref, previous, next }: Props) {
     <div className="mt-16 border-t border-line pt-10">
       <div aria-live="polite">
         {done ? (
-          <p className="text-xl font-bold text-accent">Lesson complete</p>
+          <>
+            <p className="text-xl font-bold text-accent">Lesson complete</p>
+            <p className="mt-1 text-muted">
+              You&apos;re level {level}, {title}, with {xp.toLocaleString("en-US")} XP.
+            </p>
+          </>
         ) : (
           <p className="text-muted">To complete this lesson, {left.join(" and ")}.</p>
         )}

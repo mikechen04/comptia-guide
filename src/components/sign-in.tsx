@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { googleIsOn, signInAvailable, signInWithGoogle, signInWithPassword, signOut, signUp } from "@/lib/account/account";
+import type { Profile } from "@/lib/account/profile";
 import { signInProblem } from "@/lib/account/sign-in-problem";
 import { useAccount } from "@/lib/account/use-account";
 import { AccountNote } from "./account-note";
 import { primaryButton, secondaryButton } from "./button";
+import { ProfileForm } from "./profile-form";
 
 const heading = "text-4xl font-bold tracking-tight";
 const field = "mt-2 min-h-11 w-full rounded-md border border-control bg-surface px-3";
@@ -29,10 +31,10 @@ export function SignIn() {
       </>
     );
   }
-  return account.status === "signed-in" ? <SignedIn email={account.email} /> : <SignInForm />;
+  return account.status === "signed-in" ? <SignedIn email={account.email} profile={account.profile} /> : <SignInForm />;
 }
 
-function SignedIn({ email }: { email: string }) {
+function SignedIn({ email, profile }: { email: string; profile: Profile | null | undefined }) {
   const [busy, setBusy] = useState(false);
 
   async function leave() {
@@ -53,6 +55,17 @@ function SignedIn({ email }: { email: string }) {
           Sign out
         </button>
       </div>
+
+      <section className="mt-14" aria-labelledby="profile">
+        <h2 id="profile" className="text-2xl font-bold">
+          Profile
+        </h2>
+        {profile === undefined ? (
+          <p className="mt-3 text-muted">Your profile hasn&apos;t loaded. If this stays here, reload the page.</p>
+        ) : (
+          <ProfileForm saved={profile} />
+        )}
+      </section>
     </>
   );
 }

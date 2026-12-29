@@ -29,11 +29,27 @@ const sections = [
           <li>Your email address.</li>
           <li>Your password, if you made one. It&apos;s stored scrambled (hashed), so it can&apos;t be read back.</li>
           <li>Your progress: finished lessons, ticked tasks, quiz answers and scores, and the last lesson you opened.</li>
+          <li>Your profile, if you make one: display name, picture and whether you&apos;re on the leaderboard.</li>
           <li>Sign-in records, such as the time, IP address and browser, which help keep accounts secure.</li>
         </ul>
         <p>
-          Progress you made in this browser before signing in moves to your account. Other users can&apos;t see your data.
-          The person who runs this site can see it, except your password.
+          Progress you made in this browser before signing in moves to your account. Other people can&apos;t see your data
+          unless you join the leaderboard. The person who runs this site can see it, except your password.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "If you join the leaderboard",
+    body: (
+      <>
+        <p>
+          The leaderboard is off until you turn it on in your account. While it&apos;s on, anyone who visits the site can
+          see your display name, picture, level and XP. Your email, quiz answers and lesson history aren&apos;t shown.
+        </p>
+        <p>
+          You can leave at any time by turning it off. Pictures are shrunk in your browser before they&apos;re saved,
+          which also removes hidden details such as where a photo was taken.
         </p>
       </>
     ),
