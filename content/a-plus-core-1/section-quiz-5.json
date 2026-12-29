@@ -1,0 +1,677 @@
+{
+  "status": "needs-review",
+  "questions": [
+    {
+      "id": "one-change-at-a-time",
+      "lesson": "troubleshoot-pc-hardware",
+      "prompt": "You swap a PC's RAM, power supply and graphics card all at once, and the crashes stop. What's the problem with this method?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The CPU must be replaced as well",
+          "explanation": "Nothing here points to the CPU."
+        },
+        {
+          "id": "b",
+          "text": "The BIOS password has now been changed",
+          "explanation": "Swapping parts doesn't change it."
+        },
+        {
+          "id": "c",
+          "text": "You can't tell which part was bad",
+          "explanation": "Test one thing at a time, so you know what fixed it."
+        },
+        {
+          "id": "d",
+          "text": "The crashes will always return",
+          "explanation": "They may not. The trouble is that you can't tell which part was at fault."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "fans-spin-black-screen",
+      "lesson": "troubleshoot-pc-hardware",
+      "prompt": "A PC's fans spin, but the screen is black. You've tried another monitor and cable. What should you do next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reseat the RAM and video card",
+          "explanation": "These are common causes when the PC has power but shows no picture."
+        },
+        {
+          "id": "b",
+          "text": "Change the DNS server",
+          "explanation": "That affects website names, not the screen."
+        },
+        {
+          "id": "c",
+          "text": "Defragment the drive",
+          "explanation": "The PC doesn't get far enough to use it."
+        },
+        {
+          "id": "d",
+          "text": "Replace the power cable and outlet",
+          "explanation": "The fans spin, so power is reaching the PC."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "one-program-crashes",
+      "lesson": "troubleshoot-pc-hardware",
+      "prompt": "Only one program crashes on a PC, and everything else runs well for days. What should you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace all the RAM",
+          "explanation": "Bad memory usually makes many different programs crash."
+        },
+        {
+          "id": "b",
+          "text": "Update or reinstall that program",
+          "explanation": "When a single program crashes, the program itself is the likely cause."
+        },
+        {
+          "id": "c",
+          "text": "Replace the motherboard",
+          "explanation": "That's drastic, and the rest of the PC is stable."
+        },
+        {
+          "id": "d",
+          "text": "Replace the power supply",
+          "explanation": "A weak one shuts down or restarts the whole PC."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "slow-hot-cpu",
+      "lesson": "troubleshoot-pc-hardware",
+      "prompt": "A PC becomes slow under load, and a tool shows the CPU at 98 °C with a reduced speed. Why is it slow?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The drive needs a new letter",
+          "explanation": "Drive letters don't affect speed or heat."
+        },
+        {
+          "id": "b",
+          "text": "The CPU battery is empty",
+          "explanation": "A CPU has no battery. The motherboard battery only keeps the clock and settings."
+        },
+        {
+          "id": "c",
+          "text": "The monitor is set to the wrong resolution",
+          "explanation": "That can make text blurry, not heat the CPU."
+        },
+        {
+          "id": "d",
+          "text": "The CPU is protecting itself from heat",
+          "explanation": "A hot CPU lowers its speed. Clean out dust, and check the fan and thermal paste."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "ssd-read-only",
+      "lesson": "troubleshoot-drives",
+      "prompt": "A user can open files on an old SSD, but Windows won't save anything to it. What does this suggest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The monitor cable is loose",
+          "explanation": "That affects the picture, not saving files."
+        },
+        {
+          "id": "b",
+          "text": "The SSD needs a stronger magnet",
+          "explanation": "SSDs don't store data with magnetism."
+        },
+        {
+          "id": "c",
+          "text": "The SSD's motor has stopped",
+          "explanation": "An SSD has no motor or other moving parts."
+        },
+        {
+          "id": "d",
+          "text": "The SSD is worn out",
+          "explanation": "A worn SSD may become read-only. Copy the data off and replace it."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "array-missing-warning",
+      "lesson": "troubleshoot-drives",
+      "prompt": "A server restarts and reports that its RAID array is missing. A coworker wants to create a new array. What should you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Format each drive first",
+          "explanation": "That would erase the data as well."
+        },
+        {
+          "id": "b",
+          "text": "Check the cables and RAID card first",
+          "explanation": "Creating a new array erases the old one. The drives may only have lost their connection."
+        },
+        {
+          "id": "c",
+          "text": "Go ahead, because the data comes back by itself",
+          "explanation": "A new array wipes the old one, and the data doesn't come back."
+        },
+        {
+          "id": "d",
+          "text": "Remove every drive and shuffle them",
+          "explanation": "That adds more risk. Check the simple connections first."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "low-iops-meaning",
+      "lesson": "troubleshoot-drives",
+      "prompt": "A file server feels slow only when many people use it, and its IOPS are far below normal. What does IOPS measure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reads and writes per second",
+          "explanation": "Low numbers mean the storage can't keep up with the work."
+        },
+        {
+          "id": "b",
+          "text": "How many network ports are open",
+          "explanation": "That's a network matter, not storage speed."
+        },
+        {
+          "id": "c",
+          "text": "How hot the CPU gets",
+          "explanation": "That's a temperature, shown in degrees."
+        },
+        {
+          "id": "d",
+          "text": "How many drives may fail",
+          "explanation": "That depends on the RAID level."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "dead-drive-no-backup",
+      "lesson": "troubleshoot-drives",
+      "prompt": "A drive with a company's only copy of its records has died. It isn't detected on any PC. What's the best advice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop, and call a data recovery company",
+          "explanation": "More attempts can make it worse. It's expensive, but the data matters."
+        },
+        {
+          "id": "b",
+          "text": "Open the drive and turn the disks by hand",
+          "explanation": "Dust and touch will ruin the disks."
+        },
+        {
+          "id": "c",
+          "text": "Tap it gently to free the stuck parts inside",
+          "explanation": "That can cause more damage."
+        },
+        {
+          "id": "d",
+          "text": "Format it and try again",
+          "explanation": "If it could be formatted at all, that would make recovery harder."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "keystone",
+      "lesson": "troubleshoot-displays",
+      "prompt": "A projector sits low on a table and is tilted up. The picture is wider at the top than at the bottom. What do you adjust?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The keystone setting",
+          "explanation": "It straightens a picture that's distorted because the projector is tilted."
+        },
+        {
+          "id": "b",
+          "text": "The refresh rate",
+          "explanation": "That's how often the picture updates."
+        },
+        {
+          "id": "c",
+          "text": "The lamp hours",
+          "explanation": "That's a count of how long the bulb has been used."
+        },
+        {
+          "id": "d",
+          "text": "The focus ring",
+          "explanation": "That sharpens a fuzzy picture. It doesn't change its shape."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "huge-icons",
+      "lesson": "troubleshoot-displays",
+      "prompt": "After an update, everything on a user's screen is very large, but the picture is sharp. What should you check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The hard drive's S.M.A.R.T. status",
+          "explanation": "That's about the health of the drive."
+        },
+        {
+          "id": "b",
+          "text": "The scaling setting",
+          "explanation": "It controls how big text and icons are. If it's too high, everything looks huge."
+        },
+        {
+          "id": "c",
+          "text": "The monitor's power cable",
+          "explanation": "The monitor is on and shows a clear picture."
+        },
+        {
+          "id": "d",
+          "text": "The projector's filter",
+          "explanation": "A blocked filter causes overheating, and there's no projector here."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "burn-in-prevention",
+      "lesson": "troubleshoot-displays",
+      "prompt": "A reception desk screen shows the same page all day. What's the best way to prevent a permanent ghost image?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clean the screen each night",
+          "explanation": "Burn-in is in the panel, so cleaning doesn't stop it."
+        },
+        {
+          "id": "b",
+          "text": "Raise the brightness to the maximum",
+          "explanation": "A brighter picture makes burn-in more likely."
+        },
+        {
+          "id": "c",
+          "text": "Use a VGA cable",
+          "explanation": "The cable type doesn't affect burn-in."
+        },
+        {
+          "id": "d",
+          "text": "Use a screen saver",
+          "explanation": "Changing the picture keeps one image from being burned in. Letting the screen turn off when idle works too."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "audio-vga-switch",
+      "lesson": "troubleshoot-displays",
+      "prompt": "After someone swaps an HDMI cable for a VGA cable, the TV shows the picture but has no sound. What's the simplest fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower the resolution of the picture",
+          "explanation": "The resolution doesn't affect sound."
+        },
+        {
+          "id": "b",
+          "text": "Update the Wi-Fi password on the TV",
+          "explanation": "The sound came through the cable, not Wi-Fi."
+        },
+        {
+          "id": "c",
+          "text": "Replace the TV's speakers",
+          "explanation": "They worked before the cable was changed."
+        },
+        {
+          "id": "d",
+          "text": "Add an audio cable, or use HDMI",
+          "explanation": "VGA carries only the picture."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "laptop-phone-charger",
+      "lesson": "troubleshoot-mobile-hardware",
+      "prompt": "A user plugs a laptop into a small phone charger. The laptop says it's plugged in, but the battery level keeps falling. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The laptop's screen is locked",
+          "explanation": "Laptops charge with the screen locked."
+        },
+        {
+          "id": "b",
+          "text": "The charger has too few watts",
+          "explanation": "A phone charger may not supply enough power for a laptop."
+        },
+        {
+          "id": "c",
+          "text": "The laptop needs a new SIM",
+          "explanation": "A SIM doesn't affect charging."
+        },
+        {
+          "id": "d",
+          "text": "The charger is too powerful",
+          "explanation": "A stronger charger wouldn't let the battery drain. This one is too weak."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "hot-phone-in-car",
+      "lesson": "troubleshoot-mobile-hardware",
+      "prompt": "A phone used for maps on a sunny dashboard shows a temperature warning. What should the user do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move it to the shade and unplug it",
+          "explanation": "Take off the case and close heavy apps too, then let it cool."
+        },
+        {
+          "id": "b",
+          "text": "Poke the battery to release pressure",
+          "explanation": "Never do this. A damaged battery can catch fire."
+        },
+        {
+          "id": "c",
+          "text": "Charge it faster",
+          "explanation": "Charging makes more heat."
+        },
+        {
+          "id": "d",
+          "text": "Put it in a freezer for a few minutes",
+          "explanation": "Fast cooling can cause water to form inside."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "wet-phone-rice",
+      "lesson": "troubleshoot-mobile-hardware",
+      "prompt": "A user dropped a phone in a pool. It's off now, and they plan to put it in rice and then charge it tonight. What do you tell them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Charge it right away to see whether it works",
+          "explanation": "Charging a wet phone can destroy it."
+        },
+        {
+          "id": "b",
+          "text": "Use a hot hair dryer on it",
+          "explanation": "Heat can damage the parts and push water deeper."
+        },
+        {
+          "id": "c",
+          "text": "Leave it off to dry, and have it checked",
+          "explanation": "Power and water together cause damage. Rice doesn't help much, and its dust can get into the ports."
+        },
+        {
+          "id": "d",
+          "text": "Turn it on every hour to test it",
+          "explanation": "Each try sends power through wet parts."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "loopback-ping",
+      "lesson": "troubleshoot-networks",
+      "prompt": "What does a successful `ping 127.0.0.1` tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The router is turned on",
+          "explanation": "You'd ping the gateway's address to check that."
+        },
+        {
+          "id": "b",
+          "text": "DNS is working",
+          "explanation": "No name was looked up."
+        },
+        {
+          "id": "c",
+          "text": "The PC's own network software works",
+          "explanation": "That address always means \"this computer,\" so nothing leaves the PC."
+        },
+        {
+          "id": "d",
+          "text": "The internet connection works",
+          "explanation": "The test never leaves the PC. Ping a public address for that."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "gateway-answers-8888-fails",
+      "lesson": "troubleshoot-networks",
+      "prompt": "A PC can ping its gateway but not 8.8.8.8, and neither can any other PC in the office. Where's the problem most likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The company's print server",
+          "explanation": "It has no part in reaching the internet."
+        },
+        {
+          "id": "b",
+          "text": "The PC's network card",
+          "explanation": "It reaches the gateway, so the card works."
+        },
+        {
+          "id": "c",
+          "text": "The PC's wall cable",
+          "explanation": "A bad cable would also stop the ping to the gateway."
+        },
+        {
+          "id": "d",
+          "text": "The router or the internet provider",
+          "explanation": "Local traffic works, so the break is between the router and the outside."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "robotic-voice",
+      "lesson": "troubleshoot-networks",
+      "prompt": "Voices on internet calls sound robotic because the delay keeps changing. What is this called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Jitter",
+          "explanation": "It's a change in the delay from one packet to the next."
+        },
+        {
+          "id": "b",
+          "text": "Latency",
+          "explanation": "That's the delay itself. A steady delay makes people talk over each other."
+        },
+        {
+          "id": "c",
+          "text": "Burn-in",
+          "explanation": "That's a ghost image on a screen."
+        },
+        {
+          "id": "d",
+          "text": "Port flapping",
+          "explanation": "That's a switch port that goes up and down."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "ap-behind-cabinet",
+      "lesson": "troubleshoot-networks",
+      "prompt": "Wi-Fi is weak in one room, and you find the access point behind a metal filing cabinet. What's the best first step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the internet provider",
+          "explanation": "The weak signal is inside the building."
+        },
+        {
+          "id": "b",
+          "text": "Move the access point into the open",
+          "explanation": "Metal blocks the signal, so moving it is free and quick."
+        },
+        {
+          "id": "c",
+          "text": "Shorten the DHCP lease",
+          "explanation": "That's about how long addresses are kept."
+        },
+        {
+          "id": "d",
+          "text": "Give the access point a new name",
+          "explanation": "The name doesn't change the signal strength."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "authentication-failure-one-user",
+      "lesson": "troubleshoot-networks",
+      "prompt": "One person can't join the company Wi-Fi and sees \"authentication failed.\" Everyone else connects. What should you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The access point's position",
+          "explanation": "Others connect, and this message isn't about a weak signal."
+        },
+        {
+          "id": "b",
+          "text": "The internet provider's line",
+          "explanation": "An outage there would affect everyone, and not at sign-in."
+        },
+        {
+          "id": "c",
+          "text": "Their password and account",
+          "explanation": "The network works for others, so the problem is this person's sign-in. The password may be wrong, or the account may have expired."
+        },
+        {
+          "id": "d",
+          "text": "The switch's power supply",
+          "explanation": "The access point is working for everyone else."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "faint-toner-saving",
+      "lesson": "troubleshoot-printers",
+      "prompt": "A laser printer's pages are pale, but the toner cartridge is new. What should you check next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the printer has enough paper",
+          "explanation": "Too little paper stops printing. It doesn't make it pale."
+        },
+        {
+          "id": "b",
+          "text": "Whether staples are loaded",
+          "explanation": "Staples don't affect how dark a page is."
+        },
+        {
+          "id": "c",
+          "text": "Whether the PC has a static address",
+          "explanation": "The address affects reaching the printer, not the darkness."
+        },
+        {
+          "id": "d",
+          "text": "Whether toner saving is on",
+          "explanation": "Toner saving or draft mode prints lighter on purpose."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "ghost-images",
+      "lesson": "troubleshoot-printers",
+      "prompt": "On laser prints, a faint copy of the text appears again lower on the page. What's a likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The paper tray is empty",
+          "explanation": "Nothing would print at all."
+        },
+        {
+          "id": "b",
+          "text": "The printer is on Wi-Fi",
+          "explanation": "The type of connection doesn't cause echo images."
+        },
+        {
+          "id": "c",
+          "text": "The drum isn't being cleaned",
+          "explanation": "Leftover toner or charge stays on the drum and prints again. A worn fuser can also do this."
+        },
+        {
+          "id": "d",
+          "text": "The wrong printer driver is installed",
+          "explanation": "That usually prints random symbols."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "holepunch-stop",
+      "lesson": "troubleshoot-printers",
+      "prompt": "A large office copier stops in the middle of a job that uses hole punching. It has paper and toner. What should you check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the printhead is aligned properly",
+          "explanation": "That's for inkjets, and it wouldn't stop the job."
+        },
+        {
+          "id": "b",
+          "text": "Whether the punch tray is full",
+          "explanation": "The machine stops until the tray of paper dots is emptied."
+        },
+        {
+          "id": "c",
+          "text": "Whether the ribbon is faint",
+          "explanation": "Ribbons are used in impact printers."
+        },
+        {
+          "id": "d",
+          "text": "Whether the PC's clock is right",
+          "explanation": "It doesn't affect the copier's finishing unit."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "landscape-spreadsheet",
+      "lesson": "troubleshoot-printers",
+      "prompt": "A user's wide spreadsheet prints with its right side cut off, but other documents print fine. What should you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The fuser",
+          "explanation": "A bad fuser lets toner rub off the page."
+        },
+        {
+          "id": "b",
+          "text": "The Print Spooler service in Windows",
+          "explanation": "The job prints, so the queue is working."
+        },
+        {
+          "id": "c",
+          "text": "The orientation setting",
+          "explanation": "A wide sheet usually needs landscape. Scaling it to fit the page also helps."
+        },
+        {
+          "id": "d",
+          "text": "The pickup rollers",
+          "explanation": "Worn rollers cause paper feed problems."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

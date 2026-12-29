@@ -1,0 +1,705 @@
+{
+  "status": "needs-review",
+  "questions": [
+    {
+      "id": "receiver-order",
+      "lesson": "tcp-and-udp",
+      "prompt": "Packets of a web page arrive in the wrong order. How does the computer put them back together?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DNS sorts them by name",
+          "explanation": "DNS turns names into addresses. It doesn't handle page data."
+        },
+        {
+          "id": "b",
+          "text": "The switch holds them until they match",
+          "explanation": "A switch passes traffic along. It doesn't rebuild pages."
+        },
+        {
+          "id": "c",
+          "text": "UDP resends the whole page",
+          "explanation": "UDP doesn't number, reorder or resend anything."
+        },
+        {
+          "id": "d",
+          "text": "TCP numbers each piece",
+          "explanation": "The receiver uses the numbers to rebuild the data in the right order."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "browser-source-port",
+      "lesson": "tcp-and-udp",
+      "prompt": "Your browser opens a connection to a web server on port 443. Which port does your own computer use for its side?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A random high port",
+          "explanation": "Your computer picks one for each connection, so replies reach the right tab."
+        },
+        {
+          "id": "b",
+          "text": "Port 53",
+          "explanation": "That's the port DNS servers listen on."
+        },
+        {
+          "id": "c",
+          "text": "No port at all",
+          "explanation": "Both sides of a TCP connection need a port number."
+        },
+        {
+          "id": "d",
+          "text": "Port 443 as well",
+          "explanation": "443 is where the server listens. Your side uses a different number."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "directory-lookup-port",
+      "lesson": "common-ports",
+      "prompt": "A new phone system must look up employee names in the company directory. Which port should the firewall allow between them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3389",
+          "explanation": "RDP uses it to show and control a Windows desktop. It only looks similar to 389."
+        },
+        {
+          "id": "b",
+          "text": "110",
+          "explanation": "POP3 uses it to download email."
+        },
+        {
+          "id": "c",
+          "text": "23",
+          "explanation": "Telnet uses it, and it sends everything without encryption."
+        },
+        {
+          "id": "d",
+          "text": "389",
+          "explanation": "LDAP uses 389 to look up users and groups in a directory."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "dhcp-ports-blocked",
+      "lesson": "common-ports",
+      "prompt": "After a firewall change, new computers in one office stop getting IP addresses automatically. Which ports were probably blocked?",
+      "options": [
+        {
+          "id": "a",
+          "text": "20 and 21",
+          "explanation": "These are for FTP file transfers."
+        },
+        {
+          "id": "b",
+          "text": "67 and 68",
+          "explanation": "DHCP servers listen on 67, and clients on 68."
+        },
+        {
+          "id": "c",
+          "text": "80 and 443",
+          "explanation": "These carry web pages. Computers would still get addresses."
+        },
+        {
+          "id": "d",
+          "text": "137 and 139",
+          "explanation": "These belong to NetBIOS, used for older Windows naming and sharing."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "one-device-mail",
+      "lesson": "common-ports",
+      "prompt": "A user has a small mailbox and wants messages downloaded to one PC and removed from the server. Which protocol fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "POP3",
+          "explanation": "It downloads mail, usually to one device, and can remove it from the server."
+        },
+        {
+          "id": "b",
+          "text": "IMAP",
+          "explanation": "It keeps mail on the server so that every device matches."
+        },
+        {
+          "id": "c",
+          "text": "SSH",
+          "explanation": "It gives an encrypted command line, not email."
+        },
+        {
+          "id": "d",
+          "text": "SMTP",
+          "explanation": "It sends mail. It isn't used to read a mailbox."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "old-laptop-new-ap",
+      "lesson": "wireless-technologies",
+      "prompt": "A Wi-Fi 5 laptop connects to a new Wi-Fi 7 access point. What should the user expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It runs at full Wi-Fi 7 speed",
+          "explanation": "The laptop's own radio is the limit."
+        },
+        {
+          "id": "b",
+          "text": "It connects only on 6 GHz",
+          "explanation": "Wi-Fi 5 uses only the 5 GHz band."
+        },
+        {
+          "id": "c",
+          "text": "It can't connect at all",
+          "explanation": "New access points still work with older devices."
+        },
+        {
+          "id": "d",
+          "text": "It works, at Wi-Fi 5 speeds",
+          "explanation": "Newer access points support older devices, but a link is only as fast as the older side allows."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "dense-office-width",
+      "lesson": "wireless-technologies",
+      "prompt": "An office has 20 access points close together on 5 GHz, and they interfere with each other. Which change is most likely to help?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use the widest channels",
+          "explanation": "Wide channels carry more data but leave fewer lanes to share."
+        },
+        {
+          "id": "b",
+          "text": "Move everything to 2.4 GHz",
+          "explanation": "That band has only three channels that don't overlap, so it would be worse."
+        },
+        {
+          "id": "c",
+          "text": "Put them all on one channel",
+          "explanation": "They would then all compete for the same lane."
+        },
+        {
+          "id": "d",
+          "text": "Use narrower channels",
+          "explanation": "Narrower channels leave more separate lanes, so nearby access points overlap less."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "audit-who-did-what",
+      "lesson": "network-services",
+      "prompt": "A manager wants a record of which administrator changed a switch, and when. Which part of AAA covers this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Authorization",
+          "explanation": "It decides what someone is allowed to do."
+        },
+        {
+          "id": "b",
+          "text": "Authentication",
+          "explanation": "It checks who someone is at sign-in."
+        },
+        {
+          "id": "c",
+          "text": "Availability",
+          "explanation": "It isn't one of the three A's. They are authentication, authorization and accounting."
+        },
+        {
+          "id": "d",
+          "text": "Accounting",
+          "explanation": "It records what people did and when."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "junk-before-server",
+      "lesson": "network-services",
+      "prompt": "A company wants to stop dangerous email before it ever reaches its mail server. What should it add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A load balancer",
+          "explanation": "It spreads visitors across several servers."
+        },
+        {
+          "id": "b",
+          "text": "A print server",
+          "explanation": "It manages printers and print jobs."
+        },
+        {
+          "id": "c",
+          "text": "A spam gateway",
+          "explanation": "It sits in front of the mail server and filters junk and harmful messages."
+        },
+        {
+          "id": "d",
+          "text": "An NTP server",
+          "explanation": "It keeps clocks matched."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "smart-thermostat-placement",
+      "lesson": "network-services",
+      "prompt": "A company installs smart thermostats that rarely get updates. Where should they connect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To the same network as the file server",
+          "explanation": "A hacked thermostat could then reach company files."
+        },
+        {
+          "id": "b",
+          "text": "Directly to the internet with no firewall",
+          "explanation": "That makes weak devices even easier to attack."
+        },
+        {
+          "id": "c",
+          "text": "To a separate network for IoT devices",
+          "explanation": "If one is broken into, the attacker can't easily reach the company's computers."
+        },
+        {
+          "id": "d",
+          "text": "To the network used by accounting",
+          "explanation": "Private data and poorly updated devices should be kept apart."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "ipv6-site-record",
+      "lesson": "dns-records",
+      "prompt": "A company's website now has an IPv6 address. Which record should be added so that people can find it by name?",
+      "options": [
+        {
+          "id": "a",
+          "text": "MX",
+          "explanation": "It names the server that takes the domain's email."
+        },
+        {
+          "id": "b",
+          "text": "A",
+          "explanation": "It holds an IPv4 address."
+        },
+        {
+          "id": "c",
+          "text": "AAAA",
+          "explanation": "It holds an IPv6 address. IPv6 addresses are four times as long, so it has four A's."
+        },
+        {
+          "id": "d",
+          "text": "CNAME",
+          "explanation": "It points to another name, never to an address."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "signature-check",
+      "lesson": "dns-records",
+      "prompt": "Which DNS record lets a receiving mail server check a digital signature to see that a message wasn't changed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DKIM",
+          "explanation": "It publishes the key used to check the signature on each message."
+        },
+        {
+          "id": "b",
+          "text": "MX",
+          "explanation": "It says where the domain's mail should be delivered."
+        },
+        {
+          "id": "c",
+          "text": "SPF",
+          "explanation": "It lists the servers that may send mail for the domain. It doesn't sign messages."
+        },
+        {
+          "id": "d",
+          "text": "DMARC",
+          "explanation": "It says what to do when the checks fail."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "dora-second-step",
+      "lesson": "dhcp-vlans-vpns",
+      "prompt": "A laptop joins a network and asks whether there's a DHCP server. What does the server send back next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An offer of an address",
+          "explanation": "The steps are Discover, Offer, Request and Acknowledge."
+        },
+        {
+          "id": "b",
+          "text": "An acknowledgment",
+          "explanation": "That comes last, once the laptop has asked to use the address."
+        },
+        {
+          "id": "c",
+          "text": "A list of DNS records",
+          "explanation": "DNS records are looked up later, from a DNS server."
+        },
+        {
+          "id": "d",
+          "text": "A request for an address",
+          "explanation": "The laptop sends the Request, after it gets an offer."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "between-vlans",
+      "lesson": "dhcp-vlans-vpns",
+      "prompt": "A PC in the sales VLAN needs to reach a printer in the office VLAN on the same switch. What has to pass traffic between them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer patch cable",
+          "explanation": "They're on the same switch. The separation is in its settings, not the distance."
+        },
+        {
+          "id": "b",
+          "text": "A router",
+          "explanation": "VLANs are separate networks, so traffic between them must be routed."
+        },
+        {
+          "id": "c",
+          "text": "A toner probe",
+          "explanation": "That's a tool for finding cables."
+        },
+        {
+          "id": "d",
+          "text": "A second DHCP scope",
+          "explanation": "A scope hands out addresses. It doesn't move traffic between networks."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "desk-move-no-wall-work",
+      "lesson": "network-devices",
+      "prompt": "A company often moves staff between desks and doesn't want to touch the cables in the walls. What makes this easy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An unmanaged switch at each desk",
+          "explanation": "That adds devices everywhere and doesn't organize the wall cables."
+        },
+        {
+          "id": "b",
+          "text": "A patch panel",
+          "explanation": "Wall cables end there, so you only move the short cables between the panel and the switch."
+        },
+        {
+          "id": "c",
+          "text": "A proxy server",
+          "explanation": "It passes on web requests. It has nothing to do with cabling."
+        },
+        {
+          "id": "d",
+          "text": "A DSL modem",
+          "explanation": "It connects a building to the internet over a phone line."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "mac-address-filter",
+      "lesson": "network-devices",
+      "prompt": "You need the 48-bit hardware address of a PC's network card. What are you looking for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The subnet mask",
+          "explanation": "It shows which part of an IP address is the network."
+        },
+        {
+          "id": "b",
+          "text": "The MAC address",
+          "explanation": "Every network card has one, written like `00:1A:2B:3C:4D:5E`."
+        },
+        {
+          "id": "c",
+          "text": "The default gateway",
+          "explanation": "That's the router's IP address."
+        },
+        {
+          "id": "d",
+          "text": "The IPv6 address",
+          "explanation": "That's 128 bits long, and it can change between networks."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "camera-restarts-heater",
+      "lesson": "network-devices",
+      "prompt": "An outdoor PoE camera works in summer but restarts on cold nights when its heater turns on. What's the most likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The camera has a wrong DNS server",
+          "explanation": "That could affect names, but it wouldn't restart the camera when it's cold."
+        },
+        {
+          "id": "b",
+          "text": "The switch has too many VLANs",
+          "explanation": "VLANs separate traffic. They don't reduce power."
+        },
+        {
+          "id": "c",
+          "text": "The port can't supply enough power",
+          "explanation": "The heater raises the camera's power use past what the port can give."
+        },
+        {
+          "id": "d",
+          "text": "The camera needs a DHCP reservation",
+          "explanation": "That keeps its address the same. It doesn't add power."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "usable-addresses",
+      "lesson": "ip-addressing",
+      "prompt": "How many devices can have their own address on a 192.168.10.0/24 network?",
+      "options": [
+        {
+          "id": "a",
+          "text": "192",
+          "explanation": "That's just the first number of the address."
+        },
+        {
+          "id": "b",
+          "text": "254",
+          "explanation": "There are 256 addresses, but the first names the network and the last is for messages to everyone."
+        },
+        {
+          "id": "c",
+          "text": "24",
+          "explanation": "The /24 means that 24 bits belong to the network. It isn't a count of devices."
+        },
+        {
+          "id": "d",
+          "text": "256",
+          "explanation": "That's the total, including two addresses that devices can't use."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "fe80-address",
+      "lesson": "ip-addressing",
+      "prompt": "A PC shows an IPv6 address that starts with fe80. What does that tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It's a public address for the internet",
+          "explanation": "Link-local addresses don't work beyond the local network."
+        },
+        {
+          "id": "b",
+          "text": "It's a link-local address the PC made itself",
+          "explanation": "It works only on the local network, and devices create one automatically."
+        },
+        {
+          "id": "c",
+          "text": "The PC failed to reach a DHCP server",
+          "explanation": "That's what an IPv4 address starting with 169.254 suggests. Having an fe80 address is normal."
+        },
+        {
+          "id": "d",
+          "text": "The PC's IPv4 is turned off",
+          "explanation": "Devices often have IPv4 and link-local IPv6 addresses at the same time."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "nat-purpose",
+      "lesson": "ip-addressing",
+      "prompt": "Ten devices at home share one address on the internet. What makes this possible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An MX record",
+          "explanation": "It directs a domain's email."
+        },
+        {
+          "id": "b",
+          "text": "A crossover cable",
+          "explanation": "It joins two devices directly. It doesn't share an address."
+        },
+        {
+          "id": "c",
+          "text": "APIPA on each device",
+          "explanation": "That's a fallback address when DHCP doesn't answer. It gives no internet."
+        },
+        {
+          "id": "d",
+          "text": "NAT on the router",
+          "explanation": "It swaps private addresses for the one public address as traffic leaves."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "dsl-distance",
+      "lesson": "internet-and-network-types",
+      "prompt": "Two homes have the same DSL plan, but one gets much lower speeds. What's the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its neighbors are all online",
+          "explanation": "That mostly affects cable internet, where neighbors share a line."
+        },
+        {
+          "id": "b",
+          "text": "It has more trees around it",
+          "explanation": "That can block fixed wireless or satellite, not a phone line."
+        },
+        {
+          "id": "c",
+          "text": "It's farther from the phone company's equipment",
+          "explanation": "DSL gets slower with distance along the phone line."
+        },
+        {
+          "id": "d",
+          "text": "It uses a private IP address",
+          "explanation": "Nearly every home does, and it doesn't slow the line."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "phone-watch-earbuds",
+      "lesson": "internet-and-network-types",
+      "prompt": "A person's phone, watch and earbuds are connected to each other. What kind of network is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "PAN",
+          "explanation": "A personal area network covers the space around one person."
+        },
+        {
+          "id": "b",
+          "text": "MAN",
+          "explanation": "A metropolitan area network covers a city."
+        },
+        {
+          "id": "c",
+          "text": "SAN",
+          "explanation": "A storage area network connects servers to shared storage."
+        },
+        {
+          "id": "d",
+          "text": "WAN",
+          "explanation": "A wide area network covers large distances, such as several countries."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "rural-tower-option",
+      "lesson": "internet-and-network-types",
+      "prompt": "A farmhouse has no cable or fiber, but it has a clear view of a provider's tower on a hill 5 km away. The owner wants less delay than traditional satellite. What fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fixed wireless",
+          "explanation": "An antenna aimed at the tower works well when there's a clear line of sight."
+        },
+        {
+          "id": "b",
+          "text": "Geostationary satellite",
+          "explanation": "Its signal travels about 36,000 km up, which causes the delay the owner wants to avoid."
+        },
+        {
+          "id": "c",
+          "text": "Cable internet",
+          "explanation": "There's no cable line to the house."
+        },
+        {
+          "id": "d",
+          "text": "Bluetooth",
+          "explanation": "It connects accessories across a room."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "crossed-wire-check",
+      "lesson": "network-tools",
+      "prompt": "You suspect that two wires were swapped when a network cable was made. Which tool shows this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A crimper",
+          "explanation": "It attaches a plug to a cable. It doesn't check the wiring."
+        },
+        {
+          "id": "b",
+          "text": "A loopback plug",
+          "explanation": "It tests a network port, not the order of the wires in a cable."
+        },
+        {
+          "id": "c",
+          "text": "A cable tester",
+          "explanation": "It checks that each wire goes to the right place at the other end."
+        },
+        {
+          "id": "d",
+          "text": "A Wi-Fi analyzer",
+          "explanation": "It shows wireless networks, not wires."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "wall-jack-tool",
+      "lesson": "network-tools",
+      "prompt": "You're wiring a new wall jack. Which tool pushes each wire into its slot and trims the extra?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A punchdown tool",
+          "explanation": "It's used for wall jacks and patch panels."
+        },
+        {
+          "id": "b",
+          "text": "A toner probe",
+          "explanation": "It finds one cable among many."
+        },
+        {
+          "id": "c",
+          "text": "A crimper",
+          "explanation": "It squeezes a plug onto the end of a cable."
+        },
+        {
+          "id": "d",
+          "text": "A network tap",
+          "explanation": "It copies traffic for a monitoring device."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

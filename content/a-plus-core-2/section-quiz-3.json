@@ -1,0 +1,565 @@
+{
+  "status": "needs-review",
+  "questions": [
+    {
+      "id": "update-broke-start",
+      "lesson": "windows-startup-problems",
+      "prompt": "Right after last night's Windows update, a PC won't start. It opens the recovery environment. Which option should you try first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Uninstall updates",
+          "explanation": "Undo the last change first, and the update is what changed."
+        },
+        {
+          "id": "b",
+          "text": "Replace the motherboard",
+          "explanation": "The trouble began with an update, not a hardware failure."
+        },
+        {
+          "id": "c",
+          "text": "Reset this PC",
+          "explanation": "It removes all programs, so save it for when nothing else works."
+        },
+        {
+          "id": "d",
+          "text": "Format the drive",
+          "explanation": "That erases everything, including the user's files."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "safe-mode-works",
+      "lesson": "windows-startup-problems",
+      "prompt": "A PC crashes in normal Windows but runs well in safe mode. What does this tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An added driver or program is to blame",
+          "explanation": "Safe mode loads only the basics, and those work."
+        },
+        {
+          "id": "b",
+          "text": "The drive has no working operating system",
+          "explanation": "Windows does start, so it's there."
+        },
+        {
+          "id": "c",
+          "text": "The power supply has failed",
+          "explanation": "The PC would have trouble in safe mode too."
+        },
+        {
+          "id": "d",
+          "text": "The monitor is broken",
+          "explanation": "The picture works in safe mode."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "service-dependency",
+      "lesson": "windows-startup-problems",
+      "prompt": "A Windows service won't start. The error says that another service it needs isn't running. Where can you see which one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In Disk Management",
+          "explanation": "It shows drives and partitions."
+        },
+        {
+          "id": "b",
+          "text": "In the BIOS boot order",
+          "explanation": "It decides which drive starts first."
+        },
+        {
+          "id": "c",
+          "text": "On the service's Dependencies tab",
+          "explanation": "It lists the services that this one relies on."
+        },
+        {
+          "id": "d",
+          "text": "In the browser's settings",
+          "explanation": "Windows services aren't managed there."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "reach-recovery",
+      "lesson": "windows-startup-problems",
+      "prompt": "Windows still reaches the sign-in screen, and you want to open the recovery environment. What's a quick way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hold Alt and press F4",
+          "explanation": "It closes the current window."
+        },
+        {
+          "id": "b",
+          "text": "Press Ctrl + Shift + Esc",
+          "explanation": "It opens Task Manager."
+        },
+        {
+          "id": "c",
+          "text": "Hold Shift and click Restart",
+          "explanation": "It restarts the PC into the recovery tools."
+        },
+        {
+          "id": "d",
+          "text": "Press Windows + L",
+          "explanation": "It locks the screen."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "crash-for-one-user",
+      "lesson": "windows-performance-problems",
+      "prompt": "A program crashes for one user but works for others who sign in to the same PC. Where's the problem most likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In that user's own settings",
+          "explanation": "The program and the PC are fine for everyone else."
+        },
+        {
+          "id": "b",
+          "text": "In the PC's power supply",
+          "explanation": "That would affect the whole PC."
+        },
+        {
+          "id": "c",
+          "text": "In the building's internet line",
+          "explanation": "The others use the same connection without trouble."
+        },
+        {
+          "id": "d",
+          "text": "In the PC's RAM",
+          "explanation": "Bad memory would affect everyone on that PC."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "roaming-profile-size",
+      "lesson": "windows-performance-problems",
+      "prompt": "A user's profile is copied from a server at every sign-in, and it takes ten minutes. Their desktop holds 25 GB of video. What's the best fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Defragment the SSD",
+          "explanation": "That adds wear and doesn't help."
+        },
+        {
+          "id": "b",
+          "text": "Buy a faster monitor",
+          "explanation": "The delay comes from copying files."
+        },
+        {
+          "id": "c",
+          "text": "Move the videos out of the profile",
+          "explanation": "A large roaming profile must be copied each time, so making it smaller helps most."
+        },
+        {
+          "id": "d",
+          "text": "Turn off the firewall",
+          "explanation": "That adds risk and doesn't make the profile smaller."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "usb-hub-myth",
+      "lesson": "windows-performance-problems",
+      "prompt": "Windows warns that there aren't enough USB controller resources. The user wants to buy a USB hub. Why won't that help?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hubs work only with keyboards",
+          "explanation": "They work with most USB devices."
+        },
+        {
+          "id": "b",
+          "text": "Hubs need a domain account",
+          "explanation": "They need no account."
+        },
+        {
+          "id": "c",
+          "text": "Hubs turn USB devices into Bluetooth devices",
+          "explanation": "A hub only adds ports."
+        },
+        {
+          "id": "d",
+          "text": "Devices on a hub still share the same controller",
+          "explanation": "Move some devices to ports on a different controller."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "nothing-busy-slow",
+      "lesson": "windows-performance-problems",
+      "prompt": "A PC is slow, but Task Manager shows low CPU, memory and disk use. What should you check next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Heat and the network",
+          "explanation": "When nothing on the PC is busy, it may be waiting for something else or running hot."
+        },
+        {
+          "id": "b",
+          "text": "The list of startup programs",
+          "explanation": "They would show up as CPU, memory or disk use."
+        },
+        {
+          "id": "c",
+          "text": "The speed of the hard drive",
+          "explanation": "The disk isn't busy."
+        },
+        {
+          "id": "d",
+          "text": "The amount of RAM",
+          "explanation": "Memory use is low, so more wouldn't help."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "clear-cache-step",
+      "lesson": "mobile-app-problems",
+      "prompt": "An Android app shows old, broken content even after you restart the phone and update the app. What should you try next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the carrier",
+          "explanation": "Only one app has the problem."
+        },
+        {
+          "id": "b",
+          "text": "Do a factory reset",
+          "explanation": "That's the last step, because it erases the phone."
+        },
+        {
+          "id": "c",
+          "text": "Replace the screen",
+          "explanation": "The content is wrong, not the display."
+        },
+        {
+          "id": "d",
+          "text": "Clear the app's cache",
+          "explanation": "It removes temporary files that may be damaged, without a full reset."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "update-battery-low",
+      "lesson": "mobile-app-problems",
+      "prompt": "A tablet refuses to install a system update. It has plenty of storage, strong Wi-Fi and 12% battery. What should the user do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Plug it in and try again",
+          "explanation": "Updates need enough charge, so the tablet doesn't turn off halfway."
+        },
+        {
+          "id": "b",
+          "text": "Turn on the rotation lock",
+          "explanation": "It only stops the screen from turning."
+        },
+        {
+          "id": "c",
+          "text": "Turn on developer mode",
+          "explanation": "It isn't needed for updates, and it lowers security."
+        },
+        {
+          "id": "d",
+          "text": "Delete their photos",
+          "explanation": "Storage isn't the problem."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "restart-after-reset",
+      "lesson": "mobile-app-problems",
+      "prompt": "A phone still restarts at random after every update and a factory reset. What does this point to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A full contact list",
+          "explanation": "Contacts don't make a phone restart."
+        },
+        {
+          "id": "b",
+          "text": "A wrong Wi-Fi password",
+          "explanation": "That stops it from joining a network. It doesn't cause restarts."
+        },
+        {
+          "id": "c",
+          "text": "A hardware problem",
+          "explanation": "The software is fresh, so a part such as the battery is the likely cause."
+        },
+        {
+          "id": "d",
+          "text": "A damaged app",
+          "explanation": "The reset removed all added apps."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "frozen-app-wont-close",
+      "lesson": "mobile-app-problems",
+      "prompt": "A phone app is frozen and doesn't respond to the back or home gesture inside it. The rest of the phone works. What should you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take out the SIM",
+          "explanation": "It has nothing to do with a frozen app."
+        },
+        {
+          "id": "b",
+          "text": "Force the app to close",
+          "explanation": "Do this from the app list or settings, then open it again."
+        },
+        {
+          "id": "c",
+          "text": "Erase the phone",
+          "explanation": "That's far too drastic for one frozen app."
+        },
+        {
+          "id": "d",
+          "text": "Buy a new battery",
+          "explanation": "Only one app is affected."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "developer-mode-normal-user",
+      "lesson": "mobile-security-problems",
+      "prompt": "A sales worker turned on developer mode on their Android phone after reading a tip online. What should you advise?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave it on, because it blocks malware",
+          "explanation": "It does the opposite and opens more access."
+        },
+        {
+          "id": "b",
+          "text": "Turn it on for the whole team",
+          "explanation": "That would add risk to more phones."
+        },
+        {
+          "id": "c",
+          "text": "Turn it off",
+          "explanation": "It allows deeper access, such as control over USB, and normal users don't need it."
+        },
+        {
+          "id": "d",
+          "text": "Root the phone as well",
+          "explanation": "That removes even more protection."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "backup-brings-back-malware",
+      "lesson": "mobile-security-problems",
+      "prompt": "You factory reset an infected phone. What should you avoid when restoring it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Setting a new screen lock",
+          "explanation": "A screen lock is a good step."
+        },
+        {
+          "id": "b",
+          "text": "Restoring every app without checking",
+          "explanation": "The harmful app may come back with the rest."
+        },
+        {
+          "id": "c",
+          "text": "Restoring the contacts",
+          "explanation": "Contacts are only data and are usually safe to restore."
+        },
+        {
+          "id": "d",
+          "text": "Installing system updates",
+          "explanation": "Updates close security holes, so you should install them."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "unknown-vpn-profile",
+      "lesson": "mobile-security-problems",
+      "prompt": "A phone's internet is slow and some sites are blocked. In the settings, you find a VPN that the user never added. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on roaming",
+          "explanation": "That lets the phone use other carriers' networks."
+        },
+        {
+          "id": "b",
+          "text": "Remove it, and find the app that added it",
+          "explanation": "Malware can send traffic through a VPN or proxy to watch or change it."
+        },
+        {
+          "id": "c",
+          "text": "Change the Wi-Fi password",
+          "explanation": "The unknown VPN would still be there."
+        },
+        {
+          "id": "d",
+          "text": "Leave it, because every VPN is safe",
+          "explanation": "A VPN's owner can control the traffic that passes through it."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "photos-online",
+      "lesson": "mobile-security-problems",
+      "prompt": "A user's private photos appear on a website, and their phone works normally. What should they do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete the camera app",
+          "explanation": "The photos are probably being taken from the account, not the camera."
+        },
+        {
+          "id": "b",
+          "text": "Change the cloud account's password",
+          "explanation": "The account may have been hacked, so use a safe device for this. Turn on MFA and sign out other devices as well."
+        },
+        {
+          "id": "c",
+          "text": "Move the photos to a memory card",
+          "explanation": "Copies are already in the account, and the attacker may still have access."
+        },
+        {
+          "id": "d",
+          "text": "Install the latest system update",
+          "explanation": "Updates are good, but they don't lock the attacker out of the account."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "user-called-scammer",
+      "lesson": "pc-security-problems",
+      "prompt": "A user called the number in a fake virus warning and let the caller control their PC. What should they do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ignore it, because the screen looks normal",
+          "explanation": "The caller may have installed something that's hidden."
+        },
+        {
+          "id": "b",
+          "text": "Disconnect the PC from the network",
+          "explanation": "That cuts off the caller. Then change passwords from another device and call the bank if they paid."
+        },
+        {
+          "id": "c",
+          "text": "Call the number back to complain",
+          "explanation": "That gives the scammers another chance."
+        },
+        {
+          "id": "d",
+          "text": "Install the tool the caller suggested",
+          "explanation": "It's probably malware."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "real-alert-signs",
+      "lesson": "pc-security-problems",
+      "prompt": "Which detail suggests that a virus alert is real?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It gives a phone number to call",
+          "explanation": "Real antivirus alerts don't ask you to call."
+        },
+        {
+          "id": "b",
+          "text": "It plays a siren and shows a countdown",
+          "explanation": "Fake alerts use fear and hurry."
+        },
+        {
+          "id": "c",
+          "text": "It appears inside a web page",
+          "explanation": "A website can't scan your PC."
+        },
+        {
+          "id": "d",
+          "text": "It comes from your own antivirus",
+          "explanation": "Real alerts also name a file and say what was done with it."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "updates-blocked-reason",
+      "lesson": "pc-security-problems",
+      "prompt": "Windows Update fails on one PC. Before you suspect malware, which harmless cause should you rule out?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A long computer name",
+          "explanation": "It doesn't stop updates."
+        },
+        {
+          "id": "b",
+          "text": "A second monitor",
+          "explanation": "It doesn't affect updates."
+        },
+        {
+          "id": "c",
+          "text": "A printer that is out of paper",
+          "explanation": "It affects printing, not updates."
+        },
+        {
+          "id": "d",
+          "text": "A full drive",
+          "explanation": "Updates need free space, and a full drive is a common reason they fail."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "public-wifi-cert-warning",
+      "lesson": "pc-security-problems",
+      "prompt": "On café Wi-Fi, a user gets a certificate warning for their bank's website. The address and the clock are right. What might be happening?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The browser's pop-up blocker is on",
+          "explanation": "It stops extra windows. It doesn't cause certificate warnings."
+        },
+        {
+          "id": "b",
+          "text": "The laptop's battery is low",
+          "explanation": "Battery level doesn't affect certificates."
+        },
+        {
+          "id": "c",
+          "text": "The bank's website is too popular",
+          "explanation": "Many visitors don't cause a certificate warning."
+        },
+        {
+          "id": "d",
+          "text": "Someone is in the middle",
+          "explanation": "An on-path attacker can show a false certificate, so the user should stop and use another network."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

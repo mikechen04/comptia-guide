@@ -15,7 +15,7 @@ const lessonProgressSchema = z.object({
 
 const attemptSchema = z.object({
   id: z.string(),
-  /** A lesson's quiz, or a mock exam such as "a-plus-core-1/mock-exam-1". */
+  /** A lesson's quiz, a section quiz such as "a-plus-core-1/section-quiz-1", or a mock exam such as "a-plus-core-1/mock-exam-1". */
   lessonId: z.string(),
   at: time,
   score: z.number(),
@@ -24,7 +24,7 @@ const attemptSchema = z.object({
 });
 
 export const progressSchema = z.object({
-  /** Keyed by lesson id, which is "cert/lesson". */
+  /** Keyed by lesson id, which is "cert/lesson". A section quiz has an entry too, but no task, so it's never "complete". */
   lessons: z.record(z.string(), lessonProgressSchema),
   attempts: z.array(attemptSchema),
   lastLesson: z.nullable(z.object({ lessonId: z.string(), at: time })),
@@ -160,6 +160,7 @@ function newest<T extends { at: string }>(a: T | null, b: T | null): T | null {
   return b.at > a.at ? b : a;
 }
 
+export const hasPassedQuiz = (progress: Progress, lessonId: string) => Boolean(progress.lessons[lessonId]?.quizPassedAt);
 export const isComplete = (progress: Progress, lessonId: string) => Boolean(progress.lessons[lessonId]?.completedAt);
 
 /**

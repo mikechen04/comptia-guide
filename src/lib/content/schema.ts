@@ -55,26 +55,43 @@ export type Cert = Omit<z.infer<typeof certSchema>, "domains"> & {
 const uniqueIds = (items: { id: string }[]) => new Set(items.map((item) => item.id)).size === items.length;
 const id = z.string().regex(/^[a-z0-9-]+$/, "use lowercase letters, numbers and dashes");
 
+const quizQuestion = z.strictObject({
+  /** Saved with each attempt, so don't change it once the quiz is live. */
+  id,
+  prompt: z.string().min(1),
+  options: z
+    .array(z.strictObject({ id, text: z.string().min(1), explanation: z.string().min(1) }))
+    .min(3)
+    .max(5)
+    .refine(uniqueIds, "option ids must be unique"),
+  /** The id of the right option. */
+  answer: id,
+});
+const hasAnswer = (q: z.infer<typeof quizQuestion>) => q.options.some((option) => option.id === q.answer);
+const noAnswer = "answer must be one of the option ids";
+
 export const quizSchema = z.strictObject({
   questions: z
-    .array(
-      z
-        .strictObject({
-          /** Saved with each attempt, so don't change it once the lesson is live. */
-          id,
-          prompt: z.string().min(1),
-          options: z
-            .array(z.strictObject({ id, text: z.string().min(1), explanation: z.string().min(1) }))
-            .min(3)
-            .max(5)
-            .refine(uniqueIds, "option ids must be unique"),
-          /** The id of the right option. */
-          answer: id,
-        })
-        .refine((q) => q.options.some((option) => option.id === q.answer), "answer must be one of the option ids"),
-    )
+    .array(quizQuestion.refine(hasAnswer, noAnswer))
     .min(5)
     .max(8)
+    .refine(uniqueIds, "question ids must be unique"),
+});
+
+/** The bigger quiz at the end of a section, which is one exam domain. */
+export const sectionQuizSchema = z.strictObject({
+  status: z.enum(["needs-review", "reviewed"]),
+  questions: z
+    .array(
+      quizQuestion
+        .extend({
+          /** The folder name of the lesson that teaches this. Shown as "review this" after a miss. */
+          lesson: id,
+        })
+        .refine(hasAnswer, noAnswer),
+    )
+    .min(10)
+    .max(25)
     .refine(uniqueIds, "question ids must be unique"),
 });
 
@@ -168,6 +185,8 @@ export type ExamQuestion = z.infer<typeof examQuestionSchema>;
 export type ExamQuestionOf<T extends ExamQuestion["type"]> = Extract<ExamQuestion, { type: T }>;
 
 export type Quiz = z.infer<typeof quizSchema>;
-export type Question = Quiz["questions"][number];
+export type SectionQuiz = z.infer<typeof sectionQuizSchema> & { slug: string };
+/** A section quiz's questions also name the lesson they come from. */
+export type Question = Quiz["questions"][number] & { lesson?: string };
 export type Task = z.infer<typeof taskSchema>;
 export type TaskOf<T extends Task["type"]> = Extract<Task, { type: T }>;

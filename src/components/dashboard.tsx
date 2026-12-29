@@ -10,10 +10,13 @@ import { primaryButton } from "./button";
 import { CertProgress } from "./cert-progress";
 import { InlineCode } from "./inline-code";
 
+type AnswerKey = { id: string; answer: string }[];
+
 export type DashboardCert = {
   slug: string;
   title: string;
-  lessons: { id: string; title: string; written: boolean; answers: { id: string; answer: string }[] }[];
+  lessons: { id: string; title: string; written: boolean; answers: AnswerKey }[];
+  sectionQuizzes: { id: string; title: string; answers: AnswerKey }[];
 };
 
 export function Dashboard({ certs }: { certs: DashboardCert[] }) {
@@ -29,8 +32,12 @@ export function Dashboard({ certs }: { certs: DashboardCert[] }) {
   const activeCert = [lastCert, ...certs].find(nextIn);
   const upNext = lessons.find((lesson) => lesson.id === nextIn(activeCert));
 
-  const missed = lessons
-    .map((lesson) => ({ lesson, questions: missedQuestions(progress, lesson.id, lesson.answers) }))
+  const quizzes = [
+    ...lessons.map((lesson) => ({ ...lesson, href: `/certs/${lesson.id}#quiz` })),
+    ...certs.flatMap((cert) => cert.sectionQuizzes).map((quiz) => ({ ...quiz, href: `/section-quizzes/${quiz.id}` })),
+  ];
+  const missed = quizzes
+    .map((quiz) => ({ quiz, questions: missedQuestions(progress, quiz.id, quiz.answers) }))
     .filter(({ questions }) => questions.length > 0);
 
   return (
@@ -82,8 +89,8 @@ export function Dashboard({ certs }: { certs: DashboardCert[] }) {
             : "None right now. Questions you get wrong in a quiz show up here."}
         </p>
         <ul className="mt-6 space-y-5">
-          {missed.map(({ lesson, questions }) => (
-            <MissedInLesson key={lesson.id} lessonId={lesson.id} lessonTitle={lesson.title} missed={questions} />
+          {missed.map(({ quiz, questions }) => (
+            <MissedInQuiz key={quiz.id} quizId={quiz.id} title={quiz.title} href={quiz.href} missed={questions} />
           ))}
         </ul>
       </section>
@@ -91,25 +98,25 @@ export function Dashboard({ certs }: { certs: DashboardCert[] }) {
   );
 }
 
-type MissedProps = { lessonId: string; lessonTitle: string; missed: { questionId: string; picked: string }[] };
+type MissedProps = { quizId: string; title: string; href: string; missed: { questionId: string; picked: string }[] };
 
-function MissedInLesson({ lessonId, lessonTitle, missed }: MissedProps) {
+function MissedInQuiz({ quizId, title, href, missed }: MissedProps) {
   const [questions, setQuestions] = useState<Question[] | "failed" | null>(null);
 
   useEffect(() => {
     let current = true;
-    loadQuestions(lessonId).then(
+    loadQuestions(quizId).then(
       (loaded) => current && setQuestions(loaded),
       () => current && setQuestions("failed"),
     );
     return () => {
       current = false;
     };
-  }, [lessonId]);
+  }, [quizId]);
 
   const retake = (
-    <Link href={`/certs/${lessonId}#quiz`} className="mt-4 inline-block text-accent underline underline-offset-4">
-      Retake the {lessonTitle} quiz
+    <Link href={href} className="mt-4 inline-block text-accent underline underline-offset-4">
+      Retake the {title} quiz
     </Link>
   );
 
@@ -117,7 +124,7 @@ function MissedInLesson({ lessonId, lessonTitle, missed }: MissedProps) {
     return (
       <li className="rounded-lg border border-line bg-surface p-6">
         <p className="text-muted">
-          {questions ? `${missed.length} to review in ${lessonTitle}. The questions didn't load.` : "Loading questions…"}
+          {questions ? `${missed.length} to review in ${title}. The questions didn't load.` : "Loading questions…"}
         </p>
         {questions && retake}
       </li>
