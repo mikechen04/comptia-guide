@@ -29,6 +29,8 @@ export const progressSchema = z.object({
   attempts: z.array(attemptSchema),
   lastLesson: z.nullable(z.object({ lessonId: z.string(), at: time })),
   learnMode: z.nullable(z.object({ mode: z.enum(["watch", "read"]), at: time })),
+  /** When the account's progress was last erased. Copies saved before that lose their old work when merged. */
+  erasedAt: z._default(z.nullable(time), null),
 });
 
 export type Progress = z.infer<typeof progressSchema>;
@@ -36,7 +38,7 @@ export type LessonProgress = z.infer<typeof lessonProgressSchema>;
 export type Attempt = z.infer<typeof attemptSchema>;
 export type LearnMode = "watch" | "read";
 
-export const emptyProgress: Progress = { lessons: {}, attempts: [], lastLesson: null, learnMode: null };
+export const emptyProgress: Progress = { lessons: {}, attempts: [], lastLesson: null, learnMode: null, erasedAt: null };
 export const emptyLesson: LessonProgress = { quizPassedAt: null, taskDoneAt: null, completedAt: null, checked: [] };
 
 export const lessonIdOf = (certSlug: string, lessonSlug: string) => `${certSlug}/${lessonSlug}`;
@@ -79,10 +81,39 @@ export function setChecked(progress: Progress, lessonId: string, checked: string
 }
 
 /**
- * Combines two sets of progress, such as a guest's and an account's.
- * Nothing finished on either side is lost, and merging twice changes nothing.
+ * Removes everything done up to the moment of an erase. Work done later stays.
+ * The Watch/Read choice is a setting, not progress, so it stays too.
  */
-export function mergeProgress(a: Progress, b: Progress): Progress {
+export function eraseBefore(progress: Progress, erasedAt: string): Progress {
+  const after = (at: string | null) => (at && at > erasedAt ? at : null);
+  const lessons: Progress["lessons"] = {};
+  for (const [lessonId, lesson] of Object.entries(progress.lessons)) {
+    const quizPassedAt = after(lesson.quizPassedAt);
+    const taskDoneAt = after(lesson.taskDoneAt);
+    if (!quizPassedAt && !taskDoneAt) continue;
+    // Ticks have no date, so they stay only if the task was finished after the erase.
+    lessons[lessonId] = settle({ quizPassedAt, taskDoneAt, completedAt: null, checked: taskDoneAt ? lesson.checked : [] });
+  }
+  return {
+    lessons,
+    attempts: progress.attempts.filter((attempt) => attempt.at > erasedAt),
+    lastLesson: progress.lastLesson && after(progress.lastLesson.at) ? progress.lastLesson : null,
+    learnMode: progress.learnMode,
+    erasedAt,
+  };
+}
+
+/**
+ * Combines two sets of progress, such as a guest's and an account's.
+ * Nothing finished on either side is lost, unless it was erased on purpose.
+ * Merging twice changes nothing.
+ */
+export function mergeProgress(one: Progress, two: Progress): Progress {
+  const erasedAt = [one.erasedAt, two.erasedAt].reduce((x, y) => ((y ?? "") > (x ?? "") ? y : x));
+  const [a, b] = [one, two].map((side) => (erasedAt && side.erasedAt !== erasedAt ? eraseBefore(side, erasedAt) : side)) as [
+    Progress,
+    Progress,
+  ];
   const lessons: Progress["lessons"] = { ...a.lessons };
   for (const [lessonId, theirs] of Object.entries(b.lessons)) {
     const ours = lessons[lessonId] ?? emptyLesson;
@@ -101,6 +132,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     attempts: [...attempts.values()].sort((x, y) => (x.at < y.at ? -1 : x.at > y.at ? 1 : 0)),
     lastLesson: newest(a.lastLesson, b.lastLesson),
     learnMode: newest(a.learnMode, b.learnMode),
+    erasedAt,
   };
 }
 
@@ -116,6 +148,7 @@ export function changesSince(saved: Progress, now: Progress): Progress | null {
     attempts: now.attempts.filter((attempt) => !savedAttempts.has(attempt.id)),
     lastLesson: now.lastLesson,
     learnMode: now.learnMode,
+    erasedAt: now.erasedAt,
   };
   const stateChanged = !same(now.lastLesson, saved.lastLesson) || !same(now.learnMode, saved.learnMode);
   const changed = stateChanged || changes.attempts.length > 0 || Object.keys(changes.lessons).length > 0;

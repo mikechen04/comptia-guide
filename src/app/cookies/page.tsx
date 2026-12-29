@@ -47,7 +47,9 @@ const sections = [
     body: (
       <p>
         You can clear cookies and site data in your browser&apos;s settings. If you don&apos;t have an account, that also
-        erases your progress. The <Link href="/privacy">privacy policy</Link> covers what is saved outside your browser.
+        erases your progress. To erase only your progress, use the button on your{" "}
+        <Link href="/dashboard">dashboard</Link>. The <Link href="/privacy">privacy policy</Link> covers what is saved
+        outside your browser.
       </p>
     ),
   },

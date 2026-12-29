@@ -155,3 +155,67 @@ describe("profiles", () => {
     expect(mine[50]).toMatchObject({ place: 62, display_name: "Bob", is_you: true });
   });
 });
+
+describe("erasing and deleting", () => {
+  const cat = "00000000-0000-0000-0000-00000000000c";
+  const dan = "00000000-0000-0000-0000-00000000000d";
+  const tables = ["lesson_progress", "quiz_attempts", "user_state", "profiles"];
+  const attempt = (id: string, time: string) =>
+    `insert into quiz_attempts (id, lesson_id, attempted_at, score, total, answers) values ('${id}', 'c/one', ${time}, 5, 5, '{}')`;
+  const count = async (user: string, table: string) =>
+    (await db.query(`select 1 from ${table} where user_id = '${user}'`)).rows.length;
+
+  beforeAll(async () => {
+    await db.exec(`insert into auth.users values ('${cat}'), ('${dan}')`);
+    for (const user of [cat, dan]) {
+      await as(user, "insert into lesson_progress (lesson_id, quiz_passed_at, task_done_at) values ('c/one', '2026-01-01', '2026-01-02')");
+      await as(user, attempt(user, "'2026-01-01'"));
+      await as(user, "insert into user_state (last_lesson_id, last_lesson_at, learn_mode, learn_mode_at) values ('c/one', '2026-01-01', 'read', '2026-01-01')");
+      await as(user, `insert into profiles (display_name, show_on_leaderboard) values ('${user === cat ? "Cat" : "Dan"}', true)`);
+    }
+  });
+
+  it("needs a signed-in user", async () => {
+    await expect(as(null, "select erase_progress(now())")).rejects.toThrow(/permission denied/);
+    await expect(as(null, "select delete_account()")).rejects.toThrow(/permission denied/);
+  });
+
+  it("erases the caller's progress only, and keeps their profile and settings", async () => {
+    await as(cat, "select erase_progress('2026-02-01')");
+    expect(await count(cat, "lesson_progress")).toBe(0);
+    expect(await count(cat, "quiz_attempts")).toBe(0);
+    expect(await count(cat, "profiles")).toBe(1);
+    expect(await as(cat, "select last_lesson_id, learn_mode from user_state")).toEqual([{ last_lesson_id: null, learn_mode: "read" }]);
+    for (const table of tables) expect(await count(dan, table)).toBe(1);
+  });
+
+  it("drops old work that another device sends later, and takes new work", async () => {
+    await as(cat, attempt(ann, "'2026-01-15'"));
+    await as(cat, attempt(bob, "'2026-02-02'"));
+    expect(await count(cat, "quiz_attempts")).toBe(1);
+    const [row] = await as(cat, `insert into lesson_progress (lesson_id, quiz_passed_at, task_done_at, completed_at, checked)
+      values ('c/one', '2026-02-02', '2026-01-02', '2026-02-02', '{a}') returning quiz_passed_at, task_done_at, completed_at, checked`);
+    expect(row).toMatchObject({ task_done_at: null, completed_at: null, checked: [] });
+    expect(row!.quiz_passed_at).not.toBeNull();
+    const [state] = await as(cat, `insert into user_state (last_lesson_id, last_lesson_at) values ('c/one', '2026-01-03')
+      on conflict (user_id) do update set last_lesson_id = excluded.last_lesson_id, last_lesson_at = excluded.last_lesson_at returning last_lesson_id, erased_at`);
+    expect(state!.last_lesson_id).toBeNull();
+    expect(state!.erased_at).not.toBeNull();
+  });
+
+  it("can't be set by hand, moved back, or set in the future", async () => {
+    await expect(as(cat, "update user_state set erased_at = null")).rejects.toThrow(/permission denied/);
+    const erase = async (time: string) => (await as(cat, `select erase_progress('${time}') as at`))[0]!.at as Date;
+    expect((await erase("2025-01-01")).toISOString().slice(0, 10)).toBe("2026-02-01");
+    expect((await erase("2999-01-01")).getTime()).toBeLessThanOrEqual(Date.now() + 1000);
+  });
+
+  it("deletes the caller's account and everything in it, and nobody else's", async () => {
+    await as(cat, "select delete_account()");
+    for (const table of tables) {
+      expect(await count(cat, table)).toBe(0);
+      expect(await count(dan, table)).toBe(1);
+    }
+    expect((await db.query(`select id from auth.users where id in ('${cat}', '${dan}')`)).rows).toEqual([{ id: dan }]);
+  });
+});
