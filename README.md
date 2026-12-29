@@ -138,6 +138,7 @@ No code changes needed. The site finds content by looking at folders, and the bu
 <summary><strong>How the code works</strong></summary>
 
 - `src/app/`: pages. All of them are built ahead of time, so they load fast. `src/app/quizzes/` serves question text to the dashboard only when someone opens it.
+- `src/app/sitemap.ts` and `src/app/robots.ts`: help search engines find the pages. New lessons, exams and certs join the sitemap by themselves. The main address is `url` in `src/lib/site.ts`, so change it there if the site moves.
 - `src/lib/content/`: finds and checks the content files with Zod.
 - `src/lib/progress/`: progress rules, merging, and saving in the browser.
 - `src/lib/exam.ts` and `src/lib/exam-draft.ts`: mock exam scoring, and the exam in progress. Results are saved as quiz attempts, so they sync the same way.
