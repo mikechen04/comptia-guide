@@ -8,7 +8,7 @@ It's free, and you don't need an account.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/roadmap-dark.png">
-  <img src="docs/roadmap-light.png" alt="The A+ Core 1 page, with lessons grouped by exam domain and two of them checked off">
+  <img src="docs/roadmap-light.png" alt="The A+ Core 1 page, with lessons grouped by exam domain and one of them checked off">
 </picture>
 
 ## What's covered
