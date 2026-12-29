@@ -48,7 +48,7 @@ The score out of 900 is an estimate, because CompTIA doesn't publish how it work
 - **Study anywhere.** It works on phones, and in light or dark mode.
 - **Start over any time.** Erase your progress from the dashboard, or delete your account from the account page.
 
-Your progress is saved in your browser, so clearing your browser data erases it. To keep it on all your devices, create an account with an email and password.
+Your progress is saved in your browser, so clearing your browser data erases it. To keep it on all your devices, create an account with an email and password. If you forget the password, you can reset it by email.
 
 ## Good to know
 
@@ -83,7 +83,14 @@ That's all. Without an account setup, the site runs in guest mode and saves prog
 4. Under **Authentication > Sign In / Providers > Email**, turn off **Confirm email**. New accounts then work right away. See below for what that means.
 5. Restart `npm run dev`. "Sign in" now shows in the header.
 
-**Why turn off "Confirm email"?** Supabase's built-in email only sends to members of your Supabase team, so other people would never get the confirmation link. With it off, nobody proves that they own the email they typed, and the site can't reset forgotten passwords. To add both later, [connect an email service](https://supabase.com/docs/guides/auth/auth-smtp) first.
+**Why turn off "Confirm email"?** Supabase's built-in email only sends to members of your Supabase team, so other people would never get the confirmation link. With it off, nobody proves that they own the email they typed. Once password reset emails work, you can turn it back on.
+
+**Password reset.** This needs an email service. Without your own domain, a Gmail account made just for the site is the simplest one, and it sends up to 500 emails a day.
+
+1. On the new Gmail account, turn on [2-Step Verification](https://myaccount.google.com/signinoptions/two-step-verification), then make an [app password](https://myaccount.google.com/apppasswords).
+2. In Supabase, open **Authentication > Emails > SMTP Settings** and turn on custom SMTP. Use host `smtp.gmail.com`, port `465`, the Gmail address as both sender and username, and the app password as the password.
+3. Under **Authentication > Emails > Templates > Reset password**, replace the body with `supabase/templates/reset-password.html`. The default link only works in the browser that asked for it, and this one works on any device.
+4. Check that **Site URL** under **Authentication > URL Configuration** is your site's address, because the link starts with it.
 
 **Google sign-in.** The button appears by itself once this is done.
 

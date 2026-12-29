@@ -97,6 +97,10 @@ const sections = [
             address and browser details when you visit.
           </li>
           <li>
+            <a href="https://policies.google.com/privacy">Gmail</a>, part of Google, delivers password reset emails. It
+            gets your email address if you ask for one.
+          </li>
+          <li>
             <a href="https://policies.google.com/privacy">YouTube</a>, part of Google, plays the lesson videos. It gets
             your IP address and browser details when a video loads, and may set cookies when you play one. The Read tab
             has no videos.
@@ -137,5 +141,5 @@ const sections = [
 ];
 
 export default function PrivacyPage() {
-  return <TextPage title="Privacy policy" updated="December 28, 2026" sections={sections} />;
+  return <TextPage title="Privacy policy" updated="December 29, 2026" sections={sections} />;
 }
