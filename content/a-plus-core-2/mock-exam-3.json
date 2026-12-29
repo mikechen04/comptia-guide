@@ -1,0 +1,2553 @@
+{
+  "title": "Mock exam 3",
+  "status": "needs-review",
+  "minutes": 90,
+  "passingScore": 700,
+  "questions": [
+    {
+      "id": "feature-ntfs-that-fat32-doesnt",
+      "objective": "1.1",
+      "type": "choice",
+      "prompt": "Which of the following is a feature of NTFS that FAT32 doesn't have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Support for USB flash drives"
+        },
+        {
+          "id": "b",
+          "text": "File permissions"
+        },
+        {
+          "id": "c",
+          "text": "Support for file names with spaces"
+        },
+        {
+          "id": "d",
+          "text": "Use on more than one operating system"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "NTFS can set who may open each file, and it also supports encryption and compression. FAT32 works on almost everything, but it has no permissions."
+    },
+    {
+      "id": "a-user-wants-to-run",
+      "objective": "1.1",
+      "type": "choice",
+      "prompt": "A user wants to run the same apps on a phone from Samsung and a tablet from another maker, both without Apple products. Which of the following operating systems do they MOST likely use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Android"
+        },
+        {
+          "id": "b",
+          "text": "iPadOS"
+        },
+        {
+          "id": "c",
+          "text": "Windows Server"
+        },
+        {
+          "id": "d",
+          "text": "macOS"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Many companies build devices with Android. iPadOS and macOS run only on Apple hardware, and Windows Server is for servers."
+    },
+    {
+      "id": "a-pcs-windows-installation-is",
+      "objective": "1.2",
+      "type": "choice",
+      "prompt": "A PC's Windows installation is damaged beyond repair, and the maker included a hidden area on the drive to restore the factory setup. Which of the following is this area?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The page file"
+        },
+        {
+          "id": "b",
+          "text": "The extended partition"
+        },
+        {
+          "id": "c",
+          "text": "The EFI system partition"
+        },
+        {
+          "id": "d",
+          "text": "The recovery partition"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A recovery partition holds the files to reinstall the system without a USB drive. The EFI partition only holds the files that start the PC. If the whole drive fails, external media is needed."
+    },
+    {
+      "id": "a-technician-sets-up-one",
+      "objective": "1.2",
+      "type": "choice",
+      "prompt": "A technician sets up one PC with all programs and settings and copies its whole system to 60 identical PCs. Which of the following methods is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In-place upgrade"
+        },
+        {
+          "id": "b",
+          "text": "Image deployment"
+        },
+        {
+          "id": "c",
+          "text": "Repair installation"
+        },
+        {
+          "id": "d",
+          "text": "Dual-boot installation"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "An image is a complete copy of a prepared system. An in-place upgrade updates one existing PC, and a repair installation fixes one."
+    },
+    {
+      "id": "a-technician-upgrades-a-pc",
+      "objective": "1.2",
+      "type": "choice",
+      "prompt": "A technician upgrades a PC to a newer version of Windows. Afterward, an old scanner no longer works. Which of the following should have been checked before the upgrade?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The length of the scanner's USB cable"
+        },
+        {
+          "id": "b",
+          "text": "Driver support for the new version"
+        },
+        {
+          "id": "c",
+          "text": "The number of user accounts on the PC"
+        },
+        {
+          "id": "d",
+          "text": "The scanner's color and purchase date"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A new version of Windows may need new drivers, and makers don't always write them for old devices. Check key hardware and applications first."
+    },
+    {
+      "id": "features-found-in-windows-11",
+      "objective": "1.3",
+      "type": "choice",
+      "prompt": "Which of the following features is found in Windows 11 Pro but not in Windows 11 Home?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Running 64-bit applications"
+        },
+        {
+          "id": "b",
+          "text": "Microsoft Defender Antivirus"
+        },
+        {
+          "id": "c",
+          "text": "Connecting to a Wi-Fi network"
+        },
+        {
+          "id": "d",
+          "text": "Joining a domain"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Pro adds business features such as domain join, Group Policy and BitLocker management. The other three work in every edition."
+    },
+    {
+      "id": "employees-home-pcs-use-a",
+      "objective": "1.3",
+      "type": "choice",
+      "prompt": "Employees' home PCs use a workgroup, and the office PCs use a domain. Which of the following is true only of the domain?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Files can be shared with other PCs"
+        },
+        {
+          "id": "b",
+          "text": "Accounts are managed centrally"
+        },
+        {
+          "id": "c",
+          "text": "Each PC keeps only its own accounts"
+        },
+        {
+          "id": "d",
+          "text": "Printers can be used over the network"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A domain controller holds the accounts, so one sign-in works on every office PC. In a workgroup, each PC has its own list. Sharing works in both."
+    },
+    {
+      "id": "a-technician-must-check-whether",
+      "objective": "1.4",
+      "type": "choice",
+      "prompt": "A technician must check whether a PC's memory use rises slowly over 24 hours. Which of the following tools can record this in a log?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disk Management"
+        },
+        {
+          "id": "b",
+          "text": "Performance Monitor"
+        },
+        {
+          "id": "c",
+          "text": "The Startup apps page in Task Manager"
+        },
+        {
+          "id": "d",
+          "text": "Local Users and Groups"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Performance Monitor can collect chosen counters over time and show them as a graph. Task Manager shows only the present and the last minute."
+    },
+    {
+      "id": "one-user-on-a-shared",
+      "objective": "1.4",
+      "type": "choice",
+      "prompt": "One user on a shared PC has left programs running that slow it down for everyone. Which of the following Task Manager tabs shows each signed-in person's use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "App history"
+        },
+        {
+          "id": "b",
+          "text": "Performance"
+        },
+        {
+          "id": "c",
+          "text": "Services"
+        },
+        {
+          "id": "d",
+          "text": "Users"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "The Users tab lists who is signed in and what each one is using, and it can sign a person out. The Performance tab shows totals for the whole PC."
+    },
+    {
+      "id": "a-technician-must-change-a",
+      "objective": "1.4",
+      "type": "choice",
+      "prompt": "A technician must change a hidden Windows setting, and the vendor's guide names a key under `HKEY_LOCAL_MACHINE`. Which of the following should be done before making the change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete the keys next to it"
+        },
+        {
+          "id": "b",
+          "text": "Convert the drive to MBR"
+        },
+        {
+          "id": "c",
+          "text": "Export the key as a backup"
+        },
+        {
+          "id": "d",
+          "text": "Turn off the antivirus software"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "A wrong change in the registry can stop Windows from starting. An exported copy can be put back in seconds. The change is made in `regedit`."
+    },
+    {
+      "id": "a-pc-is-low-on",
+      "objective": "1.4",
+      "type": "choice",
+      "prompt": "A PC is low on space, and a technician wants to remove temporary files and old update files safely. Which of the following tools should be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disk Cleanup"
+        },
+        {
+          "id": "b",
+          "text": "System Configuration"
+        },
+        {
+          "id": "c",
+          "text": "Registry Editor"
+        },
+        {
+          "id": "d",
+          "text": "Device Manager"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Disk Cleanup lists file types that are safe to remove. Editing the registry doesn't free any useful space and can cause damage."
+    },
+    {
+      "id": "a-technician-must-see-all",
+      "objective": "1.5",
+      "type": "choice",
+      "prompt": "A technician must see all files in a folder, including those in its subfolders, from the Command Prompt. Which of the following commands should be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`rmdir /s`"
+        },
+        {
+          "id": "b",
+          "text": "`dir /s`"
+        },
+        {
+          "id": "c",
+          "text": "`md /s`"
+        },
+        {
+          "id": "d",
+          "text": "`cd /s`"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "`dir` lists files, and `/s` includes subfolders. `cd` changes folders and `md` makes one. `rmdir /s` deletes a folder with everything in it, so don't mix them up."
+    },
+    {
+      "id": "a-technician-wants-to-see",
+      "objective": "1.5",
+      "type": "choice",
+      "prompt": "A technician wants to see which accounts exist on a Windows PC from the Command Prompt. Which of the following commands should be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`net use`"
+        },
+        {
+          "id": "b",
+          "text": "`netstat`"
+        },
+        {
+          "id": "c",
+          "text": "`net user`"
+        },
+        {
+          "id": "d",
+          "text": "`whoami`"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "`net user` lists the local accounts and can change them. `net use` looks almost the same but handles network drives. `whoami` shows only the current account."
+    },
+    {
+      "id": "a-pc-reaches-an-internal",
+      "objective": "1.5",
+      "type": "choice",
+      "prompt": "A PC reaches an internal server slowly, and some packets are lost along the way. Which of the following commands shows the loss at each hop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`nslookup`"
+        },
+        {
+          "id": "b",
+          "text": "`winver`"
+        },
+        {
+          "id": "c",
+          "text": "`ipconfig`"
+        },
+        {
+          "id": "d",
+          "text": "`pathping`"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "`pathping` combines the hop list of `tracert` with loss statistics for each hop. It takes a few minutes to finish. `nslookup` only tests names."
+    },
+    {
+      "id": "a-pc-has-an-old",
+      "objective": "1.5",
+      "type": "choice",
+      "prompt": "A PC has an old address from DHCP after moving to another floor. Which of the following commands should be run? (Choose two.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "`ipconfig /displaydns`"
+        },
+        {
+          "id": "b",
+          "text": "`gpresult /r`"
+        },
+        {
+          "id": "c",
+          "text": "`ipconfig /release`"
+        },
+        {
+          "id": "d",
+          "text": "`ipconfig /renew`"
+        },
+        {
+          "id": "e",
+          "text": "`netstat -a`"
+        }
+      ],
+      "answers": [
+        "c",
+        "d"
+      ],
+      "explanation": "Releasing gives up the old address, and renewing asks the DHCP server for a new one. `/displaydns` shows cached names, and the last two don't touch addresses."
+    },
+    {
+      "id": "a-technician-must-remove-a",
+      "objective": "1.6",
+      "type": "choice",
+      "prompt": "A technician must remove a program that was installed from a downloaded `.exe` file. Which of the following Control Panel items should be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Programs and Features"
+        },
+        {
+          "id": "b",
+          "text": "File Explorer Options"
+        },
+        {
+          "id": "c",
+          "text": "Administrative Tools"
+        },
+        {
+          "id": "d",
+          "text": "Device Manager"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Programs and Features runs the program's own uninstaller. Deleting its folder by hand leaves settings and services behind."
+    },
+    {
+      "id": "a-laptop-takes-a-long",
+      "objective": "1.6",
+      "type": "choice",
+      "prompt": "A laptop takes a long time to start each morning. The user wants the PC to save its work and use almost no power overnight, then resume where it was. Which of the following should be set?",
+      "options": [
+        {
+          "id": "a",
+          "text": "High performance"
+        },
+        {
+          "id": "b",
+          "text": "Hibernate"
+        },
+        {
+          "id": "c",
+          "text": "Shut down"
+        },
+        {
+          "id": "d",
+          "text": "Restart"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Hibernate writes the open work to the drive and turns the PC off. Sleep is faster to resume but keeps using a little power. A shutdown closes everything."
+    },
+    {
+      "id": "pcs-in-a-small-office",
+      "objective": "1.7",
+      "type": "choice",
+      "prompt": "PCs in a small office can't see each other's shared folders. All of them use the Public network profile. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off Windows Firewall"
+        },
+        {
+          "id": "b",
+          "text": "Change the profile to Private"
+        },
+        {
+          "id": "c",
+          "text": "Give every PC the same host name"
+        },
+        {
+          "id": "d",
+          "text": "Set all PCs to a metered connection"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Windows blocks discovery and sharing on public networks. Private allows both and keeps the firewall on. Identical names would cause conflicts."
+    },
+    {
+      "id": "a-technician-must-give-a",
+      "objective": "1.7",
+      "type": "choice",
+      "prompt": "A technician must give a Windows PC a second DNS server in case the first one fails. Which of the following should be opened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The adapter's IPv4 properties"
+        },
+        {
+          "id": "b",
+          "text": "The Windows Firewall rules"
+        },
+        {
+          "id": "c",
+          "text": "The PC's power plan"
+        },
+        {
+          "id": "d",
+          "text": "The Programs and Features list"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The adapter's settings hold the address, gateway and both DNS servers. On most company PCs, DHCP supplies them, so change it there for everyone."
+    },
+    {
+      "id": "a-user-wants-a-mac",
+      "objective": "1.8",
+      "type": "choice",
+      "prompt": "A user wants a Mac to copy files, photos and settings to iCloud. Which of the following must the user sign in with?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A local guest account"
+        },
+        {
+          "id": "b",
+          "text": "An Apple Account"
+        },
+        {
+          "id": "c",
+          "text": "A Windows domain account"
+        },
+        {
+          "id": "d",
+          "text": "A Keychain password"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "iCloud is tied to an Apple Account, once called an Apple ID. Company Macs should use accounts that the organization manages."
+    },
+    {
+      "id": "a-technician-must-run-commands",
+      "objective": "1.8",
+      "type": "choice",
+      "prompt": "A technician must run commands such as `ls` and `grep` on a Mac. Which of the following applications should be opened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "System Settings"
+        },
+        {
+          "id": "b",
+          "text": "Mission Control"
+        },
+        {
+          "id": "c",
+          "text": "Terminal"
+        },
+        {
+          "id": "d",
+          "text": "Finder"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Terminal is the command line in macOS, which is based on Unix, so many commands match Linux. Finder shows files in windows."
+    },
+    {
+      "id": "a-technician-needs-to-change",
+      "objective": "1.9",
+      "type": "choice",
+      "prompt": "A technician needs to change a Linux file's owner to the user `maria`. Which of the following commands should be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`su maria report.txt`"
+        },
+        {
+          "id": "b",
+          "text": "`chown maria report.txt`"
+        },
+        {
+          "id": "c",
+          "text": "`chmod maria report.txt`"
+        },
+        {
+          "id": "d",
+          "text": "`mv maria report.txt`"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "`chown` sets the owner. `chmod` sets what the owner and others may do, `mv` moves or renames files, and `su` switches to another user."
+    },
+    {
+      "id": "a-linux-server-cant-open",
+      "objective": "1.9",
+      "type": "choice",
+      "prompt": "A Linux server can't open websites by name but can ping addresses. Which of the following files lists its DNS servers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`/etc/resolv.conf`"
+        },
+        {
+          "id": "b",
+          "text": "`/etc/passwd`"
+        },
+        {
+          "id": "c",
+          "text": "`/etc/shadow`"
+        },
+        {
+          "id": "d",
+          "text": "`/etc/fstab`"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "`resolv.conf` tells Linux which name servers to ask. `passwd` lists accounts, `shadow` holds password hashes, and `fstab` lists drives to mount."
+    },
+    {
+      "id": "a-company-installs-a-program",
+      "objective": "1.10",
+      "type": "choice",
+      "prompt": "A company installs a program that needs an administrator's rights each time it starts. Which of the following is the MAIN concern?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It will use more printer paper"
+        },
+        {
+          "id": "b",
+          "text": "It will only run on one monitor"
+        },
+        {
+          "id": "c",
+          "text": "It can't be backed up"
+        },
+        {
+          "id": "d",
+          "text": "A flaw in it could affect the whole PC"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A program with full rights gives an attacker the same rights if it's broken into. Ask the vendor for a version that works with standard accounts."
+    },
+    {
+      "id": "a-company-moves-its-files",
+      "objective": "1.11",
+      "type": "choice",
+      "prompt": "A company moves its files to a cloud storage service. Users want to open some of them without internet access. Which of the following should be set up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Raise the mailbox size limit"
+        },
+        {
+          "id": "b",
+          "text": "Sync chosen folders to the PC"
+        },
+        {
+          "id": "c",
+          "text": "Share the files with everyone"
+        },
+        {
+          "id": "d",
+          "text": "Print every file once a week"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "The sync client keeps local copies of the chosen folders and uploads changes later. Encrypt the drive too, because the files now sit on the PC."
+    },
+    {
+      "id": "a-user-must-be-at",
+      "objective": "2.1",
+      "type": "choice",
+      "prompt": "A user must be at the office and own a registered phone to sign in. Which of the following are used here? (Choose two.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Something you are"
+        },
+        {
+          "id": "b",
+          "text": "Something you do"
+        },
+        {
+          "id": "c",
+          "text": "Something you know"
+        },
+        {
+          "id": "d",
+          "text": "Something you have"
+        },
+        {
+          "id": "e",
+          "text": "Somewhere you are"
+        }
+      ],
+      "answers": [
+        "d",
+        "e"
+      ],
+      "explanation": "The phone is an object, and the office is a place. A password would be something known, and a fingerprint would be something the user is."
+    },
+    {
+      "id": "describes-why-text-message-weaker",
+      "objective": "2.1",
+      "type": "choice",
+      "prompt": "Which of the following describes why a text message is a weaker second factor than an authenticator app?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Apps need no phone at all"
+        },
+        {
+          "id": "b",
+          "text": "The phone number can be hijacked"
+        },
+        {
+          "id": "c",
+          "text": "Text messages can't contain numbers"
+        },
+        {
+          "id": "d",
+          "text": "Texts arrive only during office hours"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "In SIM swapping, an attacker tricks the carrier into moving the number to another SIM. App codes are made on the device and never sent. A text is still better than a password alone."
+    },
+    {
+      "id": "a-guard-at-the-entrance",
+      "objective": "2.1",
+      "type": "choice",
+      "prompt": "A guard at the entrance compares visitors with a printed list of approved names. Which of the following is this list?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A certificate of destruction"
+        },
+        {
+          "id": "b",
+          "text": "An access control list"
+        },
+        {
+          "id": "c",
+          "text": "A knowledge base"
+        },
+        {
+          "id": "d",
+          "text": "A change request"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "An access control list says who may enter, on paper or in software. The same idea is used for files and networks."
+    },
+    {
+      "id": "an-administrator-uses-a-normal",
+      "objective": "2.1",
+      "type": "choice",
+      "prompt": "An administrator uses a normal account for email and gets a powerful account only for a task that needs it, with every use recorded. Which of the following provides this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Privileged access management"
+        },
+        {
+          "id": "b",
+          "text": "A captive portal"
+        },
+        {
+          "id": "c",
+          "text": "Data loss prevention"
+        },
+        {
+          "id": "d",
+          "text": "Mobile device management"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "PAM keeps powerful accounts locked away and lends them out for limited times. Data loss prevention watches for private data leaving the company."
+    },
+    {
+      "id": "a-file-is-on-an",
+      "objective": "2.2",
+      "type": "choice",
+      "prompt": "A file is on an NTFS volume. A user is in one group that has Modify and in another group that has Deny for Write. Which of the following is the result?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The user can write to it"
+        },
+        {
+          "id": "b",
+          "text": "The file is encrypted"
+        },
+        {
+          "id": "c",
+          "text": "The user can't write to it"
+        },
+        {
+          "id": "d",
+          "text": "The user becomes its owner"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "An explicit Deny normally wins over an Allow from another group. Deny entries are easy to forget, so it's better to grant only what's needed."
+    },
+    {
+      "id": "a-laptop-asks-for-a",
+      "objective": "2.2",
+      "type": "choice",
+      "prompt": "A laptop asks for a BitLocker recovery key after a firmware update. The laptop belongs to the company's domain. Which of the following should the technician do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Format the drive and start over"
+        },
+        {
+          "id": "b",
+          "text": "Look up the key where IT stored it"
+        },
+        {
+          "id": "c",
+          "text": "Remove the TPM from the board"
+        },
+        {
+          "id": "d",
+          "text": "Guess the key from the serial number"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Companies can save the keys in Active Directory or Microsoft Entra ID. BitLocker noticed the firmware change and wants proof. Pausing BitLocker before an update avoids this."
+    },
+    {
+      "id": "a-technician-needs-to-give",
+      "objective": "2.2",
+      "type": "choice",
+      "prompt": "A technician needs to give a vendor's program an exception so that Microsoft Defender Antivirus doesn't scan its database folder. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Uninstall all other programs"
+        },
+        {
+          "id": "b",
+          "text": "Move the database to the desktop"
+        },
+        {
+          "id": "c",
+          "text": "Add an exclusion for that folder"
+        },
+        {
+          "id": "d",
+          "text": "Turn off real-time protection"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "An exclusion limits the gap to one folder. Use it only if the vendor asks for it, since malware could hide there. Turning protection off leaves the whole PC open."
+    },
+    {
+      "id": "a-user-has-left-the",
+      "objective": "2.2",
+      "type": "choice",
+      "prompt": "A user has left the company. Their files may be needed next month. Which of the following should be done with the domain account?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Give its password to the manager"
+        },
+        {
+          "id": "b",
+          "text": "Leave it as it is"
+        },
+        {
+          "id": "c",
+          "text": "Disable it"
+        },
+        {
+          "id": "d",
+          "text": "Delete it at once"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "A disabled account can't sign in, but its files and permissions remain. Deleting it can make files hard to recover, and an active account is an open door."
+    },
+    {
+      "id": "a-guest-network-shows-a",
+      "objective": "2.3",
+      "type": "choice",
+      "prompt": "A guest network shows a web page where visitors must accept the rules before they get internet access. Which of the following is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A WPA3 handshake"
+        },
+        {
+          "id": "b",
+          "text": "A captive portal"
+        },
+        {
+          "id": "c",
+          "text": "A RADIUS server"
+        },
+        {
+          "id": "d",
+          "text": "An evil twin"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A captive portal catches the first web request and shows its own page. It doesn't encrypt anything by itself. An evil twin may show a fake one to steal passwords."
+    },
+    {
+      "id": "a-company-uses-802-1x",
+      "objective": "2.3",
+      "type": "choice",
+      "prompt": "A company uses 802.1X on its Wi-Fi. A stolen laptop could still connect with its saved certificate. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the network's channel"
+        },
+        {
+          "id": "b",
+          "text": "Lower the transmit power"
+        },
+        {
+          "id": "c",
+          "text": "Revoke the certificate"
+        },
+        {
+          "id": "d",
+          "text": "Rename all access points"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Each device has its own credentials, so one can be blocked without changing anything for others. That's the main advantage over one shared password."
+    },
+    {
+      "id": "a-user-downloads-a-game",
+      "objective": "2.4",
+      "type": "choice",
+      "prompt": "A user downloads a game crack. The PC works normally, but passwords saved in the browser are used by criminals a week later. Which of the following types of malware is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A cryptominer"
+        },
+        {
+          "id": "b",
+          "text": "A boot sector virus"
+        },
+        {
+          "id": "c",
+          "text": "An infostealer"
+        },
+        {
+          "id": "d",
+          "text": "Ransomware"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Infostealers quietly copy passwords, cookies and wallets and then send them out. Ransomware makes itself known, and a cryptominer slows the PC. Change every saved password from a clean device."
+    },
+    {
+      "id": "best-protection-against-user-opening",
+      "objective": "2.4",
+      "type": "choice",
+      "prompt": "Which of the following is the BEST protection against a user opening malware in an email attachment?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer Windows password"
+        },
+        {
+          "id": "b",
+          "text": "A second network card"
+        },
+        {
+          "id": "c",
+          "text": "A larger mailbox"
+        },
+        {
+          "id": "d",
+          "text": "Training together with email filtering"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Filters catch most bad attachments, and trained users are careful with the rest. A strong password doesn't stop a file that the user opens."
+    },
+    {
+      "id": "an-attacker-watches-unencrypted-traffic",
+      "objective": "2.5",
+      "type": "choice",
+      "prompt": "An attacker watches unencrypted traffic on a network, records a user's session cookie, and uses it to enter the user's account. Which of the following would BEST prevent this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A second email address"
+        },
+        {
+          "id": "b",
+          "text": "A longer user name"
+        },
+        {
+          "id": "c",
+          "text": "Using HTTPS on every page"
+        },
+        {
+          "id": "d",
+          "text": "A larger monitor"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "HTTPS encrypts the traffic, cookies included, so a listener can't read them. A stolen cookie works without the password, so a strong password alone wouldn't help."
+    },
+    {
+      "id": "an-employee-who-is-angry",
+      "objective": "2.5",
+      "type": "choice",
+      "prompt": "An employee who is angry about a missed promotion copies the customer list to a USB drive. Which of the following is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A supply chain attack"
+        },
+        {
+          "id": "b",
+          "text": "An insider threat"
+        },
+        {
+          "id": "c",
+          "text": "A spoofing attack"
+        },
+        {
+          "id": "d",
+          "text": "A zero-day attack"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Insiders already have access, so outer defenses don't stop them. Least privilege, DLP and logs reduce the risk."
+    },
+    {
+      "id": "a-scammer-leaves-usb-drives",
+      "objective": "2.5",
+      "type": "choice",
+      "prompt": "A scammer leaves USB drives labeled \"Salaries\" in a company's parking lot. Which of the following should an employee who finds one do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hand it to the IT department"
+        },
+        {
+          "id": "b",
+          "text": "Give it to the coworker whose name is on it"
+        },
+        {
+          "id": "c",
+          "text": "Open it with the network cable unplugged"
+        },
+        {
+          "id": "d",
+          "text": "Open it on a home PC first"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Curiosity is the trap, because the drive may run malware on any PC. IT can examine it safely on an isolated system."
+    },
+    {
+      "id": "a-technician-wants-to-scan",
+      "objective": "2.6",
+      "type": "choice",
+      "prompt": "A technician wants to scan an infected PC while as few programs as possible are running. Which of the following should be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fast Startup"
+        },
+        {
+          "id": "b",
+          "text": "Presentation mode"
+        },
+        {
+          "id": "c",
+          "text": "Tablet mode"
+        },
+        {
+          "id": "d",
+          "text": "Safe Mode"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Safe Mode loads only what Windows needs, so most malware isn't active and its files can be deleted. A recovery environment is even safer."
+    },
+    {
+      "id": "a-technician-has-removed-malware",
+      "objective": "2.6",
+      "type": "choice",
+      "prompt": "A technician has removed malware from a PC and confirmed that it's clean. Which of the following remain to be done? (Choose two.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off scheduled scans"
+        },
+        {
+          "id": "b",
+          "text": "Keep automatic updates turned off"
+        },
+        {
+          "id": "c",
+          "text": "Reconnect it before scanning again"
+        },
+        {
+          "id": "d",
+          "text": "Turn System Restore back on"
+        },
+        {
+          "id": "e",
+          "text": "Teach the user how to avoid it"
+        }
+      ],
+      "answers": [
+        "d",
+        "e"
+      ],
+      "explanation": "A clean restore point and a short talk with the user finish the job. Updates and scheduled scans should be on, not off."
+    },
+    {
+      "id": "a-company-requires-passwords-of",
+      "objective": "2.7",
+      "type": "choice",
+      "prompt": "A company requires passwords of at least 14 characters. Users ask for an easy way to handle many long passwords. Which of the following should be recommended?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Passwords made from birthdays"
+        },
+        {
+          "id": "b",
+          "text": "One password for every site"
+        },
+        {
+          "id": "c",
+          "text": "A password manager"
+        },
+        {
+          "id": "d",
+          "text": "A list in a shared document"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "A manager creates and stores a different password for each site behind one strong one. Reused passwords let one leak open many accounts."
+    },
+    {
+      "id": "a-technician-hardens-a-kiosk",
+      "objective": "2.7",
+      "type": "choice",
+      "prompt": "A technician hardens a kiosk PC in a lobby. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off ports and services it doesn't need"
+        },
+        {
+          "id": "b",
+          "text": "Sign it in as a domain administrator"
+        },
+        {
+          "id": "c",
+          "text": "Remove its screen lock and its updates"
+        },
+        {
+          "id": "d",
+          "text": "Let visitors install their own apps"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Every open port and service is a way in. A kiosk should run one application under a limited account."
+    },
+    {
+      "id": "a-companys-phones-must-install",
+      "objective": "2.8",
+      "type": "choice",
+      "prompt": "A company's phones must install security updates within a week of release. Which of the following is the BEST way to make sure of this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask users to check on Fridays"
+        },
+        {
+          "id": "b",
+          "text": "Replace the phones every week"
+        },
+        {
+          "id": "c",
+          "text": "Send a reminder email each month"
+        },
+        {
+          "id": "d",
+          "text": "Enforce it through MDM"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "MDM can require a minimum OS version and block phones that fall behind. Reminders depend on each person's memory."
+    },
+    {
+      "id": "a-user-wants-to-protect",
+      "objective": "2.8",
+      "type": "choice",
+      "prompt": "A user wants to protect a phone from someone who picks it up at a party. Which of the following gives the WEAKEST protection?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A fingerprint"
+        },
+        {
+          "id": "b",
+          "text": "A long passcode"
+        },
+        {
+          "id": "c",
+          "text": "A swipe with no code"
+        },
+        {
+          "id": "d",
+          "text": "A six-digit PIN"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "A plain swipe only prevents accidental touches. The other three require proof of who is holding the phone."
+    },
+    {
+      "id": "a-technician-must-erase-an",
+      "objective": "2.9",
+      "type": "choice",
+      "prompt": "A technician must erase an SSD so that another employee can use it. Which of the following is the BEST choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A strong magnet"
+        },
+        {
+          "id": "b",
+          "text": "The maker's secure erase tool"
+        },
+        {
+          "id": "c",
+          "text": "A quick format in File Explorer"
+        },
+        {
+          "id": "d",
+          "text": "Deleting the user's profile folder"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Secure erase tells the drive to clear all its cells, including spare ones. Magnets don't affect flash memory, and the last two leave data behind."
+    },
+    {
+      "id": "a-home-office-router-accepts",
+      "objective": "2.10",
+      "type": "choice",
+      "prompt": "A home office router accepts new devices when someone enters an eight-digit PIN printed on it. Security guides say to turn this off. Which of the following is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "NAT"
+        },
+        {
+          "id": "b",
+          "text": "DHCP"
+        },
+        {
+          "id": "c",
+          "text": "QoS"
+        },
+        {
+          "id": "d",
+          "text": "WPS"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "The PIN method of Wi-Fi Protected Setup can be guessed in hours. Turn it off and join devices with the Wi-Fi password."
+    },
+    {
+      "id": "a-small-shop-puts-its",
+      "objective": "2.10",
+      "type": "choice",
+      "prompt": "A small shop puts its router on the counter, where customers can reach it. Which of the following is the MAIN risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its Wi-Fi signal will be too strong"
+        },
+        {
+          "id": "b",
+          "text": "Its DHCP leases will become shorter"
+        },
+        {
+          "id": "c",
+          "text": "Its firmware will update too often"
+        },
+        {
+          "id": "d",
+          "text": "Someone could reset it or plug in"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A reset button brings back the default password, and an open port gives a direct connection. Keep network equipment in a locked room or cabinet."
+    },
+    {
+      "id": "a-user-signs-in-to",
+      "objective": "2.11",
+      "type": "choice",
+      "prompt": "A user signs in to webmail on a library PC. Which of the following should the user do before leaving? (Choose two.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bookmark the inbox"
+        },
+        {
+          "id": "b",
+          "text": "Clear the browser's data"
+        },
+        {
+          "id": "c",
+          "text": "Turn off the monitor only"
+        },
+        {
+          "id": "d",
+          "text": "Sign out of the account"
+        },
+        {
+          "id": "e",
+          "text": "Save the password for next time"
+        }
+      ],
+      "answers": [
+        "b",
+        "d"
+      ],
+      "explanation": "Closing the window may leave the session open for the next person. A private window avoids most stored data. Saved passwords on a public PC are open to anyone."
+    },
+    {
+      "id": "a-technician-sees-a-stop",
+      "objective": "3.1",
+      "type": "choice",
+      "prompt": "A technician sees a stop error with the name of a driver file, `netwx64.sys`. It appears a few minutes after Wi-Fi connects. Which of the following should be tried FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Update or roll back the Wi-Fi driver"
+        },
+        {
+          "id": "b",
+          "text": "Create a new user profile"
+        },
+        {
+          "id": "c",
+          "text": "Rebuild the boot records"
+        },
+        {
+          "id": "d",
+          "text": "Replace the hard drive with a faster one"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The error names the file that failed, and the timing agrees with it. The PC starts without trouble, so its boot records are fine."
+    },
+    {
+      "id": "a-pc-reports-low-disk",
+      "objective": "3.1",
+      "type": "choice",
+      "prompt": "A PC reports \"Low disk space\" on C:. The drive has 2 GB free of 256 GB. Which of the following problems is the user MOST likely to notice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The network cable disconnects"
+        },
+        {
+          "id": "b",
+          "text": "The monitor shows the wrong colors"
+        },
+        {
+          "id": "c",
+          "text": "Updates fail and Windows slows down"
+        },
+        {
+          "id": "d",
+          "text": "The keyboard types double letters"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Windows needs free space for updates, temporary files and the page file. Remove files that aren't needed or fit a larger drive."
+    },
+    {
+      "id": "after-a-failed-update-a",
+      "objective": "3.1",
+      "type": "choice",
+      "prompt": "After a failed update, a PC restarts again and again and never reaches the sign-in screen. Which of the following should be done FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the power supply"
+        },
+        {
+          "id": "b",
+          "text": "Change the monitor's input"
+        },
+        {
+          "id": "c",
+          "text": "Wipe the drive and reinstall"
+        },
+        {
+          "id": "d",
+          "text": "Uninstall the update from recovery"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "After several failed starts, Windows opens its recovery environment, where the last update can be removed. Wiping the drive is a last resort."
+    },
+    {
+      "id": "a-pcs-clock-falls-behind",
+      "objective": "3.1",
+      "type": "choice",
+      "prompt": "A PC's clock falls behind by ten minutes a day, even though it's always plugged in and online. Which of the following should be checked FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The drive's partition style"
+        },
+        {
+          "id": "b",
+          "text": "The desktop's screen saver"
+        },
+        {
+          "id": "c",
+          "text": "The Windows time sync settings"
+        },
+        {
+          "id": "d",
+          "text": "The size of the page file"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Windows corrects its clock from a time server, so the sync may be turned off or blocked. If the clock is wrong only after a power cut, suspect the CMOS battery."
+    },
+    {
+      "id": "an-accounting-application-fails-to",
+      "objective": "3.1",
+      "type": "choice",
+      "prompt": "An accounting application fails to start with the message \"missing DLL.\" It was working before another program was removed. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the system's memory"
+        },
+        {
+          "id": "b",
+          "text": "Reset the user's password"
+        },
+        {
+          "id": "c",
+          "text": "Defragment the hard drive"
+        },
+        {
+          "id": "d",
+          "text": "Repair or reinstall the application"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "The other program's uninstaller probably removed a file that both used. A repair puts it back. Never download single DLL files from unknown websites."
+    },
+    {
+      "id": "a-technician-finds-that-windows",
+      "objective": "3.1",
+      "type": "choice",
+      "prompt": "A technician finds that Windows is slow only after the PC wakes from sleep. A restart always fixes it. Which of the following should be tried FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the PC to another desk"
+        },
+        {
+          "id": "b",
+          "text": "Update the drivers and firmware"
+        },
+        {
+          "id": "c",
+          "text": "Replace the CPU and its cooler"
+        },
+        {
+          "id": "d",
+          "text": "Reinstall every application"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Problems after sleep usually come from a driver or firmware that doesn't resume properly. A hardware fault would also show after a normal start."
+    },
+    {
+      "id": "a-users-pc-opens-a",
+      "objective": "3.1",
+      "type": "choice",
+      "prompt": "A user's PC opens a chat program, a game launcher and a photo tool at each sign-in. The user wants them kept but not started. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disable them as startup apps"
+        },
+        {
+          "id": "b",
+          "text": "Uninstall all three programs"
+        },
+        {
+          "id": "c",
+          "text": "Set each to run as administrator"
+        },
+        {
+          "id": "d",
+          "text": "Remove the user's profile"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Startup entries can be turned off in Task Manager or Settings while the programs stay installed. They can still be opened by hand."
+    },
+    {
+      "id": "a-users-phone-gets-hot",
+      "objective": "3.2",
+      "type": "choice",
+      "prompt": "A user's phone gets hot and slow while charging in a car mount in the sun and using maps. Which of the following is the BEST advice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Install a faster charger"
+        },
+        {
+          "id": "b",
+          "text": "Reset it to factory settings"
+        },
+        {
+          "id": "c",
+          "text": "Move it out of direct sun"
+        },
+        {
+          "id": "d",
+          "text": "Turn up the brightness"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Sun, charging and GPS all add heat, and the phone slows down to protect itself. An air vent mount in the shade helps. Nothing points to a software fault."
+    },
+    {
+      "id": "an-app-on-a-company",
+      "objective": "3.2",
+      "type": "choice",
+      "prompt": "An app on a company phone says that it \"can't connect,\" but the browser and other apps work. Which of the following should be checked FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the charging port is dirty"
+        },
+        {
+          "id": "b",
+          "text": "Whether the app's service is down"
+        },
+        {
+          "id": "c",
+          "text": "Whether the phone needs a new screen"
+        },
+        {
+          "id": "d",
+          "text": "Whether the SIM is damaged"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Only one app has the problem, so the phone's connection is fine. The service may have an outage, or the app may not be allowed to use cellular data."
+    },
+    {
+      "id": "a-user-cant-share-a",
+      "objective": "3.2",
+      "type": "choice",
+      "prompt": "A user can't share a photo by NFC between two Android phones. Which of the following is the MOST likely fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Install a new SIM card"
+        },
+        {
+          "id": "b",
+          "text": "Turn on airplane mode"
+        },
+        {
+          "id": "c",
+          "text": "Clean both camera lenses"
+        },
+        {
+          "id": "d",
+          "text": "Use Quick Share instead"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Android dropped sharing files by touching phones, and Quick Share uses Bluetooth and Wi-Fi for it. NFC is still used for payments and tags."
+    },
+    {
+      "id": "a-tablets-screen-rotates-in",
+      "objective": "3.2",
+      "type": "choice",
+      "prompt": "A tablet's screen rotates in most apps but not in one video app. Which of the following is the MOST likely explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tablet needs a new battery"
+        },
+        {
+          "id": "b",
+          "text": "The app sets its own orientation"
+        },
+        {
+          "id": "c",
+          "text": "The motion sensor is broken"
+        },
+        {
+          "id": "d",
+          "text": "The tablet's storage is full"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Rotation works elsewhere, so the sensor and the system setting are fine. Many apps are locked to one orientation or have their own lock button."
+    },
+    {
+      "id": "a-phone-says-unable-to",
+      "objective": "3.2",
+      "type": "choice",
+      "prompt": "A phone says \"Unable to verify app\" when an employee opens a program that the company made itself. Other company apps work. Which of the following should IT check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The phone's screen protector"
+        },
+        {
+          "id": "b",
+          "text": "The phone's roaming setting"
+        },
+        {
+          "id": "c",
+          "text": "The app's certificate or profile"
+        },
+        {
+          "id": "d",
+          "text": "The user's voicemail PIN"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Apps from outside the store must be signed by a trusted certificate, and it expires. IT renews it and sends the app out again through MDM."
+    },
+    {
+      "id": "a-user-finds-an-app",
+      "objective": "3.3",
+      "type": "choice",
+      "prompt": "A user finds an app on their phone that they don't remember installing. It has permission to read messages and location. Which of the following should be done FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rename the app"
+        },
+        {
+          "id": "b",
+          "text": "Move it to a folder"
+        },
+        {
+          "id": "c",
+          "text": "Give it camera access too"
+        },
+        {
+          "id": "d",
+          "text": "Remove the app"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "An unknown app with these permissions may be stalkerware. If personal safety could be at risk, the user should get help before removing it. Change passwords and check who has access to the phone."
+    },
+    {
+      "id": "a-company-blocks-installs-from",
+      "objective": "3.3",
+      "type": "choice",
+      "prompt": "A company blocks installs from unknown sources on its Android phones. Which of the following does this prevent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Making calls while roaming"
+        },
+        {
+          "id": "b",
+          "text": "Sideloading APK files"
+        },
+        {
+          "id": "c",
+          "text": "Receiving text messages"
+        },
+        {
+          "id": "d",
+          "text": "Updating apps from the store"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "APK files from websites or messages aren't checked by the store. Blocking them removes a common way for malware to get in."
+    },
+    {
+      "id": "a-users-phone-suddenly-shows",
+      "objective": "3.3",
+      "type": "choice",
+      "prompt": "A user's phone suddenly shows \"No Service,\" and then emails arrive about password changes that the user didn't make. Which of the following attacks is MOST likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tailgating"
+        },
+        {
+          "id": "b",
+          "text": "Shoulder surfing"
+        },
+        {
+          "id": "c",
+          "text": "SIM swapping"
+        },
+        {
+          "id": "d",
+          "text": "Bluetooth pairing"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The attacker moved the number to another SIM and receives the reset codes. Call the carrier at once from another phone, and switch accounts to an authenticator app."
+    },
+    {
+      "id": "a-phones-web-browser-opens",
+      "objective": "3.3",
+      "type": "choice",
+      "prompt": "A phone's web browser opens pop-ups that ask the user to allow notifications, and then shows ads all day. No unknown apps are found. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the phone's battery"
+        },
+        {
+          "id": "b",
+          "text": "Reset the carrier's voicemail"
+        },
+        {
+          "id": "c",
+          "text": "Remove the site's notification permission"
+        },
+        {
+          "id": "d",
+          "text": "Turn off automatic brightness"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The ads come from a website that was allowed to send notifications. The list is in the browser's settings. Say no when an unknown site asks."
+    },
+    {
+      "id": "a-user-reports-that-desktop",
+      "objective": "3.4",
+      "type": "choice",
+      "prompt": "A user reports that desktop shortcuts have changed, and Task Manager won't open. Which of the following should the technician suspect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A full print queue"
+        },
+        {
+          "id": "b",
+          "text": "A slow internet line"
+        },
+        {
+          "id": "c",
+          "text": "A worn-out keyboard"
+        },
+        {
+          "id": "d",
+          "text": "A malware infection"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Malware often blocks the tools that could reveal it. Disconnect the PC and scan it from trusted offline media."
+    },
+    {
+      "id": "a-user-gets-repeated-pop",
+      "objective": "3.4",
+      "type": "choice",
+      "prompt": "A user gets repeated pop-ups in the corner of the Windows desktop, even with the browser closed. They began after a visit to a streaming site. Which of the following should be checked FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Allowed browser notifications"
+        },
+        {
+          "id": "b",
+          "text": "The monitor's refresh rate"
+        },
+        {
+          "id": "c",
+          "text": "The graphics card's drivers"
+        },
+        {
+          "id": "d",
+          "text": "The desktop's wallpaper"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Sites that have permission can show messages through Windows. Remove the permission, then run a scan to rule out adware."
+    },
+    {
+      "id": "a-user-receives-bounce-messages",
+      "objective": "3.4",
+      "type": "choice",
+      "prompt": "A user receives bounce messages for emails that they never sent. The Sent folder is empty, and the password was changed today. Which of the following is the MOST likely explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Someone is forging the user's address"
+        },
+        {
+          "id": "b",
+          "text": "The mail server's clock is wrong"
+        },
+        {
+          "id": "c",
+          "text": "The mailbox has run out of space"
+        },
+        {
+          "id": "d",
+          "text": "The user's keyboard is stuck"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Anyone can put a false sender on a message, and the errors go back to that address. SPF, DKIM and DMARC records help other servers reject such mail."
+    },
+    {
+      "id": "a-technician-installs-a-new",
+      "objective": "3.4",
+      "type": "choice",
+      "prompt": "A technician installs a new antivirus, and the PC becomes very slow. The old antivirus is still installed. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off Windows Update"
+        },
+        {
+          "id": "b",
+          "text": "Remove one of them"
+        },
+        {
+          "id": "c",
+          "text": "Increase the screen size"
+        },
+        {
+          "id": "d",
+          "text": "Add a third for balance"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Two programs that scan in real time check each other's work and fight over files. One good product that stays up to date is enough."
+    },
+    {
+      "id": "several-users-say-that-a",
+      "objective": "3.4",
+      "type": "choice",
+      "prompt": "Several users say that a well-known website looks slightly wrong and asks for their password twice. The address bar shows `rnicrosoft.com`. Which of the following is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A phishing site"
+        },
+        {
+          "id": "b",
+          "text": "A proxy error"
+        },
+        {
+          "id": "c",
+          "text": "A cached page"
+        },
+        {
+          "id": "d",
+          "text": "A slow DNS server"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The letters \"rn\" look like an \"m\" at first glance. Anyone who typed a password should change it right away. Block the address for the whole company."
+    },
+    {
+      "id": "a-ticket-says-pc-broken",
+      "objective": "4.1",
+      "type": "choice",
+      "prompt": "A ticket says \"PC broken, please fix.\" Which of the following should the technician add FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The price of a new PC"
+        },
+        {
+          "id": "b",
+          "text": "A guess at the cause"
+        },
+        {
+          "id": "c",
+          "text": "The user's personal phone bill"
+        },
+        {
+          "id": "d",
+          "text": "The symptoms and any error messages"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Clear details help the next person and show how urgent it is. Ask what happened, when it began and what changed. A guess written as a fact can mislead."
+    },
+    {
+      "id": "a-company-wants-to-know",
+      "objective": "4.1",
+      "type": "choice",
+      "prompt": "A company wants to know which programs each PC has and whether there are enough licenses. Which of the following should be used?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A visitor log"
+        },
+        {
+          "id": "b",
+          "text": "A network diagram"
+        },
+        {
+          "id": "c",
+          "text": "A software inventory"
+        },
+        {
+          "id": "d",
+          "text": "A floor plan"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "An inventory compares what's installed with what was bought. It also shows old versions that need updates."
+    },
+    {
+      "id": "a-company-doesnt-allow-changes",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "A company doesn't allow changes to its systems in the last two weeks of December. Which of the following is this period called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A rollback plan"
+        },
+        {
+          "id": "b",
+          "text": "A change freeze"
+        },
+        {
+          "id": "c",
+          "text": "A sandbox period"
+        },
+        {
+          "id": "d",
+          "text": "A maintenance window"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A freeze protects busy periods from new problems. A maintenance window is the opposite, since it's a time set aside for changes."
+    },
+    {
+      "id": "a-change-request-says-that",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "A change request says that the update affects only the accounting PCs. During the work, a technician wants to update the sales PCs too. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cancel the approved change"
+        },
+        {
+          "id": "b",
+          "text": "Submit it as a separate change"
+        },
+        {
+          "id": "c",
+          "text": "Do it only if nobody is watching"
+        },
+        {
+          "id": "d",
+          "text": "Do it now and mention it later"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "The approval covers only the scope that was reviewed. Extra work brings risks that nobody checked, even when it looks harmless."
+    },
+    {
+      "id": "a-company-backs-up-each",
+      "objective": "4.3",
+      "type": "choice",
+      "prompt": "A company backs up each night to a drive that is always connected to the server. Which of the following threats could destroy both the server's data and the backup?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A slow internet line"
+        },
+        {
+          "id": "b",
+          "text": "Ransomware"
+        },
+        {
+          "id": "c",
+          "text": "A forgotten password"
+        },
+        {
+          "id": "d",
+          "text": "A worn-out keyboard"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Ransomware encrypts every drive that it can reach. Keep at least one copy offline, or in storage that can't be changed."
+    },
+    {
+      "id": "a-technician-is-asked-how",
+      "objective": "4.3",
+      "type": "choice",
+      "prompt": "A technician is asked how the company knows that its backups will work. Which of the following is the BEST answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The backup job shows no errors"
+        },
+        {
+          "id": "b",
+          "text": "The backup files are very large"
+        },
+        {
+          "id": "c",
+          "text": "The backup drive is brand new"
+        },
+        {
+          "id": "d",
+          "text": "Test restores are done regularly"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Only a restore proves that the data is complete and readable. A job can finish without errors and still save the wrong folders."
+    },
+    {
+      "id": "a-technician-drills-into-an",
+      "objective": "4.4",
+      "type": "choice",
+      "prompt": "A technician drills into an office ceiling to run a cable. Which of the following should be worn?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Open sandals"
+        },
+        {
+          "id": "b",
+          "text": "Safety goggles"
+        },
+        {
+          "id": "c",
+          "text": "An ESD strap"
+        },
+        {
+          "id": "d",
+          "text": "A metal bracelet"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Dust and chips fall into the eyes when working overhead. An ESD strap protects parts, not people, and jewelry can catch or conduct electricity."
+    },
+    {
+      "id": "network-cables-run-across-a",
+      "objective": "4.4",
+      "type": "choice",
+      "prompt": "Network cables run across a hallway floor where people walk. Which of the following is the BEST solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use cables in a brighter color"
+        },
+        {
+          "id": "b",
+          "text": "Route them overhead or in a cover"
+        },
+        {
+          "id": "c",
+          "text": "Tape one end to the wall"
+        },
+        {
+          "id": "d",
+          "text": "Put a warning email in the ticket"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Cable management removes the trip hazard and protects the cables. A warning or a bright color leaves the danger in place."
+    },
+    {
+      "id": "a-server-rooms-humidity-is",
+      "objective": "4.5",
+      "type": "choice",
+      "prompt": "A server room's humidity is at 80%. Which of the following is the MAIN risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Weaker Wi-Fi passwords"
+        },
+        {
+          "id": "b",
+          "text": "Faster fan speeds"
+        },
+        {
+          "id": "c",
+          "text": "Static electricity"
+        },
+        {
+          "id": "d",
+          "text": "Condensation and corrosion"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Damp air can leave water on metal parts. Very dry air causes static. Around 50% is a common target."
+    },
+    {
+      "id": "a-racks-equipment-overheats-its",
+      "objective": "4.5",
+      "type": "choice",
+      "prompt": "A rack's equipment overheats. Its servers blow hot air toward the front of the next row. Which of the following should be changed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The direction the racks face"
+        },
+        {
+          "id": "b",
+          "text": "The rack's asset tags"
+        },
+        {
+          "id": "c",
+          "text": "The servers' host names"
+        },
+        {
+          "id": "d",
+          "text": "The color of the cables"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Rows should face each other front to front and back to back, which makes cold and hot aisles. Then no server breathes in another's hot air."
+    },
+    {
+      "id": "a-hospitals-help-desk-can",
+      "objective": "4.6",
+      "type": "choice",
+      "prompt": "A hospital's help desk can see patients' medical records during support. Which of the following types of regulated data is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "PHI"
+        },
+        {
+          "id": "b",
+          "text": "PCI"
+        },
+        {
+          "id": "c",
+          "text": "EULA"
+        },
+        {
+          "id": "d",
+          "text": "DRM"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Protected health information has strict rules about who may see it. PCI covers payment cards, a EULA is a license agreement, and DRM limits copying."
+    },
+    {
+      "id": "a-technician-learns-that-a",
+      "objective": "4.6",
+      "type": "choice",
+      "prompt": "A technician learns that a coworker uses company PCs to mine cryptocurrency. Which of the following should the technician do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Post about it in the team chat"
+        },
+        {
+          "id": "b",
+          "text": "Delete the program and say nothing"
+        },
+        {
+          "id": "c",
+          "text": "Report it through the proper channel"
+        },
+        {
+          "id": "d",
+          "text": "Ask for a share of the profit"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "This breaks the acceptable use policy and may involve security. Managers or the security team decide what happens. Deleting the program would remove evidence."
+    },
+    {
+      "id": "a-technicians-phone-buzzes-with",
+      "objective": "4.7",
+      "type": "choice",
+      "prompt": "A technician's phone buzzes with personal messages while a customer explains a problem. Which of the following should the technician do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Answer quickly and apologize"
+        },
+        {
+          "id": "b",
+          "text": "Ask the customer to wait a minute"
+        },
+        {
+          "id": "c",
+          "text": "Ignore it and keep listening"
+        },
+        {
+          "id": "d",
+          "text": "Read the messages while nodding"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Full attention shows respect and avoids missed details. If an urgent call is expected, tell the customer at the start."
+    },
+    {
+      "id": "a-repair-will-take-two",
+      "objective": "4.7",
+      "type": "choice",
+      "prompt": "A repair will take two days longer than planned because of a missing part. Which of the following should the technician do? (Choose two.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Offer options, such as a loaner"
+        },
+        {
+          "id": "b",
+          "text": "Tell the customer now"
+        },
+        {
+          "id": "c",
+          "text": "Close the ticket for now"
+        },
+        {
+          "id": "d",
+          "text": "Say that the part has arrived"
+        },
+        {
+          "id": "e",
+          "text": "Wait until the customer calls"
+        }
+      ],
+      "answers": [
+        "a",
+        "b"
+      ],
+      "explanation": "Early, honest news lets the customer plan, and a choice gives them some control. Hiding the delay damages trust more than the delay does."
+    },
+    {
+      "id": "a-script-contains-the-line",
+      "objective": "4.8",
+      "type": "choice",
+      "prompt": "A script contains the line `backupPath = \"D:/backups\"`. Which of the following is `backupPath`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A variable"
+        },
+        {
+          "id": "b",
+          "text": "A comment"
+        },
+        {
+          "id": "c",
+          "text": "A loop"
+        },
+        {
+          "id": "d",
+          "text": "A function call"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "A variable stores a value under a name, so it can be used again and changed in one place. A loop repeats steps, and a comment is a note that the computer ignores."
+    },
+    {
+      "id": "a-script-that-restarts-servers",
+      "objective": "4.8",
+      "type": "choice",
+      "prompt": "A script that restarts servers was tested and runs every night. One night, it restarted a server during an important job. Which of the following would have prevented this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Writing it in another language"
+        },
+        {
+          "id": "b",
+          "text": "Giving the script a longer name"
+        },
+        {
+          "id": "c",
+          "text": "Checking for running jobs first"
+        },
+        {
+          "id": "d",
+          "text": "Saving the script on the desktop"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Scripts do exactly what they're told, so they need checks for conditions that matter. Logs and a warning before the restart would help too."
+    },
+    {
+      "id": "a-company-manages-300-client",
+      "objective": "4.9",
+      "type": "choice",
+      "prompt": "A company manages 300 client PCs from one console, with monitoring, patches and remote control. Which of the following tools is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "VNC"
+        },
+        {
+          "id": "b",
+          "text": "RMM"
+        },
+        {
+          "id": "c",
+          "text": "NTP"
+        },
+        {
+          "id": "d",
+          "text": "SFTP"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Remote monitoring and management software combines these functions, and service providers use it often. VNC only shares a screen. An RMM account needs strong protection, since it reaches every PC."
+    },
+    {
+      "id": "a-technician-finishes-a-remote",
+      "objective": "4.9",
+      "type": "choice",
+      "prompt": "A technician finishes a remote support session. Which of the following should be done at the end?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Save the user's password"
+        },
+        {
+          "id": "b",
+          "text": "Turn off the user's firewall"
+        },
+        {
+          "id": "c",
+          "text": "Leave it open for next time"
+        },
+        {
+          "id": "d",
+          "text": "Disconnect and tell the user"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "An open session is a security hole. Say when it's over, so that the user knows nobody is still watching."
+    },
+    {
+      "id": "a-company-wants-to-let",
+      "objective": "4.10",
+      "type": "choice",
+      "prompt": "A company wants to let staff use AI tools at work. Which of the following should come FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A ban on all other software"
+        },
+        {
+          "id": "b",
+          "text": "A larger monitor for each user"
+        },
+        {
+          "id": "c",
+          "text": "A policy on what may be shared"
+        },
+        {
+          "id": "d",
+          "text": "A faster internet connection"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Staff need to know which tools are approved, what data must stay out and who checks the results. Without rules, private data can leak on the first day."
+    }
+  ]
+}

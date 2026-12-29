@@ -34,7 +34,7 @@ Each section ends with a **section quiz**: 20 to 25 new questions that cover eve
 
 ## Take a mock exam
 
-When you're ready, try a full practice exam under **Mock Exams**. There's one for Core 1 and one for Core 2, each with 90 questions and a 90-minute timer.
+When you're ready, try a full practice exam under **Mock Exams**. There are three for Core 1 and three for Core 2, each with 90 questions and a 90-minute timer.
 
 - **Built like the real thing.** The topic mix and passing score match CompTIA's, with multiple choice, "choose two", matching and ordering questions.
 - **Skip, flag and come back.** Check every question before you finish.
