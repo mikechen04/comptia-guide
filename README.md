@@ -1,4 +1,4 @@
-# CompTIA Guide
+# ITFastPass
 
 **Study for the CompTIA A+ one short lesson at a time.** Pick an exam, follow the lessons in order, and see how far you've come.
 
