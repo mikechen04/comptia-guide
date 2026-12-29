@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Leaderboard } from "@/components/leaderboard";
 
-export const metadata: Metadata = { title: "Leaderboard" };
+export const metadata: Metadata = { title: "Leaderboard", robots: { index: false } };
 
 export default function LeaderboardPage() {
   return (
