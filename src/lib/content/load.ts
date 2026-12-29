@@ -3,7 +3,19 @@ import path from "node:path";
 import { cache } from "react";
 import matter from "gray-matter";
 import { z } from "zod";
-import { certSchema, lessonSchema, quizSchema, taskSchema, type Cert, type LessonMeta, type Quiz, type Task } from "./schema";
+import {
+  certSchema,
+  examSchema,
+  lessonSchema,
+  quizSchema,
+  taskSchema,
+  type Cert,
+  type Exam,
+  type LessonMeta,
+  type Quiz,
+  type Task,
+} from "./schema";
+import { domainOf } from "../exam";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -69,6 +81,23 @@ export function loadLessonContent(certSlug: string, lessonSlug: string, contentD
   return { body, quiz: readJson(quizSchema, "quiz.json"), task: readJson(taskSchema, "task.json") };
 }
 
+/** Reads a cert's mock exams: every mock-exam-*.json file beside its cert.json. */
+export function loadExams(cert: Cert, contentDir = CONTENT_DIR): Exam[] {
+  const certDir = path.join(/* turbopackIgnore: true */ contentDir, cert.slug);
+  const domainNumbers = new Set(cert.domains.map((domain) => domain.number));
+  return fs
+    .readdirSync(/* turbopackIgnore: true */ certDir)
+    .filter((name) => /^mock-exam-[a-z0-9-]+\.json$/.test(name))
+    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
+    .map((name) => {
+      const file = path.join(/* turbopackIgnore: true */ certDir, name);
+      const exam = validate(examSchema, JSON.parse(fs.readFileSync(file, "utf8")), file);
+      const stray = exam.questions.find((question) => !domainNumbers.has(domainOf(question.objective)));
+      if (stray) throw new Error(`${file}: objective ${stray.objective} has no matching domain in cert.json`);
+      return { ...exam, slug: name.replace(/\.json$/, "") };
+    });
+}
+
 export function loadCerts(contentDir = CONTENT_DIR): Cert[] {
   return folders(contentDir)
     .map((slug) => loadCert(slug, contentDir))
@@ -77,7 +106,3 @@ export function loadCerts(contentDir = CONTENT_DIR): Cert[] {
 
 /** Same as loadCerts, but reads the files only once per page render. */
 export const getCerts = cache(() => loadCerts());
-
-function domainOf(objective: string): number {
-  return Number(objective.split(".")[0]);
-}

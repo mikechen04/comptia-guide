@@ -15,6 +15,7 @@ const lessonProgressSchema = z.object({
 
 const attemptSchema = z.object({
   id: z.string(),
+  /** A lesson's quiz, or a mock exam such as "a-plus-core-1/mock-exam-1". */
   lessonId: z.string(),
   at: time,
   score: z.number(),
@@ -61,6 +62,13 @@ export function addAttempt(progress: Progress, attempt: Attempt, passed: boolean
   const next = { ...progress, attempts: [...progress.attempts, attempt] };
   if (!passed || progress.lessons[attempt.lessonId]?.quizPassedAt) return next;
   return changeLesson(next, attempt.lessonId, { quizPassedAt: attempt.at });
+}
+
+/** Saves a mock exam result. Exams don't belong to a lesson, so no lesson changes. */
+export function addExamAttempt(progress: Progress, attempt: Attempt): Progress {
+  // The same exam can finish twice when it's open in two tabs.
+  if (progress.attempts.some(({ id }) => id === attempt.id)) return progress;
+  return { ...progress, attempts: [...progress.attempts, attempt] };
 }
 
 export function finishTask(progress: Progress, lessonId: string, at: string): Progress {

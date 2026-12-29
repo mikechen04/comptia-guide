@@ -28,6 +28,16 @@ Every exam objective has at least one lesson, tagged with its objective number. 
 
 Finish the quiz and the task, and the lesson checks itself off.
 
+## Take a mock exam
+
+When you're ready, try a full practice exam under **Mock Exams**. There's one for Core 1 and one for Core 2, each with 90 questions and a 90-minute timer.
+
+- **Built like the real thing.** The topic mix and passing score match CompTIA's, with multiple choice, "choose two", matching and ordering questions.
+- **Skip, flag and come back.** Check every question before you finish.
+- **See what to study next.** You get a score for each exam domain, an explanation for every question, and links to the lessons behind the ones you missed.
+
+The score out of 900 is an estimate, because CompTIA doesn't publish how it works out the real one.
+
 ## Keep track of your progress
 
 - **Pick up where you left off.** The dashboard shows your next lesson.
@@ -43,7 +53,7 @@ Your progress is saved in your browser, so clearing your browser data erases it.
 ## Good to know
 
 - **Lessons marked "Needs review"** haven't been checked by a person yet, so they may have mistakes. Compare them with the videos and the official CompTIA exam objectives.
-- **The quiz questions are original.** They're for practice and aren't real exam questions.
+- **The quiz and mock exam questions are original.** They're for practice and aren't real exam questions.
 
 ---
 
@@ -94,7 +104,7 @@ That's all. Without an account setup, the site runs in guest mode and saves prog
 </details>
 
 <details>
-<summary><strong>Add a lesson or cert</strong></summary>
+<summary><strong>Add a lesson, mock exam or cert</strong></summary>
 
 No code changes needed. The site finds content by looking at folders, and the build stops with a clear message if a file is wrong.
 
@@ -105,6 +115,8 @@ No code changes needed. The site finds content by looking at folders, and the bu
 - `task.json`: one of `match`, `order`, `fill-in` or `checklist`.
 
 **A cert** is a folder in `content/` with a `cert.json` that lists its exam domains and weights. A lesson joins a domain through its objective number, so `"2.1"` goes in domain 2.
+
+**A mock exam** is a file in `content/<cert>/` named `mock-exam-<number>.json`. Copy an existing one. Questions are `choice` (list two or three `answers` for a "Choose two"), `match` or `order`. Keep the number of questions per domain in line with the weights in `cert.json`.
 
 **Lesson status**
 
@@ -128,6 +140,7 @@ No code changes needed. The site finds content by looking at folders, and the bu
 - `src/app/`: pages. All of them are built ahead of time, so they load fast. `src/app/quizzes/` serves question text to the dashboard only when someone opens it.
 - `src/lib/content/`: finds and checks the content files with Zod.
 - `src/lib/progress/`: progress rules, merging, and saving in the browser.
+- `src/lib/exam.ts` and `src/lib/exam-draft.ts`: mock exam scoring, and the exam in progress. Results are saved as quiz attempts, so they sync the same way.
 - `src/lib/account/`: sign-in, and syncing with Supabase.
 - `src/lib/level.ts`: XP amounts, levels and titles. The leaderboard adds up XP in SQL, so change both together.
 - `supabase/migrations/`: tables and security rules.

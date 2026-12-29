@@ -43,21 +43,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <header className="border-b border-line">
-          <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
-            <Link href="/" className="flex items-center gap-2.5 text-lg font-semibold">
+          {/* On phones, the page links get a row of their own. */}
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-2 px-5 pt-2 whitespace-nowrap sm:h-16 sm:flex-nowrap sm:gap-x-5 sm:pt-0">
+            <Link href="/" className="mr-auto flex items-center gap-2.5 text-lg font-semibold">
               <Logo className="size-7" />
-              <span className="sr-only sm:not-sr-only">{site.name}</span>
+              {site.name}
             </Link>
-            <nav aria-label="Main" className="flex items-center gap-2.5 whitespace-nowrap text-sm sm:gap-5 sm:text-base">
+            <nav aria-label="Main" className="order-last flex w-full gap-3 sm:order-none sm:w-auto sm:gap-5">
               <Link href="/dashboard" className="py-2.5 text-muted hover:text-ink">
                 Dashboard
+              </Link>
+              <Link href="/mock-exams" className="py-2.5 text-muted hover:text-ink">
+                Mock Exams
               </Link>
               <Link href="/leaderboard" className="py-2.5 text-muted hover:text-ink">
                 Leaderboard
               </Link>
-              <AccountLink />
-              <ThemeToggle />
             </nav>
+            <AccountLink />
+            <ThemeToggle />
           </div>
         </header>
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-5 py-14 outline-none sm:py-20">
