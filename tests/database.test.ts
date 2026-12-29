@@ -219,3 +219,66 @@ describe("erasing and deleting", () => {
     expect((await db.query(`select id from auth.users where id in ('${cat}', '${dan}')`)).rows).toEqual([{ id: dan }]);
   });
 });
+
+describe("feedback", () => {
+  const send = (user: string | null, args = "'mistake', 'The port is wrong', '/certs/c/one', 'q-1'") =>
+    as(user, `select send_feedback(${args})`);
+  const all = async () => (await db.query<Record<string, unknown>>("select * from feedback order by id")).rows;
+  const clear = () => db.exec("delete from feedback");
+
+  it("takes messages from guests and signed-in people, and records who sent them", async () => {
+    await send(null);
+    await send(ann, "'suggestion', '  Add flashcards  ', '/suggestions'");
+    expect(await all()).toMatchObject([
+      { kind: "mistake", question_id: "q-1", user_id: null, done: false },
+      { kind: "suggestion", message: "Add flashcards", question_id: null, user_id: ann },
+    ]);
+  });
+
+  it("lets nobody read, change or add to the table directly", async () => {
+    for (const user of [null, ann]) {
+      for (const sql of ["select * from feedback", "update feedback set done = true", "delete from feedback", "insert into feedback (kind, message, page) values ('mistake', 'hello', '/')"]) {
+        await expect(as(user, sql)).rejects.toThrow(/permission denied/);
+      }
+    }
+  });
+
+  it.each(["'spam', 'hello', '/'", "'mistake', '   a   ', '/'", "'mistake', repeat('a', 2001), '/'", "'mistake', 'hello', 'https://example.com'", "'mistake', 'hello', '/', 'Not an id'"])(
+    "refuses %s",
+    async (args) => {
+      await expect(send(null, args)).rejects.toThrow(/check constraint/);
+    },
+  );
+
+  it("stops one account after 10 an hour, without stopping others", async () => {
+    await clear();
+    for (let i = 0; i < 10; i++) await send(ann);
+    await expect(send(ann)).rejects.toMatchObject({ code: "PT429" });
+    await send(bob);
+    await send(null);
+    await db.exec("update feedback set sent_at = now() - interval '61 minutes'");
+    await send(ann);
+  });
+
+  it("stops everyone after 50 an hour or 200 a day", async () => {
+    const fill = (count: number, age: string) =>
+      db.exec(`delete from feedback; insert into feedback (kind, message, page, sent_at)
+        select 'mistake', 'hello', '/', now() - interval '${age}' from generate_series(1, ${count})`);
+    await fill(50, "1 minute");
+    await expect(send(null)).rejects.toMatchObject({ code: "PT429" });
+    await fill(200, "2 hours");
+    await expect(send(null)).rejects.toMatchObject({ code: "PT429" });
+    await fill(200, "25 hours");
+    await send(null);
+  });
+
+  it("deletes a person's messages with their account, and keeps the rest", async () => {
+    await clear();
+    const eve = "00000000-0000-0000-0000-00000000000e";
+    await db.exec(`insert into auth.users values ('${eve}')`);
+    await send(eve);
+    await send(null);
+    await db.exec(`delete from auth.users where id = '${eve}'`);
+    expect(await all()).toMatchObject([{ user_id: null }]);
+  });
+});

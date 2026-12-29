@@ -28,8 +28,8 @@ export function DeleteAccount({ onDeleted }: { onDeleted: () => void }) {
         }}
       >
         <p>
-          This deletes your sign-in, progress, profile and picture, and takes you off the leaderboard. You can&apos;t undo
-          this.
+          This deletes your sign-in, progress, profile, picture, and any reports and suggestions you sent while signed in.
+          It also takes you off the leaderboard. You can&apos;t undo this.
         </p>
       </ConfirmButton>
     </section>

@@ -1,5 +1,6 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { eraseGuestProgress, removeProgress, removeRunningExams, userKey } from "../progress/store";
+import { storeFeedback, type Feedback } from "./feedback";
 import { loadLeaderboard, loadProfile, storeProfile, type LeaderboardRow, type Profile } from "./profile";
 import { startSync, type Sync, type SyncStatus } from "./sync";
 import { supabaseRemote } from "./supabase-remote";
@@ -121,6 +122,11 @@ export async function deleteAccount() {
 
 export async function getLeaderboard(): Promise<LeaderboardRow[]> {
   return loadLeaderboard(await connect());
+}
+
+/** Sends a mistake report or suggestion. Works without an account. */
+export async function sendFeedback(feedback: Feedback) {
+  await storeFeedback(await connect(), feedback);
 }
 
 const returnUrl = () => `${window.location.origin}/auth/callback`;
