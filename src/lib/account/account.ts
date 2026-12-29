@@ -87,15 +87,34 @@ export async function signInWithGoogle() {
   if (error) throw error;
 }
 
-export async function sendEmailLink(email: string) {
+/** Google shows on the sign-in page only once it's turned on in Supabase. */
+export async function googleIsOn(): Promise<boolean> {
+  if (!url || !key) return false;
+  try {
+    const response = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: key } });
+    return response.ok && Boolean((await response.json()).external?.google);
+  } catch {
+    return false;
+  }
+}
+
+export async function signInWithPassword(email: string, password: string) {
   const supabase = await connect();
-  const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: returnUrl() } });
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) throw error;
+}
+
+/** Makes an account. It's ready right away unless Supabase is set to confirm emails first. */
+export async function signUp(email: string, password: string): Promise<"signed-in" | "confirm-email"> {
+  const supabase = await connect();
+  const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: returnUrl() } });
+  if (error) throw error;
+  return data.session ? "signed-in" : "confirm-email";
 }
 
 let exchange: { code: string; done: Promise<void> } | null = null;
 
-/** Finishes sign-in with the one-time code from Google or the email link. */
+/** Finishes sign-in with the one-time code from Google or a confirmation email. */
 export function finishSignIn(code: string): Promise<void> {
   // A code works once, and React may run effects twice in development.
   if (exchange?.code !== code) {
