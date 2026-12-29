@@ -20,9 +20,16 @@ function fakeRemote(start: Progress = emptyProgress) {
       if (!remote.online) throw new Error("offline");
       return remote.data;
     }),
-    save: vi.fn(async (changes: Progress): Promise<void> => {
+    save: vi.fn(async (changes: Progress): Promise<string | null> => {
       if (!remote.online) throw new Error("offline");
+      if ((remote.data.erasedAt ?? "") > (changes.erasedAt ?? "")) return remote.data.erasedAt;
       remote.data = mergeProgress(remote.data, changes);
+      return remote.data.erasedAt;
+    }),
+    erase: vi.fn(async (at: string): Promise<string> => {
+      if (!remote.online) throw new Error("offline");
+      remote.data = { ...emptyProgress, erasedAt: at };
+      return at;
     }),
   };
   return remote;
@@ -129,5 +136,69 @@ describe("staying in sync", () => {
     await second.flush();
     expect(completed(remote.data)).toEqual(["c/one"]);
     second.stop();
+  });
+});
+
+describe("erasing", () => {
+  beforeEach(() => vi.setSystemTime(at(5)));
+
+  it("clears the account and this browser, and keeps the Watch/Read choice", async () => {
+    const learnMode = { mode: "read" as const, at: at(1) };
+    const remote = fakeRemote({ ...finished("c/old", 1), learnMode });
+    const sync = startSync("ann", remote);
+    await sync.flush();
+    await sync.erase();
+    await sync.flush();
+    expect(getProgress()).toEqual({ ...emptyProgress, learnMode, erasedAt: at(5) });
+    expect(remote.data).toEqual({ ...emptyProgress, learnMode, erasedAt: at(5) });
+    sync.stop();
+  });
+
+  it("removes nothing if the account can't be reached", async () => {
+    const remote = fakeRemote(finished("c/old", 1));
+    const sync = startSync("ann", remote);
+    await sync.flush();
+    remote.online = false;
+    await expect(sync.erase()).rejects.toThrow("offline");
+    expect(completed(getProgress())).toEqual(["c/old"]);
+    expect(completed(remote.data)).toEqual(["c/old"]);
+    sync.stop();
+  });
+
+  it("doesn't let another browser's saved copy bring old work back", async () => {
+    // This browser has unsent work from before the erase, and some from after it.
+    writeProgress(userKey("ann"), mergeProgress(finished("c/old", 1), finished("c/new", 6)));
+    const remote = fakeRemote({ ...emptyProgress, erasedAt: at(5) });
+    const sync = startSync("ann", remote);
+    await sync.flush();
+    expect(completed(remote.data)).toEqual(["c/new"]);
+    expect(completed(getProgress())).toEqual(["c/new"]);
+    expect(getProgress().attempts).toHaveLength(1);
+    sync.stop();
+  });
+
+  it("reaches a tab that was already open on another device, as soon as it saves", async () => {
+    const remote = fakeRemote(finished("c/old", 1));
+    const sync = startSync("ann", remote);
+    await sync.flush();
+    remote.data = { ...emptyProgress, erasedAt: at(5) };
+    updateProgress((progress) => mergeProgress(progress, finished("c/new", 6)));
+    await sync.flush();
+    expect(completed(remote.data)).toEqual(["c/new"]);
+    expect(completed(getProgress())).toEqual(["c/new"]);
+    sync.stop();
+  });
+
+  it("isn't undone by a save that was already on its way", async () => {
+    const remote = fakeRemote();
+    const sync = startSync("ann", remote);
+    await sync.flush();
+    updateProgress((progress) => mergeProgress(progress, finished("c/old", 1)));
+    void sync.flush();
+    await sync.erase();
+    await sync.flush();
+    expect(completed(remote.data)).toEqual([]);
+    expect(completed(getProgress())).toEqual([]);
+    sync.stop();
   });
 });

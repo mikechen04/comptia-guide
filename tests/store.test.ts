@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { emptyProgress, finishTask } from "@/lib/progress/progress";
-import { getProgress, GUEST_KEY, readProgress, setActiveKey, subscribe, updateProgress } from "@/lib/progress/store";
+import { eraseGuestProgress, getProgress, GUEST_KEY, readProgress, setActiveKey, subscribe, updateProgress } from "@/lib/progress/store";
 import { fakeStorage } from "./fake-storage";
 
 const finish = (lessonId: string) => updateProgress((p) => finishTask(p, lessonId, "2026-01-01T00:00:00.000Z"));
@@ -42,5 +42,15 @@ describe("saving progress", () => {
     vi.stubGlobal("localStorage", { getItem: blocked, setItem: blocked, removeItem: blocked });
     finish("c/one");
     expect(getProgress().lessons["c/one"]?.taskDoneAt).toBeTruthy();
+  });
+});
+
+describe("erasing as a guest", () => {
+  it("removes progress and running exams, and nothing else", () => {
+    finish("c/one");
+    for (const key of ["mock-exam:one", "mock-exam:two", "theme"]) localStorage.setItem(key, "x");
+    eraseGuestProgress();
+    expect([localStorage.getItem("mock-exam:one"), localStorage.getItem("mock-exam:two"), localStorage.getItem("theme")]).toEqual([null, null, "x"]);
+    expect(getProgress()).toEqual(emptyProgress);
   });
 });

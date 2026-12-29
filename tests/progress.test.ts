@@ -46,6 +46,7 @@ describe("mergeProgress", () => {
     attempts: [attempt("a", 1), attempt("b", 3)],
     lastLesson: { lessonId: "c/two", at: day(3) },
     learnMode: { mode: "read", at: day(1) },
+    erasedAt: null,
   };
   const guest: Progress = {
     lessons: {
@@ -56,6 +57,7 @@ describe("mergeProgress", () => {
     attempts: [attempt("b", 3), attempt("c", 2)],
     lastLesson: { lessonId: "c/three", at: day(4) },
     learnMode: { mode: "watch", at: day(4) },
+    erasedAt: null,
   };
 
   it.each([
@@ -73,7 +75,7 @@ describe("mergeProgress", () => {
   });
 
   it("keeps the first completion date when both sides finished", () => {
-    const later = { lessons: { "c/one": { ...done, completedAt: day(5) } }, attempts: [], lastLesson: null, learnMode: null };
+    const later = { lessons: { "c/one": { ...done, completedAt: day(5) } }, attempts: [], lastLesson: null, learnMode: null, erasedAt: null };
     expect(mergeProgress(account, later).lessons["c/one"]?.completedAt).toBe(day(2));
     expect(mergeProgress(later, account).lessons["c/one"]?.completedAt).toBe(day(2));
   });

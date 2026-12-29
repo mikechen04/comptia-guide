@@ -110,13 +110,25 @@ const sections = [
     body: (
       <>
         <p>
-          Account data is kept until the account is deleted. Deleting an account also deletes its progress and the
-          messages sent from it. Messages sent without an account are kept until they&apos;re no longer needed. There
-          isn&apos;t a delete button yet.
+          <strong>To erase your progress,</strong> use &ldquo;Erase all progress&rdquo; on your{" "}
+          <Link href="/dashboard">dashboard</Link>. It removes finished lessons, ticked tasks, and quiz and exam results.
+          If you&apos;re signed in, it clears them from your account, and your other devices drop their copies the next
+          time they connect. Your account and profile stay.
+        </p>
+        <p>
+          <strong>To delete your account,</strong> use &ldquo;Delete account&rdquo; on your{" "}
+          <Link href="/login">account page</Link>. It deletes your email, password, sign-ins, progress, profile,
+          picture, and the reports and suggestions you sent while signed in right away, and takes you off the leaderboard. Another browser you were signed in on may keep its own
+          copy of your progress until you clear its data for this site.
+        </p>
+        <p>
+          Neither can be undone. Account data is kept until you delete it. Reports and
+          suggestions sent without an account are kept until they&apos;re no longer needed. Supabase and Vercel may keep security logs and
+          backups for a limited time after that.
         </p>
         {site.contactUrl && (
           <p>
-            To have your account deleted, or to ask about your data, <a href={site.contactUrl}>get in touch</a>.
+            To ask about your data, <a href={site.contactUrl}>get in touch</a>.
           </p>
         )}
       </>

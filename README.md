@@ -36,6 +36,7 @@ Finish the quiz and the task, and the lesson checks itself off.
 - **Join the leaderboard.** With an account, you can add a name and picture and choose to be listed. You're not on it unless you turn it on.
 - **Speak up.** Report a mistake from any lesson or quiz question, or send an idea from the Suggestions page. No account needed.
 - **Study anywhere.** It works on phones, and in light or dark mode.
+- **Start over any time.** Erase your progress from the dashboard, or delete your account from the account page.
 
 Your progress is saved in your browser, so clearing your browser data erases it. To keep it on all your devices, create an account with an email and password.
 
@@ -131,7 +132,9 @@ No code changes needed. The site finds content by looking at folders, and the bu
 - `src/lib/level.ts`: XP amounts, levels and titles. The leaderboard adds up XP in SQL, so change both together.
 - `supabase/migrations/`: tables and security rules.
 
-Progress is always saved in the browser first. When you sign in, guest progress moves into your account and the two are merged. Finished work is never undone, and the earliest completion date wins. The database enforces that too.
+Progress is always saved in the browser first. When you sign in, guest progress moves into your account and the two are merged. Finished work is never undone by a merge, and the earliest completion date wins. The database enforces that too.
+
+**Erasing** is the one exception. The account remembers when it was erased (`erased_at`), and every device and the database drop work from before that time, so an old copy can't bring it back. Erasing and deleting an account go through two database functions, `erase_progress()` and `delete_account()`, which only ever touch the caller's own data.
 
 **Reports and suggestions** land in the `feedback` table in Supabase. Open it in the **Table Editor**, and tick `done` on the ones you've dealt with. Visitors can send messages but never read them. To slow down spam, the database accepts 10 an hour per account, and 50 an hour and 200 a day in total. The limits are in `send_feedback` in the migrations. To add the report link to a new kind of question, use `<ReportMistake questionId={question.id} />`.
 
