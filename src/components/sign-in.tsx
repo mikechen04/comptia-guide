@@ -9,6 +9,7 @@ import { signInProblem } from "@/lib/account/sign-in-problem";
 import { useAccount } from "@/lib/account/use-account";
 import { AccountNote } from "./account-note";
 import { primaryButton, secondaryButton } from "./button";
+import { DeleteAccount } from "./delete-account";
 import { ProfileForm } from "./profile-form";
 
 const heading = "text-4xl font-bold tracking-tight";
@@ -16,6 +17,7 @@ const field = "mt-2 min-h-11 w-full rounded-md border border-control bg-surface 
 
 export function SignIn() {
   const account = useAccount();
+  const [deleted, setDeleted] = useState(false);
 
   if (!signInAvailable) {
     return (
@@ -31,10 +33,22 @@ export function SignIn() {
       </>
     );
   }
-  return account.status === "signed-in" ? <SignedIn email={account.email} profile={account.profile} /> : <SignInForm />;
+  if (account.status === "signed-in") {
+    return <SignedIn email={account.email} profile={account.profile} onDeleted={() => setDeleted(true)} />;
+  }
+  return (
+    <>
+      <p role="status" className={deleted ? "mb-8 text-lg text-accent" : ""}>
+        {deleted && "Your account is deleted, along with everything saved in it."}
+      </p>
+      <SignInForm />
+    </>
+  );
 }
 
-function SignedIn({ email, profile }: { email: string; profile: Profile | null | undefined }) {
+type SignedInProps = { email: string; profile: Profile | null | undefined; onDeleted: () => void };
+
+function SignedIn({ email, profile, onDeleted }: SignedInProps) {
   const [busy, setBusy] = useState(false);
 
   async function leave() {
@@ -66,6 +80,8 @@ function SignedIn({ email, profile }: { email: string; profile: Profile | null |
           <ProfileForm saved={profile} />
         )}
       </section>
+
+      <DeleteAccount onDeleted={onDeleted} />
     </>
   );
 }

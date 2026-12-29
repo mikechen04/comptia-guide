@@ -55,6 +55,24 @@ export function removeProgress(key: string) {
   if (key === activeKey) refresh();
 }
 
+/** Exams in progress are kept in this browser only, one key each. */
+const RUNNING_EXAM = "mock-exam:";
+
+export function removeRunningExams() {
+  try {
+    const keys = Array.from({ length: localStorage.length }, (_, index) => localStorage.key(index));
+    for (const key of keys) if (key?.startsWith(RUNNING_EXAM)) localStorage.removeItem(key);
+  } catch {
+    // Storage is blocked, so there is nothing to remove.
+  }
+}
+
+/** For guests. Their progress is only in this browser, so removing it is enough. */
+export function eraseGuestProgress() {
+  removeProgress(GUEST_KEY);
+  removeRunningExams();
+}
+
 function refresh() {
   current = null;
   listeners.forEach((listener) => listener());
