@@ -1,4 +1,5 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
+import { loadLeaderboard, loadProfile, storeProfile, type LeaderboardRow, type Profile } from "./profile";
 import { startSync, type Sync, type SyncStatus } from "./sync";
 import { supabaseRemote } from "./supabase-remote";
 
@@ -10,7 +11,8 @@ export const signInAvailable = Boolean(url && key);
 
 export type Account =
   | { status: "guest" }
-  | { status: "signed-in"; email: string; sync: SyncStatus };
+  /** The profile is null until the user makes one, and undefined if it hasn't loaded. */
+  | { status: "signed-in"; email: string; sync: SyncStatus; profile: Profile | null | undefined };
 
 const SESSION_KEY = "account-session";
 const guest: Account = { status: "guest" };
@@ -32,7 +34,7 @@ let client: Promise<SupabaseClient> | null = null;
 let current: { userId: string; sync?: Sync; stop: () => void } | null = null;
 
 function open(supabase: SupabaseClient, user: User) {
-  setAccount({ status: "signed-in", email: user.email ?? "", sync: "saving" });
+  setAccount({ status: "signed-in", email: user.email ?? "", sync: "saving", profile: undefined });
   const opened: NonNullable<typeof current> = {
     userId: user.id,
     stop: () => {
@@ -47,6 +49,13 @@ function open(supabase: SupabaseClient, user: User) {
         if (current === opened && account.status === "signed-in") setAccount({ ...account, sync });
       },
     });
+    loadProfile(supabase, user.id).then(
+      (profile) => {
+        // Don't undo a profile that was saved while this was loading.
+        if (current === opened && account.status === "signed-in" && account.profile === undefined) setAccount({ ...account, profile });
+      },
+      () => {}, // It stays undefined, and the account page says so.
+    );
   });
   return opened;
 }
@@ -77,6 +86,18 @@ export function resumeAccount() {
   } catch {
     // Storage is blocked, so there's no saved sign-in.
   }
+}
+
+export async function saveProfile(profile: Profile) {
+  const supabase = await connect();
+  const saving = current;
+  if (!saving) throw new Error("Not signed in");
+  await storeProfile(supabase, saving.userId, profile);
+  if (current === saving && account.status === "signed-in") setAccount({ ...account, profile });
+}
+
+export async function getLeaderboard(): Promise<LeaderboardRow[]> {
+  return loadLeaderboard(await connect());
 }
 
 const returnUrl = () => `${window.location.origin}/auth/callback`;

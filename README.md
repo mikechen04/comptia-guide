@@ -32,6 +32,8 @@ Finish the quiz and the task, and the lesson checks itself off.
 
 - **Pick up where you left off.** The dashboard shows your next lesson.
 - **Review your mistakes.** Questions you missed stay on the dashboard until you get them right.
+- **Level up.** Quizzes and tasks earn XP, which raises your level, title and picture frame. Levels are just for fun and never lock a lesson.
+- **Join the leaderboard.** With an account, you can add a name and picture and choose to be listed. You're not on it unless you turn it on.
 - **Study anywhere.** It works on phones, and in light or dark mode.
 
 Your progress is saved in your browser, so clearing your browser data erases it. To keep it on all your devices, create an account with an email and password.
@@ -64,7 +66,7 @@ That's all. Without an account setup, the site runs in guest mode and saves prog
 <summary><strong>Set up accounts (Supabase)</strong></summary>
 
 1. Create a project at [supabase.com](https://supabase.com/dashboard).
-2. Open **SQL Editor**, paste in `supabase/migrations/20261229001406_progress.sql`, and run it. This makes the tables and their Row Level Security rules.
+2. Open **SQL Editor**, and run each file in `supabase/migrations/`, oldest first. This makes the tables and their Row Level Security rules.
 3. Copy `.env.example` to `.env.local` and fill in the project URL and the **publishable** key. Never use a secret or `service_role` key here.
 4. Under **Authentication > Sign In / Providers > Email**, turn off **Confirm email**. New accounts then work right away. See below for what that means.
 5. Restart `npm run dev`. "Sign in" now shows in the header.
@@ -125,9 +127,12 @@ No code changes needed. The site finds content by looking at folders, and the bu
 - `src/lib/content/`: finds and checks the content files with Zod.
 - `src/lib/progress/`: progress rules, merging, and saving in the browser.
 - `src/lib/account/`: sign-in, and syncing with Supabase.
+- `src/lib/level.ts`: XP amounts, levels and titles. The leaderboard adds up XP in SQL, so change both together.
 - `supabase/migrations/`: tables and security rules.
 
 Progress is always saved in the browser first. When you sign in, guest progress moves into your account and the two are merged. Finished work is never undone, and the earliest completion date wins. The database enforces that too.
+
+**The leaderboard** shows only people who turned it on. To hide someone, tick `blocked` on their row in the `profiles` table in Supabase. Quizzes are graded in the browser, so someone technical could fake their XP. That's fine for fun, but don't give prizes based on it.
 
 </details>
 

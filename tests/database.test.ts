@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { beforeAll, describe, expect, it } from "vitest";
+import { xpOf } from "@/lib/level";
+import { emptyProgress } from "@/lib/progress/progress";
 
 // Runs the real migration in an in-memory Postgres, with stand-ins for the parts Supabase provides.
 const ann = "00000000-0000-0000-0000-00000000000a";
@@ -72,5 +74,84 @@ describe("writing", () => {
     await as(ann, "insert into lesson_progress (lesson_id, quiz_passed_at) values ('c/half', '2026-01-01')");
     const [row] = await as(ann, "update lesson_progress set quiz_passed_at = null, task_done_at = '2026-01-03' where lesson_id = 'c/half' returning completed_at");
     expect((row!.completed_at as Date).toISOString().slice(0, 10)).toBe("2026-01-03");
+  });
+});
+
+describe("profiles", () => {
+  const board = (user: string | null) => as(user, "select * from leaderboard()");
+  const picture = "data:image/jpeg;base64,/9j/4AAQ";
+
+  it("starts private, even to signed-in people", async () => {
+    await as(ann, `insert into profiles (display_name, avatar) values ('Ann', '${picture}')`);
+    expect(await as(bob, "select display_name from profiles")).toHaveLength(0);
+    expect(await board(bob)).toEqual([]);
+    await expect(as(null, "select display_name from profiles")).rejects.toThrow(/permission denied/);
+  });
+
+  it("lists people who opt in, with the same XP the site shows and nothing else about them", async () => {
+    await as(ann, "update profiles set show_on_leaderboard = true");
+    // Ann's rows from the tests above, as the site would hold them.
+    const rows = await as(ann, "select * from lesson_progress");
+    const lessons = Object.fromEntries(
+      rows.map((row) => [
+        row.lesson_id as string,
+        {
+          quizPassedAt: row.quiz_passed_at as string | null,
+          taskDoneAt: row.task_done_at as string | null,
+          completedAt: row.completed_at as string | null,
+          checked: [],
+        },
+      ]),
+    );
+    const xp = xpOf({ ...emptyProgress, lessons });
+    expect(xp).toBeGreaterThan(0);
+    const row = { place: 1, display_name: "Ann", avatar: picture, xp };
+    expect(await board(null)).toEqual([{ ...row, is_you: false }]);
+    expect(await board(ann)).toEqual([{ ...row, is_you: true }]);
+  });
+
+  it("counts half-finished lessons, and people with no XP", async () => {
+    await as(bob, "insert into profiles (display_name, show_on_leaderboard) values ('Bob', true)");
+    expect((await board(bob))[1]).toMatchObject({ place: 2, display_name: "Bob", xp: 0, is_you: true });
+    await as(bob, "insert into lesson_progress (lesson_id, quiz_passed_at) values ('c/half', now())");
+    expect((await board(bob))[1]).toMatchObject({ xp: 50 });
+  });
+
+  it("can't touch someone else's profile", async () => {
+    expect(await as(bob, `update profiles set display_name = 'Hacked' where user_id = '${ann}' returning display_name`)).toHaveLength(0);
+    await expect(as(bob, `update profiles set user_id = '${ann}'`)).rejects.toThrow(/row-level security|duplicate key/);
+  });
+
+  it.each(["ann", "x", " Bob", "Bo\u200Bb", "a".repeat(21)])("refuses the name %j", async (name) => {
+    await expect(as(bob, `update profiles set display_name = '${name}'`)).rejects.toThrow(/unique|check constraint/);
+  });
+
+  it.each(["https://example.com/a.jpg", "data:image/svg+xml;base64,AAAA", `${picture}${"A".repeat(30_000)}`])(
+    "refuses a picture that isn't a small JPEG: %.40s",
+    async (avatar) => {
+      await expect(as(bob, `update profiles set avatar = '${avatar}'`)).rejects.toThrow(/check constraint/);
+    },
+  );
+
+  it("lets the site owner hide someone, who can't undo it", async () => {
+    await db.exec(`update profiles set blocked = true where user_id = '${bob}'`);
+    expect(await board(bob)).toHaveLength(1);
+    await expect(as(bob, "update profiles set blocked = false")).rejects.toThrow(/permission denied/);
+  });
+
+  it("shows the top 50, plus your own place when it's lower", async () => {
+    await db.exec(`
+      update profiles set blocked = false;
+      delete from lesson_progress where user_id = '${bob}';
+      insert into auth.users select gen_random_uuid() from generate_series(1, 60);
+      insert into profiles (user_id, display_name, show_on_leaderboard)
+        select id, 'user ' || row_number() over (), true from auth.users where id not in ('${ann}', '${bob}');
+      insert into lesson_progress (user_id, lesson_id, quiz_passed_at)
+        select user_id, 'c/one', now() from profiles where display_name like 'user %';
+    `);
+    expect(await board(null)).toHaveLength(50);
+    const mine = await board(bob);
+    expect(mine).toHaveLength(51);
+    expect(mine[50]).toMatchObject({ place: 62, display_name: "Bob", is_you: true });
   });
 });
