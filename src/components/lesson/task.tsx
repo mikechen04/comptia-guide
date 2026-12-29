@@ -48,7 +48,7 @@ function CheckBar({ wrong, onCheck }: { wrong: string[] | null; onCheck?: () => 
       <button type={onCheck ? "button" : "submit"} onClick={onCheck} className={primaryButton}>
         Check
       </button>
-      <p role="status" className={wrong?.length ? "text-wrong" : "font-semibold text-accent"}>
+      <p role="status" className={wrong?.length ? "text-wrong" : "font-semibold text-right-answer"}>
         {wrong && (wrong.length ? `${wrong.length} to fix. They're marked above.` : "All correct.")}
       </p>
     </div>

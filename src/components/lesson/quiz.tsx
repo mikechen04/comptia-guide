@@ -134,7 +134,7 @@ function Option({
 }) {
   const border = graded
     ? right
-      ? "border-accent"
+      ? "border-right-answer"
       : picked
         ? "border-wrong"
         : "border-line"
@@ -157,7 +157,7 @@ function Option({
         {graded && (
           <span className="mt-1.5 block text-muted">
             {(right || picked) && (
-              <strong className={right ? "text-accent" : "text-wrong"}>
+              <strong className={right ? "text-right-answer" : "text-wrong"}>
                 {right ? (picked ? "Correct. " : "Correct answer. ") : "Your answer. "}
               </strong>
             )}

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <style>
-    .book { fill: #16211d }
-    .check { stroke: #0a6b4c }
+    .book { fill: #18181b }
+    .check { stroke: #4f46e5 }
     @media (prefers-color-scheme: dark) {
-      .book { fill: #e7eeea }
-      .check { stroke: #63cf9f }
+      .book { fill: #ececf0 }
+      .check { stroke: #818cf8 }
     }
   </style>
   <path class="book" d="M2 14.5 14.5 18v12L2 26.5zM30 14.5 17.5 18v12L30 26.5z"/>
