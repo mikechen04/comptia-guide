@@ -22,7 +22,8 @@ const sections = [
     title: "What the site saves in your browser",
     body: (
       <ul>
-        <li>Your progress, quiz answers and Watch or Read choice, so you can pick up where you left off.</li>
+        <li>Your progress, quiz and mock exam answers, and Watch or Read choice, so you can pick up where you left off.</li>
+        <li>A mock exam you&apos;re in the middle of, until you finish it.</li>
         <li>Your light or dark setting, if you change it.</li>
         <li>Your sign-in, if you have an account, so you stay signed in. Signing out removes it.</li>
       </ul>

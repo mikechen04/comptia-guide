@@ -14,7 +14,7 @@ const sections = [
     title: "Without an account",
     body: (
       <p>
-        Your lesson progress, quiz answers and light or dark setting are saved in your own browser. They aren&apos;t sent
+        Your lesson progress, quiz and mock exam answers, and light or dark setting are saved in your own browser. They aren&apos;t sent
         to this site. Clearing your browser&apos;s data for this site removes them. The{" "}
         <Link href="/cookies">cookies page</Link> has the details.
       </p>
@@ -28,7 +28,7 @@ const sections = [
         <ul>
           <li>Your email address.</li>
           <li>Your password, if you made one. It&apos;s stored scrambled (hashed), so it can&apos;t be read back.</li>
-          <li>Your progress: finished lessons, ticked tasks, quiz answers and scores, and the last lesson you opened.</li>
+          <li>Your progress: finished lessons, ticked tasks, quiz and mock exam answers and scores, and the last lesson you opened.</li>
           <li>Your profile, if you make one: display name, picture and whether you&apos;re on the leaderboard.</li>
           <li>Sign-in records, such as the time, IP address and browser, which help keep accounts secure.</li>
         </ul>

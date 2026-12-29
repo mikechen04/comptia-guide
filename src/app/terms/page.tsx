@@ -42,7 +42,7 @@ const sections = [
     body: (
       <>
         <p>
-          The lessons and quizzes are written for this site and aren&apos;t real exam questions. They can contain
+          The lessons, quizzes and mock exams are written for this site and aren&apos;t real exam questions. They can contain
           mistakes, so check anything important against CompTIA&apos;s official exam objectives. Using this site
           doesn&apos;t guarantee that you&apos;ll pass an exam.
         </p>

@@ -28,10 +28,10 @@ const sections = [
     ),
   },
   {
-    title: "Lessons and quizzes",
+    title: "Lessons, quizzes and mock exams",
     body: (
       <p>
-        The lessons and quizzes are written for this site. They aren&apos;t real exam questions and aren&apos;t official
+        The lessons, quizzes and mock exams are written for this site. They aren&apos;t real exam questions and aren&apos;t official
         CompTIA material. They can contain mistakes, so check anything important against CompTIA&apos;s official exam
         objectives.
       </p>

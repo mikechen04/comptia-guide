@@ -115,6 +115,58 @@ export const taskSchema = z.discriminatedUnion("type", [
   }),
 ]);
 
+const examBase = {
+  /** Saved with each attempt, so don't change it once the exam is live. */
+  id,
+  /** Official exam objective, such as "1.2". The part before the dot is the domain. */
+  objective: z.string().regex(/^\d+\.\d+$/, 'must look like "1.2", in quotes'),
+  prompt: z.string().min(1),
+  /** Shown afterwards. Says why the answer is right, and why the tempting wrong ones aren't. */
+  explanation: z.string().min(1),
+};
+
+export const examQuestionSchema = z.discriminatedUnion("type", [
+  /** Pick one option, or more when there are several answers. */
+  z
+    .strictObject({
+      type: z.literal("choice"),
+      ...examBase,
+      options: z.array(textItem).min(4).max(6).refine(uniqueIds, "option ids must be unique"),
+      /** The ids of the right options. */
+      answers: z.array(id).min(1).max(3),
+    })
+    .refine((q) => q.answers.every((answer) => q.options.some((option) => option.id === answer)), "answers must be option ids"),
+  /** Pick the right-hand answer for each left-hand item. Several items may share one. */
+  z.strictObject({
+    type: z.literal("match"),
+    ...examBase,
+    pairs: z
+      .array(z.strictObject({ id, left: z.string().min(1), right: z.string().min(1) }))
+      .min(3)
+      .refine(uniqueIds, "pair ids must be unique"),
+  }),
+  /** Put steps in order. The file lists them in the right order. */
+  z.strictObject({
+    type: z.literal("order"),
+    ...examBase,
+    steps: z.array(textItem).min(3).refine(uniqueIds, "step ids must be unique"),
+  }),
+]);
+
+export const examSchema = z.strictObject({
+  title: z.string().min(1),
+  status: z.enum(["needs-review", "reviewed"]),
+  minutes: z.number().int().positive(),
+  /** On CompTIA's scale of 100 to 900. */
+  passingScore: z.number().int().min(100).max(900),
+  /** At most 100, which is also the limit in the database. */
+  questions: z.array(examQuestionSchema).min(1).max(100).refine(uniqueIds, "question ids must be unique"),
+});
+
+export type Exam = z.infer<typeof examSchema> & { slug: string };
+export type ExamQuestion = z.infer<typeof examQuestionSchema>;
+export type ExamQuestionOf<T extends ExamQuestion["type"]> = Extract<ExamQuestion, { type: T }>;
+
 export type Quiz = z.infer<typeof quizSchema>;
 export type Question = Quiz["questions"][number];
 export type Task = z.infer<typeof taskSchema>;

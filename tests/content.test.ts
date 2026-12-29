@@ -2,7 +2,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { loadCert, loadCerts, loadLessonContent } from "@/lib/content/load";
+import { loadCert, loadCerts, loadExams, loadLessonContent } from "@/lib/content/load";
+import { domainOf } from "@/lib/exam";
 
 const cert = {
   title: "Test Cert",
@@ -101,6 +102,30 @@ describe("loadLessonContent", () => {
   });
 });
 
+describe("loadExams", () => {
+  const question = { id: "q", type: "choice", objective: "1.1", prompt: "p", explanation: "e", answers: ["a"] };
+  const options = ["a", "b", "c", "d"].map((id) => ({ id, text: id }));
+  const write = (name: string, change: object = {}) =>
+    fs.writeFileSync(
+      path.join(dir, "test", name),
+      JSON.stringify({ title: name, status: "needs-review", minutes: 90, passingScore: 700, questions: [{ ...question, options, ...change }] }),
+    );
+
+  it("finds exams by file name, in number order", () => {
+    write("mock-exam-10.json");
+    write("mock-exam-2.json");
+    expect(loadExams(loadCert("test", dir), dir).map((exam) => exam.slug)).toEqual(["mock-exam-2", "mock-exam-10"]);
+  });
+
+  it.each([
+    ["an answer that isn't an option", { answers: ["z"] }, /answers must be option ids/],
+    ["an objective whose domain doesn't exist", { objective: "9.1" }, /objective 9.1/],
+  ])("rejects %s", (_, change, message) => {
+    write("mock-exam-1.json", change);
+    expect(() => loadExams(loadCert("test", dir), dir)).toThrow(message);
+  });
+});
+
 describe("loadCerts", () => {
   it("picks up a new cert folder and sorts by order", () => {
     addCert("earlier", { ...cert, order: 0 });
@@ -130,5 +155,27 @@ describe("the real content", () => {
   const written = loadCerts().flatMap((c) => c.lessons.filter((l) => l.status !== "planned").map((l) => [c.slug, l.slug] as const));
   it.each(written)("%s/%s has a valid lesson, quiz and task", (certSlug, lessonSlug) => {
     expect(() => loadLessonContent(certSlug, lessonSlug)).not.toThrow();
+  });
+
+  const exams = loadCerts().flatMap((cert) => loadExams(cert).map((exam) => ({ cert, exam })));
+
+  it("has a mock exam for each cert", () => {
+    expect(new Set(exams.map(({ cert }) => cert.slug)).size).toBe(loadCerts().length);
+  });
+
+  it.each(exams)("$cert.slug/$exam.slug is full length and follows the domain weights", ({ cert, exam }) => {
+    expect(exam.questions).toHaveLength(90);
+    for (const domain of cert.domains) {
+      const count = exam.questions.filter((q) => domainOf(q.objective) === domain.number).length;
+      expect(Math.abs(count - (domain.weight / 100) * 90)).toBeLessThan(1);
+    }
+  });
+
+  it.each(exams)("$cert.slug/$exam.slug says how many answers to choose", ({ exam }) => {
+    for (const q of exam.questions) {
+      if (q.type !== "choice") continue;
+      const hint = /Choose (two|three)\./.exec(q.prompt)?.[1];
+      expect([q.id, hint]).toEqual([q.id, [undefined, "two", "three"][q.answers.length - 1]]);
+    }
   });
 });

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CertProgress, DomainCount } from "@/components/cert-progress";
 import { DomainSection } from "@/components/domain-section";
 import { LessonRow } from "@/components/lesson-row";
-import { getCerts } from "@/lib/content/load";
+import { getCerts, loadExams } from "@/lib/content/load";
 import type { LessonMeta } from "@/lib/content/schema";
 import { lessonIdOf } from "@/lib/progress/progress";
 
@@ -41,6 +42,15 @@ export default async function CertPage({ params }: Props) {
           lessonIds={idsOf(cert.lessons)}
         />
       </div>
+
+      {loadExams(cert).length > 0 && (
+        <p className="mt-6 text-muted">
+          Finished studying?{" "}
+          <Link href="/mock-exams" className="text-accent underline underline-offset-4">
+            Take a mock exam
+          </Link>
+        </p>
+      )}
 
       <div className="mt-12 space-y-4">
         {cert.domains.map((domain) => (
