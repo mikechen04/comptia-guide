@@ -29,6 +29,8 @@ export const metadata: Metadata = {
   description: site.description,
   // "./" means "this page at the main address", so search engines treat other addresses as copies of it.
   alternates: { canonical: "./" },
+  // Proves to Google Search Console who owns the site. It's public, and removing it undoes the proof.
+  verification: { google: "Dy9pdEB2nwNKCH1Ec04IZBSAFiJ2z0Rolq3g9Wq8Ge0" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
