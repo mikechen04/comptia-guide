@@ -1,0 +1,35 @@
+{
+  "type": "order",
+  "title": "Follow the page",
+  "instructions": "Put the seven laser printing steps in order.",
+  "steps": [
+    {
+      "id": "processing-build-the-page-in",
+      "text": "Processing: build the page in memory"
+    },
+    {
+      "id": "charging-give-the-drum-an",
+      "text": "Charging: give the drum an even charge"
+    },
+    {
+      "id": "exposing-draw-the-page-with",
+      "text": "Exposing: draw the page with a laser"
+    },
+    {
+      "id": "developing-toner-sticks-to-the",
+      "text": "Developing: toner sticks to the drum"
+    },
+    {
+      "id": "transferring-toner-moves-to-the",
+      "text": "Transferring: toner moves to the paper"
+    },
+    {
+      "id": "fusing-heat-melts-the-toner",
+      "text": "Fusing: heat melts the toner onto the page"
+    },
+    {
+      "id": "cleaning-remove-leftover-toner-from",
+      "text": "Cleaning: remove leftover toner from the drum"
+    }
+  ]
+}

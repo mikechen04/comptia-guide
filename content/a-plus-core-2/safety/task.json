@@ -1,0 +1,35 @@
+{
+  "type": "order",
+  "title": "Work safely inside a PC",
+  "instructions": "Put the steps in order.",
+  "steps": [
+    {
+      "id": "shut-down-the-pc",
+      "text": "Shut down the PC"
+    },
+    {
+      "id": "unplug-the-power-cable",
+      "text": "Unplug the power cable"
+    },
+    {
+      "id": "take-off-your-watch-and",
+      "text": "Take off your watch and jewelry"
+    },
+    {
+      "id": "put-on-the-esd-strap",
+      "text": "Put on the ESD strap and attach it to bare metal on the case"
+    },
+    {
+      "id": "open-the-case",
+      "text": "Open the case"
+    },
+    {
+      "id": "take-the-new-part-out",
+      "text": "Take the new part out of its antistatic bag"
+    },
+    {
+      "id": "hold-the-part-by-its",
+      "text": "Hold the part by its edges and install it"
+    }
+  ]
+}

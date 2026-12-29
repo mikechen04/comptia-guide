@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-small-server-has-two",
+      "prompt": "A small server has two drives. The owner wants to keep working if one drive fails. Which level fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "RAID 0",
+          "explanation": "If one drive fails, everything is lost."
+        },
+        {
+          "id": "b",
+          "text": "RAID 5",
+          "explanation": "This needs at least three drives."
+        },
+        {
+          "id": "c",
+          "text": "RAID 6",
+          "explanation": "This needs at least four drives."
+        },
+        {
+          "id": "d",
+          "text": "RAID 1",
+          "explanation": "Both drives hold the same data, so one can fail."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "how-much-usable-space-do",
+      "prompt": "How much usable space do five 4 TB drives give in RAID 5?",
+      "options": [
+        {
+          "id": "a",
+          "text": "20 TB",
+          "explanation": "That's RAID 0, with no protection."
+        },
+        {
+          "id": "b",
+          "text": "12 TB",
+          "explanation": "That's RAID 6, which uses two drives' worth."
+        },
+        {
+          "id": "c",
+          "text": "16 TB",
+          "explanation": "One drive's worth of space goes to parity, so four of the five hold data."
+        },
+        {
+          "id": "d",
+          "text": "10 TB",
+          "explanation": "That would be half, as with mirroring."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-file-server-must-survive",
+      "prompt": "A file server must survive two drives failing at the same time, whichever two they are. Which level is right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "RAID 0",
+          "explanation": "This survives no failures."
+        },
+        {
+          "id": "b",
+          "text": "RAID 6",
+          "explanation": "Double parity lets any two drives fail."
+        },
+        {
+          "id": "c",
+          "text": "RAID 5",
+          "explanation": "This survives only one."
+        },
+        {
+          "id": "d",
+          "text": "RAID 10",
+          "explanation": "This fails if both drives in the same pair die."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-manager-says-we-have",
+      "prompt": "A manager says, \"We have RAID, so we don't need backups.\" What is the best reply?",
+      "options": [
+        {
+          "id": "a",
+          "text": "RAID protects against a failed drive, but not against deleted or infected files",
+          "explanation": "Changes happen on every drive at once, so a separate backup is still needed."
+        },
+        {
+          "id": "b",
+          "text": "That's right, because RAID keeps two copies",
+          "explanation": "A deleted file is deleted from both copies."
+        },
+        {
+          "id": "c",
+          "text": "That's right, but only with RAID 6",
+          "explanation": "No level protects against mistakes or ransomware."
+        },
+        {
+          "id": "d",
+          "text": "RAID is slower than a backup, so choose one",
+          "explanation": "They solve different problems."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "one-drive-in-a-raid",
+      "prompt": "One drive in a RAID 5 has failed. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep using it until another drive fails",
+          "explanation": "A second failure destroys the data."
+        },
+        {
+          "id": "b",
+          "text": "Remove a second drive to balance it",
+          "explanation": "That would destroy the data."
+        },
+        {
+          "id": "c",
+          "text": "Format every drive right away",
+          "explanation": "The data is still there, and formatting would erase it."
+        },
+        {
+          "id": "d",
+          "text": "Replace the failed drive soon and let the array rebuild",
+          "explanation": "It still works, but a second failure would lose everything."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

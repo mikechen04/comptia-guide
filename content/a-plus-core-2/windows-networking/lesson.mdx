@@ -1,0 +1,75 @@
+---
+title: "Windows networking"
+objective: "1.7"
+order: 90
+summary: "Shared folders, firewall rules, IP settings, VPNs and proxies on a Windows PC."
+status: needs-review
+videos:
+  - youtubeId: "1OlbYiS-xHY"
+    title: "Windows Network Technologies - CompTIA A+ 220-1202 - 1.7"
+  - youtubeId: "ZmtkzwzVDaE"
+    title: "Configuring Windows Firewall - CompTIA A+ 220-1202 - 1.7"
+  - youtubeId: "wA0BV7FzH9Q"
+    title: "Windows IP Address Configuration - CompTIA A+ 220-1202 - 1.7"
+  - youtubeId: "Ir1Yhigsdtw"
+    title: "Windows Network Connections - CompTIA A+ 220-1202 - 1.7"
+---
+
+You already know how networks work. This lesson is about setting them up in Windows.
+
+### Sharing files and printers
+
+In a **workgroup**, each PC keeps its own accounts. In a **domain**, a server checks everyone's sign-in. Either way, a shared folder has a network path, called a **UNC path**:
+
+```
+\\server1\sales
+```
+
+First comes the computer's name, then the share's name. If people use a folder every day, turn it into a **mapped drive** so it shows up as a letter, such as S:.
+
+- **File server:** a computer that stores shared files, so they can be backed up in one place.
+- **Shared printer:** a printer connected to one PC that others can use through it.
+
+### Public or private?
+
+When you join a network, Windows asks how much to trust it.
+
+| Profile | Use it for | What happens |
+|---|---|---|
+| Private | Home or a trusted office | Other devices can find your PC |
+| Public | Cafés, hotels, airports | Your PC hides, and sharing is blocked |
+
+If a printer or shared folder can't be found at home, check that the network isn't set to Public.
+
+### Firewall
+
+The Windows firewall blocks connections coming in unless a rule allows them. If a new program needs one, choose **Allow an app through the firewall**, and pick only the profiles it needs.
+
+Allowing one app is safer than opening a port, because it works only for that app. Never turn the whole firewall off to fix one program.
+
+### IP settings
+
+Most PCs use **dynamic** settings from DHCP. For a **static** address, you enter four things: IP address, subnet mask, gateway and DNS server. A second DNS server is a good idea.
+
+### Making connections
+
+- **Wired:** plug it in. Usually nothing to set up.
+- **Wireless:** choose the network name and enter the password.
+- **WWAN:** cellular, through a SIM card in the laptop.
+- **VPN:** a protected tunnel to the company. Add it in the network settings with the server's address and your sign-in.
+
+### Proxy and metered connections
+
+A **proxy server** sits between users and the internet. It passes on their requests and can block or save pages. If a laptop can't browse at home but works at the office, look for a proxy setting that's still turned on.
+
+A **metered connection** tells Windows that data is limited. It then holds back large downloads and many updates. It's useful with a phone hotspot, but on a normal network it can be the reason a PC isn't getting updates.
+
+<Note title="Share by name or by address?">
+If `\\server1\sales` fails but `\\192.168.1.10\sales` works, the network is fine. The problem is with names, so check DNS.
+</Note>
+
+### Quick check
+
+- Which network profile should you use in a hotel?
+- What are the two parts of a UNC path?
+- What does a metered connection hold back?

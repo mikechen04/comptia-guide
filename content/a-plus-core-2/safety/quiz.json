@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-technician-replaces-ram-on",
+      "prompt": "A technician replaces RAM on a carpet in winter without a strap. The PC works but starts failing two weeks later. What probably happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The RAM was too fast",
+          "explanation": "Speed doesn't cause a later failure."
+        },
+        {
+          "id": "b",
+          "text": "The carpet blocked the Wi-Fi",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "c",
+          "text": "The PC needed a larger case",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "d",
+          "text": "Static electricity damaged a part",
+          "explanation": "ESD can weaken a chip that then fails later."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "when-must-you-take-off",
+      "prompt": "When must you take off your ESD strap?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When you install RAM",
+          "explanation": "This is when you should wear it."
+        },
+        {
+          "id": "b",
+          "text": "When you hold an SSD",
+          "explanation": "This is also a good time to wear it."
+        },
+        {
+          "id": "c",
+          "text": "When you work near high voltage",
+          "explanation": "The strap would give the current a path through your body."
+        },
+        {
+          "id": "d",
+          "text": "When the air is dry",
+          "explanation": "Static is worse then, so wear it."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-power-strip-is-on",
+      "prompt": "A power strip is on fire. What should you use if it's small and safe to act?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A bucket of water",
+          "explanation": "Water carries electricity and can kill you."
+        },
+        {
+          "id": "b",
+          "text": "A Class C or CO2 extinguisher",
+          "explanation": "These are safe for electrical fires."
+        },
+        {
+          "id": "c",
+          "text": "A wet towel",
+          "explanation": "This has the same danger as water."
+        },
+        {
+          "id": "d",
+          "text": "A fan",
+          "explanation": "Air feeds the fire."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "you-have-to-move-a",
+      "prompt": "You have to move a server that weighs 45 kg. What is the right way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Get a coworker or a lift cart",
+          "explanation": "This is too heavy for one person."
+        },
+        {
+          "id": "b",
+          "text": "Lift it quickly on your own",
+          "explanation": "This can injure your back."
+        },
+        {
+          "id": "c",
+          "text": "Bend at the waist and pull",
+          "explanation": "This puts the weight on your back."
+        },
+        {
+          "id": "d",
+          "text": "Remove the label with the weight",
+          "explanation": "This makes it more dangerous for everyone."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "where-should-you-put-a",
+      "prompt": "Where should you put a graphics card while you work on a PC?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On the carpet",
+          "explanation": "This creates static."
+        },
+        {
+          "id": "b",
+          "text": "On top of the running monitor",
+          "explanation": "This isn't stable or safe."
+        },
+        {
+          "id": "c",
+          "text": "On the outside of an antistatic bag",
+          "explanation": "The outer side may carry a charge."
+        },
+        {
+          "id": "d",
+          "text": "On an ESD mat or inside an antistatic bag",
+          "explanation": "Both protect it from static."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

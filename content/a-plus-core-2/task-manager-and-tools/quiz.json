@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-users-pc-takes-five",
+      "prompt": "A user's PC takes five minutes to be ready after sign-in, then runs well. What should you look at?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Users section of Task Manager",
+          "explanation": "This shows who is signed in."
+        },
+        {
+          "id": "b",
+          "text": "Disk Cleanup only",
+          "explanation": "This frees space but doesn't stop the programs."
+        },
+        {
+          "id": "c",
+          "text": "The Startup section of Task Manager",
+          "explanation": "Too many programs are starting at once, and you can turn some off."
+        },
+        {
+          "id": "d",
+          "text": "The registry, deleting old keys at random",
+          "explanation": "This could break Windows."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "you-need-a-full-list",
+      "prompt": "You need a full list of a PC's hardware, drivers and BIOS version to send to a vendor. Which tool do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`cleanmgr`",
+          "explanation": "This deletes temporary files."
+        },
+        {
+          "id": "b",
+          "text": "`msinfo32`",
+          "explanation": "System Information collects all of it and can save it to a file."
+        },
+        {
+          "id": "c",
+          "text": "`dfrgui`",
+          "explanation": "This optimizes drives."
+        },
+        {
+          "id": "d",
+          "text": "`msconfig`",
+          "explanation": "This controls how Windows starts."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-file-cant-be-deleted",
+      "prompt": "A file can't be deleted because \"it's open in another program,\" but nothing seems to be open. Which tool can show what's using it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`resmon`",
+          "explanation": "Resource Monitor can search for the program that has the file open."
+        },
+        {
+          "id": "b",
+          "text": "`winver`",
+          "explanation": "This shows only the Windows version."
+        },
+        {
+          "id": "c",
+          "text": "`dfrgui`",
+          "explanation": "This optimizes drives."
+        },
+        {
+          "id": "d",
+          "text": "`cleanmgr`",
+          "explanation": "This can't show what is using a file."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-coworker-plans-to-run",
+      "prompt": "A coworker plans to run an old defragmenting program on an SSD every night. What should you tell them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It's a good idea, because SSDs get slow without it",
+          "explanation": "SSDs reach every place equally fast."
+        },
+        {
+          "id": "b",
+          "text": "It should be done twice a night",
+          "explanation": "This wears the SSD out even faster."
+        },
+        {
+          "id": "c",
+          "text": "Change the SSD to FAT32 first",
+          "explanation": "This doesn't help anything."
+        },
+        {
+          "id": "d",
+          "text": "Don't do it, because it adds wear and gives no benefit",
+          "explanation": "Windows already takes care of SSDs using TRIM."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "youre-about-to-change-a",
+      "prompt": "You're about to change a registry setting on a user's PC. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off the firewall",
+          "explanation": "This isn't related and lowers security."
+        },
+        {
+          "id": "b",
+          "text": "Delete the keys around it",
+          "explanation": "This could stop Windows from working."
+        },
+        {
+          "id": "c",
+          "text": "Export the key so you can put it back",
+          "explanation": "A saved copy lets you undo a mistake."
+        },
+        {
+          "id": "d",
+          "text": "Run Disk Cleanup",
+          "explanation": "This doesn't protect the registry."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

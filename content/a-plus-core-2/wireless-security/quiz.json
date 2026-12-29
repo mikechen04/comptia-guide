@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-router-offers-four-settings",
+      "prompt": "A router offers four settings. Which one is the most secure?",
+      "options": [
+        {
+          "id": "a",
+          "text": "WEP",
+          "explanation": "This can be broken in minutes."
+        },
+        {
+          "id": "b",
+          "text": "WPA3",
+          "explanation": "It uses AES and protects against password guessing."
+        },
+        {
+          "id": "c",
+          "text": "WPA with TKIP",
+          "explanation": "This is old and weak."
+        },
+        {
+          "id": "d",
+          "text": "WPA2 with TKIP",
+          "explanation": "TKIP is weaker than AES."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "an-employee-leaves-a-company",
+      "prompt": "An employee leaves a company of 100 people. The Wi-Fi uses one shared password. What would have made this easier?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enterprise mode with a RADIUS server",
+          "explanation": "You'd turn off one account, and nobody else would notice."
+        },
+        {
+          "id": "b",
+          "text": "WEP",
+          "explanation": "This is less secure, and still has a shared key."
+        },
+        {
+          "id": "c",
+          "text": "A shorter password",
+          "explanation": "This makes guessing easier."
+        },
+        {
+          "id": "d",
+          "text": "A second access point",
+          "explanation": "This adds coverage, not control."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "network-administrators-sign-in-to",
+      "prompt": "Network administrators sign in to hundreds of switches. Which protocol was made for this and encrypts the whole message?",
+      "options": [
+        {
+          "id": "a",
+          "text": "WPS",
+          "explanation": "This is a quick way to join home Wi-Fi."
+        },
+        {
+          "id": "b",
+          "text": "Kerberos",
+          "explanation": "This is mostly for Windows domains."
+        },
+        {
+          "id": "c",
+          "text": "TKIP",
+          "explanation": "This is old Wi-Fi encryption."
+        },
+        {
+          "id": "d",
+          "text": "TACACS+",
+          "explanation": "It's common for managing network devices."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-user-has-the-right",
+      "prompt": "A user has the right password, but a domain sign-in fails. The PC's clock is 20 minutes slow. What is the likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AES needs an exact clock",
+          "explanation": "Encryption doesn't depend on the clock here."
+        },
+        {
+          "id": "b",
+          "text": "RADIUS deletes old accounts",
+          "explanation": "It doesn't do this."
+        },
+        {
+          "id": "c",
+          "text": "Kerberos rejects clocks that are too far off",
+          "explanation": "Its tickets depend on time, usually within five minutes."
+        },
+        {
+          "id": "d",
+          "text": "The Wi-Fi channel is wrong",
+          "explanation": "The PC is reaching the domain."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "what-attack-on-wpa2-does",
+      "prompt": "What attack on WPA2 does WPA3 stop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Someone cutting the network cable",
+          "explanation": "This isn't a wireless attack."
+        },
+        {
+          "id": "b",
+          "text": "Recording a device joining, then guessing the password offline",
+          "explanation": "With WPA3, each guess must be made live."
+        },
+        {
+          "id": "c",
+          "text": "Someone stealing the router",
+          "explanation": "Physical security handles this."
+        },
+        {
+          "id": "d",
+          "text": "Someone reading over your shoulder",
+          "explanation": "No Wi-Fi standard stops this."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

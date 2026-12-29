@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "an-app-on-a-mac",
+      "prompt": "An app on a Mac has frozen, and its window won't close. What should the user press?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Command + Option + Esc",
+          "explanation": "This opens Force Quit, where they can close the app."
+        },
+        {
+          "id": "b",
+          "text": "Command + Space",
+          "explanation": "This opens Spotlight search."
+        },
+        {
+          "id": "c",
+          "text": "Command + C",
+          "explanation": "This copies something."
+        },
+        {
+          "id": "d",
+          "text": "Control + Alt + Delete",
+          "explanation": "This is a Windows shortcut."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-company-requires-that-a",
+      "prompt": "A company requires that a lost MacBook's drive can't be read by anyone. What do you turn on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mission Control",
+          "explanation": "This shows open windows."
+        },
+        {
+          "id": "b",
+          "text": "Time Machine",
+          "explanation": "This makes backups."
+        },
+        {
+          "id": "c",
+          "text": "Spotlight",
+          "explanation": "This is for searching."
+        },
+        {
+          "id": "d",
+          "text": "FileVault",
+          "explanation": "It encrypts the whole drive."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-user-downloaded-a-dmg",
+      "prompt": "A user downloaded a `.dmg` file. How do they normally install the app?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Rename it to `.exe`",
+          "explanation": "This is a Windows file type, and renaming won't change it."
+        },
+        {
+          "id": "b",
+          "text": "Copy it to /System",
+          "explanation": "This folder is only for macOS."
+        },
+        {
+          "id": "c",
+          "text": "Open it and drag the app to Applications",
+          "explanation": "The .dmg works like a disk with the app inside."
+        },
+        {
+          "id": "d",
+          "text": "Open it in Keychain",
+          "explanation": "This stores passwords."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-user-wants-hourly-backups",
+      "prompt": "A user wants hourly backups to an external drive on a Mac. Which feature do you set up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "iCloud Drive",
+          "explanation": "This keeps files in sync. It isn't a full backup."
+        },
+        {
+          "id": "b",
+          "text": "Time Machine",
+          "explanation": "It backs up automatically and keeps older versions."
+        },
+        {
+          "id": "c",
+          "text": "Disk Utility",
+          "explanation": "This formats and checks drives."
+        },
+        {
+          "id": "d",
+          "text": "Continuity",
+          "explanation": "This connects Apple devices."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "you-want-to-erase-an",
+      "prompt": "You want to erase an external drive and format it on a Mac. Which tool do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disk Utility",
+          "explanation": "It erases, formats and checks drives."
+        },
+        {
+          "id": "b",
+          "text": "Finder's search",
+          "explanation": "This finds files."
+        },
+        {
+          "id": "c",
+          "text": "FileVault",
+          "explanation": "This encrypts the Mac's own drive."
+        },
+        {
+          "id": "d",
+          "text": "FaceTime",
+          "explanation": "This is for video calls."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

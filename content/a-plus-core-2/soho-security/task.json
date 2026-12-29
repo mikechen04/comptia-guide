@@ -1,0 +1,35 @@
+{
+  "type": "order",
+  "title": "Set up a new router",
+  "instructions": "Put the steps in a sensible order.",
+  "steps": [
+    {
+      "id": "connect-a-pc-to-the",
+      "text": "Connect a PC to the router with a cable"
+    },
+    {
+      "id": "sign-in-and-change-the",
+      "text": "Sign in and change the default administrator password"
+    },
+    {
+      "id": "update-the-firmware",
+      "text": "Update the firmware"
+    },
+    {
+      "id": "choose-a-new-network-name",
+      "text": "Choose a new network name and turn on WPA3"
+    },
+    {
+      "id": "turn-off-upnp-and-remote",
+      "text": "Turn off UPnP and remote management"
+    },
+    {
+      "id": "create-a-separate-guest-network",
+      "text": "Create a separate guest network"
+    },
+    {
+      "id": "save-a-copy-of-the",
+      "text": "Save a copy of the settings"
+    }
+  ]
+}

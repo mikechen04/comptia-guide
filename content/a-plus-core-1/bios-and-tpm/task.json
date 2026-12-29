@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Find the setting",
+  "instructions": "Match each request to the BIOS setting. Use each one once.",
+  "pairs": [
+    {
+      "id": "i-need-to-start-from",
+      "left": "\"I need to start from a USB stick.\"",
+      "right": "Boot order"
+    },
+    {
+      "id": "nobody-should-change-these-settings",
+      "left": "\"Nobody should change these settings.\"",
+      "right": "BIOS password"
+    },
+    {
+      "id": "block-unsigned-software-at-startup",
+      "left": "\"Block unsigned software at startup.\"",
+      "right": "Secure Boot"
+    },
+    {
+      "id": "virtual-machines-wont-run",
+      "left": "\"Virtual machines won't run.\"",
+      "right": "VT-x or AMD-V"
+    },
+    {
+      "id": "stop-people-from-plugging-in",
+      "left": "\"Stop people from plugging in flash drives.\"",
+      "right": "USB permissions"
+    },
+    {
+      "id": "is-the-cpu-running-too",
+      "left": "\"Is the CPU running too hot?\"",
+      "right": "Temperature monitoring"
+    }
+  ]
+}

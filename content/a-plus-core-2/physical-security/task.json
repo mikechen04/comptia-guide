@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Choose the protection",
+  "instructions": "Match each problem to the best answer. Use each one once.",
+  "pairs": [
+    {
+      "id": "a-truck-could-be-driven",
+      "left": "A truck could be driven into the entrance",
+      "right": "Bollards"
+    },
+    {
+      "id": "people-slip-in-behind-employees",
+      "left": "People slip in behind employees",
+      "right": "Access control vestibule"
+    },
+    {
+      "id": "nobody-knows-who-entered-the",
+      "left": "Nobody knows who entered the server room last night",
+      "right": "Badge reader"
+    },
+    {
+      "id": "someone-might-bring-in-a",
+      "left": "Someone might bring in a weapon",
+      "right": "Magnetometer"
+    },
+    {
+      "id": "laptops-disappear-from-desks",
+      "left": "Laptops disappear from desks",
+      "right": "Equipment locks"
+    },
+    {
+      "id": "you-want-proof-of-what",
+      "left": "You want proof of what happened in the hallway",
+      "right": "Video surveillance"
+    }
+  ]
+}

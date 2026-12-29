@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Which printer needs it?",
+  "instructions": "Match each job to the part or supply. Use each one once.",
+  "pairs": [
+    {
+      "id": "an-inkjets-page-has-thin",
+      "left": "An inkjet's page has thin missing lines",
+      "right": "Clean the printhead"
+    },
+    {
+      "id": "an-inkjets-colors-dont-line",
+      "left": "An inkjet's colors don't line up",
+      "right": "Calibrate the printhead"
+    },
+    {
+      "id": "a-receipt-printers-paper-roll",
+      "left": "A receipt printer's paper roll is empty",
+      "right": "Thermal paper"
+    },
+    {
+      "id": "dirt-on-a-receipt-printer",
+      "left": "Dirt on a receipt printer leaves blank streaks",
+      "right": "Clean the heating element"
+    },
+    {
+      "id": "a-dot-matrix-printers-text",
+      "left": "A dot matrix printer's text is faint",
+      "right": "New ribbon"
+    },
+    {
+      "id": "three-copies-are-needed-in",
+      "left": "Three copies are needed in one pass",
+      "right": "Multipart paper"
+    }
+  ]
+}

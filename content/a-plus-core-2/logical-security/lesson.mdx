@@ -1,0 +1,70 @@
+---
+title: "Logical security and sign-in"
+objective: "2.1"
+order: 160
+summary: "Least privilege, multifactor sign-in and the systems that decide who gets in."
+status: needs-review
+videos:
+  - youtubeId: "xU_OoSXTVHA"
+    title: "Logical Security - CompTIA A+ 220-1202 - 2.1"
+  - youtubeId: "4U0WRPkDPhM"
+    title: "Authentication and Access - CompTIA A+ 220-1202 - 2.1"
+---
+
+**Logical security** protects data with software. Two questions matter every time someone signs in:
+
+- **Authentication:** are you really you?
+- **Authorization:** what are you allowed to do?
+
+### Basic ideas
+
+- **Least privilege:** people get only the access their job needs. If an account is stolen, the damage is smaller.
+- **Zero Trust:** trust nobody automatically, even inside the office. Check each request again.
+- **Access control list (ACL):** a list that says who may use something and how. Files, routers and firewalls all use them.
+
+### Multifactor authentication
+
+**Multifactor authentication (MFA)** needs two or more **different kinds** of proof:
+
+| Kind | Examples |
+|---|---|
+| Something you know | Password, PIN |
+| Something you have | Phone, hardware token, smart card |
+| Something you are | Fingerprint, face |
+
+A password and a PIN are both things you know, so together they aren't MFA.
+
+A second step can arrive in several ways:
+
+- **Authenticator app:** shows a code that changes about every 30 seconds. This is a **time-based one-time password (TOTP)**.
+- **Hardware token:** a small device or USB key. The strongest choice.
+- **Text message (SMS), voice call or email:** easy, but weaker. An attacker can steal a phone number or read the email.
+
+A **one-time password (OTP)** works only once, so a stolen code is soon useless.
+
+### One sign-in for many things
+
+- **Single sign-on (SSO):** sign in once, and many apps open. Fewer passwords to remember, but that one account needs strong protection.
+- **SAML:** a common way for a website to trust your company's sign-in system.
+- **Directory services:** a central list of users, computers and groups, such as Active Directory.
+- **Identity and access management (IAM):** the overall system for creating accounts, giving access and taking it away.
+
+### Protecting powerful accounts
+
+- **Privileged access management (PAM):** keeps administrator passwords locked away and records their use.
+- **Just-in-time access (JIT):** gives extra rights only when needed, for example for one hour. Then they end by themselves.
+
+### Protecting devices and data
+
+- **Mobile device management (MDM):** controls phones and tablets from one place.
+- **Data loss prevention (DLP):** notices private data, such as card numbers, and blocks it from leaving by email or USB.
+
+<Note title="Never share a code">
+Real support staff never ask for your one-time code. Anyone who asks for it is trying to sign in as you.
+</Note>
+
+### Quick check
+
+- Why aren't a password and a PIN together MFA?
+- What does least privilege mean?
+- What does DLP prevent?

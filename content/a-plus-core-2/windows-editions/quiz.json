@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-small-company-buys-laptops",
+      "prompt": "A small company buys laptops with Windows 11 Home. They can't join the company domain. What is the solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off the firewall",
+          "explanation": "This doesn't add the missing feature."
+        },
+        {
+          "id": "b",
+          "text": "Upgrade them to Pro",
+          "explanation": "Home can't join a domain. A Pro license adds it without erasing files."
+        },
+        {
+          "id": "c",
+          "text": "Add more RAM",
+          "explanation": "Memory isn't the reason."
+        },
+        {
+          "id": "d",
+          "text": "Install the Media Feature Pack",
+          "explanation": "This is for N versions with missing media features."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-user-wants-to-connect",
+      "prompt": "A user wants to connect from home to their office PC with Remote Desktop. Which PC must have Pro or higher?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The office PC",
+          "explanation": "It's the one accepting the connection."
+        },
+        {
+          "id": "b",
+          "text": "The home PC",
+          "explanation": "Home can connect out to another computer."
+        },
+        {
+          "id": "c",
+          "text": "Both PCs",
+          "explanation": "Only one of them must accept the connection."
+        },
+        {
+          "id": "d",
+          "text": "Neither PC",
+          "explanation": "Home can't accept Remote Desktop connections."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-workstation-with-windows-home",
+      "prompt": "A workstation with Windows Home has 192 GB of RAM installed, but Windows can use only 128 GB. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The RAM is faulty",
+          "explanation": "128 GB is exactly the limit for Home."
+        },
+        {
+          "id": "b",
+          "text": "Windows is 32-bit",
+          "explanation": "Then it could use only about 4 GB."
+        },
+        {
+          "id": "c",
+          "text": "The TPM is off",
+          "explanation": "This doesn't limit memory."
+        },
+        {
+          "id": "d",
+          "text": "Home supports at most 128 GB",
+          "explanation": "Pro supports up to 2 TB."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-two-year-old-pc",
+      "prompt": "A two-year-old PC fails the Windows 11 check because of TPM 2.0. What should you try first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy a new PC",
+          "explanation": "A PC this new almost certainly has a TPM."
+        },
+        {
+          "id": "b",
+          "text": "Install 32-bit Windows 11",
+          "explanation": "This version doesn't exist."
+        },
+        {
+          "id": "c",
+          "text": "Turn the TPM on in the BIOS",
+          "explanation": "Many PCs ship with it turned off."
+        },
+        {
+          "id": "d",
+          "text": "Change the partition to FAT32",
+          "explanation": "This doesn't affect the TPM."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-company-of-80-people",
+      "prompt": "A company of 80 people wants one account per person that works on every PC. What should it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A workgroup",
+          "explanation": "Each PC would need its own copy of every account."
+        },
+        {
+          "id": "b",
+          "text": "A domain",
+          "explanation": "A server keeps the accounts, and every PC checks with it."
+        },
+        {
+          "id": "c",
+          "text": "Windows Home on all PCs",
+          "explanation": "Home can't join a domain."
+        },
+        {
+          "id": "d",
+          "text": "An N version",
+          "explanation": "This only removes media features."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

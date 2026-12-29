@@ -1,0 +1,32 @@
+{
+  "type": "match",
+  "title": "TCP or UDP?",
+  "instructions": "Decide what each statement describes. Use each answer once.",
+  "pairs": [
+    {
+      "id": "confirms-that-every-piece-arrived",
+      "left": "Confirms that every piece arrived",
+      "right": "TCP, using acknowledgments"
+    },
+    {
+      "id": "sends-without-checking-that-anyone",
+      "left": "Sends without checking that anyone is listening",
+      "right": "UDP, because it is connectionless"
+    },
+    {
+      "id": "starts-with-syn-syn-ack",
+      "left": "Starts with SYN, SYN-ACK and ACK",
+      "right": "The three-way handshake"
+    },
+    {
+      "id": "gets-a-packet-to-the",
+      "left": "Gets a packet to the right computer",
+      "right": "The IP address"
+    },
+    {
+      "id": "gets-a-packet-to-the-2",
+      "left": "Gets a packet to the right program",
+      "right": "The port number"
+    }
+  ]
+}

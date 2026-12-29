@@ -1,0 +1,47 @@
+{
+  "type": "fill-in",
+  "title": "Set up a small office network",
+  "instructions": "The router is at 192.168.10.1 and the network is 192.168.10.0/24. Fill in each value.",
+  "questions": [
+    {
+      "id": "what-is-the-subnet-mask",
+      "prompt": "What is the subnet mask?",
+      "answers": [
+        "255.255.255.0"
+      ],
+      "hint": "/24 means the first three numbers are the network."
+    },
+    {
+      "id": "what-is-the-default-gateway",
+      "prompt": "What is the default gateway for the computers?",
+      "answers": [
+        "192.168.10.1"
+      ],
+      "hint": "The gateway is the router's address."
+    },
+    {
+      "id": "what-is-the-last-address",
+      "prompt": "What is the last address you can give to a device?",
+      "answers": [
+        "192.168.10.254"
+      ],
+      "hint": "The very last number, 255, is reserved for messages to everyone."
+    },
+    {
+      "id": "how-many-devices-can-this",
+      "prompt": "How many devices can this network hold, counting the router?",
+      "answers": [
+        "254"
+      ],
+      "hint": "There are 256 addresses, and two are reserved."
+    },
+    {
+      "id": "a-pc-shows-169-254",
+      "prompt": "A PC shows 169.254.7.9. Which service didn't answer?",
+      "answers": [
+        "DHCP"
+      ],
+      "hint": "It's the service that hands out addresses automatically."
+    }
+  ]
+}

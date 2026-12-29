@@ -1,0 +1,51 @@
+{
+  "type": "fill-in",
+  "title": "Count the pieces",
+  "instructions": "A full backup runs on Sunday night. Another backup runs every other night. The server fails on Thursday at noon.",
+  "questions": [
+    {
+      "id": "with-nightly-incrementals-how-many",
+      "prompt": "With nightly incrementals, how many backups do you restore in total?",
+      "answers": [
+        "4",
+        "four"
+      ],
+      "hint": "Sunday, Monday, Tuesday and Wednesday."
+    },
+    {
+      "id": "with-nightly-differentials-how-many",
+      "prompt": "With nightly differentials, how many do you restore in total?",
+      "answers": [
+        "2",
+        "two"
+      ],
+      "hint": "The full one and the newest differential."
+    },
+    {
+      "id": "with-a-full-backup-every",
+      "prompt": "With a full backup every night, how many do you restore?",
+      "answers": [
+        "1",
+        "one"
+      ],
+      "hint": "The newest full backup has everything."
+    },
+    {
+      "id": "in-the-3-2-1",
+      "prompt": "In the 3-2-1 rule, how many copies should be in another place?",
+      "answers": [
+        "1",
+        "one"
+      ],
+      "hint": "It's the last number."
+    },
+    {
+      "id": "in-gfs-which-one-is",
+      "prompt": "In GFS, which one is kept the longest: son, father or grandfather?",
+      "answers": [
+        "grandfather"
+      ],
+      "hint": "It's the oldest."
+    }
+  ]
+}

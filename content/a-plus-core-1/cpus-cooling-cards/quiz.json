@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-technician-removes-a-heat",
+      "prompt": "A technician removes a heat sink to check the CPU. What must they do before putting it back?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add more thermal paste on top of the old paste",
+          "explanation": "Old paste dries out and has gaps, so it won't work well."
+        },
+        {
+          "id": "b",
+          "text": "Clean off the old paste and apply new paste",
+          "explanation": "A fresh, thin layer moves heat properly."
+        },
+        {
+          "id": "c",
+          "text": "Leave the surface dry",
+          "explanation": "Without paste, tiny air gaps trap heat."
+        },
+        {
+          "id": "d",
+          "text": "Turn the PC on first to warm the CPU",
+          "explanation": "A CPU without a cooler overheats in seconds."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "after-adding-a-graphics-card",
+      "prompt": "After adding a graphics card, the monitor shows no signal, but the PC sounds normal. What should you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the monitor cable is plugged into the new card",
+          "explanation": "It's often still in the motherboard's port."
+        },
+        {
+          "id": "b",
+          "text": "Whether the hard drive is full",
+          "explanation": "This wouldn't stop the picture."
+        },
+        {
+          "id": "c",
+          "text": "Whether the sound card works",
+          "explanation": "Sound has nothing to do with the picture."
+        },
+        {
+          "id": "d",
+          "text": "Whether the CPU is x86",
+          "explanation": "The PC was working before."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-company-wants-laptops-with",
+      "prompt": "A company wants laptops with very long battery life, but it depends on an old program with its own driver. What is the risk with ARM laptops?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ARM laptops can't use Wi-Fi",
+          "explanation": "They use Wi-Fi like any other laptop."
+        },
+        {
+          "id": "b",
+          "text": "ARM laptops need liquid cooling",
+          "explanation": "They run cool because they use little power."
+        },
+        {
+          "id": "c",
+          "text": "ARM laptops can use only 4 GB of RAM",
+          "explanation": "That limit applies to 32-bit x86."
+        },
+        {
+          "id": "d",
+          "text": "The program or its driver may not run",
+          "explanation": "ARM can translate many programs, but drivers must be made for ARM."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-cpu-has-8-cores",
+      "prompt": "A CPU has 8 cores, and Windows shows 16 logical processors. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A second CPU is installed",
+          "explanation": "Ordinary PCs have one socket."
+        },
+        {
+          "id": "b",
+          "text": "Half of the cores are broken",
+          "explanation": "Broken cores wouldn't add to the count."
+        },
+        {
+          "id": "c",
+          "text": "Each core handles two threads",
+          "explanation": "Multithreading makes each core look like two to Windows."
+        },
+        {
+          "id": "d",
+          "text": "The PC has two graphics cards",
+          "explanation": "Those aren't counted as processors."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-streamer-wants-to-record",
+      "prompt": "A streamer wants to record video from a game console on a PC. Which card do they need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A sound card",
+          "explanation": "This handles only audio."
+        },
+        {
+          "id": "b",
+          "text": "A capture card",
+          "explanation": "It takes in video from another device and records it."
+        },
+        {
+          "id": "c",
+          "text": "A network card",
+          "explanation": "This connects to a network."
+        },
+        {
+          "id": "d",
+          "text": "A second video card",
+          "explanation": "This sends video out. It doesn't record it."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

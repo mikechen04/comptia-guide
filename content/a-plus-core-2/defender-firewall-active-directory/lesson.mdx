@@ -1,0 +1,74 @@
+---
+title: "Defender, firewall and Active Directory"
+objective: "2.2"
+order: 180
+summary: "Built-in protection for one PC, and managing hundreds of PCs from one place."
+status: needs-review
+videos:
+  - youtubeId: "zAArPlmVssU"
+    title: "Defender Antivirus - CompTIA A+ 220-1202 - 2.2"
+  - youtubeId: "VecgTIZTG1g"
+    title: "Windows Firewall - CompTIA A+ 220-1202 - 2.2"
+  - youtubeId: "GuWMKVTMD7k"
+    title: "Active Directory - CompTIA A+ 220-1202 - 2.2"
+---
+
+Windows includes good protection. In a company, Active Directory lets you control that protection, and much more, on every PC at once.
+
+### Microsoft Defender Antivirus
+
+Open **Windows Security**, then Virus & threat protection.
+
+- **Real-time protection** checks files as you open them. Keep it on.
+- **Definitions** describe known malware. They update through Windows Update, often several times a day. With old definitions, new malware gets through.
+
+If you install another antivirus program, Defender usually turns itself off. Two running together can slow the PC and block each other.
+
+### Windows firewall
+
+The firewall controls connections. You can:
+
+- turn it on or off for each network type (domain, private and public)
+- allow or block one **app**
+- allow or block one **port**
+
+Prefer an app rule. A port rule leaves the port open for any program.
+
+### Active Directory
+
+**Active Directory (AD)** is a Microsoft service that stores a company's users, computers and groups. A server that runs it is a **domain controller**.
+
+| Word | What it means |
+|---|---|
+| Domain | The group of users and computers managed together |
+| Join a domain | Connect a PC so the company can manage it. Needs Pro or higher |
+| Organizational unit (OU) | A folder for users and computers, such as "Sales" |
+| Security group | A list of users who get the same access |
+| Group Policy | Rules sent to users and PCs, such as "lock after 10 minutes" |
+| Login script | Runs when a user signs in, for example to connect drives |
+| Home folder | A private folder on the server for each user |
+| Folder redirection | Documents look local but are stored on the server |
+
+### OU or security group?
+
+They sound alike, but the jobs are different. Use an **OU** to apply **policies**. Use a **security group** to give **access**. A new accountant goes into the Accounting OU to get its rules, and into the Accounting group to open its folders.
+
+Give access to groups, not to single people. When someone changes jobs, you move them to another group, and that's all.
+
+### Everyday tasks
+
+- **Forgotten password:** check who the person is, reset it, and choose "User must change password at next logon."
+- **Locked account:** unlock it, then find out why. A phone with the old password saved is a common cause.
+- **Policy missing:** run `gpupdate /force` on the PC.
+
+Folder redirection also makes backups easier, because the files are on the server and not on 200 separate laptops.
+
+<Note title="The PC can't find the domain?">
+Check its DNS server. A PC finds the domain through the company's DNS, so a public DNS server won't work.
+</Note>
+
+### Quick check
+
+- What do you use an OU for?
+- Why must definitions be updated?
+- What does folder redirection do?

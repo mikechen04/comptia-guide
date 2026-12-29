@@ -1,0 +1,71 @@
+---
+title: "Backups"
+objective: "4.3"
+order: 360
+summary: "Full, incremental and differential backups, the 3-2-1 rule, and why you must test them."
+status: needs-review
+videos:
+  - youtubeId: "xJc7-KM-Fsk"
+    title: "Managing Backups - CompTIA A+ 220-1202 - 4.3"
+---
+
+Drives fail, people delete things, and ransomware locks files. A backup is the difference between a bad hour and a closed business.
+
+### Types
+
+| Type | What it copies | To restore, you need |
+|---|---|---|
+| Full | Everything | The full backup |
+| Incremental | Changes since the last backup **of any kind** | The full one and every incremental after it |
+| Differential | Changes since the last **full** backup | The full one and the latest differential |
+| Synthetic full | Builds a new full backup from the older ones | The synthetic full |
+
+### An example
+
+You make a full backup on Sunday. The system fails on Thursday morning.
+
+- **Incremental** each night: restore Sunday, then Monday, Tuesday and Wednesday. That's 4 pieces.
+- **Differential** each night: restore Sunday, then Wednesday. That's 2 pieces.
+
+Incremental is quick to **make** and slow to **restore**. Differential grows each day but is quicker to restore.
+
+A **synthetic full** is created on the backup system from pieces it already has, so the PCs and the network don't have to send everything again.
+
+### The 3-2-1 rule
+
+- **3** copies of the data
+- on **2** different kinds of storage
+- with **1** in another place
+
+**Onsite** copies are fast to restore. **Offsite** copies survive a fire, flood or theft in the building. You want both.
+
+For ransomware, at least one copy should be disconnected or impossible to change. A backup drive that's always plugged in can be encrypted too.
+
+### Grandfather-father-son
+
+**GFS** is a plan for how long to keep backups:
+
+- **Son:** daily, kept for about a week
+- **Father:** weekly, kept for about a month
+- **Grandfather:** monthly, kept for about a year
+
+This lets you go back to last Tuesday or to last March without keeping 365 full copies.
+
+### Restoring
+
+- **In-place:** puts files back where they were and overwrites what's there.
+- **Alternative location:** puts them somewhere else, so you can check them first. This is safer if you're not sure.
+
+### Test it
+
+A backup you've never restored is only a hope. Restore a few files each month, and the whole system once or twice a year. Also check after any big change, because a new server may not be in the backup yet.
+
+<Note title="Incremental or differential?">
+Incremental looks back to the **last backup**. Differential looks back to the **last full** one.
+</Note>
+
+### Quick check
+
+- How many pieces do you need to restore a differential backup?
+- What does the 1 in 3-2-1 mean?
+- Why should you restore files from a backup you hope never to use?

@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-user-has-a-case",
+      "prompt": "A user has a case made for microATX boards. Which board won't fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "ATX",
+          "explanation": "It's larger than microATX, so the case has no room for it."
+        },
+        {
+          "id": "b",
+          "text": "microATX",
+          "explanation": "The case was made for it."
+        },
+        {
+          "id": "c",
+          "text": "Mini-ITX",
+          "explanation": "It's smaller, and its screw holes line up."
+        },
+        {
+          "id": "d",
+          "text": "All of them will fit",
+          "explanation": "The larger ATX board won't."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "you-built-a-pc-everything",
+      "prompt": "You built a PC. Everything is connected, but nothing happens when you press the power button. What is a good first check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The CPU socket type",
+          "explanation": "If the CPU is installed, it already fits."
+        },
+        {
+          "id": "b",
+          "text": "The Windows license",
+          "explanation": "The PC isn't even turning on."
+        },
+        {
+          "id": "c",
+          "text": "The monitor's refresh rate",
+          "explanation": "This can't stop the PC from turning on."
+        },
+        {
+          "id": "d",
+          "text": "The power button wires on the front panel header",
+          "explanation": "If they're on the wrong pins, the button does nothing."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "you-have-an-x1-network",
+      "prompt": "You have an x1 network card, and only an x16 slot is free. What happens if you use it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It will damage the board",
+          "explanation": "PCIe is designed to allow this."
+        },
+        {
+          "id": "b",
+          "text": "It will run 16 times faster",
+          "explanation": "The card still uses only one lane."
+        },
+        {
+          "id": "c",
+          "text": "It works normally",
+          "explanation": "PCIe cards work in slots that are the same length or longer."
+        },
+        {
+          "id": "d",
+          "text": "It won't fit",
+          "explanation": "A short card fits in a longer PCIe slot."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "an-older-board-has-the",
+      "prompt": "An older board has the right socket for a new CPU, but the PC doesn't start with it. What is the most likely fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the case",
+          "explanation": "The case doesn't affect the CPU."
+        },
+        {
+          "id": "b",
+          "text": "Update the BIOS using the old CPU",
+          "explanation": "The board may not know the newer CPU until it's updated."
+        },
+        {
+          "id": "c",
+          "text": "Move the RAM to a PCIe slot",
+          "explanation": "RAM doesn't fit there."
+        },
+        {
+          "id": "d",
+          "text": "Add an eSATA drive",
+          "explanation": "Drives don't affect CPU support."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "where-does-a-modern-graphics",
+      "prompt": "Where does a modern graphics card go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In a PCIe x16 slot",
+          "explanation": "It has the most lanes, and graphics cards need them."
+        },
+        {
+          "id": "b",
+          "text": "In an M.2 slot",
+          "explanation": "This is for small SSDs and Wi-Fi cards."
+        },
+        {
+          "id": "c",
+          "text": "On a SATA connector",
+          "explanation": "This is for drives."
+        },
+        {
+          "id": "d",
+          "text": "On a USB header",
+          "explanation": "This is for the ports on the front of the case."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

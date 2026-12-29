@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "you-need-to-find-which",
+      "prompt": "You need to find which of 60 unlabeled cables in a closet goes to a desk on the third floor. Which tool do you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A crimper",
+          "explanation": "This attaches plugs to cables."
+        },
+        {
+          "id": "b",
+          "text": "A toner probe",
+          "explanation": "You put a tone on the cable at the desk, then find it by sound in the closet."
+        },
+        {
+          "id": "c",
+          "text": "A loopback plug",
+          "explanation": "This tests a port, not a bundle of cables."
+        },
+        {
+          "id": "d",
+          "text": "A Wi-Fi analyzer",
+          "explanation": "This looks at wireless signals."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "youre-connecting-the-wires-in",
+      "prompt": "You're connecting the wires in the walls to the back of a patch panel. Which tool do you need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A punchdown tool",
+          "explanation": "It pushes each wire into its slot on a panel or wall jack."
+        },
+        {
+          "id": "b",
+          "text": "A crimper",
+          "explanation": "This puts a plug on the end of a cable."
+        },
+        {
+          "id": "c",
+          "text": "A network tap",
+          "explanation": "This copies traffic for monitoring."
+        },
+        {
+          "id": "d",
+          "text": "A cable tester",
+          "explanation": "Use this afterward, to check your work."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-laptop-wont-connect-with",
+      "prompt": "A laptop won't connect with any cable, on any network. How do you check whether its network port is broken?",
+      "options": [
+        {
+          "id": "a",
+          "text": "With a toner probe",
+          "explanation": "This finds cables."
+        },
+        {
+          "id": "b",
+          "text": "With a cable stripper",
+          "explanation": "This removes a cable's outer cover."
+        },
+        {
+          "id": "c",
+          "text": "With a punchdown tool",
+          "explanation": "This wires panels and jacks."
+        },
+        {
+          "id": "d",
+          "text": "With a loopback plug",
+          "explanation": "It returns the port's own signal. If the test fails, the port is bad."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "you-made-a-new-network",
+      "prompt": "You made a new network cable, and the computer doesn't detect a connection. What should you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the computer's network card",
+          "explanation": "The new cable is the thing that changed, so suspect it first."
+        },
+        {
+          "id": "b",
+          "text": "Use a Wi-Fi analyzer",
+          "explanation": "This is for wireless problems."
+        },
+        {
+          "id": "c",
+          "text": "Check the cable with a cable tester",
+          "explanation": "It shows whether a wire is broken, crossed or missing."
+        },
+        {
+          "id": "d",
+          "text": "Install a network tap",
+          "explanation": "A tap copies traffic. It won't show a bad wire."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-security-team-wants-a",
+      "prompt": "A security team wants a copy of all traffic on one link without slowing it down. What should they install?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A PoE injector",
+          "explanation": "This adds power to a cable."
+        },
+        {
+          "id": "b",
+          "text": "A network tap",
+          "explanation": "It copies the traffic to a monitoring device while the original keeps flowing."
+        },
+        {
+          "id": "c",
+          "text": "A crimper",
+          "explanation": "This is a tool for making cables."
+        },
+        {
+          "id": "d",
+          "text": "A toner probe",
+          "explanation": "This finds one cable among many."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

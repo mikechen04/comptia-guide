@@ -1,0 +1,35 @@
+{
+  "type": "order",
+  "title": "Fix a PC that won't start",
+  "instructions": "It began crashing after an update. Go from the gentlest step to the most drastic.",
+  "steps": [
+    {
+      "id": "write-down-the-stop-code",
+      "text": "Write down the stop code"
+    },
+    {
+      "id": "open-the-recovery-environment",
+      "text": "Open the recovery environment"
+    },
+    {
+      "id": "try-startup-repair",
+      "text": "Try Startup Repair"
+    },
+    {
+      "id": "start-in-safe-mode-and",
+      "text": "Start in safe mode and undo the update"
+    },
+    {
+      "id": "use-system-restore",
+      "text": "Use System Restore"
+    },
+    {
+      "id": "copy-the-users-files-to",
+      "text": "Copy the user's files to another drive"
+    },
+    {
+      "id": "use-reset-this-pc",
+      "text": "Use Reset this PC"
+    }
+  ]
+}

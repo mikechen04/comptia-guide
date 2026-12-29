@@ -1,0 +1,63 @@
+{
+  "type": "fill-in",
+  "title": "Ports from memory",
+  "instructions": "Type the port number for each service. Try it without looking back.",
+  "questions": [
+    {
+      "id": "ssh",
+      "prompt": "SSH",
+      "answers": [
+        "22"
+      ],
+      "hint": "It's the encrypted replacement for port 23."
+    },
+    {
+      "id": "dns",
+      "prompt": "DNS",
+      "answers": [
+        "53"
+      ],
+      "hint": "It turns names into addresses. The number is in the low fifties."
+    },
+    {
+      "id": "https",
+      "prompt": "HTTPS",
+      "answers": [
+        "443"
+      ],
+      "hint": "The secure version of port 80."
+    },
+    {
+      "id": "rdp",
+      "prompt": "RDP",
+      "answers": [
+        "3389"
+      ],
+      "hint": "Four digits, starting with 33."
+    },
+    {
+      "id": "smb-file-sharing",
+      "prompt": "SMB file sharing",
+      "answers": [
+        "445"
+      ],
+      "hint": "Two more than HTTPS."
+    },
+    {
+      "id": "imap",
+      "prompt": "IMAP",
+      "answers": [
+        "143"
+      ],
+      "hint": "Three digits, starting with 14."
+    },
+    {
+      "id": "telnet",
+      "prompt": "Telnet",
+      "answers": [
+        "23"
+      ],
+      "hint": "One more than SSH."
+    }
+  ]
+}

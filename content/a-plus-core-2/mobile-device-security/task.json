@@ -1,0 +1,35 @@
+{
+  "type": "order",
+  "title": "A phone is stolen",
+  "instructions": "It belongs to the company. Put your steps in order.",
+  "steps": [
+    {
+      "id": "ask-when-and-where-the",
+      "text": "Ask when and where the phone was last seen"
+    },
+    {
+      "id": "try-to-find-it-with",
+      "text": "Try to find it with the locator app"
+    },
+    {
+      "id": "lock-it-remotely-and-show",
+      "text": "Lock it remotely and show a contact number"
+    },
+    {
+      "id": "erase-it-remotely-if-it",
+      "text": "Erase it remotely if it can't be recovered"
+    },
+    {
+      "id": "change-the-passwords-of-accounts",
+      "text": "Change the passwords of accounts used on it"
+    },
+    {
+      "id": "tell-the-carrier-to-block",
+      "text": "Tell the carrier to block the SIM"
+    },
+    {
+      "id": "set-up-a-new-phone",
+      "text": "Set up a new phone from the backup"
+    }
+  ]
+}

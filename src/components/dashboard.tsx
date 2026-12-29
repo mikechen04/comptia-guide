@@ -1,16 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import type { Question } from "@/lib/content/schema";
+import { loadQuestions } from "@/lib/load-questions";
 import { missedQuestions, nextUp } from "@/lib/progress/progress";
 import { useProgress } from "@/lib/progress/use-progress";
 import { primaryButton } from "./button";
 import { CertProgress } from "./cert-progress";
+import { InlineCode } from "./inline-code";
 
 export type DashboardCert = {
   slug: string;
   title: string;
-  lessons: { id: string; title: string; written: boolean; questions: Question[] }[];
+  lessons: { id: string; title: string; written: boolean; answers: { id: string; answer: string }[] }[];
 };
 
 export function Dashboard({ certs }: { certs: DashboardCert[] }) {
@@ -18,17 +21,17 @@ export function Dashboard({ certs }: { certs: DashboardCert[] }) {
   const lessons = certs.flatMap((cert) => cert.lessons).filter((lesson) => lesson.written);
 
   // Continue in the cert that was open last, or the first one for a new visitor.
+  // Once that one is finished, move on to a cert that isn't.
   const last = progress.lastLesson?.lessonId;
-  const activeCert = certs.find((cert) => cert.lessons.some((lesson) => lesson.id === last)) ?? certs[0];
-  const activeIds = activeCert?.lessons.filter((lesson) => lesson.written).map((lesson) => lesson.id) ?? [];
-  const upNext = lessons.find((lesson) => lesson.id === nextUp(progress, activeIds));
+  const lastCert = certs.find((cert) => cert.lessons.some((lesson) => lesson.id === last)) ?? certs[0];
+  const nextIn = (cert?: DashboardCert) =>
+    nextUp(progress, cert?.lessons.filter((lesson) => lesson.written).map((lesson) => lesson.id) ?? []);
+  const activeCert = [lastCert, ...certs].find(nextIn);
+  const upNext = lessons.find((lesson) => lesson.id === nextIn(activeCert));
 
-  const missed = lessons.flatMap((lesson) =>
-    missedQuestions(progress, lesson.id, lesson.questions).map(({ questionId, picked }) => {
-      const question = lesson.questions.find((q) => q.id === questionId);
-      return { lesson, question, picked: question?.options.find((option) => option.id === picked) };
-    }),
-  );
+  const missed = lessons
+    .map((lesson) => ({ lesson, questions: missedQuestions(progress, lesson.id, lesson.answers) }))
+    .filter(({ questions }) => questions.length > 0);
 
   return (
     <>
@@ -47,7 +50,7 @@ export function Dashboard({ certs }: { certs: DashboardCert[] }) {
             </Link>
           </div>
         ) : (
-          <p className="mt-3 text-muted">You finished every lesson that&apos;s ready in {activeCert?.title}.</p>
+          <p className="mt-3 text-muted">You finished every lesson that&apos;s ready.</p>
         )}
       </section>
 
@@ -79,33 +82,78 @@ export function Dashboard({ certs }: { certs: DashboardCert[] }) {
             : "None right now. Questions you get wrong in a quiz show up here."}
         </p>
         <ul className="mt-6 space-y-5">
-          {missed.map(({ lesson, question, picked }) => {
-            const right = question?.options.find((option) => option.id === question.answer);
-            if (!question || !right) return null;
-            return (
-              <li key={`${lesson.id}/${question.id}`} className="rounded-lg border border-line bg-surface p-6">
-                <h3 className="font-semibold">{question.prompt}</h3>
-                <dl className="mt-3 space-y-2">
-                  {picked && (
-                    <div>
-                      <dt className="inline font-semibold text-wrong">Your answer: </dt>
-                      <dd className="inline">{picked.text}</dd>
-                    </div>
-                  )}
-                  <div>
-                    <dt className="inline font-semibold text-accent">Correct answer: </dt>
-                    <dd className="inline">{right.text}</dd>
-                  </div>
-                </dl>
-                <p className="mt-2 text-muted">{right.explanation}</p>
-                <Link href={`/certs/${lesson.id}#quiz`} className="mt-4 inline-block text-accent underline underline-offset-4">
-                  Retake the {lesson.title} quiz
-                </Link>
-              </li>
-            );
-          })}
+          {missed.map(({ lesson, questions }) => (
+            <MissedInLesson key={lesson.id} lessonId={lesson.id} lessonTitle={lesson.title} missed={questions} />
+          ))}
         </ul>
       </section>
     </>
   );
+}
+
+type MissedProps = { lessonId: string; lessonTitle: string; missed: { questionId: string; picked: string }[] };
+
+function MissedInLesson({ lessonId, lessonTitle, missed }: MissedProps) {
+  const [questions, setQuestions] = useState<Question[] | "failed" | null>(null);
+
+  useEffect(() => {
+    let current = true;
+    loadQuestions(lessonId).then(
+      (loaded) => current && setQuestions(loaded),
+      () => current && setQuestions("failed"),
+    );
+    return () => {
+      current = false;
+    };
+  }, [lessonId]);
+
+  const retake = (
+    <Link href={`/certs/${lessonId}#quiz`} className="mt-4 inline-block text-accent underline underline-offset-4">
+      Retake the {lessonTitle} quiz
+    </Link>
+  );
+
+  if (!questions || questions === "failed") {
+    return (
+      <li className="rounded-lg border border-line bg-surface p-6">
+        <p className="text-muted">
+          {questions ? `${missed.length} to review in ${lessonTitle}. The questions didn't load.` : "Loading questions…"}
+        </p>
+        {questions && retake}
+      </li>
+    );
+  }
+  return missed.map(({ questionId, picked }) => {
+    const question = questions.find((q) => q.id === questionId);
+    const right = question?.options.find((option) => option.id === question.answer);
+    const wrong = question?.options.find((option) => option.id === picked);
+    if (!question || !right) return null;
+    return (
+      <li key={questionId} className="rounded-lg border border-line bg-surface p-6">
+        <h3 className="font-semibold">
+          <InlineCode text={question.prompt} />
+        </h3>
+        <dl className="mt-3 space-y-2">
+          {wrong && (
+            <div>
+              <dt className="inline font-semibold text-wrong">Your answer: </dt>
+              <dd className="inline">
+                <InlineCode text={wrong.text} />
+              </dd>
+            </div>
+          )}
+          <div>
+            <dt className="inline font-semibold text-accent">Correct answer: </dt>
+            <dd className="inline">
+              <InlineCode text={right.text} />
+            </dd>
+          </div>
+        </dl>
+        <p className="mt-2 text-muted">
+          <InlineCode text={right.explanation} />
+        </p>
+        {retake}
+      </li>
+    );
+  });
 }

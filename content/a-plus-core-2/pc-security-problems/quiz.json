@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-user-types-their-banks",
+      "prompt": "A user types their bank's address but lands on another site. Only this PC is affected, and all of its browsers do it. What should you check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The router's DNS settings",
+          "explanation": "Then other devices would be affected too."
+        },
+        {
+          "id": "b",
+          "text": "The bank's website",
+          "explanation": "Other PCs reach it."
+        },
+        {
+          "id": "c",
+          "text": "The hosts file and proxy settings on the PC",
+          "explanation": "They affect every browser on just this PC."
+        },
+        {
+          "id": "d",
+          "text": "The monitor cable",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-full-screen-message-with",
+      "prompt": "A full-screen message with a siren says to call Microsoft right away. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Call the number",
+          "explanation": "It belongs to scammers."
+        },
+        {
+          "id": "b",
+          "text": "Close the browser with Task Manager, then clear its data",
+          "explanation": "It's only a web page made to scare people."
+        },
+        {
+          "id": "c",
+          "text": "Pay for the suggested program",
+          "explanation": "This is what they want."
+        },
+        {
+          "id": "d",
+          "text": "Give remote access so that they can help",
+          "explanation": "This gives an attacker the PC."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "small-ads-slide-into-the",
+      "prompt": "Small ads slide into the corner of the desktop, even when no website is open. Scans find nothing. What is likely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The user allowed notifications from a website",
+          "explanation": "Remove that site in the browser's notification settings."
+        },
+        {
+          "id": "b",
+          "text": "The monitor is failing",
+          "explanation": "A failing screen doesn't create ads."
+        },
+        {
+          "id": "c",
+          "text": "The hard drive is full",
+          "explanation": "This doesn't show ads."
+        },
+        {
+          "id": "d",
+          "text": "The BIOS is too old",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "youre-looking-at-a-pc",
+      "prompt": "You're looking at a PC while its files are being renamed one after another. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Start a full scan",
+          "explanation": "Files would keep being encrypted during the scan."
+        },
+        {
+          "id": "b",
+          "text": "Update Windows",
+          "explanation": "This takes too long."
+        },
+        {
+          "id": "c",
+          "text": "Email the user's manager",
+          "explanation": "Tell them soon, but first stop the damage."
+        },
+        {
+          "id": "d",
+          "text": "Disconnect it from the network",
+          "explanation": "This protects shared folders and other PCs."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "every-device-in-an-office",
+      "prompt": "Every device in an office is sent to strange websites, including phones. What do you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The extensions on one laptop",
+          "explanation": "This would affect only that laptop."
+        },
+        {
+          "id": "b",
+          "text": "The hosts file on one PC",
+          "explanation": "This would affect only that PC."
+        },
+        {
+          "id": "c",
+          "text": "The DNS settings in the router",
+          "explanation": "Every device gets its DNS from there."
+        },
+        {
+          "id": "d",
+          "text": "The phones' screen locks",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

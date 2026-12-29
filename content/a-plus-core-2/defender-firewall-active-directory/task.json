@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Use the right AD tool",
+  "instructions": "Match each job to the tool. Use each one once.",
+  "pairs": [
+    {
+      "id": "lock-every-sales-pc-after",
+      "left": "Lock every Sales PC after ten minutes",
+      "right": "Group Policy"
+    },
+    {
+      "id": "give-30-people-access-to",
+      "left": "Give 30 people access to one folder",
+      "right": "Security group"
+    },
+    {
+      "id": "keep-sales-users-and-pcs",
+      "left": "Keep Sales users and PCs together so rules can apply",
+      "right": "Organizational unit"
+    },
+    {
+      "id": "connect-drive-s-each-time",
+      "left": "Connect drive S: each time someone signs in",
+      "right": "Login script"
+    },
+    {
+      "id": "store-everyones-documents-folder-on",
+      "left": "Store everyone's Documents folder on the server",
+      "right": "Folder redirection"
+    },
+    {
+      "id": "let-the-company-manage-a",
+      "left": "Let the company manage a new laptop",
+      "right": "Join the domain"
+    }
+  ]
+}

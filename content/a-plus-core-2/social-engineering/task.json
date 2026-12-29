@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Name the trick",
+  "instructions": "Match each story to its name. Use each one once.",
+  "pairs": [
+    {
+      "id": "a-caller-says-theyre-from",
+      "left": "A caller says they're from your bank",
+      "right": "Vishing"
+    },
+    {
+      "id": "a-sticker-with-a-code",
+      "left": "A sticker with a code covers the real one on a parking meter",
+      "right": "QR phishing"
+    },
+    {
+      "id": "the-boss-emails-an-urgent",
+      "left": "\"The boss\" emails an urgent payment request",
+      "right": "Business email compromise"
+    },
+    {
+      "id": "someone-watches-you-type-a",
+      "left": "Someone watches you type a PIN on a train",
+      "right": "Shoulder surfing"
+    },
+    {
+      "id": "a-stranger-walks-in-behind",
+      "left": "A stranger walks in behind you",
+      "right": "Tailgating"
+    },
+    {
+      "id": "someone-searches-the-trash-for",
+      "left": "Someone searches the trash for bills",
+      "right": "Dumpster diving"
+    }
+  ]
+}

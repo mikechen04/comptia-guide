@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Where does it plug in?",
+  "instructions": "Match each part to its place on the motherboard. Use each one once.",
+  "pairs": [
+    {
+      "id": "graphics-card",
+      "left": "Graphics card",
+      "right": "PCIe x16 slot"
+    },
+    {
+      "id": "2-5-inch-ssd",
+      "left": "2.5-inch SSD",
+      "right": "SATA connector"
+    },
+    {
+      "id": "nvme-drive",
+      "left": "NVMe drive",
+      "right": "M.2 slot"
+    },
+    {
+      "id": "main-cable-from-the-power",
+      "left": "Main cable from the power supply",
+      "right": "24-pin connector"
+    },
+    {
+      "id": "power-button-from-the-case",
+      "left": "Power button from the case",
+      "right": "Front panel header"
+    },
+    {
+      "id": "case-fan",
+      "left": "Case fan",
+      "right": "Fan header"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "three-access-points-in-one",
+      "prompt": "Three access points in one US office all use 2.4 GHz. Which channels should they use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1, 2 and 3",
+          "explanation": "These sit so close together that they overlap heavily."
+        },
+        {
+          "id": "b",
+          "text": "6, 7 and 8",
+          "explanation": "Neighboring channels overlap, so these would interfere."
+        },
+        {
+          "id": "c",
+          "text": "1, 6 and 11",
+          "explanation": "These are the only three 2.4 GHz channels in the US that don't overlap."
+        },
+        {
+          "id": "d",
+          "text": "All three on channel 6",
+          "explanation": "They'd have to take turns, which slows everyone down."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-smart-sensor-in-a",
+      "prompt": "A smart sensor in a far shed keeps dropping off a 5 GHz network. What is the best first fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Connect it to a 6 GHz network",
+          "explanation": "6 GHz has an even shorter range."
+        },
+        {
+          "id": "b",
+          "text": "Connect it to the 2.4 GHz network",
+          "explanation": "2.4 GHz reaches farther and passes through walls better. A sensor doesn't need much speed."
+        },
+        {
+          "id": "c",
+          "text": "Set the 5 GHz channel wider",
+          "explanation": "A wider channel adds speed, not distance."
+        },
+        {
+          "id": "d",
+          "text": "Turn off encryption",
+          "explanation": "This makes the network unsafe and doesn't improve the range."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "which-standard-works-only-in",
+      "prompt": "Which standard works only in the 5 GHz band?",
+      "options": [
+        {
+          "id": "a",
+          "text": "802.11ac",
+          "explanation": "Wi-Fi 5 runs in the 5 GHz band only."
+        },
+        {
+          "id": "b",
+          "text": "802.11n",
+          "explanation": "Wi-Fi 4 can use 2.4 and 5 GHz."
+        },
+        {
+          "id": "c",
+          "text": "802.11g",
+          "explanation": "This older standard uses 2.4 GHz."
+        },
+        {
+          "id": "d",
+          "text": "802.11ax",
+          "explanation": "Wi-Fi 6 uses 2.4 and 5 GHz, and 6E adds 6 GHz."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "wi-fi-in-a-break",
+      "prompt": "Wi-Fi in a break room gets slow whenever someone heats up lunch. What is going on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The microwave uses up the internet connection",
+          "explanation": "A microwave oven doesn't use the network."
+        },
+        {
+          "id": "b",
+          "text": "The access point is switching countries",
+          "explanation": "The region setting doesn't change by itself."
+        },
+        {
+          "id": "c",
+          "text": "The channel is too narrow",
+          "explanation": "Width stays the same all day. The problem comes and goes with the microwave."
+        },
+        {
+          "id": "d",
+          "text": "The microwave oven is interfering with the 2.4 GHz band",
+          "explanation": "Microwave ovens leak a little energy in that band. Moving devices to 5 GHz helps."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-warehouse-wants-to-scan",
+      "prompt": "A warehouse wants to scan many boxes at once without lining up each label. Which technology fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bluetooth headsets",
+          "explanation": "Bluetooth links accessories and isn't made for tagging stock."
+        },
+        {
+          "id": "b",
+          "text": "NFC phones",
+          "explanation": "NFC needs each item to be within a few centimeters."
+        },
+        {
+          "id": "c",
+          "text": "RFID tags",
+          "explanation": "A reader can pick up many RFID tags by radio, with no line of sight."
+        },
+        {
+          "id": "d",
+          "text": "802.11b",
+          "explanation": "This is an old Wi-Fi standard, not a tagging system."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+---
+title: "Motherboards"
+objective: "3.5"
+order: 220
+summary: "The board everything plugs into: sizes, slots, headers and what fits together."
+status: needs-review
+videos:
+  - youtubeId: "dbxM_LFMXpw"
+    title: "Motherboards - CompTIA A+ 220-1201 - 3.5"
+  - youtubeId: "QvPX1XJwJH8"
+    title: "Motherboard Expansion Slots - CompTIA A+ 220-1201 - 3.5"
+  - youtubeId: "UjJwjjwa6Q0"
+    title: "Motherboard Connections - CompTIA A+ 220-1201 - 3.5"
+  - youtubeId: "O5wA53NYv1M"
+    title: "Motherboard Compatibility - CompTIA A+ 220-1201 - 3.5"
+---
+
+The motherboard connects every part of the computer. When you buy or replace one, the question is always the same: does everything fit?
+
+### Sizes
+
+| Form factor | Size | Good for |
+|---|---|---|
+| ATX | 12 x 9.6 in | Full-size desktops, with the most slots |
+| microATX | 9.6 x 9.6 in | Smaller, cheaper desktops |
+| Mini-ITX | 6.7 x 6.7 in | Tiny PCs, usually with one slot |
+
+A smaller board normally fits in a larger case, because the screw holes line up. A larger board won't fit in a smaller case.
+
+### Expansion slots
+
+- **PCI:** old. You may see it in older office or factory machines.
+- **PCI Express (PCIe):** the modern slot. It comes in sizes x1, x4, x8 and x16, which tell you how many **lanes** it has. More lanes carry more data.
+
+Graphics cards use the long x16 slot. A small card works in a longer slot, so an x1 network card runs fine in an x16 slot. A newer card also works in an older slot, but at the older speed.
+
+### Connections on the board
+
+| Connector | For |
+|---|---|
+| 24-pin | Main power |
+| 4 or 8-pin near the CPU | CPU power |
+| SATA | Drives |
+| M.2 | Small SSDs and Wi-Fi cards |
+| Fan header | Fans, usually 3 or 4 pins |
+| USB header | The USB ports on the front of the case |
+| Front panel header | Power button, reset button and lights |
+| eSATA | External drives, on the back of some boards |
+
+A **header** is a group of bare pins where you plug in a small cable from the case. If a new PC doesn't start when you press the button, check the front panel header first. The button may be on the wrong pins.
+
+### CPU sockets
+
+The CPU sits in a **socket**, and it must match exactly.
+
+- **Intel** desktop CPUs use **LGA**. The pins are in the socket.
+- **AMD** used **PGA** for years, with the pins on the CPU. Newer AMD desktop CPUs also use LGA.
+
+An Intel CPU never fits an AMD board. Even within one brand, a new CPU may need a different socket. Servers often have **multisocket** boards that hold two or more CPUs.
+
+<Note title="Same socket isn't always enough">
+A board may need a BIOS update before it recognizes a newer CPU. Check the maker's list of supported CPUs before you buy.
+</Note>
+
+### Check before you buy
+
+1. Does the board fit the case?
+2. Does the CPU match the socket and the supported list?
+3. Is the RAM the right generation?
+4. Are there enough slots and drive connectors?
+5. Does the power supply have the right plugs?
+
+### Quick check
+
+- Which form factor is the smallest of the three?
+- Which slot does a graphics card use?
+- What's the front panel header for?

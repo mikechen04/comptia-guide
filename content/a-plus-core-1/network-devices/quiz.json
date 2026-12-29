@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-small-company-wants-separate",
+      "prompt": "A small company wants separate networks for phones and computers on one switch. What does it need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An unmanaged switch",
+          "explanation": "These can't be configured, so they can't do VLANs."
+        },
+        {
+          "id": "b",
+          "text": "A managed switch",
+          "explanation": "Managed switches support VLANs, which split one switch into several networks."
+        },
+        {
+          "id": "c",
+          "text": "A patch panel",
+          "explanation": "This only organizes cables."
+        },
+        {
+          "id": "d",
+          "text": "A cable modem",
+          "explanation": "This connects a building to a cable provider."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "youre-installing-one-ceiling-access",
+      "prompt": "You're installing one ceiling access point where there's no power outlet. The switch has no PoE. What is the cheapest fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a PoE injector to that cable",
+          "explanation": "An injector adds power to one cable without replacing the switch."
+        },
+        {
+          "id": "b",
+          "text": "Replace the switch with a larger unmanaged one",
+          "explanation": "More ports don't provide power."
+        },
+        {
+          "id": "c",
+          "text": "Install a patch panel",
+          "explanation": "A patch panel doesn't supply power."
+        },
+        {
+          "id": "d",
+          "text": "Use a longer network cable",
+          "explanation": "The cable still wouldn't carry any power."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-home-gets-fiber-internet",
+      "prompt": "A home gets fiber internet. Which device turns the light signal into an electrical one?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A cable modem",
+          "explanation": "This is for cable TV lines."
+        },
+        {
+          "id": "b",
+          "text": "A DSL modem",
+          "explanation": "This is for telephone lines."
+        },
+        {
+          "id": "c",
+          "text": "A NIC",
+          "explanation": "A NIC connects one computer to a network."
+        },
+        {
+          "id": "d",
+          "text": "An ONT",
+          "explanation": "An optical network terminal is where the fiber line ends and Ethernet begins."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "which-device-connects-two-different",
+      "prompt": "Which device connects two different networks, such as an office network and the internet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A switch",
+          "explanation": "A switch joins devices within the same network."
+        },
+        {
+          "id": "b",
+          "text": "An access point",
+          "explanation": "This adds wireless devices to an existing network."
+        },
+        {
+          "id": "c",
+          "text": "A router",
+          "explanation": "Routers pass traffic from one network to another."
+        },
+        {
+          "id": "d",
+          "text": "A PoE injector",
+          "explanation": "This only adds power to a cable."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-camera-needs-about-25",
+      "prompt": "A camera needs about 25 watts. Which is the lowest PoE standard that can support it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "802.3af",
+          "explanation": "It supplies about 15 watts, which isn't enough."
+        },
+        {
+          "id": "b",
+          "text": "802.3at",
+          "explanation": "PoE+ supplies up to 30 watts from the switch, and 25.5 watts reaches the device."
+        },
+        {
+          "id": "c",
+          "text": "802.11ax",
+          "explanation": "This is a Wi-Fi standard. It has nothing to do with power."
+        },
+        {
+          "id": "d",
+          "text": "802.3bt",
+          "explanation": "This would work, but it gives far more power than needed, so it isn't the lowest."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

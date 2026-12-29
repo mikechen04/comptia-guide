@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-phones-system-update-fails",
+      "prompt": "A phone's system update fails each time with a \"not enough space\" message. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move photos to the cloud and remove unused apps",
+          "explanation": "This frees the storage that the update needs."
+        },
+        {
+          "id": "b",
+          "text": "Replace the battery",
+          "explanation": "The message is about space."
+        },
+        {
+          "id": "c",
+          "text": "Turn on airplane mode",
+          "explanation": "The phone then couldn't download the update."
+        },
+        {
+          "id": "d",
+          "text": "Turn off the rotation lock",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-user-says-their-tablets",
+      "prompt": "A user says their tablet's screen stays upright in every app. What do you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Wi-Fi password",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "b",
+          "text": "The charging port",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "c",
+          "text": "The digitizer",
+          "explanation": "Touch works fine."
+        },
+        {
+          "id": "d",
+          "text": "The rotation lock",
+          "explanation": "It's easy to turn on by accident."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-phone-cant-pay-at",
+      "prompt": "A phone can't pay at the store's reader. It has a thick metal case. What should the user try?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on the hotspot",
+          "explanation": "Payments don't use it."
+        },
+        {
+          "id": "b",
+          "text": "Clear the browser history",
+          "explanation": "This has no effect on payments."
+        },
+        {
+          "id": "c",
+          "text": "Take off the case and check that NFC is on",
+          "explanation": "Metal blocks NFC, which works only at a very short distance."
+        },
+        {
+          "id": "d",
+          "text": "Change the carrier",
+          "explanation": "NFC doesn't use the cellular network."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "one-app-closes-right-after",
+      "prompt": "One app closes right after opening, but all other apps work. What do you try first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A factory reset",
+          "explanation": "This is the last step, not the first."
+        },
+        {
+          "id": "b",
+          "text": "Update that app",
+          "explanation": "Problems in just one app are often fixed by its newest version."
+        },
+        {
+          "id": "c",
+          "text": "A new battery",
+          "explanation": "Other apps work."
+        },
+        {
+          "id": "d",
+          "text": "A new SIM card",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "wireless-earbuds-wont-connect-to",
+      "prompt": "Wireless earbuds won't connect to a user's phone, but the case shows they're charged. What is a common reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They're still connected to the user's laptop",
+          "explanation": "Many earbuds stay with the last device until it lets go."
+        },
+        {
+          "id": "b",
+          "text": "The phone's screen is too bright",
+          "explanation": "This doesn't affect Bluetooth."
+        },
+        {
+          "id": "c",
+          "text": "The phone needs a VPN",
+          "explanation": "This isn't used for earbuds."
+        },
+        {
+          "id": "d",
+          "text": "The earbuds need an Ethernet cable",
+          "explanation": "They're wireless."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

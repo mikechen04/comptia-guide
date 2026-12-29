@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Where is that setting?",
+  "instructions": "Match each request to the place. Use each one once.",
+  "pairs": [
+    {
+      "id": "remove-this-old-program",
+      "left": "\"Remove this old program.\"",
+      "right": "Programs and Features"
+    },
+    {
+      "id": "show-me-hidden-files",
+      "left": "\"Show me hidden files.\"",
+      "right": "File Explorer Options"
+    },
+    {
+      "id": "do-nothing-when-i-close",
+      "left": "\"Do nothing when I close the lid.\"",
+      "right": "Power Options"
+    },
+    {
+      "id": "my-clock-is-an-hour",
+      "left": "\"My clock is an hour off.\"",
+      "right": "Time & Language"
+    },
+    {
+      "id": "make-the-text-easier-for",
+      "left": "\"Make the text easier for me to see.\"",
+      "right": "Ease of Access"
+    },
+    {
+      "id": "change-my-sign-in-pin",
+      "left": "\"Change my sign-in PIN.\"",
+      "right": "Accounts"
+    }
+  ]
+}

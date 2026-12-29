@@ -1,0 +1,85 @@
+---
+title: "Linux commands"
+objective: "1.9"
+order: 120
+summary: "The commands on the exam, grouped by what you want to do."
+status: needs-review
+videos:
+  - youtubeId: "ig0X_dR68Ac"
+    title: "Linux Commands Part 1 - CompTIA A+ 220-1202 - 1.9"
+  - youtubeId: "rtL8aKAFlqc"
+    title: "Linux Commands Part 2 - CompTIA A+ 220-1202 - 1.9"
+---
+
+Linux commands are short, and most do just one thing. Learn them in groups, and try them in a virtual machine if you can.
+
+### Files and folders
+
+| Command | What it does |
+|---|---|
+| `pwd` | Shows which folder you're in |
+| `ls` | Lists files. `ls -l` adds details, and `ls -a` shows hidden files |
+| `cp a.txt b.txt` | Copies |
+| `mv a.txt docs/` | Moves. It also renames |
+| `rm a.txt` | Deletes. There's no trash can |
+| `cat a.txt` | Shows a file's contents |
+
+<Note title="Be careful with rm -r">
+`rm -r folder` deletes a folder and everything in it, with no way back. Run `pwd` first so you know where you are.
+</Note>
+
+### Finding things
+
+- `find /home -name "report.txt"` searches for a **file** by name.
+- `grep "error" log.txt` searches for **text inside** a file.
+
+### Permissions
+
+`ls -l` shows something like `rwxr-xr--`. It's three groups of three: the **owner**, the **group** and **everyone else**. The letters mean read, write and execute (run).
+
+Each letter has a number: read is 4, write is 2 and execute is 1. Add them up for each group:
+
+| Number | Means |
+|---|---|
+| 7 | Read, write and execute |
+| 6 | Read and write |
+| 5 | Read and execute |
+| 4 | Read only |
+| 0 | Nothing |
+
+So `chmod 640 pay.txt` lets the owner read and write, lets the group read, and gives everyone else nothing.
+
+`chown ana pay.txt` makes Ana the owner.
+
+### The system
+
+| Command | What it does |
+|---|---|
+| `top` | Shows running programs, updated live |
+| `ps` | Lists running programs once. `ps aux` lists all of them |
+| `df -h` | Shows free space on each drive |
+| `du -h folder` | Shows how much space a folder uses |
+| `mount` | Connects a drive to a folder |
+| `fsck` | Checks and repairs a file system. Never run it on a mounted drive |
+
+To remember them: `df` is **d**isk **f**ree, and `du` is **d**isk **u**sage.
+
+### The network
+
+- `ip addr` shows your address
+- `ping` tests a connection. It keeps going until you press Ctrl + C.
+- `traceroute` shows each router on the way
+- `dig` asks DNS questions
+- `curl` gets a web page or file
+
+### Software and help
+
+- `sudo apt install name` on Debian and Ubuntu
+- `sudo dnf install name` on Fedora and Red Hat
+- `man ls` opens the manual for `ls`. Press Q to leave.
+
+### Quick check
+
+- Which command searches for text inside a file?
+- What does `chmod 640` give the group?
+- What's the difference between `df` and `du`?

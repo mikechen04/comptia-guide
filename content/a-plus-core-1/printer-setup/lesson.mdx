@@ -1,0 +1,78 @@
+---
+title: "Setting up printers"
+objective: "3.7"
+order: 260
+summary: "Installing, sharing and securing a printer that also scans and copies."
+status: needs-review
+videos:
+  - youtubeId: "ctAOL7WyEUY"
+    title: "Multifunction Devices - CompTIA A+ 220-1201 - 3.7"
+---
+
+A **multifunction device** prints, scans, copies and sometimes faxes. Setting one up well prevents most of the calls you'd get later.
+
+### Placing and unpacking it
+
+- Read the setup guide and remove **all** tape and foam. Leftover tape causes jams on the first day.
+- Choose a flat, steady spot with air around it, near power and the network.
+- Large printers are heavy. Lift them with help.
+- Think about privacy. Don't put a printer for payroll in a public hallway.
+
+### Connecting it
+
+| Connection | Good for |
+|---|---|
+| USB | One computer at one desk |
+| Ethernet | An office. Steady and fast |
+| Wi-Fi | Places with no network cable |
+
+Give an office printer an address that doesn't change, using a DHCP reservation or a static address. If its address moves, computers can't find it.
+
+### Drivers and printer languages
+
+A **driver** lets the computer talk to the printer. Get the one for the exact model and the right version of Windows. A wrong driver often prints pages of random symbols.
+
+Drivers also differ by language:
+
+- **PCL:** fast and widely supported. Great for office documents.
+- **PostScript:** very accurate for graphics and publishing.
+
+If pages come out as strange text, make sure the driver's language matches the printer.
+
+Keep the printer's **firmware** up to date too. A printer is a small computer on your network and needs security fixes.
+
+### Sharing it
+
+- **Printer share:** the printer is connected to one PC, and others print through it. That PC must stay on.
+- **Print server:** a server or small device manages the jobs for everyone. Better for an office.
+
+### Settings people ask about
+
+- **Duplex:** print on both sides
+- **Orientation:** portrait (tall) or landscape (wide)
+- **Tray settings:** which tray holds which paper
+- **Quality:** draft saves ink, and high looks better
+
+### Security
+
+- **User authentication:** people sign in at the printer.
+- **Badging:** people tap an ID card.
+- **Secured prints:** a job waits until its owner arrives and enters a PIN.
+- **Audit logs:** a record of who printed what and when.
+
+### Scanning
+
+- **ADF (automatic document feeder):** pulls in a stack of pages by itself.
+- **Flatbed:** a glass surface for books, photos and delicate pages.
+
+Scans can go to **email**, to a shared folder using **SMB**, or to a **cloud** service. If scan to folder stops working for everyone, check whether the password for the account it uses was changed.
+
+<Note title="A quick test">
+Always print a test page from the printer, then one from a computer. If only the first one works, the problem is the driver or the network.
+</Note>
+
+### Quick check
+
+- Which language is best for detailed graphics?
+- How do you stop people from picking up each other's printouts?
+- What do you use to scan a 40-page contract?

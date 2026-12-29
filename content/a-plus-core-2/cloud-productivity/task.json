@@ -1,0 +1,35 @@
+{
+  "type": "order",
+  "title": "Set up a new worker",
+  "instructions": "Put the steps in order.",
+  "steps": [
+    {
+      "id": "create-the-workers-account",
+      "text": "Create the worker's account"
+    },
+    {
+      "id": "wait-for-the-account-to",
+      "text": "Wait for the account to sync to the cloud"
+    },
+    {
+      "id": "assign-a-license",
+      "text": "Assign a license"
+    },
+    {
+      "id": "add-the-worker-to-their",
+      "text": "Add the worker to their team's groups and shared folders"
+    },
+    {
+      "id": "sign-in-on-their-pc",
+      "text": "Sign in on their PC and set up email"
+    },
+    {
+      "id": "turn-on-sync-for-desktop",
+      "text": "Turn on sync for Desktop and Documents"
+    },
+    {
+      "id": "send-a-test-message-and",
+      "text": "Send a test message and open a shared file"
+    }
+  ]
+}

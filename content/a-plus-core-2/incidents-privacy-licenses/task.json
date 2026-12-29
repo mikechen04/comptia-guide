@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Which rule applies?",
+  "instructions": "Match each situation to the term. Use each one once.",
+  "pairs": [
+    {
+      "id": "a-visitor-must-promise-not",
+      "left": "A visitor must promise not to share company secrets",
+      "right": "NDA"
+    },
+    {
+      "id": "a-record-of-everyone-who",
+      "left": "A record of everyone who held a seized laptop",
+      "right": "Chain of custody"
+    },
+    {
+      "id": "you-pay-once-and-keep",
+      "left": "You pay once and keep that version forever",
+      "right": "Perpetual license"
+    },
+    {
+      "id": "the-terms-you-accept-when",
+      "left": "The terms you accept when you install a program",
+      "right": "EULA"
+    },
+    {
+      "id": "rules-for-how-workers-may",
+      "left": "Rules for how workers may use company PCs",
+      "right": "AUP"
+    },
+    {
+      "id": "a-persons-name-together-with",
+      "left": "A person's name together with their birth date",
+      "right": "PII"
+    }
+  ]
+}

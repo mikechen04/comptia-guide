@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { primaryButton } from "@/components/button";
+import { InlineCode } from "@/components/inline-code";
 import type { Task, TaskOf } from "@/lib/content/schema";
 import { finishTask, setChecked } from "@/lib/progress/progress";
 import { updateProgress } from "@/lib/progress/store";
@@ -224,7 +225,9 @@ function ChecklistTask({ task, lessonId, onDone }: { task: TaskOf<"checklist">; 
               onChange={() => toggle(item.id)}
               className="mt-0.5 size-5 shrink-0 accent-accent"
             />
-            <span>{item.text}</span>
+            <span>
+              <InlineCode text={item.text} />
+            </span>
           </label>
         </li>
       ))}

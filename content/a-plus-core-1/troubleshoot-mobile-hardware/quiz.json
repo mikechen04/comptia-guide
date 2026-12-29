@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-users-laptop-touchpad-is",
+      "prompt": "A user's laptop touchpad is lifting up and no longer clicks. What is the most likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A dirty screen",
+          "explanation": "This is far from the touchpad."
+        },
+        {
+          "id": "b",
+          "text": "A full hard drive",
+          "explanation": "This has no physical effect."
+        },
+        {
+          "id": "c",
+          "text": "An old Wi-Fi driver",
+          "explanation": "Software can't lift the touchpad."
+        },
+        {
+          "id": "d",
+          "text": "A swollen battery pushing from below",
+          "explanation": "The battery is often under the touchpad. Stop using and charging it."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-phone-fell-into-a",
+      "prompt": "A phone fell into a sink and is still on. What should the user do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Charge it to keep it alive",
+          "explanation": "Power and water together damage the parts."
+        },
+        {
+          "id": "b",
+          "text": "Test every app",
+          "explanation": "Leaving it on risks a short circuit."
+        },
+        {
+          "id": "c",
+          "text": "Turn it off",
+          "explanation": "Cutting the power prevents short circuits while it dries."
+        },
+        {
+          "id": "d",
+          "text": "Dry it with a hot hair dryer",
+          "explanation": "Heat can damage it and push water deeper."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-phone-charges-only-when",
+      "prompt": "A phone charges only when the cable is held at an angle. Where do you look first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The SIM card",
+          "explanation": "This doesn't affect charging."
+        },
+        {
+          "id": "b",
+          "text": "Inside the charging port for lint or damage",
+          "explanation": "Dirt stops the plug from going all the way in."
+        },
+        {
+          "id": "c",
+          "text": "The digitizer",
+          "explanation": "This senses touch."
+        },
+        {
+          "id": "d",
+          "text": "The brightness setting",
+          "explanation": "This affects battery use, not the port."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "touches-on-a-tablet-land",
+      "prompt": "Touches on a tablet land slightly to one side after a new screen protector was added. What is the first step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove the protector and test again",
+          "explanation": "It's the thing that changed, and a poor fit can confuse touch."
+        },
+        {
+          "id": "b",
+          "text": "Replace the battery",
+          "explanation": "This doesn't affect where touches land."
+        },
+        {
+          "id": "c",
+          "text": "Replace the digitizer",
+          "explanation": "Try the free fix first."
+        },
+        {
+          "id": "d",
+          "text": "Reset the tablet",
+          "explanation": "This erases data and is a much bigger step."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-user-cant-install-any",
+      "prompt": "A user can't install any new apps on a personal phone, but everything else works. What should you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the glass is cracked",
+          "explanation": "This doesn't block installing."
+        },
+        {
+          "id": "b",
+          "text": "Whether the stylus is paired",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "c",
+          "text": "Whether the speaker works",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "d",
+          "text": "How much free storage is left",
+          "explanation": "A full phone can't install apps, and this is quick to check."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

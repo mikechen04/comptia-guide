@@ -1,0 +1,66 @@
+---
+title: "Slow and unstable Windows"
+objective: "3.1"
+order: 300
+summary: "Slow PCs, crashing programs, USB warnings, slow sign-in and clocks that drift."
+status: needs-review
+videos:
+  - youtubeId: "qIenQsBAg2U"
+    title: "Troubleshooting Windows - CompTIA A+ 220-1202 - 3.1"
+---
+
+"My computer is slow" is one of the most common calls. Don't guess. Look at what's busy, and the PC will tell you.
+
+### Slow PC
+
+Open Task Manager and find what is near 100%:
+
+| Busy part | Likely cause | Try |
+|---|---|---|
+| CPU | A stuck program, an update or malware | End the program, scan the PC |
+| Memory | Too many programs, or one that keeps growing | Close them, add RAM |
+| Disk | An old hard drive, an update or a full drive | Free up space, change to an SSD |
+| Nothing | Heat, network or a remote server | Check temperature and connection |
+
+Also restart it. It sounds too simple, but it clears many problems.
+
+### Low memory warnings
+
+Windows warns you when RAM and its extra space on the drive are nearly full. If one program's memory grows all day, that's a **memory leak**. Restarting the program helps for now, and an update should fix it for good.
+
+### Programs that crash
+
+1. Restart the program, then the PC.
+2. Update it.
+3. Look in Event Viewer, in the Application log.
+4. Repair or reinstall it.
+5. Ask whether it happens for other users on the same PC. If not, the problem is in that user's settings.
+
+If the **whole system** is unstable, and different programs crash, run `sfc /scannow` and test the RAM.
+
+### USB controller resource warnings
+
+"Not enough USB controller resources" means that too many devices share one USB controller. Move some to other ports, often from USB 3 to USB 2. A hub doesn't help, because everything on it still uses the same controller.
+
+### Slow sign-in
+
+A **user profile** holds a person's desktop, files and settings. Slow loading has a few common causes:
+
+- **A very large profile.** This hurts most when the profile is copied from a server at each sign-in, called a **roaming profile**. Someone may have 20 GB on their desktop.
+- **Too many startup programs.**
+- **Login scripts** that wait for a server that no longer exists.
+- **A damaged profile.** Test with a new account. If that one is fast, move the user to a new profile.
+
+### Time drift
+
+If the clock slowly becomes wrong, check that Windows sets its time automatically and can reach a time server. If it's wrong after each power-off, replace the motherboard battery. Wrong time also breaks sign-ins on a domain and secure websites.
+
+<Note title="One user or everyone?">
+Sign in with another account on the same PC. If the problem disappears, it's in the first user's profile. If it stays, it's the PC.
+</Note>
+
+### Quick check
+
+- What is a memory leak?
+- How do you test whether a profile is the problem?
+- Which two things can cause a wrong clock?

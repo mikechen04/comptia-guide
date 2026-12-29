@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-company-moves-its-email",
+      "prompt": "A company moves its email to a new provider. Websites still work, but mail keeps going to the old provider. Which record needs to change?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A",
+          "explanation": "This points a name to an IPv4 address, such as the website."
+        },
+        {
+          "id": "b",
+          "text": "AAAA",
+          "explanation": "This points a name to an IPv6 address."
+        },
+        {
+          "id": "c",
+          "text": "MX",
+          "explanation": "The MX record says which server accepts mail for the domain."
+        },
+        {
+          "id": "d",
+          "text": "CNAME",
+          "explanation": "This makes one name a nickname for another."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "you-want-help-example-com",
+      "prompt": "You want help.example.com to always follow wherever support.vendor.com points. Which record do you create?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An MX record",
+          "explanation": "MX is only for mail delivery."
+        },
+        {
+          "id": "b",
+          "text": "A CNAME record",
+          "explanation": "A CNAME points one name to another, so it follows any address change."
+        },
+        {
+          "id": "c",
+          "text": "A TXT record",
+          "explanation": "TXT holds notes. It doesn't redirect a name."
+        },
+        {
+          "id": "d",
+          "text": "An A record",
+          "explanation": "This would break if the vendor changed its address."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-companys-newsletters-go-to",
+      "prompt": "A company's newsletters go to spam after it starts using a new mailing service. What is the most likely fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add the service to the domain's SPF record",
+          "explanation": "SPF lists who may send for the domain. An unlisted sender looks like a fake."
+        },
+        {
+          "id": "b",
+          "text": "Add an AAAA record for the website",
+          "explanation": "This only affects reaching the site over IPv6."
+        },
+        {
+          "id": "c",
+          "text": "Shorten the newsletter",
+          "explanation": "The problem started with the new service, not with the length."
+        },
+        {
+          "id": "d",
+          "text": "Clear the DNS cache on one PC",
+          "explanation": "The receiving mail servers make this decision, not that PC."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "which-record-tells-receiving-servers",
+      "prompt": "Which record tells receiving servers to reject mail that fails its checks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SPF",
+          "explanation": "SPF lists the allowed servers but doesn't set the full policy."
+        },
+        {
+          "id": "b",
+          "text": "DKIM",
+          "explanation": "DKIM provides a signature to check."
+        },
+        {
+          "id": "c",
+          "text": "MX",
+          "explanation": "MX names the server that receives mail."
+        },
+        {
+          "id": "d",
+          "text": "DMARC",
+          "explanation": "DMARC says what to do when SPF and DKIM checks fail."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-site-moved-to-a",
+      "prompt": "A site moved to a new address. Everyone sees the new one except a single user. What should you try first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the site's A record again",
+          "explanation": "Other users get the right answer, so the record is fine."
+        },
+        {
+          "id": "b",
+          "text": "Replace the user's network cable",
+          "explanation": "They can reach the old site, so the cable works."
+        },
+        {
+          "id": "c",
+          "text": "Clear that computer's DNS cache",
+          "explanation": "It's most likely using a saved copy of the old address."
+        },
+        {
+          "id": "d",
+          "text": "Reinstall the browser",
+          "explanation": "That's a big step for a problem with a quick fix."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

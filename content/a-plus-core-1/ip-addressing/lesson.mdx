@@ -1,0 +1,72 @@
+---
+title: "IP addressing for small networks"
+objective: "2.6"
+order: 130
+summary: "IPv4, IPv6, subnet masks and gateways, and how to set up a small office network."
+status: needs-review
+videos:
+  - youtubeId: "yubEz-ZEVwY"
+    title: "IPv4 and IPv6 - CompTIA A+ 220-1201 - 2.6"
+  - youtubeId: "nU5ko6cQWmc"
+    title: "Assigning IP Addresses - CompTIA A+ 220-1201 - 2.6"
+---
+
+Every device on a network needs an address. A small office or home office (SOHO) needs four settings to be right. Once you know them, most "no internet" problems get much easier.
+
+### The four settings
+
+| Setting | What it does | Example |
+|---|---|---|
+| IP address | Identifies this device | 192.168.1.25 |
+| Subnet mask | Shows which part is the network | 255.255.255.0 |
+| Default gateway | The router, which is the way out | 192.168.1.1 |
+| DNS server | Turns names into addresses | 192.168.1.1 |
+
+### IPv4 and the subnet mask
+
+An IPv4 address is four numbers from 0 to 255. The **subnet mask** splits it into two parts: the network and the device.
+
+With the mask `255.255.255.0`, the first three numbers are the network and the last one is the device. So `192.168.1.25` and `192.168.1.80` are neighbors, and they can talk directly. `192.168.2.80` is on a different network, so traffic has to go through the gateway.
+
+The same mask can be written as **/24**, because 24 of the 32 bits belong to the network. A /24 network has 256 addresses, and 254 of them can be used. The first one names the network, and the last one is for messages to everyone.
+
+### Private and public addresses
+
+Some ranges are set aside for use inside a building. They never appear on the internet.
+
+| Private range | Common use |
+|---|---|
+| 10.0.0.0 to 10.255.255.255 | Large companies |
+| 172.16.0.0 to 172.31.255.255 | Medium networks |
+| 192.168.0.0 to 192.168.255.255 | Homes and small offices |
+
+Your provider gives your router one **public** address. The router swaps private addresses for the public one as traffic leaves. This is called NAT, and it lets a whole house share one address.
+
+### APIPA: the warning sign
+
+If a device asks for an address and no DHCP server answers, Windows makes one up that starts with **169.254**. This is **Automatic Private IP Addressing (APIPA)**.
+
+<Note title="169.254 means DHCP didn't answer">
+The device may still reach neighbors that also have 169.254 addresses, but it has no internet. Check the cable or Wi-Fi, then the DHCP server.
+</Note>
+
+### Static or dynamic?
+
+- **Dynamic:** DHCP hands out the address. Best for laptops, phones and most computers.
+- **Static:** you type it in. Used for servers and network gear that must never move.
+
+A typing mistake in a static setup is a common cause of trouble. A wrong gateway means local devices work but the internet doesn't.
+
+### IPv6
+
+IPv4 has only about 4 billion addresses, and the world needed more. **IPv6** addresses are 128 bits long and written in hexadecimal, like this: `2001:db8:0:0:0:0:0:25`.
+
+Two rules shorten them. You can drop zeros at the front of a group, and you can replace one run of all-zero groups with `::`. The address above becomes `2001:db8::25`. You can use `::` only once in an address.
+
+An address that starts with `fe80` is a **link-local** address. Devices make it themselves, and it works only on the local network.
+
+### Quick check
+
+- What does a 169.254 address tell you?
+- Which setting is wrong if local printers work but websites don't?
+- Is 172.20.5.1 public or private?

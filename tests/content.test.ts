@@ -27,7 +27,7 @@ function addLesson(slug: string, fields: { objective?: string; order?: number; y
   fs.mkdirSync(path.join(dir, "test", slug), { recursive: true });
   fs.writeFileSync(
     path.join(dir, "test", slug, "lesson.mdx"),
-    `---\ntitle: ${slug}\nobjective: "${objective}"\norder: ${order}\nsummary: x\nstatus: ${status}\nvideo:\n  youtubeId: "${youtubeId}"\n  title: v\n---\n`,
+    `---\ntitle: ${slug}\nobjective: "${objective}"\norder: ${order}\nsummary: x\nstatus: ${status}\nvideos:\n  - youtubeId: "${youtubeId}"\n    title: v\n---\n`,
   );
 }
 
@@ -108,11 +108,23 @@ describe("loadCerts", () => {
   });
 });
 
+/** Every objective number on each exam, as "domain: how many objectives it has". */
+const examObjectives = {
+  "a-plus-core-1": { 1: 3, 2: 8, 3: 8, 4: 2, 5: 6 },
+  "a-plus-core-2": { 1: 11, 2: 11, 3: 4, 4: 10 },
+};
+
 describe("the real content", () => {
-  it("is valid, and the A+ Core 1 domain weights add up to 100%", () => {
-    const core1 = loadCerts().find((c) => c.slug === "a-plus-core-1");
-    expect(core1?.lessons).toHaveLength(5);
-    expect(core1?.domains.reduce((sum, d) => sum + d.weight, 0)).toBe(100);
+  it.each(Object.entries(examObjectives))("%s has a lesson for every exam objective, in order", (slug, domains) => {
+    const objectives = Object.entries(domains).flatMap(([domain, count]) =>
+      Array.from({ length: count }, (_, i) => `${domain}.${i + 1}`),
+    );
+    const lessons = loadCert(slug).lessons;
+    expect([...new Set(lessons.map((l) => l.objective))]).toEqual(objectives);
+  });
+
+  it.each(Object.keys(examObjectives))("%s domain weights add up to 100%%", (slug) => {
+    expect(loadCert(slug).domains.reduce((sum, d) => sum + d.weight, 0)).toBe(100);
   });
 
   const written = loadCerts().flatMap((c) => c.lessons.filter((l) => l.status !== "planned").map((l) => [c.slug, l.slug] as const));

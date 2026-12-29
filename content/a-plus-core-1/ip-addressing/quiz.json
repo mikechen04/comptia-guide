@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-computer-has-the-address",
+      "prompt": "A computer has the address 169.254.18.7 and can't reach the internet. What happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It couldn't get an address from a DHCP server",
+          "explanation": "Windows gives itself a 169.254 address when DHCP doesn't answer."
+        },
+        {
+          "id": "b",
+          "text": "Its public address was changed by the provider",
+          "explanation": "169.254 addresses are never public."
+        },
+        {
+          "id": "c",
+          "text": "It is using IPv6",
+          "explanation": "IPv6 addresses are written in hexadecimal with colons."
+        },
+        {
+          "id": "d",
+          "text": "Its DNS server is wrong",
+          "explanation": "Wrong DNS breaks names. It doesn't change the computer's own address."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-pc-with-a-static",
+      "prompt": "A PC with a static address prints to a printer in the same office but can't open any website, even by IP address. Which setting is probably wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The computer name",
+          "explanation": "The name doesn't affect reaching the internet."
+        },
+        {
+          "id": "b",
+          "text": "The printer driver",
+          "explanation": "Printing works."
+        },
+        {
+          "id": "c",
+          "text": "The screen resolution",
+          "explanation": "This has nothing to do with the network."
+        },
+        {
+          "id": "d",
+          "text": "The default gateway",
+          "explanation": "Local traffic doesn't need the gateway, but everything outside the network does."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "with-the-mask-255-255",
+      "prompt": "With the mask 255.255.255.0, which device can 192.168.5.20 reach without going through a router?",
+      "options": [
+        {
+          "id": "a",
+          "text": "192.168.50.20",
+          "explanation": "The third number is different, so it's another network."
+        },
+        {
+          "id": "b",
+          "text": "10.168.5.20",
+          "explanation": "The first number is different, so it's another network."
+        },
+        {
+          "id": "c",
+          "text": "192.168.5.200",
+          "explanation": "The first three numbers match, so both are on the same network."
+        },
+        {
+          "id": "d",
+          "text": "192.168.6.20",
+          "explanation": "The third number is different, so it's another network."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "which-of-these-is-a",
+      "prompt": "Which of these is a private address?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8.8.8.8",
+          "explanation": "This is a public address used by a well-known DNS service."
+        },
+        {
+          "id": "b",
+          "text": "172.20.5.1",
+          "explanation": "The private range runs from 172.16.0.0 to 172.31.255.255, so this is inside it."
+        },
+        {
+          "id": "c",
+          "text": "172.40.5.1",
+          "explanation": "This is outside the private range, which stops at 172.31."
+        },
+        {
+          "id": "d",
+          "text": "192.186.1.1",
+          "explanation": "Look closely. The private range starts with 192.168, not 192.186."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "how-can-2001-0db8-0000",
+      "prompt": "How can 2001:0db8:0000:0000:0000:0000:0000:0025 be shortened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2001:db8::25",
+          "explanation": "Zeros at the front of each group are dropped, and the run of all-zero groups becomes a double colon."
+        },
+        {
+          "id": "b",
+          "text": "2001:db8:25",
+          "explanation": "This has only three groups and no double colon to show where the zeros go."
+        },
+        {
+          "id": "c",
+          "text": "2001::db8::25",
+          "explanation": "You can use the double colon only once in an address."
+        },
+        {
+          "id": "d",
+          "text": "21:db8::25",
+          "explanation": "You can only drop zeros at the front of a group, not in the middle."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

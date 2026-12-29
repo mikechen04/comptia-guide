@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-website-goes-down-because",
+      "prompt": "A website goes down because traffic arrives from 40,000 different addresses. What is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A DDoS attack",
+          "explanation": "Many hacked devices send traffic at the same time."
+        },
+        {
+          "id": "b",
+          "text": "An on-path attack",
+          "explanation": "This is someone secretly in the middle."
+        },
+        {
+          "id": "c",
+          "text": "A dictionary attack",
+          "explanation": "This guesses passwords."
+        },
+        {
+          "id": "d",
+          "text": "A zero-day attack",
+          "explanation": "This uses a hole that has no fix yet."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "an-attacker-types-database-commands",
+      "prompt": "An attacker types database commands in a website's search box and gets a list of customers. Which attack is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cross-site scripting",
+          "explanation": "This runs a script in other visitors' browsers."
+        },
+        {
+          "id": "b",
+          "text": "Spoofing",
+          "explanation": "This is pretending to be someone else."
+        },
+        {
+          "id": "c",
+          "text": "Brute-force",
+          "explanation": "This tries every possible password."
+        },
+        {
+          "id": "d",
+          "text": "SQL injection",
+          "explanation": "The site passed the typed text to its database without checking it."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-traveler-joins-airport-wifi",
+      "prompt": "A traveler joins \"Airport_WiFi_Free,\" but the airport has no network with that name. What did they join?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A supply chain attack",
+          "explanation": "This hides malware in trusted products."
+        },
+        {
+          "id": "b",
+          "text": "A DDoS",
+          "explanation": "This overloads a service."
+        },
+        {
+          "id": "c",
+          "text": "An evil twin",
+          "explanation": "It's a fake network made to look real, so the attacker can watch the traffic."
+        },
+        {
+          "id": "d",
+          "text": "A noncompliant system",
+          "explanation": "This is a device that breaks company rules."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "attackers-use-a-hole-that",
+      "prompt": "Attackers use a hole that was fixed in an update four months ago, but the company didn't install it. How do you describe that server?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A zero-day",
+          "explanation": "An update exists, so it isn't one."
+        },
+        {
+          "id": "b",
+          "text": "Unpatched",
+          "explanation": "The fix was available but not installed."
+        },
+        {
+          "id": "c",
+          "text": "A supply chain attack",
+          "explanation": "Nothing trusted was changed."
+        },
+        {
+          "id": "d",
+          "text": "End-of-life",
+          "explanation": "It's still getting updates."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "malware-reached-500-companies-through",
+      "prompt": "Malware reached 500 companies through a normal update from a trusted software maker. What is this called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A supply chain attack",
+          "explanation": "The attacker broke into the supplier to reach its customers."
+        },
+        {
+          "id": "b",
+          "text": "Shoulder surfing",
+          "explanation": "This is watching someone's screen."
+        },
+        {
+          "id": "c",
+          "text": "A dictionary attack",
+          "explanation": "This guesses passwords."
+        },
+        {
+          "id": "d",
+          "text": "An insider threat",
+          "explanation": "This is a person inside your own company."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

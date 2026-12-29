@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "you-need-a-script-for",
+      "prompt": "You need a script for a Linux server. Which file is most likely right?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`backup.bat`",
+          "explanation": "This is for the Windows command line."
+        },
+        {
+          "id": "b",
+          "text": "`backup.vbs`",
+          "explanation": "This is an old Windows format."
+        },
+        {
+          "id": "c",
+          "text": "`backup.exe`",
+          "explanation": "This is a Windows program, not a script."
+        },
+        {
+          "id": "d",
+          "text": "`backup.sh`",
+          "explanation": "Shell scripts run on Linux and macOS."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-coworker-finds-a-script",
+      "prompt": "A coworker finds a script online that \"cleans Windows\" and wants to run it on all PCs. What should you suggest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run it, because it's popular",
+          "explanation": "Popular scripts can be harmful too."
+        },
+        {
+          "id": "b",
+          "text": "Run it as administrator to be safe",
+          "explanation": "This gives it even more power to do damage."
+        },
+        {
+          "id": "c",
+          "text": "Read it, then test it on one virtual machine",
+          "explanation": "You learn what it does before it can hurt anyone."
+        },
+        {
+          "id": "d",
+          "text": "Turn off the antivirus first",
+          "explanation": "This removes protection."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-script-has-an-administrators",
+      "prompt": "A script has an administrator's password typed inside it. Why is this a problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The script will run too slowly",
+          "explanation": "A password doesn't affect speed."
+        },
+        {
+          "id": "b",
+          "text": "Anyone who can open the file can read the password",
+          "explanation": "Scripts are plain text."
+        },
+        {
+          "id": "c",
+          "text": "Passwords don't work in scripts",
+          "explanation": "They do, which is why people make this mistake."
+        },
+        {
+          "id": "d",
+          "text": "The file will be too large",
+          "explanation": "It adds only a few characters."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-technician-must-list-the",
+      "prompt": "A technician must list the model and serial number of 300 PCs. Why is a script a good idea?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It does the same steps on every PC quickly and without typing mistakes",
+          "explanation": "Repeated tasks are what scripts are best at."
+        },
+        {
+          "id": "b",
+          "text": "It makes the PCs faster",
+          "explanation": "It only collects information."
+        },
+        {
+          "id": "c",
+          "text": "It removes the need for licenses",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "d",
+          "text": "It repairs the PCs",
+          "explanation": "It only reads data."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "after-someone-runs-a-new",
+      "prompt": "After someone runs a new script, a server's memory fills up until it crashes. What is the likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The file name was too short",
+          "explanation": "This has no effect."
+        },
+        {
+          "id": "b",
+          "text": "The script had comments",
+          "explanation": "Comments are ignored when it runs."
+        },
+        {
+          "id": "c",
+          "text": "The script was written in Python",
+          "explanation": "The language isn't the problem."
+        },
+        {
+          "id": "d",
+          "text": "A loop that never ends",
+          "explanation": "It kept using more memory until none was left."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

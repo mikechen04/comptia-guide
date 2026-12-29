@@ -1,0 +1,31 @@
+{
+  "type": "order",
+  "title": "Find the broken step",
+  "instructions": "A PC can't open any website. Put the tests in order, from the PC outward.",
+  "steps": [
+    {
+      "id": "check-the-cable-or-wi",
+      "text": "Check the cable or Wi-Fi connection"
+    },
+    {
+      "id": "check-that-the-pc-has",
+      "text": "Check that the PC has a good IP address"
+    },
+    {
+      "id": "ping-the-pcs-own-address",
+      "text": "Ping the PC's own address"
+    },
+    {
+      "id": "ping-the-default-gateway",
+      "text": "Ping the default gateway"
+    },
+    {
+      "id": "ping-a-public-address-such",
+      "text": "Ping a public address such as 8.8.8.8"
+    },
+    {
+      "id": "open-a-website-by-its",
+      "text": "Open a website by its name"
+    }
+  ]
+}

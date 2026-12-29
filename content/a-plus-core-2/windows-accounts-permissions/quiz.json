@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-shared-folder-has-the",
+      "prompt": "A shared folder has the share permission Read and the NTFS permission Full control. What can a user do over the network?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Everything",
+          "explanation": "The share permission also applies over the network."
+        },
+        {
+          "id": "b",
+          "text": "Nothing",
+          "explanation": "Both of them allow at least reading."
+        },
+        {
+          "id": "c",
+          "text": "Only read",
+          "explanation": "When both apply, the stricter one wins."
+        },
+        {
+          "id": "d",
+          "text": "Only delete",
+          "explanation": "Neither one gives this alone."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "the-same-user-signs-in",
+      "prompt": "The same user signs in at the PC that holds that folder and opens it there. What applies now?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the share permission",
+          "explanation": "This applies only over the network."
+        },
+        {
+          "id": "b",
+          "text": "Only the NTFS permission, Full control",
+          "explanation": "Local access doesn't go through the share."
+        },
+        {
+          "id": "c",
+          "text": "Both permissions",
+          "explanation": "The share permission isn't used locally."
+        },
+        {
+          "id": "d",
+          "text": "No permissions",
+          "explanation": "NTFS permissions always apply."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-salesperson-carries-customer-files",
+      "prompt": "A salesperson carries customer files on a USB drive. What should you use to protect them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "BitLocker To Go",
+          "explanation": "It encrypts removable drives, so a lost one can't be read."
+        },
+        {
+          "id": "b",
+          "text": "The Hidden attribute",
+          "explanation": "Anyone can show hidden files."
+        },
+        {
+          "id": "c",
+          "text": "UAC",
+          "explanation": "This asks before system changes."
+        },
+        {
+          "id": "d",
+          "text": "Windows Hello",
+          "explanation": "This is for signing in to a PC."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "why-should-an-administrator-use",
+      "prompt": "Why should an administrator use a standard account for email and web browsing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes the internet faster",
+          "explanation": "Account type doesn't change speed."
+        },
+        {
+          "id": "b",
+          "text": "Administrators can't use email",
+          "explanation": "They can."
+        },
+        {
+          "id": "c",
+          "text": "It uses less storage",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "d",
+          "text": "Malware would get fewer rights",
+          "explanation": "It runs with the rights of the user who opened it."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-user-moves-a-file",
+      "prompt": "A user moves a file from a private folder to a shared folder on the same drive, and coworkers can't open it. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Moving a file encrypts it",
+          "explanation": "Moving doesn't add encryption."
+        },
+        {
+          "id": "b",
+          "text": "Shared folders accept only copies made by a guest",
+          "explanation": "There's no such rule."
+        },
+        {
+          "id": "c",
+          "text": "It kept its old permissions",
+          "explanation": "A file moved within the same drive keeps them. A copy would take the new folder's."
+        },
+        {
+          "id": "d",
+          "text": "The file became hidden",
+          "explanation": "Moving doesn't change this."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

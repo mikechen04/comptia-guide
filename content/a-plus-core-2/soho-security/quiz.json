@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "youre-setting-up-a-new",
+      "prompt": "You're setting up a new router for a small office. What should you change first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The color of the cables",
+          "explanation": "This has no effect on security."
+        },
+        {
+          "id": "b",
+          "text": "The default administrator password",
+          "explanation": "Anyone can look up the default and take control."
+        },
+        {
+          "id": "c",
+          "text": "The size of the DHCP range",
+          "explanation": "This isn't a security step."
+        },
+        {
+          "id": "d",
+          "text": "The time zone",
+          "explanation": "This is useful but not urgent."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-dentist-wants-to-offer",
+      "prompt": "A dentist wants to offer Wi-Fi to patients. What is the safest way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Set up a guest network",
+          "explanation": "Patients get internet but can't reach the office's devices."
+        },
+        {
+          "id": "b",
+          "text": "Give patients the office password",
+          "explanation": "They'd be on the same network as patient records."
+        },
+        {
+          "id": "c",
+          "text": "Remove the Wi-Fi password",
+          "explanation": "Then anyone nearby could join."
+        },
+        {
+          "id": "d",
+          "text": "Hide the office SSID",
+          "explanation": "Patients still wouldn't have safe access."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-worker-wants-to-use",
+      "prompt": "A worker wants to use an office PC from home. Someone suggests forwarding port 3389. What is better?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Forward every port",
+          "explanation": "This is much worse."
+        },
+        {
+          "id": "b",
+          "text": "Turn UPnP on",
+          "explanation": "This opens ports without asking."
+        },
+        {
+          "id": "c",
+          "text": "Turn the firewall off",
+          "explanation": "This removes protection."
+        },
+        {
+          "id": "d",
+          "text": "Set up a VPN",
+          "explanation": "They connect safely first, and the PC isn't open to the whole internet."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "unknown-devices-keep-opening-ports",
+      "prompt": "Unknown devices keep opening ports on the router by themselves. What do you turn off?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DHCP",
+          "explanation": "Devices would lose their addresses."
+        },
+        {
+          "id": "b",
+          "text": "WPA3",
+          "explanation": "This would make the Wi-Fi less safe."
+        },
+        {
+          "id": "c",
+          "text": "UPnP",
+          "explanation": "It lets devices on the network open ports automatically."
+        },
+        {
+          "id": "d",
+          "text": "The guest network",
+          "explanation": "This keeps visitors separate and helps you."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "your-office-must-host-a",
+      "prompt": "Your office must host a small public web server. Where should it go?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On the same network as the accounting PCs",
+          "explanation": "If it's hacked, the attacker is right next to them."
+        },
+        {
+          "id": "b",
+          "text": "In a screened subnet",
+          "explanation": "It can be reached from outside but is kept apart from the private network."
+        },
+        {
+          "id": "c",
+          "text": "On the guest Wi-Fi",
+          "explanation": "This isn't made for hosting servers."
+        },
+        {
+          "id": "d",
+          "text": "On an unused switch port in the lobby",
+          "explanation": "This is open to visitors."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

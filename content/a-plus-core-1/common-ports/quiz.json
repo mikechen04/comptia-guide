@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-user-reads-the-same",
+      "prompt": "A user reads the same mailbox on a phone, a tablet and a laptop, and wants all three to match. Which protocol and port fit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "POP3 on 110",
+          "explanation": "POP3 is made for downloading mail to one device, so the others can end up different."
+        },
+        {
+          "id": "b",
+          "text": "IMAP on 143",
+          "explanation": "IMAP leaves mail on the server, so every device sees the same thing."
+        },
+        {
+          "id": "c",
+          "text": "SMTP on 25",
+          "explanation": "SMTP sends mail. It isn't used to read a mailbox."
+        },
+        {
+          "id": "d",
+          "text": "LDAP on 389",
+          "explanation": "LDAP looks up people and groups in a directory."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "an-audit-finds-that-a",
+      "prompt": "An audit finds that a switch is managed over port 23. What should you switch to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SSH on port 22",
+          "explanation": "SSH gives the same command line access as Telnet, but encrypted."
+        },
+        {
+          "id": "b",
+          "text": "HTTP on port 80",
+          "explanation": "HTTP isn't encrypted either, so passwords would still be exposed."
+        },
+        {
+          "id": "c",
+          "text": "FTP on port 21",
+          "explanation": "FTP moves files and sends its login in plain text."
+        },
+        {
+          "id": "d",
+          "text": "RDP on port 3389",
+          "explanation": "RDP shows a Windows desktop. Switches don't use it."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "users-can-browse-the-internet",
+      "prompt": "Users can browse the internet, but nobody can open the shared folders on the Windows file server. Which blocked port is the most likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "443",
+          "explanation": "443 is for secure websites, and browsing works."
+        },
+        {
+          "id": "b",
+          "text": "25",
+          "explanation": "25 is for sending mail between servers."
+        },
+        {
+          "id": "c",
+          "text": "68",
+          "explanation": "68 is used by DHCP clients to get an address."
+        },
+        {
+          "id": "d",
+          "text": "445",
+          "explanation": "SMB uses 445 for Windows file sharing."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-technician-can-open-a",
+      "prompt": "A technician can open a site by typing its IP address, but not by typing its name. Which service should they check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DHCP on 67 and 68",
+          "explanation": "DHCP hands out addresses. The computer already has one that works."
+        },
+        {
+          "id": "b",
+          "text": "NetBIOS on 137 to 139",
+          "explanation": "That's for older Windows naming on a local network, not for websites."
+        },
+        {
+          "id": "c",
+          "text": "DNS on 53",
+          "explanation": "DNS turns names into addresses. If only names fail, look there first."
+        },
+        {
+          "id": "d",
+          "text": "IMAP on 143",
+          "explanation": "IMAP is for reading mail."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "what-are-ports-20-and",
+      "prompt": "What are ports 20 and 21 used for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remote desktop sessions",
+          "explanation": "Remote desktop uses 3389."
+        },
+        {
+          "id": "b",
+          "text": "File transfer with FTP",
+          "explanation": "21 carries the commands and 20 carries the data."
+        },
+        {
+          "id": "c",
+          "text": "Directory lookups",
+          "explanation": "LDAP does this on 389."
+        },
+        {
+          "id": "d",
+          "text": "Encrypted web pages",
+          "explanation": "HTTPS does this on 443."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

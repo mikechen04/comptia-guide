@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-gaming-pc-runs-well",
+      "prompt": "A gaming PC runs well at the desktop but turns off when a demanding game starts. A new, more powerful graphics card was just added. What is the most likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The power supply doesn't have enough watts",
+          "explanation": "The new card uses more power under load than the supply can give."
+        },
+        {
+          "id": "b",
+          "text": "The monitor cable is loose",
+          "explanation": "This would affect the picture, not turn the PC off."
+        },
+        {
+          "id": "c",
+          "text": "Windows needs a new license",
+          "explanation": "This doesn't turn a PC off."
+        },
+        {
+          "id": "d",
+          "text": "The PC needs a longer network cable",
+          "explanation": "The network isn't involved."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-pc-from-the-united",
+      "prompt": "A PC from the United States with an old power supply is moved to a country with 230-volt outlets. What do you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The wire colors",
+          "explanation": "These don't change between countries."
+        },
+        {
+          "id": "b",
+          "text": "The 80 Plus label",
+          "explanation": "This shows efficiency."
+        },
+        {
+          "id": "c",
+          "text": "Whether it's modular",
+          "explanation": "This is about cables that come off."
+        },
+        {
+          "id": "d",
+          "text": "The voltage switch on the back",
+          "explanation": "If it's set for 115 volts, the higher voltage will destroy it."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-new-pc-build-doesnt",
+      "prompt": "A new PC build doesn't start. The 24-pin cable is connected, but the plug near the CPU is empty. What's wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The 24-pin cable is the wrong color",
+          "explanation": "Color doesn't stop a PC from starting."
+        },
+        {
+          "id": "b",
+          "text": "The PC needs a second monitor",
+          "explanation": "That's never required."
+        },
+        {
+          "id": "c",
+          "text": "The CPU isn't getting power",
+          "explanation": "The 4 or 8-pin CPU plug is required."
+        },
+        {
+          "id": "d",
+          "text": "A SATA drive is missing",
+          "explanation": "A PC can still turn on without a drive."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "what-is-the-main-reason",
+      "prompt": "What is the main reason to put redundant power supplies in a server?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To make it twice as fast",
+          "explanation": "Power supplies don't add speed."
+        },
+        {
+          "id": "b",
+          "text": "To keep it running if one power supply fails",
+          "explanation": "The other one carries the load while you swap it."
+        },
+        {
+          "id": "c",
+          "text": "To use fewer cables",
+          "explanation": "It actually needs more."
+        },
+        {
+          "id": "d",
+          "text": "To lower the voltage",
+          "explanation": "The voltage stays the same."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-power-supply-smells-burnt",
+      "prompt": "A power supply smells burnt. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Unplug the PC and replace the whole power supply",
+          "explanation": "This is the safe and normal repair."
+        },
+        {
+          "id": "b",
+          "text": "Open it and replace the burnt part",
+          "explanation": "It can hold a dangerous charge even when unplugged."
+        },
+        {
+          "id": "c",
+          "text": "Clean it with a vacuum and keep using it",
+          "explanation": "The damage remains, and it could catch fire."
+        },
+        {
+          "id": "d",
+          "text": "Use it only for short periods",
+          "explanation": "A damaged supply can harm other parts or start a fire."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+---
+title: "Task Manager and system tools"
+objective: "1.4"
+order: 40
+summary: "Finding what makes a PC slow, and the built-in tools you open by name."
+status: needs-review
+videos:
+  - youtubeId: "iyUyHTelPeQ"
+    title: "Task Manager - CompTIA A+ 220-1202 - 1.4"
+  - youtubeId: "kLIUVFTTdcA"
+    title: "Additional Windows Tools - CompTIA A+ 220-1202 - 1.4"
+---
+
+Windows comes with a full toolbox. You can open most of these by pressing the Windows key and R, then typing a short name.
+
+### Task Manager
+
+Press **Ctrl + Shift + Esc**. These are its main sections:
+
+| Section | What it's for |
+|---|---|
+| Processes | What's running now, and how much CPU, memory and disk each one uses. You can end a frozen program here |
+| Performance | Graphs for CPU, memory, disk, network and graphics |
+| Startup | Programs that start with Windows. Turn off the ones you don't need |
+| Users | Who is signed in, and what they're using. You can disconnect someone |
+| Services | Background programs. Start, stop or restart them |
+
+When someone says "my PC is slow," go to Processes and click the CPU, Memory and Disk headings one by one. The biggest user moves to the top.
+
+If it's slow only when starting, look at Startup. Many programs add themselves there.
+
+### Tools to know by name
+
+| Type this | Name | What it does |
+|---|---|---|
+| `msinfo32` | System Information | A full report of the hardware, drivers and Windows version |
+| `resmon` | Resource Monitor | More detail than Task Manager. Shows which program is using which file or connection |
+| `msconfig` | System Configuration | Controls how Windows starts, including safe mode |
+| `cleanmgr` | Disk Cleanup | Deletes temporary files and old updates |
+| `dfrgui` | Defragment and Optimize Drives | Puts pieces of files back together on hard drives |
+| `regedit` | Registry Editor | Changes the database where Windows keeps its settings |
+
+### Defragmenting
+
+On a hard drive, pieces of a file can end up in different places, so reading it takes longer. **Defragmenting** puts them together.
+
+Don't defragment an SSD in the old way. It has no moving parts, so there's no benefit, and extra writing wears it out. Windows knows the difference and sends an SSD a cleanup command called TRIM instead.
+
+### Be careful in the registry
+
+The **registry** has settings for Windows and most programs. A wrong change can stop Windows from starting.
+
+1. Go to the key you want to change.
+2. Use File, then Export, to save a copy.
+3. Make the change.
+4. If something breaks, double-click the saved file to put it back.
+
+<Note title="Safe mode">
+In `msconfig`, the Boot tab has a Safe boot option. Remember to clear it when you're finished, or the PC will start in safe mode every time.
+</Note>
+
+### Quick check
+
+- Where do you turn off programs that start with Windows?
+- Which tool shows a full hardware report?
+- What should you do before changing the registry?

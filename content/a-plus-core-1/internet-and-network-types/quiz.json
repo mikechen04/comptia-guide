@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-user-far-from-town",
+      "prompt": "A user far from town has no fiber, cable or phone line, and trees and hills block nearby towers. Which connection is most likely to work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DSL",
+          "explanation": "This needs a telephone line."
+        },
+        {
+          "id": "b",
+          "text": "Cable",
+          "explanation": "This needs a cable TV line."
+        },
+        {
+          "id": "c",
+          "text": "Satellite",
+          "explanation": "A dish only needs a clear view of the sky, so it works almost anywhere."
+        },
+        {
+          "id": "d",
+          "text": "Fixed wireless from a WISP",
+          "explanation": "This needs a clear line of sight to a tower, which the hills block."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-video-editor-uploads-huge",
+      "prompt": "A video editor uploads huge files every day. Which connection is the best choice if all of these are available?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DSL",
+          "explanation": "Uploads are slow, especially far from the phone company."
+        },
+        {
+          "id": "b",
+          "text": "Fiber",
+          "explanation": "Fiber is the fastest, and many plans upload as quickly as they download."
+        },
+        {
+          "id": "c",
+          "text": "Cable",
+          "explanation": "Downloads are fast, but uploads are usually much slower."
+        },
+        {
+          "id": "d",
+          "text": "Traditional satellite",
+          "explanation": "This has long delays and slower uploads."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "what-is-a-san-used",
+      "prompt": "What is a SAN used for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Giving servers fast access to shared storage",
+          "explanation": "A storage area network is a separate network just for storage."
+        },
+        {
+          "id": "b",
+          "text": "Connecting a phone to a watch",
+          "explanation": "That's a personal area network."
+        },
+        {
+          "id": "c",
+          "text": "Linking offices in two countries",
+          "explanation": "That's a wide area network."
+        },
+        {
+          "id": "d",
+          "text": "Offering Wi-Fi in a café",
+          "explanation": "That's a wireless local area network."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-city-connects-its-police",
+      "prompt": "A city connects its police stations, libraries and schools across town. What kind of network is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "PAN",
+          "explanation": "A PAN covers the space around one person."
+        },
+        {
+          "id": "b",
+          "text": "LAN",
+          "explanation": "A LAN covers one building or site."
+        },
+        {
+          "id": "c",
+          "text": "SAN",
+          "explanation": "A SAN connects servers to storage."
+        },
+        {
+          "id": "d",
+          "text": "MAN",
+          "explanation": "A metropolitan area network covers a city."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-homes-cable-internet-is",
+      "prompt": "A home's cable internet is fast in the morning but slow every evening. What is the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bad weather blocks the signal at night",
+          "explanation": "Weather mostly affects satellite."
+        },
+        {
+          "id": "b",
+          "text": "The house is too far from the phone company",
+          "explanation": "Distance matters for DSL, and it wouldn't change through the day."
+        },
+        {
+          "id": "c",
+          "text": "Many neighbors are online at the same time",
+          "explanation": "Homes in an area share cable capacity, so it can slow down at busy times."
+        },
+        {
+          "id": "d",
+          "text": "The modem only works in daylight",
+          "explanation": "Modems don't depend on light."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

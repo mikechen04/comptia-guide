@@ -1,0 +1,74 @@
+---
+title: "Memory (RAM)"
+objective: "3.3"
+order: 190
+summary: "Picking RAM that fits, and why installing two sticks beats one."
+status: needs-review
+videos:
+  - youtubeId: "JylKt1N6o0I"
+    title: "An Overview of Memory - CompTIA A+ 220-1201 - 3.3"
+  - youtubeId: "HU-qsVtpnM0"
+    title: "Memory Technologies - CompTIA A+ 220-1201 - 3.3"
+---
+
+**RAM** is the computer's workspace. Programs that are open live here, because it's far faster than storage. It's also temporary: when the power goes off, everything in it disappears.
+
+If a computer has too little RAM, Windows uses part of the drive as extra workspace. That's much slower, so the whole computer feels sluggish when many programs are open. Adding RAM is one of the best cheap upgrades.
+
+### Two sizes
+
+| Module | Used in | Pins on DDR4 | Pins on DDR5 |
+|---|---|---|---|
+| DIMM | Desktops and servers | 288 | 288 |
+| SODIMM | Laptops and tiny PCs | 260 | 262 |
+
+A SODIMM is about half as long as a DIMM. They can't be swapped.
+
+### DDR generations
+
+**DDR** stands for double data rate. Each generation is faster and uses less power.
+
+| Type | Voltage |
+|---|---|
+| DDR3 | 1.5 V |
+| DDR4 | 1.2 V |
+| DDR5 | 1.1 V |
+
+**Generations don't mix.** The notch in the bottom edge is in a different place on each one, so the wrong type won't fit. If a stick won't go in, stop and check the type. Don't push harder.
+
+You can usually mix speeds within a generation, but all the memory then runs at the speed of the slowest stick.
+
+### Channels
+
+A CPU can talk to more than one stick at once. Each path is a **channel**.
+
+- **Single channel:** one stick, one path.
+- **Dual channel:** two matching sticks, two paths. Most desktops and laptops support this.
+- **Triple and quad channel:** found in workstations and servers.
+
+So two 8 GB sticks are often faster than one 16 GB stick. For this to work, the sticks must go in the right slots. Many boards color the slots, and the manual shows which ones to fill first. On a board with four slots, it's often the second and fourth from the CPU.
+
+### ECC memory
+
+Very rarely, a bit in memory flips by accident. **ECC (error correcting code)** memory finds these errors and fixes a single wrong bit by itself. It costs more, and the motherboard and CPU must support it.
+
+- **ECC:** servers and other systems that must not make mistakes
+- **Non-ECC:** normal desktops and laptops
+
+### Installing it
+
+1. Shut down, unplug the power and wear an antistatic strap.
+2. Open the clips on the slot.
+3. Line up the notch.
+4. Press down firmly until the clips snap shut.
+5. Turn it on and check the total in the BIOS or in Windows.
+
+<Note title="New RAM, and now it won't start?">
+Remove it and press it in again first. A stick that isn't fully in is the most common cause.
+</Note>
+
+### Quick check
+
+- Which module fits a laptop?
+- Why are two matching sticks often faster than one large one?
+- Where would you expect to find ECC memory?

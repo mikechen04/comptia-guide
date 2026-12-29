@@ -1,0 +1,54 @@
+---
+title: "DNS records"
+objective: "2.4"
+order: 100
+summary: "How names become addresses, and the records that keep email trustworthy."
+status: needs-review
+videos:
+  - youtubeId: "lAHqO9sDVy4"
+    title: "DNS Configuration - CompTIA A+ 220-1201 - 2.4"
+---
+
+People remember names. Computers use numbers. The **Domain Name System (DNS)** connects the two, and it does more than look up websites.
+
+### How a lookup works
+
+When you type `www.example.com`, your computer asks its DNS server for the address. If that server doesn't know, it asks others until it finds the server in charge of `example.com`. The answer is kept for a while, so the next visit is faster. This saved copy is called a **cache**.
+
+Caching explains a common ticket: a site has moved, but one person still sees the old one. Their computer is using a saved answer. On Windows, `ipconfig /flushdns` clears it.
+
+### The records to know
+
+Whoever owns a domain keeps a list of **records**. Each type answers a different question.
+
+| Record | Question it answers | Example |
+|---|---|---|
+| A | What's the IPv4 address? | www is at 203.0.113.10 |
+| AAAA | What's the IPv6 address? | www is at 2001:db8::10 |
+| CNAME | Is this a nickname for another name? | shop points to stores.example.net |
+| MX | Which server takes this domain's email? | Mail goes to mail.example.com |
+| TXT | Any other notes? | Often used for email rules and proving ownership |
+
+An easy way to remember AAAA: IPv6 addresses are four times as long as IPv4 addresses, so the record has four A's.
+
+A **CNAME** always points to a name, never to an address. That's handy when another company hosts your shop. If they change their address, your nickname still works.
+
+### Records that fight fake email
+
+Anyone can write any address in the "From" line of an email. Three kinds of record help other mail servers spot a fake. All three are saved as TXT records.
+
+- **SPF** lists which servers are allowed to send mail for the domain. Think of a guest list.
+- **DKIM** adds a digital signature to each message. The receiver checks it against a key in DNS, which proves that the message really came from the domain and wasn't changed.
+- **DMARC** tells receivers what to do when those checks fail: accept it, put it in spam, or reject it. It can also send reports to the domain owner.
+
+<Note title="Keep the three apart">
+SPF is about the sending server. DKIM is about the signature. DMARC is the policy that says what happens next.
+</Note>
+
+A company that starts using a new newsletter service often forgets to add it to SPF. Its newsletters then land in spam. That's a DNS fix, not a mail server fix.
+
+### Quick check
+
+- Which record would you change if mail for a domain goes to the wrong server?
+- What's the difference between an A and an AAAA record?
+- Which record tells others to reject mail that fails the checks?

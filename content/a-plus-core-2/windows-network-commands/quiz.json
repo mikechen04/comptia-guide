@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "you-need-a-pcs-mac",
+      "prompt": "You need a PC's MAC address and DNS servers. Which command shows both?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`ipconfig`",
+          "explanation": "This shows only the basic settings."
+        },
+        {
+          "id": "b",
+          "text": "`ipconfig /all`",
+          "explanation": "This adds the MAC address, DNS and DHCP servers."
+        },
+        {
+          "id": "c",
+          "text": "`ping`",
+          "explanation": "This tests whether another device answers."
+        },
+        {
+          "id": "d",
+          "text": "`net user`",
+          "explanation": "This lists accounts."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-connection-to-a-branch",
+      "prompt": "A connection to a branch office loses some data now and then. Which command measures the loss at each router?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`pathping`",
+          "explanation": "It follows the path and measures loss at each step for a few minutes."
+        },
+        {
+          "id": "b",
+          "text": "`nslookup`",
+          "explanation": "This tests DNS."
+        },
+        {
+          "id": "c",
+          "text": "`hostname`",
+          "explanation": "This shows the PC's name."
+        },
+        {
+          "id": "d",
+          "text": "`net use`",
+          "explanation": "This connects shared folders."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-security-team-thinks-an",
+      "prompt": "A security team thinks an unknown program is sending data out. Which command helps to find it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`ipconfig /renew`",
+          "explanation": "This asks for a new address."
+        },
+        {
+          "id": "b",
+          "text": "`tracert`",
+          "explanation": "This shows the path to one place."
+        },
+        {
+          "id": "c",
+          "text": "`net user`",
+          "explanation": "This lists accounts."
+        },
+        {
+          "id": "d",
+          "text": "`netstat -b`",
+          "explanation": "It lists connections along with the program using each one."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-website-moved-to-a",
+      "prompt": "A website moved to a new server. Everyone can open it except one user. What should you try on that PC?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`ipconfig /release`",
+          "explanation": "This drops the PC's own address, and it would lose its connection."
+        },
+        {
+          "id": "b",
+          "text": "`net use`",
+          "explanation": "This is for shared folders."
+        },
+        {
+          "id": "c",
+          "text": "`ipconfig /flushdns`",
+          "explanation": "The PC may still remember the site's old address."
+        },
+        {
+          "id": "d",
+          "text": "`format C:`",
+          "explanation": "This erases the drive."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "which-command-connects-files-hr",
+      "prompt": "Which command connects `\\\\files\\hr` to the drive letter H?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`cd H: \\\\files\\hr`",
+          "explanation": "This command changes folders."
+        },
+        {
+          "id": "b",
+          "text": "`net use H: \\\\files\\hr`",
+          "explanation": "It connects the share and gives it a letter."
+        },
+        {
+          "id": "c",
+          "text": "`ping H: \\\\files\\hr`",
+          "explanation": "This tests whether a device answers."
+        },
+        {
+          "id": "d",
+          "text": "`net user H: \\\\files\\hr`",
+          "explanation": "This manages accounts, not drives."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

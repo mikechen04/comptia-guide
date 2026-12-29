@@ -1,0 +1,32 @@
+{
+  "type": "match",
+  "title": "Choose a connection",
+  "instructions": "Match each customer to the best internet connection. Use each one once.",
+  "pairs": [
+    {
+      "id": "a-film-studio-in-a",
+      "left": "A film studio in a city that sends huge files all day",
+      "right": "Fiber"
+    },
+    {
+      "id": "a-food-truck-that-parks",
+      "left": "A food truck that parks somewhere new each day",
+      "right": "Cellular"
+    },
+    {
+      "id": "a-cabin-with-no-phone",
+      "left": "A cabin with no phone or cable line, surrounded by hills",
+      "right": "Satellite"
+    },
+    {
+      "id": "a-farm-with-a-clear",
+      "left": "A farm with a clear view of a provider's tower",
+      "right": "Fixed wireless"
+    },
+    {
+      "id": "a-house-near-the-phone",
+      "left": "A house near the phone company with only a phone line",
+      "right": "DSL"
+    }
+  ]
+}

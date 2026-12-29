@@ -1,0 +1,32 @@
+{
+  "type": "match",
+  "title": "Match the need to the technology",
+  "instructions": "Pick the best fit for each situation. Use each one once.",
+  "pairs": [
+    {
+      "id": "a-doorbell-camera-at-the",
+      "left": "A doorbell camera at the far end of the yard",
+      "right": "2.4 GHz Wi-Fi"
+    },
+    {
+      "id": "a-laptop-one-room-away",
+      "left": "A laptop one room away from the access point",
+      "right": "5 GHz Wi-Fi"
+    },
+    {
+      "id": "a-brand-new-wi-fi",
+      "left": "A brand-new Wi-Fi 6E laptop right beside the access point",
+      "right": "6 GHz Wi-Fi"
+    },
+    {
+      "id": "a-wireless-mouse",
+      "left": "A wireless mouse",
+      "right": "Bluetooth"
+    },
+    {
+      "id": "tracking-pallets-as-they-pass",
+      "left": "Tracking pallets as they pass a gate",
+      "right": "RFID"
+    }
+  ]
+}

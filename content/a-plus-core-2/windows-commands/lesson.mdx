@@ -1,0 +1,79 @@
+---
+title: "Windows commands for files and disks"
+objective: "1.5"
+order: 60
+summary: "The command line without fear: moving around, copying, checking and repairing."
+status: needs-review
+videos:
+  - youtubeId: "iLgAwxmTSzI"
+    title: "Windows Command Line Tools - CompTIA A+ 220-1202 - 1.5"
+---
+
+The **command line** lets you type instructions instead of clicking. It's fast, it works when the desktop doesn't, and you can use it remotely.
+
+Open it by typing `cmd` in the Start menu. Some commands need more rights, so right-click it and choose **Run as administrator**.
+
+### Moving around
+
+| Command | What it does |
+|---|---|
+| `dir` | Lists what's in the current folder |
+| `cd Reports` | Goes into the Reports folder |
+| `cd ..` | Goes up one folder |
+| `md Backup` | Makes a folder |
+| `rmdir Backup` | Removes an empty folder |
+| `rmdir /s Backup` | Removes a folder and everything in it |
+
+To go to another drive, type its letter and a colon, such as `D:`.
+
+If a name has a space, put it in quotes: `cd "My Files"`.
+
+### Copying a lot of files
+
+`robocopy` means robust copy. It can continue after a break and copy permissions.
+
+```
+robocopy C:\Work E:\Backup /e
+```
+
+This copies all folders, including empty ones. Be careful with `/mir`. It makes the destination an exact mirror, so it also **deletes** files there that aren't in the source.
+
+### Fixing Windows and disks
+
+| Command | What it does |
+|---|---|
+| `sfc /scannow` | Checks Windows system files and repairs damaged ones |
+| `chkdsk C:` | Checks a disk for errors, without changing anything |
+| `chkdsk C: /f` | Fixes file system errors |
+| `chkdsk C: /r` | Also looks for bad areas and tries to save the data. Can take hours |
+| `format E:` | Erases a volume and gives it a new file system |
+| `diskpart` | A powerful tool for partitions |
+
+Windows can't check the C: drive while it's in use, so `chkdsk` will offer to do it at the next restart.
+
+`format` and `diskpart` don't ask many questions. In `diskpart`, always run `list disk` first and choose by size. The `clean` command removes everything from the chosen disk.
+
+### Finding things out
+
+- `winver` shows the Windows version.
+- `whoami` shows which account you're using.
+- `hostname` shows the computer's name.
+
+### Company rules
+
+- `gpupdate /force` applies Group Policy again right away.
+- `gpresult /r` shows which policies this user and PC received.
+
+### Getting help
+
+Add `/?` after almost any command, as in `robocopy /?`. It shows what the command does and its options. Technicians use it every day.
+
+<Note title="Which one: sfc or chkdsk?">
+`sfc` repairs **Windows files**. `chkdsk` repairs the **disk's file system**. If Windows acts strangely, try `sfc`. If files are damaged or missing, try `chkdsk`.
+</Note>
+
+### Quick check
+
+- Which command repairs Windows system files?
+- What's the difference between `/f` and `/r` in `chkdsk`?
+- How do you see the options for a command?

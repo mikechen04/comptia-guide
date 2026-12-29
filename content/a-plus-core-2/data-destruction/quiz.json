@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-company-will-give-old",
+      "prompt": "A company will give old PCs with hard drives to a school. What should you do with the drives?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete the user's folders",
+          "explanation": "The files can be recovered."
+        },
+        {
+          "id": "b",
+          "text": "Do a quick format",
+          "explanation": "Most data can still be recovered."
+        },
+        {
+          "id": "c",
+          "text": "Degauss them",
+          "explanation": "This makes a modern hard drive unusable."
+        },
+        {
+          "id": "d",
+          "text": "Wipe the whole drive by writing over it",
+          "explanation": "The data is gone, and the school can still use the drive."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "you-need-to-destroy-a",
+      "prompt": "You need to destroy a batch of SSDs with medical records. Which method won't work?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shredding",
+          "explanation": "Cutting the chips into small pieces works."
+        },
+        {
+          "id": "b",
+          "text": "Incinerating",
+          "explanation": "Burning at a proper facility works."
+        },
+        {
+          "id": "c",
+          "text": "Degaussing",
+          "explanation": "SSDs don't store data with magnetism, so a magnet doesn't affect it."
+        },
+        {
+          "id": "d",
+          "text": "Shredding by a certified company",
+          "explanation": "This works and gives you proof."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "an-outside-company-destroyed-60",
+      "prompt": "An outside company destroyed 60 drives for you. What should you ask for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A free flash drive",
+          "explanation": "This proves nothing."
+        },
+        {
+          "id": "b",
+          "text": "A certificate of destruction",
+          "explanation": "It records what was destroyed, how and when."
+        },
+        {
+          "id": "c",
+          "text": "Their Wi-Fi password",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "d",
+          "text": "A photo of their truck",
+          "explanation": "This doesn't prove what was destroyed."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-user-deleted-a-private",
+      "prompt": "A user deleted a private file and emptied the Recycle Bin. Is the data gone?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Not necessarily, because it stays until something writes over it",
+          "explanation": "Recovery software can often find it."
+        },
+        {
+          "id": "b",
+          "text": "Yes, right away",
+          "explanation": "Only the listing was removed."
+        },
+        {
+          "id": "c",
+          "text": "Yes, if the PC was restarted",
+          "explanation": "Restarting doesn't erase it."
+        },
+        {
+          "id": "d",
+          "text": "No, because Windows always keeps two copies",
+          "explanation": "It doesn't."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-leased-office-copier-goes",
+      "prompt": "A leased office copier goes back to the vendor tomorrow. What must you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Print a test page",
+          "explanation": "This doesn't protect any data."
+        },
+        {
+          "id": "b",
+          "text": "Remove the paper",
+          "explanation": "This isn't a security step."
+        },
+        {
+          "id": "c",
+          "text": "Update its driver on each PC",
+          "explanation": "The copier is leaving."
+        },
+        {
+          "id": "d",
+          "text": "Erase its internal drive",
+          "explanation": "It may hold images of everything that was scanned."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

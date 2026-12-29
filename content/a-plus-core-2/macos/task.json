@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Find it on a Mac",
+  "instructions": "Match each job to the Mac tool. Use each one once.",
+  "pairs": [
+    {
+      "id": "browse-files-and-folders",
+      "left": "Browse files and folders",
+      "right": "Finder"
+    },
+    {
+      "id": "search-for-anything-quickly",
+      "left": "Search for anything quickly",
+      "right": "Spotlight"
+    },
+    {
+      "id": "see-a-saved-password",
+      "left": "See a saved password",
+      "right": "Keychain"
+    },
+    {
+      "id": "see-every-open-window-and",
+      "left": "See every open window and add a desktop",
+      "right": "Mission Control"
+    },
+    {
+      "id": "type-commands",
+      "left": "Type commands",
+      "right": "Terminal"
+    },
+    {
+      "id": "back-up-to-an-external",
+      "left": "Back up to an external drive",
+      "right": "Time Machine"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "type": "order",
+  "title": "Solve \"no signal\"",
+  "instructions": "Put the checks in order, from quickest to slowest.",
+  "steps": [
+    {
+      "id": "check-that-the-monitor-has",
+      "text": "Check that the monitor has power"
+    },
+    {
+      "id": "check-that-the-right-input",
+      "text": "Check that the right input is chosen"
+    },
+    {
+      "id": "push-the-video-cable-in",
+      "text": "Push the video cable in firmly at both ends"
+    },
+    {
+      "id": "make-sure-the-cable-is",
+      "text": "Make sure the cable is in the graphics card's port"
+    },
+    {
+      "id": "try-a-different-video-cable",
+      "text": "Try a different video cable"
+    },
+    {
+      "id": "try-a-different-monitor",
+      "text": "Try a different monitor"
+    },
+    {
+      "id": "test-the-pcs-graphics-card",
+      "text": "Test the PC's graphics card"
+    }
+  ]
+}

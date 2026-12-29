@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Handle it properly",
+  "instructions": "Match each situation to the right answer. Use each one once.",
+  "pairs": [
+    {
+      "id": "lightning-causes-a-jump-in",
+      "left": "Lightning causes a jump in voltage",
+      "right": "Surge suppressor"
+    },
+    {
+      "id": "the-power-goes-out-and",
+      "left": "The power goes out, and you need five minutes to save",
+      "right": "UPS"
+    },
+    {
+      "id": "a-hospital-must-run-for",
+      "left": "A hospital must run for days without city power",
+      "right": "Generator"
+    },
+    {
+      "id": "a-phone-battery-is-swollen",
+      "left": "A phone battery is swollen",
+      "right": "Battery recycling"
+    },
+    {
+      "id": "you-need-first-aid-advice",
+      "left": "You need first aid advice for a chemical",
+      "right": "MSDS"
+    },
+    {
+      "id": "the-server-room-is-full",
+      "left": "The server room is full of static",
+      "right": "Raise the humidity"
+    }
+  ]
+}

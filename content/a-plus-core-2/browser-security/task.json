@@ -1,0 +1,35 @@
+{
+  "type": "checklist",
+  "title": "Clean up your browser",
+  "instructions": "Do each step in the browser you use most.",
+  "items": [
+    {
+      "id": "check-for-an-update-and",
+      "text": "Check for an update and restart the browser if there's one"
+    },
+    {
+      "id": "look-at-your-extensions-and",
+      "text": "Look at your extensions and remove any you don't use"
+    },
+    {
+      "id": "check-that-the-pop-up",
+      "text": "Check that the pop-up blocker is on"
+    },
+    {
+      "id": "find-the-secure-dns-setting",
+      "text": "Find the secure DNS setting and see whether it's on"
+    },
+    {
+      "id": "open-the-site-information-for",
+      "text": "Open the site information for a website and look at its certificate"
+    },
+    {
+      "id": "clear-the-cached-files",
+      "text": "Clear the cached files"
+    },
+    {
+      "id": "decide-whether-sync-should-be",
+      "text": "Decide whether sync should be on for this device"
+    }
+  ]
+}

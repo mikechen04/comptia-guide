@@ -1,0 +1,68 @@
+---
+title: "BIOS, UEFI and the TPM"
+objective: "3.5"
+order: 230
+summary: "The software that runs before Windows, and the settings a technician changes."
+status: needs-review
+videos:
+  - youtubeId: "TgUxAM8rjyg"
+    title: "The BIOS - CompTIA A+ 220-1201 - 3.5"
+  - youtubeId: "QfJkU0vD3gg"
+    title: "BIOS Settings - CompTIA A+ 220-1201 - 3.5"
+  - youtubeId: "qLSV_lpM_Mk"
+    title: "HSM and TPM - CompTIA A+ 220-1201 - 3.5"
+---
+
+Before Windows loads, a small program on the motherboard wakes up the hardware and finds something to start. That's the **BIOS**.
+
+### BIOS and UEFI
+
+**UEFI** is the modern replacement. People still say "BIOS" for both.
+
+| | Old BIOS | UEFI |
+|---|---|---|
+| Boots from drives over 2 TB | No | Yes |
+| Mouse and graphics | Usually no | Usually yes |
+| Secure Boot | No | Yes |
+
+You open it by pressing a key as the computer starts, often Delete, F2 or F10. In Windows you can also go through the advanced startup options.
+
+### Settings to know
+
+- **Boot order:** which drive or USB stick is tried first. Change this to install Windows from USB.
+- **USB permissions:** turn USB ports off so nobody can copy data or plug in something bad.
+- **Fan and temperature:** see how hot the CPU is and how fast the fans run. This is handy when a PC overheats.
+- **Secure Boot:** only starts software with a trusted signature. It blocks malware that tries to load before Windows.
+- **Virtualization support:** Intel VT-x or AMD-V. It must be on to run most virtual machines.
+- **TPM:** turn the security chip on. Windows 11 needs it.
+
+### Two different passwords
+
+- **Boot password** (or user password): needed before the computer starts at all.
+- **BIOS password** (or supervisor password): needed to change BIOS settings.
+
+Set a BIOS password on shared computers. Without one, someone could turn Secure Boot off or start from their own USB stick.
+
+### TPM and HSM
+
+A **Trusted Platform Module (TPM)** is a security chip in one computer. It stores encryption keys and can tell if the startup process was changed. BitLocker uses it to unlock the drive without asking for a password each time.
+
+A **hardware security module (HSM)** does a similar job for a whole company. It's a separate, high-security device that protects thousands of keys for servers.
+
+<Note title="Replacing a motherboard with BitLocker on">
+The TPM goes with the old board. Get the BitLocker recovery key **before** you start, or you may not be able to open the drive.
+</Note>
+
+### Updating the BIOS
+
+Update it to fix a problem, support a new CPU or close a security hole. Use only the file for that exact board, and never let the power go out in the middle. A failed update can leave the board unable to start.
+
+### Clearing settings
+
+If a wrong setting stops the PC from starting, you can clear them by using a **jumper** on the board or removing the small round battery for a few minutes. That battery also keeps the clock running. If the date keeps going back to the past, replace it.
+
+### Quick check
+
+- Which setting do you change to start from a USB stick?
+- What's the difference between a TPM and an HSM?
+- What do you need before replacing a motherboard with BitLocker on?

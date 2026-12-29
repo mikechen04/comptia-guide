@@ -1,0 +1,65 @@
+---
+title: "Management consoles"
+objective: "1.4"
+order: 50
+summary: "Event logs, disks, drivers, users and policies: the .msc tools every technician uses."
+status: needs-review
+videos:
+  - youtubeId: "e0KInDq-6Pw"
+    title: "The Microsoft Management Console - CompTIA A+ 220-1202 - 1.4"
+---
+
+Many Windows admin tools share the same window style, called the **Microsoft Management Console (MMC)**. Each tool is a "snap-in" with a name ending in `.msc`. You can open one directly, or run `mmc` and build your own set.
+
+### The tools
+
+| Type this | Tool | Use it to |
+|---|---|---|
+| `eventvwr.msc` | Event Viewer | Read the logs of what happened, and when |
+| `diskmgmt.msc` | Disk Management | Create, format and resize partitions, or change a drive letter |
+| `taskschd.msc` | Task Scheduler | Run a program at a set time |
+| `devmgmt.msc` | Device Manager | See hardware, and update or undo drivers |
+| `certmgr.msc` | Certificate Manager | See and remove security certificates |
+| `lusrmgr.msc` | Local Users and Groups | Manage accounts on this PC |
+| `perfmon.msc` | Performance Monitor | Record performance over hours or days |
+| `gpedit.msc` | Group Policy Editor | Turn Windows rules on or off |
+
+`lusrmgr.msc` and `gpedit.msc` aren't in Windows Home.
+
+### Event Viewer
+
+Its main logs are **Application**, **Security** and **System**. Events are marked Information, Warning, Error or Critical.
+
+Healthy PCs show plenty of warnings, so don't chase all of them. Ask the user **what time** the problem happened, then look at events from that minute.
+
+### Device Manager
+
+- A **yellow triangle** means a problem, often with a driver.
+- A **down arrow** means the device is turned off.
+- "Unknown device" means Windows has no driver for it.
+
+If trouble began after a driver update, open the device's properties and choose **Roll Back Driver**.
+
+### Disk Management
+
+A new drive shows as "Not initialized." Initialize it with GPT, create a volume and format it. You can also shrink a volume to make room for another one.
+
+Deleting a volume erases it. Check the disk number and size before you confirm.
+
+### Performance Monitor or Task Manager?
+
+Task Manager shows **now**. Performance Monitor can **record over time**, so it's better for a slowdown that comes and goes.
+
+### Task Scheduler
+
+A task has a **trigger** (when) and an **action** (what). For example: every night at 2 a.m., run the backup script. If a black window flashes on the screen at the same time each day, look here for the cause.
+
+<Note title="Changing one PC or all of them?">
+`gpedit.msc` changes only the PC you're on. In a company, rules for many PCs come from the domain.
+</Note>
+
+### Quick check
+
+- Which tool shows why a PC restarted at 3 a.m.?
+- What does a yellow triangle mean in Device Manager?
+- Which tool records performance for a whole day?

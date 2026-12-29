@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Which idea is it?",
+  "instructions": "Match each example to the idea. Use each one once.",
+  "pairs": [
+    {
+      "id": "sign-in-once-in-the",
+      "left": "Sign in once in the morning, and every app opens",
+      "right": "SSO"
+    },
+    {
+      "id": "each-request-is-checked-even",
+      "left": "Each request is checked, even inside the office",
+      "right": "Zero Trust"
+    },
+    {
+      "id": "rights-that-end-after-one",
+      "left": "Rights that end after one hour",
+      "right": "Just-in-time access"
+    },
+    {
+      "id": "a-sales-worker-cant-open",
+      "left": "A sales worker can't open payroll files",
+      "right": "Least privilege"
+    },
+    {
+      "id": "admin-passwords-are-locked-away",
+      "left": "Admin passwords are locked away, and their use is recorded",
+      "right": "PAM"
+    },
+    {
+      "id": "an-email-with-card-numbers",
+      "left": "An email with card numbers is blocked",
+      "right": "DLP"
+    }
+  ]
+}

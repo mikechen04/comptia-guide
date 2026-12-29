@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Which script is it?",
+  "instructions": "Match each clue to the file ending. Use each one once.",
+  "pairs": [
+    {
+      "id": "restart-computer-computername-pc-014",
+      "left": "Restart-Computer -ComputerName PC-014",
+      "right": ".ps1"
+    },
+    {
+      "id": "echo-off",
+      "left": "@echo off",
+      "right": ".bat"
+    },
+    {
+      "id": "an-old-windows-script-type",
+      "left": "An old Windows script type that's being removed",
+      "right": ".vbs"
+    },
+    {
+      "id": "a-script-that-starts-with",
+      "left": "A script that starts with #!/bin/bash",
+      "right": ".sh"
+    },
+    {
+      "id": "a-language-thats-popular-on",
+      "left": "A language that's popular on every system for automation and data",
+      "right": ".py"
+    },
+    {
+      "id": "a-language-made-for-web",
+      "left": "A language made for web pages",
+      "right": ".js"
+    }
+  ]
+}

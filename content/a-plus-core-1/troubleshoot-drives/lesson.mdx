@@ -1,0 +1,64 @@
+---
+title: "Fixing drive and RAID problems"
+objective: "5.2"
+order: 320
+summary: "Warning signs that a drive is dying, and what to do before it does."
+status: needs-review
+videos:
+  - youtubeId: "aVIuyHCNPCE"
+    title: "Troubleshooting Storage Devices - CompTIA A+ 220-1201 - 5.2"
+---
+
+With most parts, you can take your time. With a failing drive, every minute it runs may cost the user files. So the first rule is simple.
+
+<Note title="Back up first">
+If a drive is acting strange but still works, copy the important files off it before you test or repair anything.
+</Note>
+
+### Signs of a failing drive
+
+| Sign | What it means |
+|---|---|
+| Clicking | The arm inside a hard drive can't find its place |
+| Grinding | Parts are touching. Turn it off now |
+| Files open very slowly | The drive is trying again and again to read bad areas |
+| Files vanish or won't open | Data may already be damaged |
+
+SSDs are silent, so listen for nothing. A worn-out SSD may suddenly become **read-only** or disappear.
+
+### S.M.A.R.T.
+
+Drives watch their own health using **S.M.A.R.T.** A warning at startup means the drive expects to fail soon. Back it up and replace it, even if everything still seems fine.
+
+### "Bootable device not found"
+
+Work from easy to hard:
+
+1. Remove USB sticks and discs. The PC may be trying to start from one.
+2. Look in the BIOS. Does it see the drive?
+3. If it doesn't, check the data and power cables, then try another port.
+4. If it does, check the boot order. Then repair the Windows startup files.
+
+If a drive is **missing from Windows** but the BIOS sees it, open Disk Management. A new drive must be initialized and formatted before it appears in File Explorer.
+
+### Slow drives
+
+**IOPS** means input and output operations per second. Low IOPS makes a server feel slow when many people use it. Compare it with the normal number. Reasons include a failing drive, a nearly full SSD, a RAID that's rebuilding, or simply too much work for a hard drive.
+
+### RAID problems
+
+- **An alarm or a red or amber light:** a drive has probably failed. The array still works, but it's degraded.
+- **Array missing:** the controller can't find the array. Check cables and the RAID card before changing any drives. Don't create a new array, because that erases the old one.
+- **RAID failure:** more drives have failed than the level can handle. You'll need the backup.
+
+Before you pull a drive, use the software and the light to confirm which one is bad.
+
+### When the data matters
+
+If a drive has failed and there's no backup, stop. More attempts can make it worse. A data recovery company may be able to help, but it's expensive.
+
+### Quick check
+
+- What's the first step when a drive starts clicking?
+- What does a S.M.A.R.T. warning mean?
+- What must you never do when a RAID array is missing?

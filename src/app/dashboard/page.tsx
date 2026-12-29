@@ -14,7 +14,11 @@ export default function DashboardPage() {
       id: lessonIdOf(cert.slug, lesson.slug),
       title: lesson.title,
       written: lesson.status !== "planned",
-      questions: lesson.status === "planned" ? [] : loadLessonContent(cert.slug, lesson.slug).quiz.questions,
+      // Just the answer keys. The full questions load in the browser for lessons with mistakes.
+      answers:
+        lesson.status === "planned"
+          ? []
+          : loadLessonContent(cert.slug, lesson.slug).quiz.questions.map(({ id, answer }) => ({ id, answer })),
     })),
   }));
 

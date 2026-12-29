@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "in-task-manager-the-disk",
+      "prompt": "In Task Manager, the disk is at 100%, but CPU and memory are low. The PC has an old hard drive. What helps most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Changing to an SSD",
+          "explanation": "The hard drive is the part holding everything back."
+        },
+        {
+          "id": "b",
+          "text": "A new graphics card",
+          "explanation": "Graphics aren't busy."
+        },
+        {
+          "id": "c",
+          "text": "A faster CPU",
+          "explanation": "The CPU has nothing to do."
+        },
+        {
+          "id": "d",
+          "text": "A longer password",
+          "explanation": "This doesn't affect speed."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "one-users-sign-in-takes",
+      "prompt": "One user's sign-in takes eight minutes. Other users on the same PC sign in quickly. Where do you look?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The PC's RAM",
+          "explanation": "Other users would be slow too."
+        },
+        {
+          "id": "b",
+          "text": "The motherboard battery",
+          "explanation": "This affects the clock."
+        },
+        {
+          "id": "c",
+          "text": "The graphics card",
+          "explanation": "Other users would be affected too."
+        },
+        {
+          "id": "d",
+          "text": "That user's profile",
+          "explanation": "It may be very large or damaged."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-user-connects-a-headset",
+      "prompt": "A user connects a headset, webcam, dock and two drives, and Windows warns about USB controller resources. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a USB hub",
+          "explanation": "The hub's devices still share the same controller."
+        },
+        {
+          "id": "b",
+          "text": "Add more RAM",
+          "explanation": "The warning isn't about memory."
+        },
+        {
+          "id": "c",
+          "text": "Move some devices to ports on another controller",
+          "explanation": "This spreads the devices out."
+        },
+        {
+          "id": "d",
+          "text": "Reinstall Windows",
+          "explanation": "This doesn't add USB resources."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "one-program-uses-500-mb",
+      "prompt": "One program uses 500 MB in the morning and 9 GB by the afternoon, then Windows warns about low memory. What is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A dead pixel",
+          "explanation": "This is a screen problem."
+        },
+        {
+          "id": "b",
+          "text": "A memory leak",
+          "explanation": "The program keeps taking memory without giving it back."
+        },
+        {
+          "id": "c",
+          "text": "Time drift",
+          "explanation": "This is about the clock."
+        },
+        {
+          "id": "d",
+          "text": "A roaming profile",
+          "explanation": "This is about copying a user's settings."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-domain-user-cant-sign",
+      "prompt": "A domain user can't sign in, and secure websites show errors. The clock is 40 minutes slow. What do you fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The time setting, and check that it syncs",
+          "explanation": "Domain sign-ins and certificates both depend on the right time."
+        },
+        {
+          "id": "b",
+          "text": "The user's keyboard",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "c",
+          "text": "The printer driver",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "d",
+          "text": "The desktop background",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

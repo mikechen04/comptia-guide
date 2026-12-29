@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-user-wants-to-close",
+      "prompt": "A user wants to close a laptop for a week and find all their windows still open, without using battery. What should they use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sleep",
+          "explanation": "This keeps using a little battery, so it may be empty in a week."
+        },
+        {
+          "id": "b",
+          "text": "Shut down",
+          "explanation": "Their open windows would be closed."
+        },
+        {
+          "id": "c",
+          "text": "Hibernate",
+          "explanation": "It saves open work to the drive and turns the power off."
+        },
+        {
+          "id": "d",
+          "text": "USB selective suspend",
+          "explanation": "This turns off only idle USB ports."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-video-app-shows-a",
+      "prompt": "A video app shows a black picture, but the camera works in other apps. What do you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Mail item in Control Panel",
+          "explanation": "This sets up Outlook."
+        },
+        {
+          "id": "b",
+          "text": "The camera permission in the privacy settings",
+          "explanation": "The app may not be allowed to use the camera."
+        },
+        {
+          "id": "c",
+          "text": "Indexing Options",
+          "explanation": "This controls searching."
+        },
+        {
+          "id": "d",
+          "text": "The power plan",
+          "explanation": "Other apps can use the camera."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-user-got-a-file",
+      "prompt": "A user got a file that looks like `photo.jpg`, but you think it's really a program. Which setting shows its full name?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Show file extensions in File Explorer Options",
+          "explanation": "Windows then shows the real ending, such as `.exe`."
+        },
+        {
+          "id": "b",
+          "text": "Sound",
+          "explanation": "This is for speakers and microphones."
+        },
+        {
+          "id": "c",
+          "text": "Time & Language",
+          "explanation": "This is for the clock and keyboard."
+        },
+        {
+          "id": "d",
+          "text": "Fast startup",
+          "explanation": "This affects how the PC starts."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-usb-barcode-scanner-stops",
+      "prompt": "A USB barcode scanner stops responding whenever it's not used for a few minutes. What should you try?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the time zone",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "b",
+          "text": "Remove the printer",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "c",
+          "text": "Turn on hibernate",
+          "explanation": "This affects the whole PC."
+        },
+        {
+          "id": "d",
+          "text": "Turn off USB selective suspend",
+          "explanation": "Windows may be turning the port off to save power."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "where-do-you-remove-an",
+      "prompt": "Where do you remove an old desktop program completely?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Devices and Printers",
+          "explanation": "This is for hardware."
+        },
+        {
+          "id": "b",
+          "text": "Internet Options",
+          "explanation": "This has web and proxy settings."
+        },
+        {
+          "id": "c",
+          "text": "Programs and Features",
+          "explanation": "This lists installed programs and lets you uninstall them."
+        },
+        {
+          "id": "d",
+          "text": "Deleting its desktop shortcut",
+          "explanation": "This removes only the shortcut."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

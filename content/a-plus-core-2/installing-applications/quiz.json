@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-user-tries-to-install",
+      "prompt": "A user tries to install a 64-bit program on 32-bit Windows. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It runs, but slowly",
+          "explanation": "It won't run at all."
+        },
+        {
+          "id": "b",
+          "text": "It changes to 32-bit automatically",
+          "explanation": "Programs can't convert themselves."
+        },
+        {
+          "id": "c",
+          "text": "It doesn't install or run",
+          "explanation": "64-bit programs need 64-bit Windows."
+        },
+        {
+          "id": "d",
+          "text": "It needs only more RAM",
+          "explanation": "Memory isn't the issue."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-3d-design-program-needs",
+      "prompt": "A 3D design program needs 6 GB of VRAM. The PC has integrated graphics and 32 GB of RAM. What does it need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More RAM",
+          "explanation": "Normal RAM doesn't replace a graphics card's own memory."
+        },
+        {
+          "id": "b",
+          "text": "A dedicated graphics card with enough VRAM",
+          "explanation": "The program needs memory that belongs to a graphics card."
+        },
+        {
+          "id": "c",
+          "text": "A larger SSD",
+          "explanation": "Storage isn't the issue."
+        },
+        {
+          "id": "d",
+          "text": "A faster network card",
+          "explanation": "This has no effect on 3D graphics."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "an-engineering-program-worked-yesterday",
+      "prompt": "An engineering program worked yesterday. Today it says it can't find a license, and the user has cleaned their desk. What do you look for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A missing USB token",
+          "explanation": "Some programs run only when their hardware token is plugged in."
+        },
+        {
+          "id": "b",
+          "text": "A broken monitor",
+          "explanation": "The user can read the message."
+        },
+        {
+          "id": "c",
+          "text": "A full trash can in Windows",
+          "explanation": "This doesn't affect licenses."
+        },
+        {
+          "id": "d",
+          "text": "A new ISO file",
+          "explanation": "The program is already installed."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "you-must-install-a-5",
+      "prompt": "You must install a 5 GB program on 400 office PCs. What is the best plan?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Install it on all of them at 9 a.m. on Monday",
+          "explanation": "This could fill the network and stop everyone's work."
+        },
+        {
+          "id": "b",
+          "text": "Email the file to everyone",
+          "explanation": "It's far too large for email."
+        },
+        {
+          "id": "c",
+          "text": "Ask each user to search for it online",
+          "explanation": "They might find a fake version."
+        },
+        {
+          "id": "d",
+          "text": "Test a few PCs, then install in groups at night",
+          "explanation": "You find problems early and keep the network free during the day."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "what-is-an-iso-file",
+      "prompt": "What is an ISO file?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A list of a program's users",
+          "explanation": "It doesn't hold user lists."
+        },
+        {
+          "id": "b",
+          "text": "A kind of graphics memory",
+          "explanation": "That's VRAM."
+        },
+        {
+          "id": "c",
+          "text": "One file that holds the contents of a disc",
+          "explanation": "Windows can open it like a real disc."
+        },
+        {
+          "id": "d",
+          "text": "A hardware token",
+          "explanation": "That's a physical USB device."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

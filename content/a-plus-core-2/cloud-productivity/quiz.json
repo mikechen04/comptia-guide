@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-new-worker-can-sign",
+      "prompt": "A new worker can sign in to the cloud package but has no mailbox or apps. What is the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Their monitor is too small",
+          "explanation": "This has nothing to do with a mailbox."
+        },
+        {
+          "id": "b",
+          "text": "Their files are online-only",
+          "explanation": "This affects files, not a mailbox."
+        },
+        {
+          "id": "c",
+          "text": "No license has been assigned",
+          "explanation": "The account exists, but it needs a license to get the services."
+        },
+        {
+          "id": "d",
+          "text": "They used the wrong browser",
+          "explanation": "This wouldn't remove the mailbox."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-user-sees-their-files",
+      "prompt": "A user sees their files on a plane but gets an error when opening them. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The license ended during the flight",
+          "explanation": "This is very unlikely."
+        },
+        {
+          "id": "b",
+          "text": "The files are online-only",
+          "explanation": "They're listed on the laptop, but their contents are in the cloud."
+        },
+        {
+          "id": "c",
+          "text": "The files were deleted",
+          "explanation": "They'd no longer be listed."
+        },
+        {
+          "id": "d",
+          "text": "The laptop needs more RAM",
+          "explanation": "Memory isn't the cause."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-users-email-works-in",
+      "prompt": "A user's email works in a browser but not in the desktop program. Where is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the program's settings or saved password",
+          "explanation": "The browser proves that the account and server are working."
+        },
+        {
+          "id": "b",
+          "text": "In the email server",
+          "explanation": "Then the browser would fail too."
+        },
+        {
+          "id": "c",
+          "text": "In the user's license",
+          "explanation": "Then the browser would fail too."
+        },
+        {
+          "id": "d",
+          "text": "In the internet connection",
+          "explanation": "The browser is using it."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "what-is-the-main-benefit",
+      "prompt": "What is the main benefit of identity synchronization?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes files smaller",
+          "explanation": "It doesn't touch files."
+        },
+        {
+          "id": "b",
+          "text": "It makes meetings clearer",
+          "explanation": "It has nothing to do with video."
+        },
+        {
+          "id": "c",
+          "text": "It replaces backups",
+          "explanation": "It copies accounts, not data."
+        },
+        {
+          "id": "d",
+          "text": "People use one account at the office and in the cloud",
+          "explanation": "There's one password to remember and one account to turn off."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "an-employee-is-leaving-what",
+      "prompt": "An employee is leaving. What should happen before their license is removed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Their PC should be thrown away",
+          "explanation": "It can be reused."
+        },
+        {
+          "id": "b",
+          "text": "Their account name should be posted publicly",
+          "explanation": "This is a privacy problem."
+        },
+        {
+          "id": "c",
+          "text": "Their files and mail should be moved to someone else",
+          "explanation": "The data may be deleted some time after the license is removed."
+        },
+        {
+          "id": "d",
+          "text": "Everyone should change their email program",
+          "explanation": "This isn't needed."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

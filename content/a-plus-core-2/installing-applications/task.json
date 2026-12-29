@@ -1,0 +1,31 @@
+{
+  "type": "checklist",
+  "title": "Check before you install",
+  "instructions": "Pick a program you'd like to install, then look up each answer on your own PC. On Windows, use Settings, System, About.",
+  "items": [
+    {
+      "id": "find-out-whether-your-system",
+      "text": "Find out whether your system is 32-bit or 64-bit"
+    },
+    {
+      "id": "compare-the-programs-needed-ram",
+      "text": "Compare the program's needed RAM with yours"
+    },
+    {
+      "id": "check-how-much-free-storage",
+      "text": "Check how much free storage you have"
+    },
+    {
+      "id": "see-whether-you-have-integrated",
+      "text": "See whether you have integrated or dedicated graphics"
+    },
+    {
+      "id": "confirm-that-your-system-version",
+      "text": "Confirm that your system version is supported"
+    },
+    {
+      "id": "find-the-makers-official-download",
+      "text": "Find the maker's official download page and check its address"
+    }
+  ]
+}

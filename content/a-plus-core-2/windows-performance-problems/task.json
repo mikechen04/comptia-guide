@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Find the cause",
+  "instructions": "Match each symptom to the best first check. Use each one once.",
+  "pairs": [
+    {
+      "id": "sign-in-is-slow-for",
+      "left": "Sign-in is slow for one person only",
+      "right": "Their user profile"
+    },
+    {
+      "id": "the-clock-is-wrong-after",
+      "left": "The clock is wrong after every power-off",
+      "right": "Motherboard battery"
+    },
+    {
+      "id": "one-program-uses-more-memory",
+      "left": "One program uses more memory every hour",
+      "right": "Memory leak"
+    },
+    {
+      "id": "the-disk-is-always-at",
+      "left": "The disk is always at 100% on an old PC",
+      "right": "Hard drive"
+    },
+    {
+      "id": "many-different-programs-crash",
+      "left": "Many different programs crash",
+      "right": "RAM and system files"
+    },
+    {
+      "id": "a-warning-about-usb-resources",
+      "left": "A warning about USB resources",
+      "right": "Too many devices on one controller"
+    }
+  ]
+}

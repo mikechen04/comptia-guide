@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-laptop-with-customer-files",
+      "prompt": "A laptop with customer files is stolen from a car. What protects the files best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A long file name",
+          "explanation": "This protects nothing."
+        },
+        {
+          "id": "b",
+          "text": "A screen saver",
+          "explanation": "A thief can remove the drive and read it in another PC."
+        },
+        {
+          "id": "c",
+          "text": "Full drive encryption",
+          "explanation": "Without the key, the drive can't be read."
+        },
+        {
+          "id": "d",
+          "text": "A second user account",
+          "explanation": "This doesn't protect the drive."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "attackers-got-a-users-password",
+      "prompt": "Attackers got a user's password from a hacked shopping site and used it to open their work email. Which habit would have prevented this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Typing the password more slowly",
+          "explanation": "This makes no difference."
+        },
+        {
+          "id": "b",
+          "text": "Using a different password for each site",
+          "explanation": "The stolen one would have worked only on the shopping site."
+        },
+        {
+          "id": "c",
+          "text": "Turning off AutoRun",
+          "explanation": "This is about USB drives."
+        },
+        {
+          "id": "d",
+          "text": "Using a screen saver",
+          "explanation": "This protects a PC you've left."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-worker-is-hired-for",
+      "prompt": "A worker is hired for three months. What is the best way to handle the account?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Set an expiration date on it",
+          "explanation": "It closes by itself when the job ends."
+        },
+        {
+          "id": "b",
+          "text": "Give them the guest account",
+          "explanation": "This should be turned off."
+        },
+        {
+          "id": "c",
+          "text": "Share a coworker's account",
+          "explanation": "You'd never know who did what."
+        },
+        {
+          "id": "d",
+          "text": "Delete it when someone remembers",
+          "explanation": "It could be forgotten."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "someone-finds-a-usb-stick",
+      "prompt": "Someone finds a USB stick in the parking lot and plugs it in. Which setting lowers the risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Limited sign-in hours",
+          "explanation": "This controls when accounts work."
+        },
+        {
+          "id": "b",
+          "text": "A BIOS password",
+          "explanation": "This protects startup settings."
+        },
+        {
+          "id": "c",
+          "text": "A shorter lock time",
+          "explanation": "This is for PCs that are left alone."
+        },
+        {
+          "id": "d",
+          "text": "AutoRun turned off",
+          "explanation": "Programs on the stick won't start by themselves. The stick still shouldn't be opened."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "workers-often-walk-away-and",
+      "prompt": "Workers often walk away and leave their screens open. What should you set up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer password",
+          "explanation": "They're already signed in, so it isn't asked for."
+        },
+        {
+          "id": "b",
+          "text": "A new administrator name",
+          "explanation": "This doesn't affect open screens."
+        },
+        {
+          "id": "c",
+          "text": "An automatic screen lock after a few idle minutes",
+          "explanation": "The PC protects itself even when people forget."
+        },
+        {
+          "id": "d",
+          "text": "More services",
+          "explanation": "This adds risk."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

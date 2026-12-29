@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-company-wants-to-use",
+      "prompt": "A company wants to use email in a web browser without managing servers or updates. Which model is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "IaaS",
+          "explanation": "They'd have to install and manage an email server."
+        },
+        {
+          "id": "b",
+          "text": "PaaS",
+          "explanation": "This is for running code you write."
+        },
+        {
+          "id": "c",
+          "text": "Private cloud",
+          "explanation": "This says who uses the cloud, not how much is managed."
+        },
+        {
+          "id": "d",
+          "text": "SaaS",
+          "explanation": "They sign in and use a finished program."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "an-online-shop-gets-ten",
+      "prompt": "An online shop gets ten times more visitors during a sale. Its cloud servers increase by themselves, then go back down. What is this called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multitenancy",
+          "explanation": "This means many customers share one system."
+        },
+        {
+          "id": "b",
+          "text": "File synchronization",
+          "explanation": "This keeps files the same on several devices."
+        },
+        {
+          "id": "c",
+          "text": "Elasticity",
+          "explanation": "Resources follow demand automatically."
+        },
+        {
+          "id": "d",
+          "text": "Ingress",
+          "explanation": "This is data coming into the cloud."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-company-stores-50-tb",
+      "prompt": "A company stores 50 TB in the cloud. The bill jumps after it downloads everything to its office. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ingress fees",
+          "explanation": "Ingress is data going into the cloud, and it's often free."
+        },
+        {
+          "id": "b",
+          "text": "Egress fees",
+          "explanation": "Many providers charge for data that leaves their cloud."
+        },
+        {
+          "id": "c",
+          "text": "Elasticity fees",
+          "explanation": "No servers were added."
+        },
+        {
+          "id": "d",
+          "text": "Availability fees",
+          "explanation": "This describes how often the service works."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-clinic-keeps-patient-records",
+      "prompt": "A clinic keeps patient records on its own cloud but runs its public website with a large provider. What type of cloud is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hybrid",
+          "explanation": "It combines a private and a public cloud."
+        },
+        {
+          "id": "b",
+          "text": "Public",
+          "explanation": "Only the website is public."
+        },
+        {
+          "id": "c",
+          "text": "Community",
+          "explanation": "This is shared by several organizations with similar needs."
+        },
+        {
+          "id": "d",
+          "text": "SaaS",
+          "explanation": "This is a service model, not a type of cloud."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-developer-wants-to-upload",
+      "prompt": "A developer wants to upload code and have it run, without looking after an operating system. Which model fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "IaaS",
+          "explanation": "They'd have to look after the operating system."
+        },
+        {
+          "id": "b",
+          "text": "SaaS",
+          "explanation": "This gives finished programs, not a place for their own code."
+        },
+        {
+          "id": "c",
+          "text": "Dedicated hardware",
+          "explanation": "This says who shares the machine, not who manages it."
+        },
+        {
+          "id": "d",
+          "text": "PaaS",
+          "explanation": "The provider manages the operating system, and the developer brings the code."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

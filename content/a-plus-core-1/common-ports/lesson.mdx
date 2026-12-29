@@ -1,0 +1,75 @@
+---
+title: "Common ports"
+objective: "2.1"
+order: 70
+summary: "The port numbers you need to know by heart, and what each service does."
+status: needs-review
+videos:
+  - youtubeId: "_qGlbfZ44hg"
+    title: "Common Ports - CompTIA A+ 220-1201 - 2.1"
+---
+
+You have to memorize these. It's easier if you group them by job instead of learning one long list.
+
+### Web
+
+| Port | Name | What it does |
+|---|---|---|
+| 80 | HTTP | Web pages with no encryption |
+| 443 | HTTPS | Web pages with encryption |
+
+### Remote control and files
+
+| Port | Name | What it does |
+|---|---|---|
+| 20 and 21 | FTP | Moves files. 21 carries commands and 20 carries data |
+| 22 | SSH | Encrypted command line on another computer |
+| 23 | Telnet | The same idea as SSH, but with no encryption |
+| 3389 | RDP | Shows and controls a Windows desktop |
+
+SSH replaced Telnet, because Telnet sends passwords as plain text. If you see Telnet in use, that's a finding to report.
+
+### Email
+
+| Port | Name | What it does |
+|---|---|---|
+| 25 | SMTP | Sends mail between servers |
+| 110 | POP3 | Downloads mail, usually to one device |
+| 143 | IMAP | Keeps mail on the server, so every device matches |
+
+Remember: **S**MTP **s**ends. POP3 and IMAP receive. Someone who reads mail on a phone and a laptop wants IMAP.
+
+### Network basics
+
+| Port | Name | What it does |
+|---|---|---|
+| 53 | DNS | Turns names into IP addresses |
+| 67 and 68 | DHCP | Hands out IP addresses. 67 is the server and 68 is the client |
+
+### Windows and company networks
+
+| Port | Name | What it does |
+|---|---|---|
+| 137 to 139 | NetBIOS over TCP/IP | Older Windows naming and file sharing |
+| 389 | LDAP | Looks up users and groups in a directory |
+| 445 | SMB, also called CIFS | Shares files and printers |
+
+Port 445 is a favorite target for attackers, so it should never be open to the internet.
+
+<Note title="Secure and insecure pairs">
+Learn these together: Telnet (23) and SSH (22), HTTP (80) and HTTPS (443). Questions often ask which one to switch to.
+</Note>
+
+### TCP or UDP?
+
+Most of these use TCP. The two to remember are DHCP, which uses UDP, and DNS, which mostly uses UDP for lookups and TCP for larger jobs.
+
+### Using ports to troubleshoot
+
+If you can reach a server but one service fails, think about its port. A user who can browse the web but can't open a shared folder may have port 445 blocked. A site that opens by IP address but not by name points to DNS on port 53.
+
+### Quick check
+
+- Which port would you block to stop Telnet?
+- Which mail protocol keeps messages in step across devices?
+- What runs on 3389?

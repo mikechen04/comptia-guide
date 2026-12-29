@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-technician-wants-to-open",
+      "prompt": "A technician wants to open a suspicious file without risking a real computer. What is the best way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Open it in a VM with no network connection",
+          "explanation": "Anything bad stays inside, and the VM can be deleted."
+        },
+        {
+          "id": "b",
+          "text": "Open it on a coworker's PC",
+          "explanation": "This only moves the risk to someone else."
+        },
+        {
+          "id": "c",
+          "text": "Open it in a container that shares company folders",
+          "explanation": "Shared folders would let malware reach real files."
+        },
+        {
+          "id": "d",
+          "text": "Open it on the file server",
+          "explanation": "This puts everyone's data at risk."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "which-hypervisor-should-a-data",
+      "prompt": "Which hypervisor should a data center use to run 50 servers with the best speed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Type 2",
+          "explanation": "This runs on top of a normal operating system, which adds overhead."
+        },
+        {
+          "id": "b",
+          "text": "A container",
+          "explanation": "This isn't a hypervisor."
+        },
+        {
+          "id": "c",
+          "text": "A sandbox",
+          "explanation": "This describes a use, not a type of hypervisor."
+        },
+        {
+          "id": "d",
+          "text": "Type 1",
+          "explanation": "It runs directly on the hardware, so less power is wasted."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-pc-has-16-gb",
+      "prompt": "A PC has 16 GB of RAM. Its user runs three VMs with 6 GB each, and everything becomes very slow. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "VMs can't use an SSD",
+          "explanation": "They can, and it helps."
+        },
+        {
+          "id": "b",
+          "text": "Three VMs need three network cards",
+          "explanation": "They can share one."
+        },
+        {
+          "id": "c",
+          "text": "The VMs need more memory than the host has",
+          "explanation": "18 GB is wanted, plus what the host itself needs."
+        },
+        {
+          "id": "d",
+          "text": "The VMs need Secure Boot",
+          "explanation": "This doesn't cause slowness."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-hospital-wants-staff-to",
+      "prompt": "A hospital wants staff to use the same desktop from any PC, with no patient data stored on those PCs. What fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Application virtualization",
+          "explanation": "This runs one app, not a whole desktop."
+        },
+        {
+          "id": "b",
+          "text": "VDI",
+          "explanation": "The desktops run in the data center, so the data stays there."
+        },
+        {
+          "id": "c",
+          "text": "A type 2 hypervisor on each PC",
+          "explanation": "The data would then sit on each PC."
+        },
+        {
+          "id": "d",
+          "text": "Containers on each PC",
+          "explanation": "These run apps, not a user's desktop."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "how-is-a-container-different",
+      "prompt": "How is a container different from a virtual machine?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It shares the host's operating system core",
+          "explanation": "That makes it small and quick to start."
+        },
+        {
+          "id": "b",
+          "text": "It has its own full operating system",
+          "explanation": "That describes a VM."
+        },
+        {
+          "id": "c",
+          "text": "It can't run on a server",
+          "explanation": "Servers are where most containers run."
+        },
+        {
+          "id": "d",
+          "text": "It needs its own CPU",
+          "explanation": "It shares the host's CPU."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

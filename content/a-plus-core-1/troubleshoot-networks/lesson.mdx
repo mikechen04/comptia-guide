@@ -1,0 +1,62 @@
+---
+title: "Fixing network problems"
+objective: "5.5"
+order: 350
+summary: "Slow Wi-Fi, dropped calls and dead links, and how to find where the fault is."
+status: needs-review
+videos:
+  - youtubeId: "VBDS_kOHhVk"
+    title: "Troubleshooting Networks - CompTIA A+ 220-1201 - 5.5"
+---
+
+The most useful question is: **who is affected?** One person means their device or cable. One room means an access point or switch. Everyone means the router, the provider or a server.
+
+### Find where it breaks
+
+Test one step farther each time with `ping`:
+
+1. `ping 127.0.0.1` tests your own network software.
+2. Ping your own address, then the gateway. If the gateway doesn't answer, the problem is inside the building.
+3. Ping `8.8.8.8`, a public address. If this fails but the gateway works, it's the router or the provider.
+4. Open a site by name. If only names fail, it's DNS.
+
+Some devices ignore pings on purpose, so one failed ping isn't proof.
+
+### Common symptoms
+
+| Symptom | Check |
+|---|---|
+| Limited connectivity, or a 169.254 address | DHCP server, cable or VLAN |
+| Slow for everyone | Provider, router or someone using a lot of data |
+| Slow for one wired PC | Bad cable or a link running at 100 Mbps |
+| Wi-Fi drops now and then | Distance, interference or a busy channel |
+| Can't join: authentication failure | Wrong password, expired account or wrong security type |
+| Internet cuts out for everyone | Modem, provider's line or an overheating router |
+
+### Wireless interference
+
+On 2.4 GHz, microwaves, Bluetooth and neighbors all compete. Use a Wi-Fi analyzer, then move to channel 1, 6 or 11, or change to 5 GHz. Metal, concrete and water block signals too. If an access point is behind a filing cabinet, just move it.
+
+### Calls that sound bad
+
+Voice over IP needs a steady flow more than it needs speed.
+
+- **Latency:** the delay before the sound arrives. People talk over each other. Under about 150 ms feels normal.
+- **Jitter:** the delay keeps changing. Voices sound choppy or robotic.
+- **Packet loss:** pieces go missing, so words vanish.
+
+The usual fix is **quality of service (QoS)**, a router or switch setting that puts calls ahead of large downloads. A wired connection also helps.
+
+### Port flapping
+
+A switch port that goes up and down again and again is **flapping**. It's often a bad cable or plug. Swap the cable first, then try another port, then look at the device's network card.
+
+<Note title="Change one thing at a time">
+If you change the cable, the channel and the driver together, you'll never know which one fixed it.
+</Note>
+
+### Quick check
+
+- What does it mean if the gateway answers but 8.8.8.8 doesn't?
+- What's the difference between latency and jitter?
+- What do you replace first when a port is flapping?

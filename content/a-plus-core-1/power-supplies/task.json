@@ -1,0 +1,54 @@
+{
+  "type": "fill-in",
+  "title": "Plan a power supply",
+  "instructions": "A PC has a CPU that uses 105 W, a graphics card that uses 200 W and other parts that use 65 W.",
+  "questions": [
+    {
+      "id": "how-many-watts-do-the",
+      "prompt": "How many watts do the parts use in total?",
+      "answers": [
+        "370",
+        "370 W",
+        "370 watts"
+      ],
+      "hint": "Add the three numbers."
+    },
+    {
+      "id": "which-is-a-better-choice",
+      "prompt": "Which is a better choice, 350 W or 550 W?",
+      "answers": [
+        "550",
+        "550 W",
+        "550 watts"
+      ],
+      "hint": "You need more than the total, with room to spare."
+    },
+    {
+      "id": "which-output-voltage-feeds-the",
+      "prompt": "Which output voltage feeds the CPU and graphics card?",
+      "answers": [
+        "12",
+        "12 V",
+        "12 volts"
+      ],
+      "hint": "It's the one with yellow wires."
+    },
+    {
+      "id": "how-many-pins-does-the",
+      "prompt": "How many pins does the main plug on a modern board have?",
+      "answers": [
+        "24",
+        "20+4"
+      ],
+      "hint": "It's 20 pins plus a small extra part."
+    },
+    {
+      "id": "what-do-you-call-a",
+      "prompt": "What do you call a power supply with cables that come off?",
+      "answers": [
+        "modular"
+      ],
+      "hint": "The word starts with m."
+    }
+  ]
+}

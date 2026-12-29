@@ -1,0 +1,62 @@
+---
+title: "Wireless security"
+objective: "2.3"
+order: 190
+summary: "WPA2, WPA3 and how a company checks each person who joins the Wi-Fi."
+status: needs-review
+videos:
+  - youtubeId: "oQV7ZLu25KI"
+    title: "Wireless Encryption - CompTIA A+ 220-1202 - 2.3"
+  - youtubeId: "zj9bqo_s0yE"
+    title: "Authentication Methods - CompTIA A+ 220-1202 - 2.3"
+---
+
+Wi-Fi travels through walls. Anyone in the parking lot can receive it, so the data has to be encrypted, and only the right people should get in.
+
+### Encryption
+
+| Standard | Encryption | Should you use it? |
+|---|---|---|
+| WEP | Weak | Never. It can be broken in minutes |
+| WPA | TKIP | No. Too old |
+| WPA2 | AES | Yes, if WPA3 isn't possible |
+| WPA3 | AES, with a safer way to sign in | Yes, the best choice |
+
+**TKIP** was a quick fix for older devices. **AES** is the strong one. If a router offers "WPA2 (TKIP)" or "WPA2 (AES)," choose AES.
+
+What does WPA3 add? With WPA2, an attacker can record a device joining, then guess the password at home as many times as they like. WPA3 stops that. Each guess has to be made live, which is much too slow.
+
+If some old devices can't use WPA3, many routers have a mixed WPA2/WPA3 mode.
+
+### Personal or enterprise?
+
+- **Personal:** everyone uses the same password. Good for a home. If one person leaves the company, you'd have to change it for everyone.
+- **Enterprise:** each person signs in with their **own** account. When someone leaves, you turn off just that account.
+
+Enterprise mode needs a server that checks accounts.
+
+### The servers that check
+
+| Name | What to remember |
+|---|---|
+| RADIUS | Used for Wi-Fi, VPNs and more. Works with many brands. Encrypts only the password in its messages |
+| TACACS+ | Mostly for administrators who sign in to routers and switches. Encrypts the whole message |
+| Kerberos | Used by Windows domains. You sign in once and get a "ticket" that opens other services |
+
+With enterprise Wi-Fi, the path is: laptop, then access point, then RADIUS server, then the company's directory.
+
+Kerberos depends on time. If a PC's clock is more than about five minutes wrong, sign-in can fail even with the right password.
+
+### Multifactor
+
+Add a second step, such as an approval on a phone, for the most important access. VPNs are a good place to begin, because they can be reached from anywhere.
+
+<Note title="WPS">
+Some routers have a button or PIN called WPS to join quickly. The PIN can be guessed. Turn WPS off.
+</Note>
+
+### Quick check
+
+- Which is stronger, TKIP or AES?
+- Why is enterprise mode better for a company?
+- Which system uses tickets?

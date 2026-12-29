@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-pc-beeps-several-times",
+      "prompt": "A PC beeps several times at startup and shows nothing on the screen. What should you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reinstall Windows",
+          "explanation": "The PC isn't getting that far."
+        },
+        {
+          "id": "b",
+          "text": "Replace the hard drive",
+          "explanation": "A drive problem usually appears after the first tests."
+        },
+        {
+          "id": "c",
+          "text": "Look up the beep pattern for that model",
+          "explanation": "The pattern tells you which hardware test failed."
+        },
+        {
+          "id": "d",
+          "text": "Reset the user's password",
+          "explanation": "This has nothing to do with beeps."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-pc-turns-itself-off",
+      "prompt": "A PC turns itself off after 20 minutes of heavy work, and it's fine again after a rest. What is the most likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A virus in an email",
+          "explanation": "Nothing here points to malware."
+        },
+        {
+          "id": "b",
+          "text": "Overheating",
+          "explanation": "The PC shuts down to protect itself, then works again once it cools."
+        },
+        {
+          "id": "c",
+          "text": "A wrong date and time",
+          "explanation": "This doesn't turn a PC off."
+        },
+        {
+          "id": "d",
+          "text": "A bad network cable",
+          "explanation": "This doesn't affect power."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "you-smell-burning-from-a",
+      "prompt": "You smell burning from a running PC. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn it off and unplug it",
+          "explanation": "Stop the danger before you look for the cause."
+        },
+        {
+          "id": "b",
+          "text": "Open it while it's running to find the source",
+          "explanation": "You could get a shock or make a fire worse."
+        },
+        {
+          "id": "c",
+          "text": "Back up the files",
+          "explanation": "Safety comes before data."
+        },
+        {
+          "id": "d",
+          "text": "Turn the fans up",
+          "explanation": "More air can feed a fire."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "several-different-programs-crash-at",
+      "prompt": "Several different programs crash at random on one PC. What should you test?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The monitor cable",
+          "explanation": "This affects only the picture."
+        },
+        {
+          "id": "b",
+          "text": "The mouse",
+          "explanation": "This wouldn't crash programs."
+        },
+        {
+          "id": "c",
+          "text": "The printer",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "d",
+          "text": "The RAM",
+          "explanation": "When many unrelated programs crash, faulty memory is a common cause."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "while-looking-inside-a-pc",
+      "prompt": "While looking inside a PC that freezes, you see two small metal cans with rounded tops, and one is leaking. What does this mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The thermal paste was applied badly",
+          "explanation": "That's under the CPU cooler."
+        },
+        {
+          "id": "b",
+          "text": "The hard drive is full",
+          "explanation": "You can't see that by looking."
+        },
+        {
+          "id": "c",
+          "text": "The capacitors have failed, so replace the motherboard",
+          "explanation": "Swollen capacitors can't supply steady power."
+        },
+        {
+          "id": "d",
+          "text": "The cans are normal",
+          "explanation": "Healthy ones have flat tops."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

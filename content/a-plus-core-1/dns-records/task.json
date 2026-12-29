@@ -1,0 +1,42 @@
+{
+  "type": "match",
+  "title": "Pick the right record",
+  "instructions": "Match each goal to the DNS record that does it. Use each one once.",
+  "pairs": [
+    {
+      "id": "point-www-to-an-ipv4",
+      "left": "Point www to an IPv4 address",
+      "right": "A"
+    },
+    {
+      "id": "point-www-to-an-ipv6",
+      "left": "Point www to an IPv6 address",
+      "right": "AAAA"
+    },
+    {
+      "id": "make-shop-a-nickname-for",
+      "left": "Make shop a nickname for another name",
+      "right": "CNAME"
+    },
+    {
+      "id": "send-the-domains-email-to",
+      "left": "Send the domain's email to the right server",
+      "right": "MX"
+    },
+    {
+      "id": "list-the-servers-allowed-to",
+      "left": "List the servers allowed to send mail for the domain",
+      "right": "SPF"
+    },
+    {
+      "id": "sign-messages-so-that-changes",
+      "left": "Sign messages so that changes can be detected",
+      "right": "DKIM"
+    },
+    {
+      "id": "tell-receivers-to-reject-mail",
+      "left": "Tell receivers to reject mail that fails the checks",
+      "right": "DMARC"
+    }
+  ]
+}

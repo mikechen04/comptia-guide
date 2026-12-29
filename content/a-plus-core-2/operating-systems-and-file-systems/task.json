@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Pick the file system",
+  "instructions": "Match each situation to the file system. Use each one once.",
+  "pairs": [
+    {
+      "id": "the-main-drive-of-a",
+      "left": "The main drive of a Windows PC",
+      "right": "NTFS"
+    },
+    {
+      "id": "a-flash-drive-for-windows",
+      "left": "A flash drive for Windows and Mac with large files",
+      "right": "exFAT"
+    },
+    {
+      "id": "the-drive-inside-a-new",
+      "left": "The drive inside a new MacBook",
+      "right": "APFS"
+    },
+    {
+      "id": "the-main-drive-of-a-2",
+      "left": "The main drive of a typical Linux desktop",
+      "right": "ext4"
+    },
+    {
+      "id": "an-old-device-that-only",
+      "left": "An old device that only accepts small files",
+      "right": "FAT32"
+    },
+    {
+      "id": "a-windows-server-with-a",
+      "left": "A Windows server with a huge amount of data",
+      "right": "ReFS"
+    }
+  ]
+}

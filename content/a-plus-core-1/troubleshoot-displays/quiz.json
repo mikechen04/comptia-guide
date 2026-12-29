@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-monitors-power-light-is",
+      "prompt": "A monitor's power light is on, but it says \"No signal.\" The PC is running. What should you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The monitor's input setting and cable",
+          "explanation": "The wrong input or a loose cable is the most common cause."
+        },
+        {
+          "id": "b",
+          "text": "The monitor's dead pixels",
+          "explanation": "Those are small dots, not a missing picture."
+        },
+        {
+          "id": "c",
+          "text": "The PC's antivirus",
+          "explanation": "This doesn't affect the signal."
+        },
+        {
+          "id": "d",
+          "text": "The user's password",
+          "explanation": "The picture would appear before sign-in."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-projector-turns-off-after",
+      "prompt": "A projector turns off after 15 minutes. It works again after cooling down. What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the HDMI cable",
+          "explanation": "A cable can't turn the projector off."
+        },
+        {
+          "id": "b",
+          "text": "Change the keystone setting",
+          "explanation": "This fixes a tilted shape."
+        },
+        {
+          "id": "c",
+          "text": "Lower the PC's resolution",
+          "explanation": "This affects the picture, not the heat."
+        },
+        {
+          "id": "d",
+          "text": "Clean the filter and clear the vents",
+          "explanation": "It's overheating and protecting itself."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "the-desktop-looks-yellow-but",
+      "prompt": "The desktop looks yellow, but the monitor's own menu has normal colors. Where is the problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the monitor's panel",
+          "explanation": "The menu uses the same panel, and it looks right."
+        },
+        {
+          "id": "b",
+          "text": "In the room's lighting",
+          "explanation": "This would affect the menu too."
+        },
+        {
+          "id": "c",
+          "text": "In the video cable, driver or color settings on the PC",
+          "explanation": "The monitor shows its own menu properly, so the bad colors come from outside it."
+        },
+        {
+          "id": "d",
+          "text": "In the power cable",
+          "explanation": "This doesn't change colors."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "after-connecting-a-tv-with",
+      "prompt": "After connecting a TV with HDMI, a laptop has a picture on the TV but no sound from the laptop's speakers. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "HDMI turns off all sound",
+          "explanation": "HDMI carries sound."
+        },
+        {
+          "id": "b",
+          "text": "Windows switched the sound output to the TV",
+          "explanation": "Choose the laptop's speakers in the sound settings."
+        },
+        {
+          "id": "c",
+          "text": "The TV has burn-in",
+          "explanation": "This affects the picture."
+        },
+        {
+          "id": "d",
+          "text": "The laptop's resolution is too high",
+          "explanation": "This has nothing to do with sound."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-user-reports-a-single",
+      "prompt": "A user reports a single black dot on a new monitor that never changes. What is it, and what can you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A dead pixel, so check the warranty",
+          "explanation": "It can't usually be repaired, but the maker may replace the screen."
+        },
+        {
+          "id": "b",
+          "text": "Burn-in, so use a screen saver",
+          "explanation": "Burn-in leaves a faint picture, not one dot."
+        },
+        {
+          "id": "c",
+          "text": "A bad cable, so replace it",
+          "explanation": "A cable problem would affect more than one pixel."
+        },
+        {
+          "id": "d",
+          "text": "A blown bulb, so replace it",
+          "explanation": "Monitors don't have one, and it would darken the whole picture."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+---
+title: "Attacks and vulnerabilities"
+objective: "2.5"
+order: 220
+summary: "Password, network and website attacks, and the weak spots that let them in."
+status: needs-review
+videos:
+  - youtubeId: "00dFDSv03EQ"
+    title: "Denial of Service - CompTIA A+ 220-1202 - 2.5"
+  - youtubeId: "STiRgWoRtI4"
+    title: "On-Path Attacks - CompTIA A+ 220-1202 - 2.5"
+  - youtubeId: "H3mG-ovnXJc"
+    title: "Zero-Day Attacks - CompTIA A+ 220-1202 - 2.5"
+  - youtubeId: "JEBzY5QjYAY"
+    title: "Password Attacks - CompTIA A+ 220-1202 - 2.5"
+  - youtubeId: "yAt4DO8dUNM"
+    title: "SQL Injection Attacks - CompTIA A+ 220-1202 - 2.5"
+  - youtubeId: "BIO49rnHCQM"
+    title: "Cross-site Scripting - CompTIA A+ 220-1202 - 2.5"
+  - youtubeId: "iw3aytkhi_I"
+    title: "Supply Chain Attacks - CompTIA A+ 220-1202 - 2.5"
+  - youtubeId: "bReDIugJDyA"
+    title: "Security Vulnerabilities - CompTIA A+ 220-1202 - 2.5"
+---
+
+A **vulnerability** is a weak spot. A **threat** is something that could use it. This lesson covers the technical attacks and the weak spots they need.
+
+### Making something unavailable
+
+- **Denial of service (DoS):** one source sends so much traffic, or such bad traffic, that a service stops.
+- **Distributed denial of service (DDoS):** the same, but from thousands of hacked devices at once. You can't just block one address.
+
+### Getting in the middle
+
+- **On-path attack:** the attacker sits between you and the other side, reading or changing what passes. HTTPS and VPNs protect you.
+- **Evil twin:** a fake Wi-Fi network with a familiar name, such as "CoffeeShop_Free."
+- **Spoofing:** pretending to be another address, phone number or email sender.
+
+### Guessing passwords
+
+- **Brute-force:** tries every possible combination. A long password makes this take far too long.
+- **Dictionary:** tries common words and known passwords. `Summer2026!` falls quickly.
+
+Account lockout and MFA help against both.
+
+### Attacking websites
+
+- **SQL injection:** the attacker types database commands into a form, such as a search box. If the site doesn't check what's typed, the database runs them and gives away data.
+- **Cross-site scripting (XSS):** the attacker gets a website to send their script to **other visitors**. It then runs in those people's browsers and can steal their session.
+
+To keep them apart: SQL injection attacks the **database**. XSS attacks the **other visitors**.
+
+### Attacks you can't see coming
+
+- **Zero-day:** uses a hole the maker doesn't know about or hasn't fixed. No update exists yet, so layers of protection matter.
+- **Supply chain:** the attacker breaks into a company you trust and hides malware in its software update or product.
+
+### Weak spots
+
+| Weak spot | Why it's a problem |
+|---|---|
+| Noncompliant system | Doesn't follow company rules, such as having encryption on |
+| Unpatched system | Known holes are still open |
+| Unprotected system | No antivirus or no firewall |
+| End-of-life OS | Will never be fixed again |
+| BYOD (personal devices) | The company can't fully control them |
+
+Most attacks don't use anything clever. They use a known hole that had an update months ago. Installing updates quickly is one of the most useful things a technician does.
+
+<Note title="Zero-day or unpatched?">
+If no update exists, it's a zero-day. If an update exists but nobody installed it, the system is unpatched.
+</Note>
+
+### Quick check
+
+- What's the difference between DoS and DDoS?
+- Which attack goes after a site's database?
+- What makes an attack a zero-day?

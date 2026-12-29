@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "text-on-a-laser-printed",
+      "prompt": "Text on a laser-printed page smears when a user touches it. Which part is failing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The pickup roller",
+          "explanation": "This pulls paper from the tray."
+        },
+        {
+          "id": "b",
+          "text": "The fuser",
+          "explanation": "It melts the toner onto the paper. If it isn't hot enough, toner rubs off."
+        },
+        {
+          "id": "c",
+          "text": "The laser",
+          "explanation": "A bad laser affects what is drawn, not whether it sticks."
+        },
+        {
+          "id": "d",
+          "text": "The network card",
+          "explanation": "The page arrived correctly."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "in-which-step-does-toner",
+      "prompt": "In which step does toner move from the drum to the paper?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Transferring",
+          "explanation": "The paper takes the toner from the drum in this step."
+        },
+        {
+          "id": "b",
+          "text": "Charging",
+          "explanation": "This gives the drum an even charge."
+        },
+        {
+          "id": "c",
+          "text": "Developing",
+          "explanation": "This is when toner sticks to the drum."
+        },
+        {
+          "id": "d",
+          "text": "Cleaning",
+          "explanation": "This removes leftover toner from the drum."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "you-need-to-clear-paper",
+      "prompt": "You need to clear paper near the fuser right after a long print job. What should you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reach in quickly before it cools",
+          "explanation": "You could get a serious burn."
+        },
+        {
+          "id": "b",
+          "text": "Spray water inside",
+          "explanation": "Water and high voltage are dangerous together."
+        },
+        {
+          "id": "c",
+          "text": "Replace the toner",
+          "explanation": "This doesn't clear the jam or cool the fuser."
+        },
+        {
+          "id": "d",
+          "text": "Turn the printer off and let it cool",
+          "explanation": "The fuser is hot enough to burn you."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "you-installed-a-maintenance-kit",
+      "prompt": "You installed a maintenance kit, but the printer still shows \"Perform maintenance.\" What did you probably forget?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To change the paper size",
+          "explanation": "This isn't linked to the message."
+        },
+        {
+          "id": "b",
+          "text": "To calibrate the monitor",
+          "explanation": "The monitor isn't involved."
+        },
+        {
+          "id": "c",
+          "text": "To reset the maintenance counter",
+          "explanation": "The printer counts pages and keeps asking until you reset it."
+        },
+        {
+          "id": "d",
+          "text": "To install a new driver",
+          "explanation": "The driver doesn't count pages."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "toner-has-spilled-on-the",
+      "prompt": "Toner has spilled on the floor and on your hands. What is the right way to clean it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use a household vacuum and hot water",
+          "explanation": "The powder blows through the filter, and hot water can melt it."
+        },
+        {
+          "id": "b",
+          "text": "Use a vacuum made for toner, and wash your hands in cold water",
+          "explanation": "The filter catches the fine powder, and cold water doesn't melt it."
+        },
+        {
+          "id": "c",
+          "text": "Blow it away with compressed air",
+          "explanation": "This puts the powder into the air you breathe."
+        },
+        {
+          "id": "d",
+          "text": "Leave it, because toner disappears by itself",
+          "explanation": "It's a plastic powder and will spread."
+        }
+      ],
+      "answer": "b"
+    }
+  ]
+}

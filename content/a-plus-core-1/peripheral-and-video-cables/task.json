@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Name that cable",
+  "instructions": "Match each clue to the cable. Use each one once.",
+  "pairs": [
+    {
+      "id": "analog-video-with-15-pins",
+      "left": "Analog video with 15 pins and no sound",
+      "right": "VGA"
+    },
+    {
+      "id": "digital-video-and-sound-with",
+      "left": "Digital video and sound, with one corner of the plug cut off",
+      "right": "DisplayPort"
+    },
+    {
+      "id": "usb-c-shape-with-a",
+      "left": "USB-C shape with a small lightning bolt beside the port",
+      "right": "Thunderbolt"
+    },
+    {
+      "id": "thin-7-pin-data-cable",
+      "left": "Thin 7-pin data cable inside a PC",
+      "right": "SATA"
+    },
+    {
+      "id": "nine-pin-plug-for-setting",
+      "left": "Nine-pin plug for setting up network gear",
+      "right": "Serial (DB9)"
+    },
+    {
+      "id": "four-pin-power-plug-on",
+      "left": "Four-pin power plug on older drives",
+      "right": "Molex"
+    }
+  ]
+}

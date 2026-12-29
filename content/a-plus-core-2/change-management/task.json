@@ -1,0 +1,35 @@
+{
+  "type": "order",
+  "title": "Carry out a change",
+  "instructions": "Put the steps in order.",
+  "steps": [
+    {
+      "id": "fill-in-the-request-form",
+      "text": "Fill in the request form with purpose, scope and risks"
+    },
+    {
+      "id": "test-the-change-in-a",
+      "text": "Test the change in a sandbox"
+    },
+    {
+      "id": "get-approval-from-the-change",
+      "text": "Get approval from the change board"
+    },
+    {
+      "id": "make-a-backup-and-tell",
+      "text": "Make a backup and tell the users"
+    },
+    {
+      "id": "make-the-change-in-the",
+      "text": "Make the change in the maintenance window"
+    },
+    {
+      "id": "have-users-confirm-that-it",
+      "text": "Have users confirm that it works"
+    },
+    {
+      "id": "write-down-what-was-done",
+      "text": "Write down what was done"
+    }
+  ]
+}

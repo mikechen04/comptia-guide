@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-user-wants-a-newer",
+      "prompt": "A user wants a newer version of Windows but wants to keep all programs and files. Which method fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clean install",
+          "explanation": "This erases everything."
+        },
+        {
+          "id": "b",
+          "text": "Recovery partition",
+          "explanation": "This returns the PC to its factory state."
+        },
+        {
+          "id": "c",
+          "text": "In-place upgrade",
+          "explanation": "It installs over the current version and keeps programs, files and settings."
+        },
+        {
+          "id": "d",
+          "text": "Image deployment",
+          "explanation": "This replaces everything with a prepared copy."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "you-must-set-up-200",
+      "prompt": "You must set up 200 identical classroom PCs with the same programs. What is the most efficient way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clean install each one from a USB stick",
+          "explanation": "This would take days."
+        },
+        {
+          "id": "b",
+          "text": "Deploy an image over the network",
+          "explanation": "You prepare one copy and send it to all of them."
+        },
+        {
+          "id": "c",
+          "text": "Repair install each one",
+          "explanation": "This fixes an existing system."
+        },
+        {
+          "id": "d",
+          "text": "Set up multiboot on each one",
+          "explanation": "This is for having two systems on one PC."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "the-windows-installer-shows-no",
+      "prompt": "The Windows installer shows no drives, but the BIOS sees the drive. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Load the storage controller's driver from a USB stick",
+          "explanation": "The installer doesn't have the driver it needs to see the drive."
+        },
+        {
+          "id": "b",
+          "text": "Buy a bigger monitor",
+          "explanation": "This isn't related."
+        },
+        {
+          "id": "c",
+          "text": "Choose FAT32",
+          "explanation": "You can't format a drive that isn't visible."
+        },
+        {
+          "id": "d",
+          "text": "Skip the drive step",
+          "explanation": "Windows needs somewhere to install."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-pc-has-a-new",
+      "prompt": "A PC has a new 6 TB drive for Windows. Which partition style must it use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "MBR",
+          "explanation": "This can use only 2 TB."
+        },
+        {
+          "id": "b",
+          "text": "NTFS",
+          "explanation": "This is a file system, not a partition style."
+        },
+        {
+          "id": "c",
+          "text": "PXE",
+          "explanation": "This is a way of starting from the network."
+        },
+        {
+          "id": "d",
+          "text": "GPT",
+          "explanation": "It supports large drives and works with UEFI."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "new-laptops-are-shipped-straight",
+      "prompt": "New laptops are shipped straight to workers' homes. When they sign in, company apps and settings appear. What is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Multiboot",
+          "explanation": "This means choosing between two systems."
+        },
+        {
+          "id": "b",
+          "text": "A repair install",
+          "explanation": "This fixes damaged system files."
+        },
+        {
+          "id": "c",
+          "text": "Zero-touch deployment",
+          "explanation": "Nobody from IT has to touch the laptop."
+        },
+        {
+          "id": "d",
+          "text": "A recovery partition",
+          "explanation": "This restores factory settings."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Name the attack",
+  "instructions": "Match each story to the attack. Use each one once.",
+  "pairs": [
+    {
+      "id": "tries-every-possible-password",
+      "left": "Tries every possible password",
+      "right": "Brute-force"
+    },
+    {
+      "id": "tries-a-list-of-common",
+      "left": "Tries a list of common words",
+      "right": "Dictionary"
+    },
+    {
+      "id": "reads-traffic-between-you-and",
+      "left": "Reads traffic between you and a website",
+      "right": "On-path"
+    },
+    {
+      "id": "a-post-on-a-forum",
+      "left": "A post on a forum runs a script in every reader's browser",
+      "right": "Cross-site scripting"
+    },
+    {
+      "id": "uses-a-hole-that-the",
+      "left": "Uses a hole that the maker hasn't fixed yet",
+      "right": "Zero-day"
+    },
+    {
+      "id": "thousands-of-devices-flood-one",
+      "left": "Thousands of devices flood one website",
+      "right": "DDoS"
+    }
+  ]
+}

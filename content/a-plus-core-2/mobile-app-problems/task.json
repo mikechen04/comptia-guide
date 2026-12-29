@@ -1,0 +1,35 @@
+{
+  "type": "order",
+  "title": "Fix an app that keeps crashing",
+  "instructions": "Go from the easiest step to the most drastic.",
+  "steps": [
+    {
+      "id": "close-the-app-and-open",
+      "text": "Close the app and open it again"
+    },
+    {
+      "id": "restart-the-phone",
+      "text": "Restart the phone"
+    },
+    {
+      "id": "update-the-app-and-the",
+      "text": "Update the app and the system"
+    },
+    {
+      "id": "check-that-theres-enough-free",
+      "text": "Check that there's enough free storage"
+    },
+    {
+      "id": "remove-the-app-and-install",
+      "text": "Remove the app and install it again"
+    },
+    {
+      "id": "back-up-the-phone",
+      "text": "Back up the phone"
+    },
+    {
+      "id": "do-a-factory-reset",
+      "text": "Do a factory reset"
+    }
+  ]
+}

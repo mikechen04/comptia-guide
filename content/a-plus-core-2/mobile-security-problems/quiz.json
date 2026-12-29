@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-user-installed-a-free",
+      "prompt": "A user installed a free copy of a paid game from a website. Now ads cover the home screen. What probably happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The screen is broken",
+          "explanation": "A faulty screen doesn't show ads."
+        },
+        {
+          "id": "b",
+          "text": "The carrier is showing ads",
+          "explanation": "Carriers don't put ads on the home screen."
+        },
+        {
+          "id": "c",
+          "text": "The APK contained adware",
+          "explanation": "Apps from outside the store skip its safety checks."
+        },
+        {
+          "id": "d",
+          "text": "The battery is old",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-web-page-says-your",
+      "prompt": "A web page says, \"Your phone has 13 viruses! Tap to clean.\" What should the user do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tap it quickly",
+          "explanation": "This can install malware."
+        },
+        {
+          "id": "b",
+          "text": "Close the page and not tap anything",
+          "explanation": "A website can't scan a phone. This is a trick to install something."
+        },
+        {
+          "id": "c",
+          "text": "Call the number on the page",
+          "explanation": "This is often a scam."
+        },
+        {
+          "id": "d",
+          "text": "Enter their password to confirm",
+          "explanation": "This would give it away."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "why-does-a-company-block",
+      "prompt": "Why does a company block rooted and jailbroken phones from its email?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Their built-in protections have been removed",
+          "explanation": "Malware on them can reach data that is normally protected."
+        },
+        {
+          "id": "b",
+          "text": "They use too much battery",
+          "explanation": "This isn't the reason."
+        },
+        {
+          "id": "c",
+          "text": "They can't make calls",
+          "explanation": "They still can."
+        },
+        {
+          "id": "d",
+          "text": "They're too fast",
+          "explanation": "This isn't a problem."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "a-simple-calculator-app-asks",
+      "prompt": "A simple calculator app asks for contacts, messages and microphone. What should you suggest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Allow everything so that it works well",
+          "explanation": "A calculator needs none of these."
+        },
+        {
+          "id": "b",
+          "text": "Turn on developer mode",
+          "explanation": "This lowers security."
+        },
+        {
+          "id": "c",
+          "text": "Turn off the screen lock",
+          "explanation": "This lowers security."
+        },
+        {
+          "id": "d",
+          "text": "Remove it and choose another one",
+          "explanation": "The permissions don't fit what the app does."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-phone-uses-30-gb",
+      "prompt": "A phone uses 30 GB of data in a week, and the owner hardly uses it. What do you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy a larger data plan",
+          "explanation": "This hides the problem."
+        },
+        {
+          "id": "b",
+          "text": "Replace the SIM card",
+          "explanation": "The SIM doesn't choose to use data."
+        },
+        {
+          "id": "c",
+          "text": "See which app uses the data, and remove it if it's unknown",
+          "explanation": "The phone lists data use for each app."
+        },
+        {
+          "id": "d",
+          "text": "Raise the screen brightness",
+          "explanation": "This isn't related."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

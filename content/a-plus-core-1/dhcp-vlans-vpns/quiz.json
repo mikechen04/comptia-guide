@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-shared-printers-address-keeps",
+      "prompt": "A shared printer's address keeps changing, and people lose their connection to it. You want DHCP to stay in charge. What do you add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A shorter lease",
+          "explanation": "This would make the address change more often."
+        },
+        {
+          "id": "b",
+          "text": "An exclusion",
+          "explanation": "This stops DHCP from handing out an address. It doesn't give one to the printer."
+        },
+        {
+          "id": "c",
+          "text": "A larger scope",
+          "explanation": "More addresses won't make the printer keep the same one."
+        },
+        {
+          "id": "d",
+          "text": "A reservation",
+          "explanation": "DHCP will always give this printer the same address, based on its MAC address."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-server-has-the-address",
+      "prompt": "A server has the address 192.168.1.10 typed in by hand, and that's inside the DHCP scope. What prevents a conflict?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A VPN for the server",
+          "explanation": "A VPN encrypts traffic. It doesn't affect address assignment."
+        },
+        {
+          "id": "b",
+          "text": "A longer lease time",
+          "explanation": "DHCP could still give 192.168.1.10 to another device."
+        },
+        {
+          "id": "c",
+          "text": "An exclusion for 192.168.1.10",
+          "explanation": "This tells DHCP never to hand out that address."
+        },
+        {
+          "id": "d",
+          "text": "A second DHCP server with the same scope",
+          "explanation": "This makes conflicts more likely."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-caf-s-wi-fi",
+      "prompt": "A café's Wi-Fi stops giving out addresses every afternoon, though only 20 people are there. Leases last 8 days. What is the best fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lengthen the lease time",
+          "explanation": "Addresses would be held even longer."
+        },
+        {
+          "id": "b",
+          "text": "Shorten the lease time",
+          "explanation": "Visitors who left hours ago still hold addresses. Short leases free them up."
+        },
+        {
+          "id": "c",
+          "text": "Turn on a VPN",
+          "explanation": "This doesn't free any addresses."
+        },
+        {
+          "id": "d",
+          "text": "Reserve an address for each visitor",
+          "explanation": "Visitors change every day, and this would use up even more."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "guests-and-staff-plug-into",
+      "prompt": "Guests and staff plug into the same switch. Guests must not reach staff computers. What should you set up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A separate VLAN for guests",
+          "explanation": "VLANs split one switch into networks that can't reach each other directly."
+        },
+        {
+          "id": "b",
+          "text": "A DNS record for guests",
+          "explanation": "DNS only turns names into addresses."
+        },
+        {
+          "id": "c",
+          "text": "A longer cable for guests",
+          "explanation": "Cable length doesn't separate anyone."
+        },
+        {
+          "id": "d",
+          "text": "A DHCP reservation for each guest",
+          "explanation": "This controls addresses, not who can reach whom."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "an-employee-on-hotel-wi",
+      "prompt": "An employee on hotel Wi-Fi needs files from the office network. What is the safest way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Open the file server to the whole internet",
+          "explanation": "Attackers would find it quickly."
+        },
+        {
+          "id": "b",
+          "text": "Email the files without encryption",
+          "explanation": "The files would be exposed on the way."
+        },
+        {
+          "id": "c",
+          "text": "Join the office VLAN from the hotel",
+          "explanation": "VLANs work inside the office network, not from a hotel."
+        },
+        {
+          "id": "d",
+          "text": "Connect through the company VPN",
+          "explanation": "The VPN encrypts everything between the hotel and the office."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

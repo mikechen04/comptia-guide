@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Pick the right storage",
+  "instructions": "Match each need to the best choice. Use each one once.",
+  "pairs": [
+    {
+      "id": "the-main-drive-in-a",
+      "left": "The main drive in a new gaming PC with an M.2 slot",
+      "right": "NVMe SSD"
+    },
+    {
+      "id": "a-cheap-place-for-12",
+      "left": "A cheap place for 12 TB of backups",
+      "right": "7,200 RPM hard drive"
+    },
+    {
+      "id": "a-quick-upgrade-for-a",
+      "left": "A quick upgrade for a laptop with only a SATA connector",
+      "right": "2.5-inch SATA SSD"
+    },
+    {
+      "id": "photos-inside-a-digital-camera",
+      "left": "Photos inside a digital camera",
+      "right": "SD card"
+    },
+    {
+      "id": "carrying-one-file-to-the",
+      "left": "Carrying one file to the next room",
+      "right": "USB flash drive"
+    },
+    {
+      "id": "a-business-server-with-matching",
+      "left": "A business server with matching drive slots",
+      "right": "SAS drive"
+    }
+  ]
+}

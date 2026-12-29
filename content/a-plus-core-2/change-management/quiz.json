@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "an-update-fails-at-2",
+      "prompt": "An update fails at 2 a.m., and the system must work at 8 a.m. What do you follow?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The onboarding checklist",
+          "explanation": "This is for new workers."
+        },
+        {
+          "id": "b",
+          "text": "The change freeze",
+          "explanation": "This is a time when changes aren't allowed."
+        },
+        {
+          "id": "c",
+          "text": "The rollback plan",
+          "explanation": "It has the steps to return to how things were."
+        },
+        {
+          "id": "d",
+          "text": "The asset list",
+          "explanation": "This lists equipment."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "a-serious-security-hole-is",
+      "prompt": "A serious security hole is being attacked today. The change board meets next week. What type of change is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Standard",
+          "explanation": "These are low risk and approved in advance."
+        },
+        {
+          "id": "b",
+          "text": "Emergency",
+          "explanation": "It gets quick approval, and the paperwork is completed afterward."
+        },
+        {
+          "id": "c",
+          "text": "Normal",
+          "explanation": "This would wait for the usual review."
+        },
+        {
+          "id": "d",
+          "text": "A change freeze",
+          "explanation": "This would stop all changes."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-technician-wants-to-change",
+      "prompt": "A technician wants to change the store's payment system on December 10. The company has a change freeze until January 2. What should happen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait until the freeze ends, unless it's an emergency",
+          "explanation": "The freeze protects the busiest time of the year."
+        },
+        {
+          "id": "b",
+          "text": "Do it at night without telling anyone",
+          "explanation": "This breaks the process."
+        },
+        {
+          "id": "c",
+          "text": "Call it a standard change",
+          "explanation": "Changing a payment system isn't low risk."
+        },
+        {
+          "id": "d",
+          "text": "Skip the backup to save time",
+          "explanation": "This adds risk."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "what-should-you-do-before",
+      "prompt": "What should you do before changing the real system?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell the users after it's finished",
+          "explanation": "They should know in advance."
+        },
+        {
+          "id": "b",
+          "text": "Remove the old backups",
+          "explanation": "You may need them."
+        },
+        {
+          "id": "c",
+          "text": "Ask for end-user acceptance",
+          "explanation": "This comes after the change."
+        },
+        {
+          "id": "d",
+          "text": "Test the change in a sandbox",
+          "explanation": "Problems appear on a copy, where they don't hurt anyone."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "the-technician-says-a-new",
+      "prompt": "The technician says a new system works. What is still missing before the change is complete?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A second change freeze",
+          "explanation": "This isn't part of finishing."
+        },
+        {
+          "id": "b",
+          "text": "A new request form",
+          "explanation": "The change already has one."
+        },
+        {
+          "id": "c",
+          "text": "End-user acceptance",
+          "explanation": "The people who use it every day must confirm that it does what they need."
+        },
+        {
+          "id": "d",
+          "text": "A larger maintenance window",
+          "explanation": "The work is done."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

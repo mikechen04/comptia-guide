@@ -40,6 +40,14 @@ export default async function LessonPage({ params }: Props) {
   const { body, quiz, task } = loadLessonContent(cert.slug, lesson.slug);
   const lessonId = lessonIdOf(cert.slug, lesson.slug);
   const certHref = `/certs/${cert.slug}`;
+  // Only what the lesson list shows, so each page doesn't carry the details of every lesson.
+  const outline = cert.domains
+    .filter((domain) => domain.lessons.length > 0)
+    .map(({ number, title, lessons }) => ({
+      number,
+      title,
+      lessons: lessons.map(({ slug, title, status }) => ({ slug, title, planned: status === "planned" })),
+    }));
   const target = (to?: LessonMeta) => to && { href: `${certHref}/${to.slug}`, title: to.title };
 
   return (
@@ -51,11 +59,11 @@ export default async function LessonPage({ params }: Props) {
         <details className="mt-4 rounded-lg border border-line bg-surface p-4 lg:hidden">
           <summary className="font-semibold">All lessons</summary>
           <div className="mt-4">
-            <LessonList cert={cert} currentSlug={lesson.slug} />
+            <LessonList certSlug={cert.slug} domains={outline} currentSlug={lesson.slug} />
           </div>
         </details>
         <div className="sticky top-6 mt-5 hidden max-h-[calc(100dvh-3rem)] overflow-y-auto lg:block">
-          <LessonList cert={cert} currentSlug={lesson.slug} />
+          <LessonList certSlug={cert.slug} domains={outline} currentSlug={lesson.slug} />
         </div>
       </aside>
 
@@ -70,7 +78,7 @@ export default async function LessonPage({ params }: Props) {
             have mistakes.
           </p>
         )}
-        <Learn video={lesson.video}>{await renderMdx(body)}</Learn>
+        <Learn videos={lesson.videos}>{await renderMdx(body)}</Learn>
         <Quiz lessonId={lessonId} questions={quiz.questions} />
         <HandsOn lessonId={lessonId} task={task} />
         <LessonEnd lessonId={lessonId} certHref={certHref} previous={target(previous)} next={target(next)} />

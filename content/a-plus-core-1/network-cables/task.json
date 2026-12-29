@@ -1,0 +1,37 @@
+{
+  "type": "match",
+  "title": "Choose the cable",
+  "instructions": "Match each job to the right cable. Use each one once.",
+  "pairs": [
+    {
+      "id": "connect-desks-to-a-switch",
+      "left": "Connect desks to a switch in a normal office",
+      "right": "Unshielded twisted pair"
+    },
+    {
+      "id": "run-through-the-air-space",
+      "left": "Run through the air space above the ceiling",
+      "right": "Plenum-rated cable"
+    },
+    {
+      "id": "link-two-campuses-10-km",
+      "left": "Link two campuses 10 km apart",
+      "right": "Single-mode fiber"
+    },
+    {
+      "id": "bring-cable-tv-and-internet",
+      "left": "Bring cable TV and internet into a house",
+      "right": "Coaxial cable"
+    },
+    {
+      "id": "run-underground-to-a-shed",
+      "left": "Run underground to a shed with no pipe around it",
+      "right": "Direct burial cable"
+    },
+    {
+      "id": "run-beside-noisy-factory-motors",
+      "left": "Run beside noisy factory motors",
+      "right": "Shielded twisted pair"
+    }
+  ]
+}

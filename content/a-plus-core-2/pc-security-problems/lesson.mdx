@@ -1,0 +1,61 @@
+---
+title: "PC security problems"
+objective: "3.4"
+order: 330
+summary: "Pop-ups, fake alerts, missing files and strange browsers: what's behind them."
+status: needs-review
+videos:
+  - youtubeId: "OCLOLvwgdMY"
+    title: "Troubleshooting Security Issues - CompTIA A+ 220-1202 - 3.4"
+---
+
+Malware rarely introduces itself. You notice side effects. This lesson connects those side effects to causes, and to the ten removal steps you already know.
+
+### Signs in the system
+
+| Symptom | What may be going on |
+|---|---|
+| Can't access the network | Malware changed the proxy, DNS or firewall |
+| Desktop alerts you don't recognize | Unwanted software, or a website allowed to send notifications |
+| False antivirus alerts | Fake warnings that want money or remote access |
+| Files changed, renamed or missing | Ransomware, or an attacker removing traces |
+| Windows updates fail | Malware may block updates so the holes stay open |
+
+An update can also fail for harmless reasons, such as a full drive. Check the simple things too.
+
+### Signs in the browser
+
+| Symptom | Check |
+|---|---|
+| Random or frequent pop-ups | Extensions, adware, site notifications |
+| Certificate warnings | The PC's clock, then the web address. On a public network, someone may be in the middle |
+| Redirection to other sites | Extensions, search settings, proxy, DNS, hosts file |
+| Slow browser | Too many extensions, or something mining in the background |
+
+**Redirection** means you type one address and arrive at another. On one PC, check the browser first, then the **hosts file** at `C:\Windows\System32\drivers\etc\hosts`. Malware can add lines there. If **every** device is redirected, check the DNS settings in the **router**.
+
+### Real alert or fake alert?
+
+| Real | Fake |
+|---|---|
+| Comes from the antivirus you installed | Comes from a web page or an unknown program |
+| Names a file and says what it did | Uses fear, loud sounds and a countdown |
+| Never gives a phone number to call | Tells you to call "Microsoft support" |
+
+If a fake alert fills the screen, close the browser with Task Manager. Then clear its data, and don't let it reopen the old tabs.
+
+If the user already called the number and let someone connect, treat it as serious. Disconnect the PC, change passwords from another device, call the bank if they paid, and reinstall Windows if you're not sure what was done.
+
+### Notifications that look like malware
+
+Many "virus" pop-ups in the corner of the screen are only **browser notifications**. The user once clicked Allow on a website. Remove that site in the browser's notification settings, and it stops.
+
+<Note title="Files changed? Move fast">
+If file names are changing in front of you, unplug the network cable or turn off Wi-Fi now. Each second can mean more lost files.
+</Note>
+
+### Quick check
+
+- What do you check if every device in the house is redirected?
+- What does a real antivirus alert never include?
+- What should you do first if files are being renamed right now?

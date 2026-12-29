@@ -1,0 +1,139 @@
+{
+  "questions": [
+    {
+      "id": "a-technician-with-a-normal",
+      "prompt": "A technician with a normal account must restart a service. What is the best way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put `sudo` before the command",
+          "explanation": "It gives extra power for one command and keeps a record."
+        },
+        {
+          "id": "b",
+          "text": "Sign in as root and stay signed in",
+          "explanation": "One mistake as root can damage the whole system."
+        },
+        {
+          "id": "c",
+          "text": "Edit `/etc/shadow`",
+          "explanation": "This holds hashed passwords."
+        },
+        {
+          "id": "d",
+          "text": "Delete the service and install it again",
+          "explanation": "A restart is all that's needed."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "which-part-of-linux-manages",
+      "prompt": "Which part of Linux manages the hardware and shares it between programs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The shell",
+          "explanation": "This is where you type commands."
+        },
+        {
+          "id": "b",
+          "text": "The bootloader",
+          "explanation": "This only starts the system."
+        },
+        {
+          "id": "c",
+          "text": "nano",
+          "explanation": "This is a text editor."
+        },
+        {
+          "id": "d",
+          "text": "The kernel",
+          "explanation": "It's the core of the operating system."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "a-linux-pc-should-always",
+      "prompt": "A Linux PC should always reach a test server by name, without using DNS. Which file do you edit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`/etc/fstab`",
+          "explanation": "This lists drives to mount."
+        },
+        {
+          "id": "b",
+          "text": "`/etc/shadow`",
+          "explanation": "This holds hashed passwords."
+        },
+        {
+          "id": "c",
+          "text": "`/etc/hosts`",
+          "explanation": "You can add a name and its address by hand."
+        },
+        {
+          "id": "d",
+          "text": "`/etc/passwd`",
+          "explanation": "This lists accounts."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "after-an-edit-a-linux",
+      "prompt": "After an edit, a Linux PC won't start normally and reports a problem with mounting. Which file was probably changed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`/etc/resolv.conf`",
+          "explanation": "This sets DNS servers, which aren't needed to start."
+        },
+        {
+          "id": "b",
+          "text": "`/etc/fstab`",
+          "explanation": "It lists drives to mount at startup, so an error can stop the process."
+        },
+        {
+          "id": "c",
+          "text": "`/etc/hosts`",
+          "explanation": "A mistake here affects names only."
+        },
+        {
+          "id": "d",
+          "text": "A file in `/home`",
+          "explanation": "These are personal files."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "a-user-says-their-file",
+      "prompt": "A user says their file `Notes.txt` is missing, but they see `notes.txt`. What should you explain?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Linux treats capital and small letters as different, so these are two names",
+          "explanation": "The file they see may be a different file."
+        },
+        {
+          "id": "b",
+          "text": "The file is damaged",
+          "explanation": "Nothing suggests this."
+        },
+        {
+          "id": "c",
+          "text": "Linux renames files at night",
+          "explanation": "It doesn't."
+        },
+        {
+          "id": "d",
+          "text": "They need root to see capital letters",
+          "explanation": "Permissions don't work this way."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}
