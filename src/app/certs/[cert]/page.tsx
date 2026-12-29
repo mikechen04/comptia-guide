@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CertProgress, DomainCount } from "@/components/cert-progress";
 import { DomainSection } from "@/components/domain-section";
-import { LessonRow } from "@/components/lesson-row";
-import { getCerts, loadExams } from "@/lib/content/load";
+import { LessonRow, SectionQuizRow } from "@/components/lesson-row";
+import { getCerts, loadExams, loadSectionQuizzes } from "@/lib/content/load";
 import type { LessonMeta } from "@/lib/content/schema";
 import { lessonIdOf } from "@/lib/progress/progress";
 
@@ -29,6 +29,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CertPage({ params }: Props) {
   const cert = await findCert(params);
+  const quizzes = new Map(loadSectionQuizzes(cert).map(({ domain, quiz }) => [domain.number, quiz]));
+  const quizRow = (domainNumber: number) => {
+    const quiz = quizzes.get(domainNumber);
+    return quiz && <SectionQuizRow quizId={lessonIdOf(cert.slug, quiz.slug)} questionCount={quiz.questions.length} />;
+  };
   const idsOf = (lessons: LessonMeta[]) => lessons.map((lesson) => lessonIdOf(cert.slug, lesson.slug));
 
   return (
@@ -83,6 +88,7 @@ export default async function CertPage({ params }: Props) {
                 {domain.lessons.map((lesson) => (
                   <LessonRow key={lesson.slug} certSlug={cert.slug} lesson={lesson} />
                 ))}
+                {quizRow(domain.number)}
               </ol>
             ) : (
               <p className="px-5 pb-5 pl-14 text-muted">No lessons here yet.</p>

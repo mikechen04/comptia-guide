@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { primaryButton, secondaryButton } from "@/components/button";
 import { ReportMistake } from "@/components/feedback";
@@ -13,13 +14,27 @@ import { scoreQuiz, type Answers, type QuizResult } from "@/lib/quiz";
 import { mixUp } from "@/lib/task";
 import { Section } from "./section";
 
-export function Quiz({ lessonId, questions: original }: { lessonId: string; questions: Question[] }) {
+type Props = {
+  /** A lesson's id, or a section quiz's. */
+  lessonId: string;
+  questions: Question[];
+  /** For a section quiz: the lessons its questions come from, to suggest what to review. */
+  lessons?: { slug: string; title: string; href: string }[];
+};
+
+export function Quiz({ lessonId, questions: original, lessons = [] }: Props) {
   const passed = Boolean(useProgress().lessons[lessonId]?.quizPassedAt);
   const [questions, setQuestions] = useState(original);
   const [answers, setAnswers] = useState<Answers>({});
   const [result, setResult] = useState<QuizResult | null>(null);
   const [warning, setWarning] = useState("");
   const form = useRef<HTMLFormElement>(null);
+  const toReview = lessons
+    .map((lesson) => ({
+      ...lesson,
+      missed: questions.filter((question) => question.lesson === lesson.slug && answers[question.id] !== question.answer).length,
+    }))
+    .filter(({ missed }) => missed > 0);
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -65,6 +80,21 @@ export function Quiz({ lessonId, questions: original }: { lessonId: string; ques
                 ? "Read why each answer is right or wrong below."
                 : "You need 80%. Read the explanations below, then try again."}
             </p>
+            {toReview.length > 0 && (
+              <>
+                <p className="mt-4 font-semibold">Lessons to review</p>
+                <ul className="mt-1">
+                  {toReview.map(({ slug, title, href, missed }) => (
+                    <li key={slug} className="py-1.5">
+                      <Link href={href} className="text-accent underline underline-offset-4">
+                        {title}
+                      </Link>{" "}
+                      <span className="text-muted">({missed} missed)</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         ) : (
           <p className="mt-2 text-muted">

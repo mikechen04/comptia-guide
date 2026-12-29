@@ -1,6 +1,6 @@
 import type { Progress } from "./progress/progress";
 
-/** XP for each part of a lesson, 100 in all. The leaderboard's SQL uses the same amounts. */
+/** XP for each part of a lesson, 100 in all. A section quiz has only the quiz part. The leaderboard's SQL uses the same amounts. */
 const QUIZ_XP = 50;
 const TASK_XP = 30;
 const COMPLETE_XP = 20;

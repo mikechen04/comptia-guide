@@ -1,0 +1,705 @@
+{
+  "status": "needs-review",
+  "questions": [
+    {
+      "id": "budget-fast-panel",
+      "lesson": "displays",
+      "prompt": "A user wants the cheapest LCD monitor for fast games and doesn't mind weak colors from the side. Which type fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "VA",
+          "explanation": "It has deep blacks but can blur a little with fast motion."
+        },
+        {
+          "id": "b",
+          "text": "IPS",
+          "explanation": "Its strength is accurate color from any angle, and it usually costs more."
+        },
+        {
+          "id": "c",
+          "text": "TN",
+          "explanation": "It's fast and cheap. Its weak point is color from an angle."
+        },
+        {
+          "id": "d",
+          "text": "OLED",
+          "explanation": "It isn't an LCD, and it costs more."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "high-refresh-stuck",
+      "lesson": "displays",
+      "prompt": "A user bought a 144 Hz monitor, but Windows runs it at 60 Hz. The graphics card and cable both support 144 Hz. What's left to check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The laptop's inverter",
+          "explanation": "Inverters powered the backlight of older laptop screens."
+        },
+        {
+          "id": "b",
+          "text": "The refresh rate setting in Windows",
+          "explanation": "The monitor, card, cable and setting must all allow 144 Hz."
+        },
+        {
+          "id": "c",
+          "text": "The monitor's pixel density",
+          "explanation": "That's how tightly the pixels are packed."
+        },
+        {
+          "id": "d",
+          "text": "The monitor's color gamut",
+          "explanation": "That's the range of colors, not how often the picture updates."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "mismatched-ends",
+      "lesson": "network-cables",
+      "prompt": "You're replacing one end of a cable in a building wired with T568B. Which color order should you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "T568B, to match the other end",
+          "explanation": "Both ends must use the same order, and it should match the building."
+        },
+        {
+          "id": "b",
+          "text": "Either one, because the ends don't need to match",
+          "explanation": "A normal cable needs the same order at both ends."
+        },
+        {
+          "id": "c",
+          "text": "Any order, if all eight wires are used",
+          "explanation": "The pairs must follow a standard order, or the cable won't work reliably."
+        },
+        {
+          "id": "d",
+          "text": "T568A, because it's faster",
+          "explanation": "Both orders work equally well. Mixing them on one cable crosses two pairs."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "between-sheds-underground",
+      "lesson": "network-cables",
+      "prompt": "A network cable must run through soil from a house to a garden shed. Which kind should you buy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Coaxial with F-type ends",
+          "explanation": "It carries cable TV and internet. The question asks for network cable."
+        },
+        {
+          "id": "b",
+          "text": "Standard indoor UTP",
+          "explanation": "Its cover isn't made for moisture and would fail early."
+        },
+        {
+          "id": "c",
+          "text": "Direct burial",
+          "explanation": "Its tough, waterproof cover is made to go straight into the ground."
+        },
+        {
+          "id": "d",
+          "text": "Plenum-rated",
+          "explanation": "It's made for air spaces in buildings, where low smoke matters. It isn't made for wet soil."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "push-twist-fiber",
+      "lesson": "network-cables",
+      "prompt": "A fiber connector is round, and you push it in and twist to lock it. Which one is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SC",
+          "explanation": "It's square, and you push or pull it."
+        },
+        {
+          "id": "b",
+          "text": "RJ45",
+          "explanation": "It's the copper network plug with eight wires."
+        },
+        {
+          "id": "c",
+          "text": "ST",
+          "explanation": "Think \"stick and twist.\""
+        },
+        {
+          "id": "d",
+          "text": "LC",
+          "explanation": "It's small, with a clip like a phone plug."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "thunderbolt-port",
+      "lesson": "peripheral-and-video-cables",
+      "prompt": "A laptop port has a USB-C shape and a small lightning bolt beside it. What does it add over a basic USB-C port?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Thunderbolt, with fast data and video",
+          "explanation": "Versions 3 and 4 reach 40 Gbps and carry data, video and power."
+        },
+        {
+          "id": "b",
+          "text": "An analog signal for VGA",
+          "explanation": "Thunderbolt is digital. VGA would need an active converter."
+        },
+        {
+          "id": "c",
+          "text": "Power for Molex drives",
+          "explanation": "Molex is a plug inside a desktop PC."
+        },
+        {
+          "id": "d",
+          "text": "Support for iPhone Lightning plugs",
+          "explanation": "Lightning is a different connector, and the plug wouldn't fit."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "esata-no-power",
+      "lesson": "peripheral-and-video-cables",
+      "prompt": "An external drive is connected only by an eSATA cable, and it doesn't turn on. The cable and port are fine. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "eSATA doesn't supply power",
+          "explanation": "The drive needs its own power adapter."
+        },
+        {
+          "id": "b",
+          "text": "eSATA carries only video",
+          "explanation": "It carries storage data. HDMI and DisplayPort carry video."
+        },
+        {
+          "id": "c",
+          "text": "eSATA works only with optical discs",
+          "explanation": "It's the outside version of SATA and is made for external drives."
+        },
+        {
+          "id": "d",
+          "text": "The drive must be formatted first",
+          "explanation": "Formatting comes after the drive has power and is detected."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "mixed-speed-sticks",
+      "lesson": "memory",
+      "prompt": "A PC has a DDR4-3200 stick, and you add a DDR4-2666 stick. What normally happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The PC changes to DDR5 mode",
+          "explanation": "Generations are different hardware. A PC can't switch between them."
+        },
+        {
+          "id": "b",
+          "text": "Each stick runs at its own speed",
+          "explanation": "The memory runs at one shared speed."
+        },
+        {
+          "id": "c",
+          "text": "The new stick won't fit",
+          "explanation": "Both are DDR4, so the notch is in the same place."
+        },
+        {
+          "id": "d",
+          "text": "Both run at the slower speed",
+          "explanation": "Speeds can usually be mixed within a generation, but all the memory slows to match the slowest stick."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "power-off-contents",
+      "lesson": "memory",
+      "prompt": "A user lost power before saving a document. Why did the unsaved work disappear?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The TPM erased it",
+          "explanation": "The TPM stores encryption keys. It doesn't hold documents."
+        },
+        {
+          "id": "b",
+          "text": "It was only in RAM",
+          "explanation": "RAM is temporary, so it empties when the power goes off."
+        },
+        {
+          "id": "c",
+          "text": "It was only on the SSD",
+          "explanation": "An SSD keeps its data without power."
+        },
+        {
+          "id": "d",
+          "text": "The RAID was degraded",
+          "explanation": "That means a drive failed. It doesn't erase unsaved work."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "sata-in-sas-slot",
+      "lesson": "storage-devices",
+      "prompt": "A server has SAS drive slots, and you have only a SATA drive. What can you expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The drive runs faster than any SAS drive",
+          "explanation": "SATA is slower than SAS, whichever slot it uses."
+        },
+        {
+          "id": "b",
+          "text": "The SATA drive works in the SAS slot",
+          "explanation": "SAS slots accept SATA drives. It doesn't work the other way around."
+        },
+        {
+          "id": "c",
+          "text": "The SATA drive won't connect",
+          "explanation": "It's a SAS drive that doesn't work on a SATA connector."
+        },
+        {
+          "id": "d",
+          "text": "The slot turns the drive into NVMe",
+          "explanation": "NVMe needs PCIe. The drive stays a SATA drive."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "disc-for-20gb",
+      "lesson": "storage-devices",
+      "prompt": "A user must put a 20 GB video project on a single one-layer disc. Which type can hold it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "CD",
+          "explanation": "It holds about 700 MB."
+        },
+        {
+          "id": "b",
+          "text": "Blu-ray",
+          "explanation": "A single layer holds 25 GB."
+        },
+        {
+          "id": "c",
+          "text": "DVD",
+          "explanation": "A single layer holds only 4.7 GB."
+        },
+        {
+          "id": "d",
+          "text": "mSATA",
+          "explanation": "It isn't a disc. It's an older, small SSD shape."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "raid10-space",
+      "lesson": "raid",
+      "prompt": "You build a RAID 10 from four 4 TB drives. How much space can you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8 TB",
+          "explanation": "Everything is stored twice, so you get half of the 16 TB."
+        },
+        {
+          "id": "b",
+          "text": "16 TB",
+          "explanation": "That's RAID 0, which has no protection."
+        },
+        {
+          "id": "c",
+          "text": "12 TB",
+          "explanation": "That's RAID 5, where one drive's worth goes to parity."
+        },
+        {
+          "id": "d",
+          "text": "4 TB",
+          "explanation": "That would be a quarter of the space. RAID 10 gives you half."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "raid0-scratch",
+      "lesson": "raid",
+      "prompt": "A video editor wants the fastest possible space for temporary files. Losing them wouldn't matter. Which level fits two drives best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "RAID 6",
+          "explanation": "It needs at least four drives."
+        },
+        {
+          "id": "b",
+          "text": "RAID 1",
+          "explanation": "It writes the same data to both drives, so it's safe but gives half the space."
+        },
+        {
+          "id": "c",
+          "text": "RAID 5",
+          "explanation": "It needs at least three drives."
+        },
+        {
+          "id": "d",
+          "text": "RAID 0",
+          "explanation": "It splits data across both drives for speed, with no protection."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "front-usb-dead",
+      "lesson": "motherboards",
+      "prompt": "In a new PC, the USB ports on the front of the case do nothing, while the back ports work. What was probably missed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The 24-pin power cable",
+          "explanation": "Without it, the PC wouldn't start at all."
+        },
+        {
+          "id": "b",
+          "text": "The cable from the case to the USB header",
+          "explanation": "The front ports connect to the board through a small cable on bare pins."
+        },
+        {
+          "id": "c",
+          "text": "The CPU's thermal paste",
+          "explanation": "Missing paste causes overheating, not dead USB ports."
+        },
+        {
+          "id": "d",
+          "text": "The PCIe x16 slot",
+          "explanation": "That's for cards such as graphics cards."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "pins-in-socket",
+      "lesson": "motherboards",
+      "prompt": "You open a desktop motherboard and see tiny pins inside the CPU socket. Which type of socket is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "M.2",
+          "explanation": "That's a slot for small SSDs and Wi-Fi cards."
+        },
+        {
+          "id": "b",
+          "text": "SODIMM",
+          "explanation": "That's a type of laptop memory module."
+        },
+        {
+          "id": "c",
+          "text": "PGA",
+          "explanation": "The pins are on the CPU itself."
+        },
+        {
+          "id": "d",
+          "text": "LGA",
+          "explanation": "The pins are in the socket, and the CPU has flat contacts."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "shared-pc-settings",
+      "lesson": "bios-and-tpm",
+      "prompt": "On a shared library PC, visitors keep changing firmware settings. The PC should still start normally for everyone. What should you set?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A BIOS password",
+          "explanation": "Also called a supervisor password, it's needed only to change settings."
+        },
+        {
+          "id": "b",
+          "text": "A BitLocker recovery key",
+          "explanation": "It unlocks an encrypted drive. It doesn't protect firmware settings."
+        },
+        {
+          "id": "c",
+          "text": "A boot password",
+          "explanation": "It would stop everyone from starting the PC without it."
+        },
+        {
+          "id": "d",
+          "text": "A longer Windows password",
+          "explanation": "Firmware settings open before Windows starts."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "company-key-device",
+      "lesson": "bios-and-tpm",
+      "prompt": "A bank needs one high-security device to protect thousands of encryption keys for its servers. What should it buy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A UPS",
+          "explanation": "It gives battery power during an outage."
+        },
+        {
+          "id": "b",
+          "text": "A TPM",
+          "explanation": "It's a chip that protects the keys of one computer."
+        },
+        {
+          "id": "c",
+          "text": "A KVM switch",
+          "explanation": "It lets one keyboard and screen control several computers."
+        },
+        {
+          "id": "d",
+          "text": "An HSM",
+          "explanation": "A hardware security module does this job for a whole company."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "x86-ram-limit",
+      "lesson": "cpus-cooling-cards",
+      "prompt": "An old PC with a 32-bit x86 processor has 8 GB of RAM installed, but it can use only about 4 GB. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A 32-bit system can use only about 4 GB",
+          "explanation": "Replacing it with a 64-bit PC and system removes that limit."
+        },
+        {
+          "id": "b",
+          "text": "The PC needs a second graphics card",
+          "explanation": "A graphics card doesn't raise the memory limit."
+        },
+        {
+          "id": "c",
+          "text": "The heat sink is too small",
+          "explanation": "Poor cooling slows a CPU. It doesn't hide memory."
+        },
+        {
+          "id": "d",
+          "text": "The RAM must be ECC",
+          "explanation": "ECC finds and fixes errors. It doesn't raise the limit."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "no-integrated-graphics",
+      "lesson": "cpus-cooling-cards",
+      "prompt": "A new PC build powers on, but there's no picture. It has no graphics card, and the monitor is plugged into the motherboard. The RAM is seated. What should you check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether Hyper-Threading is on",
+          "explanation": "It affects how many tasks a core handles, not whether there's a picture."
+        },
+        {
+          "id": "b",
+          "text": "Whether the PC has a sound card",
+          "explanation": "Sound doesn't affect the picture."
+        },
+        {
+          "id": "c",
+          "text": "Whether the CPU has built-in graphics",
+          "explanation": "The motherboard's video ports work only if the CPU includes graphics."
+        },
+        {
+          "id": "d",
+          "text": "Whether the drive is NVMe",
+          "explanation": "The drive type doesn't affect the startup screen."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "voltage-for-gpu",
+      "lesson": "power-supplies",
+      "prompt": "A technician measures the main voltages of a power supply. Which one feeds the CPU and graphics card?",
+      "options": [
+        {
+          "id": "a",
+          "text": "5 V",
+          "explanation": "It's for drive electronics and USB."
+        },
+        {
+          "id": "b",
+          "text": "3.3 V",
+          "explanation": "It's for chips and M.2 drives."
+        },
+        {
+          "id": "c",
+          "text": "12 V",
+          "explanation": "It powers the CPU, graphics cards, fans and drive motors."
+        },
+        {
+          "id": "d",
+          "text": "120 V",
+          "explanation": "That's AC from the wall in North America, before it's converted."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "modular-cable-reuse",
+      "lesson": "power-supplies",
+      "prompt": "A user replaces a modular power supply with one from another brand and wants to keep the old cables in place. What should you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep them if the new supply has more watts",
+          "explanation": "More watts doesn't change how the plugs are wired."
+        },
+        {
+          "id": "b",
+          "text": "Cut the ends off and join the wires",
+          "explanation": "That's a fire risk and can destroy the parts."
+        },
+        {
+          "id": "c",
+          "text": "Use only the cables that came with the new one",
+          "explanation": "The plugs may fit, but the wiring can differ and destroy parts."
+        },
+        {
+          "id": "d",
+          "text": "Keep them, because all modular cables are the same",
+          "explanation": "There's no shared standard for the end that goes into the power supply."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "publishing-language",
+      "lesson": "printer-setup",
+      "prompt": "A design studio's printer must reproduce complex graphics exactly the same from any program. Which driver type is the best choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "PostScript",
+          "explanation": "It's very accurate for graphics and publishing."
+        },
+        {
+          "id": "b",
+          "text": "PCL",
+          "explanation": "It's fast and great for office documents, but less exact for complex graphics."
+        },
+        {
+          "id": "c",
+          "text": "ADF",
+          "explanation": "That's the part that feeds a stack of pages into a scanner."
+        },
+        {
+          "id": "d",
+          "text": "SMB",
+          "explanation": "It's a way to share files over a network, not a printer language."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "fragile-photo-scan",
+      "lesson": "printer-setup",
+      "prompt": "A user wants to scan an old, delicate photo. Which part of the multifunction printer should they use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The automatic document feeder",
+          "explanation": "Its rollers pull pages through and could damage the photo."
+        },
+        {
+          "id": "b",
+          "text": "The manual feed tray",
+          "explanation": "It feeds blank paper for printing."
+        },
+        {
+          "id": "c",
+          "text": "The duplex unit",
+          "explanation": "It turns paper over to print on both sides."
+        },
+        {
+          "id": "d",
+          "text": "The flatbed glass",
+          "explanation": "The photo lies still, so nothing pulls or bends it."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "shifted-colors-laser",
+      "lesson": "laser-printers",
+      "prompt": "After the toner was replaced, a color laser printer's colors don't line up. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Load thermal paper",
+          "explanation": "That's for thermal printers, such as receipt printers."
+        },
+        {
+          "id": "b",
+          "text": "Run a calibration",
+          "explanation": "It lines up the four colors, and it's a good idea after changing toner."
+        },
+        {
+          "id": "c",
+          "text": "Clean the inkjet printhead",
+          "explanation": "Laser printers don't have one."
+        },
+        {
+          "id": "d",
+          "text": "Replace the fuser",
+          "explanation": "A bad fuser lets toner rub off. It doesn't shift the colors."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "receipt-fade",
+      "lesson": "inkjet-thermal-impact",
+      "prompt": "A customer's receipt from last summer is now almost blank. It was kept on a sunny car dashboard. Why did it fade?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The toner wasn't fused",
+          "explanation": "Toner that isn't fused rubs off. It doesn't fade in the sun."
+        },
+        {
+          "id": "b",
+          "text": "The ribbon had dried out",
+          "explanation": "Ribbons are used in impact printers, not in most receipt printers."
+        },
+        {
+          "id": "c",
+          "text": "The printhead was misaligned",
+          "explanation": "That makes blurry or shifted prints on the day they're printed."
+        },
+        {
+          "id": "d",
+          "text": "It was printed on heat-sensitive paper",
+          "explanation": "Heat and sunlight fade thermal paper, so important receipts should be copied."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

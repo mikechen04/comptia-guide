@@ -1,0 +1,705 @@
+{
+  "status": "needs-review",
+  "questions": [
+    {
+      "id": "iphone-os",
+      "lesson": "operating-systems-and-file-systems",
+      "prompt": "A user asks which operating system runs on their iPhone. What's the answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "iOS",
+          "explanation": "It runs on iPhones. iPads have their own version, iPadOS."
+        },
+        {
+          "id": "b",
+          "text": "macOS",
+          "explanation": "It runs on Apple's computers."
+        },
+        {
+          "id": "c",
+          "text": "Android",
+          "explanation": "It's from Google and is used by many other phone makers."
+        },
+        {
+          "id": "d",
+          "text": "Chrome OS",
+          "explanation": "It runs on low-cost laptops that mostly use a browser."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "ntfs-on-mac",
+      "lesson": "operating-systems-and-file-systems",
+      "prompt": "A Mac user can open files on a coworker's Windows drive but can't save changes to it. What's the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Mac has reached its file limit",
+          "explanation": "No such limit explains why only this drive fails."
+        },
+        {
+          "id": "b",
+          "text": "The drive uses NTFS",
+          "explanation": "Macs can normally read NTFS but can't write to it."
+        },
+        {
+          "id": "c",
+          "text": "The drive is too fast for the Mac",
+          "explanation": "Speed doesn't stop a drive from saving files."
+        },
+        {
+          "id": "d",
+          "text": "The drive uses exFAT",
+          "explanation": "Both Windows and macOS can read and write exFAT."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "repair-keep-files",
+      "lesson": "installing-and-upgrading",
+      "prompt": "Windows system files are badly damaged, but the user wants to keep their files and stay on the same version. Which kind of installation fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A clean install",
+          "explanation": "It erases everything on the partition."
+        },
+        {
+          "id": "b",
+          "text": "Zero-touch deployment",
+          "explanation": "It's for new PCs that set themselves up when a worker signs in."
+        },
+        {
+          "id": "c",
+          "text": "Image deployment",
+          "explanation": "It copies a ready-made system, which replaces what's there."
+        },
+        {
+          "id": "d",
+          "text": "A repair install",
+          "explanation": "It puts the same version over itself and keeps the user's files."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "mbr-partition-count",
+      "lesson": "installing-and-upgrading",
+      "prompt": "An old MBR drive already has four main partitions, and Windows won't create a fifth. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The drive is formatted with NTFS",
+          "explanation": "NTFS is a file system. It doesn't set the number of partitions."
+        },
+        {
+          "id": "b",
+          "text": "The PC has too little RAM",
+          "explanation": "Memory doesn't limit partitions."
+        },
+        {
+          "id": "c",
+          "text": "MBR allows only four main partitions",
+          "explanation": "GPT allows 128 in Windows."
+        },
+        {
+          "id": "d",
+          "text": "The PC needs a TPM",
+          "explanation": "Windows 11 needs a TPM, but it doesn't control partitions."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "thirty-two-to-sixty-four",
+      "lesson": "windows-editions",
+      "prompt": "A PC runs 32-bit Windows 10, and its processor is 64-bit. How do you move it to a 64-bit version?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Enter a Pro license key",
+          "explanation": "It changes the edition, not 32-bit to 64-bit."
+        },
+        {
+          "id": "b",
+          "text": "Add more RAM",
+          "explanation": "A 32-bit version still uses only about 4 GB, and it stays 32-bit."
+        },
+        {
+          "id": "c",
+          "text": "Run an in-place upgrade",
+          "explanation": "That works only between versions with the same number of bits."
+        },
+        {
+          "id": "d",
+          "text": "Back up, then do a clean install",
+          "explanation": "There's no in-place upgrade from 32-bit to 64-bit."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "media-feature-pack",
+      "lesson": "windows-editions",
+      "prompt": "A user in Europe has an N version of Windows, and a video call app won't work. What might it need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The Media Feature Pack",
+          "explanation": "N versions come without some media features, and the pack adds them for free."
+        },
+        {
+          "id": "b",
+          "text": "A second monitor",
+          "explanation": "The app fails because of missing software."
+        },
+        {
+          "id": "c",
+          "text": "A volume license",
+          "explanation": "That's how large companies buy Enterprise. It doesn't add media features."
+        },
+        {
+          "id": "d",
+          "text": "A domain account",
+          "explanation": "The type of account doesn't add media features."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "disconnect-session",
+      "lesson": "task-manager-and-tools",
+      "prompt": "Another person is still signed in to a shared PC and is using a lot of memory. Where in Task Manager can you see and disconnect them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Services",
+          "explanation": "It lists background programs, not people."
+        },
+        {
+          "id": "b",
+          "text": "Users",
+          "explanation": "It shows who's signed in and what they use, and lets you disconnect them."
+        },
+        {
+          "id": "c",
+          "text": "Startup",
+          "explanation": "It lists programs that start with Windows."
+        },
+        {
+          "id": "d",
+          "text": "Performance",
+          "explanation": "It shows graphs for the whole PC, not for each person."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "always-safe-mode",
+      "lesson": "task-manager-and-tools",
+      "prompt": "Since yesterday's repair, a PC starts in safe mode every time. What's the likely fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run `dfrgui` on the drive",
+          "explanation": "That's for defragmenting and doesn't affect safe mode."
+        },
+        {
+          "id": "b",
+          "text": "Run `cleanmgr` to delete old files",
+          "explanation": "That frees space. It doesn't change how Windows starts."
+        },
+        {
+          "id": "c",
+          "text": "Clear the Safe boot option in `msconfig`",
+          "explanation": "It stays on until someone clears it."
+        },
+        {
+          "id": "d",
+          "text": "Reinstall Windows",
+          "explanation": "One setting explains this, so start there."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "flashing-window",
+      "lesson": "management-console",
+      "prompt": "A black window flashes on a user's screen every day at 9:00. Which tool is the best place to look for the cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Certificate Manager",
+          "explanation": "It handles security certificates."
+        },
+        {
+          "id": "b",
+          "text": "Task Scheduler",
+          "explanation": "It runs programs at set times, so a daily task is likely."
+        },
+        {
+          "id": "c",
+          "text": "Disk Management",
+          "explanation": "It handles partitions and volumes."
+        },
+        {
+          "id": "d",
+          "text": "Device Manager",
+          "explanation": "It shows hardware and drivers, not timed programs."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "device-down-arrow",
+      "lesson": "management-console",
+      "prompt": "In Device Manager, a network adapter shows a small down arrow. What does it mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The device is turned off",
+          "explanation": "Right-click it and choose Enable to turn it on again."
+        },
+        {
+          "id": "b",
+          "text": "An update is downloading",
+          "explanation": "Device Manager doesn't use the arrow for downloads."
+        },
+        {
+          "id": "c",
+          "text": "The driver is damaged",
+          "explanation": "A yellow triangle usually marks a problem like that."
+        },
+        {
+          "id": "d",
+          "text": "Windows doesn't know what it is",
+          "explanation": "That would appear as \"Unknown device.\""
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "which-policies",
+      "lesson": "windows-commands",
+      "prompt": "A user says a company rule isn't reaching their PC. Which command lists the policies that the user and PC received?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`gpresult /r`",
+          "explanation": "It shows which policies were applied."
+        },
+        {
+          "id": "b",
+          "text": "`hostname`",
+          "explanation": "It shows the computer's name."
+        },
+        {
+          "id": "c",
+          "text": "`gpupdate /force`",
+          "explanation": "It applies policies again, but it doesn't list them."
+        },
+        {
+          "id": "d",
+          "text": "`winver`",
+          "explanation": "It shows the Windows version."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "diskpart-first-step",
+      "lesson": "windows-commands",
+      "prompt": "You open `diskpart` to clear a USB stick. What should you do before choosing a disk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run `robocopy` with `/mir`",
+          "explanation": "It mirrors folders and can delete files. It doesn't identify disks."
+        },
+        {
+          "id": "b",
+          "text": "Run `clean` right away",
+          "explanation": "With no disk chosen, it fails. With the wrong one, you lose data."
+        },
+        {
+          "id": "c",
+          "text": "Run `whoami`",
+          "explanation": "It shows your account, not the disks."
+        },
+        {
+          "id": "d",
+          "text": "Run `list disk` and identify it by size",
+          "explanation": "The `clean` command erases the chosen disk, so you must be sure."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "new-lease",
+      "lesson": "windows-network-commands",
+      "prompt": "You've fixed a DHCP server, but one PC still has a 169.254 address. Which command asks for a new address?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`ipconfig /flushdns`",
+          "explanation": "It clears saved DNS answers, not the PC's address."
+        },
+        {
+          "id": "b",
+          "text": "`ipconfig /renew`",
+          "explanation": "It asks DHCP for an address again."
+        },
+        {
+          "id": "c",
+          "text": "`nslookup`",
+          "explanation": "It asks a DNS server about a name."
+        },
+        {
+          "id": "d",
+          "text": "`ipconfig /all`",
+          "explanation": "It shows details but doesn't change anything."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "dns-server-answer",
+      "lesson": "windows-network-commands",
+      "prompt": "You want to see whether the company's DNS server can find the address for `intranet.example.com`. Which command asks it directly?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`netstat -a`",
+          "explanation": "It lists this PC's connections and listening ports."
+        },
+        {
+          "id": "b",
+          "text": "`chkdsk C:`",
+          "explanation": "It checks a disk for errors."
+        },
+        {
+          "id": "c",
+          "text": "`net user`",
+          "explanation": "It lists local accounts."
+        },
+        {
+          "id": "d",
+          "text": "`nslookup intranet.example.com`",
+          "explanation": "It asks the DNS server and shows the answer."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "sleep-battery",
+      "lesson": "control-panel-and-settings",
+      "prompt": "A laptop left asleep in a bag over a long weekend has an empty battery. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sleep raises the screen brightness",
+          "explanation": "The screen is off during sleep."
+        },
+        {
+          "id": "b",
+          "text": "Sleep turns on every USB port",
+          "explanation": "It doesn't, and that isn't the reason."
+        },
+        {
+          "id": "c",
+          "text": "Sleep saves the work to the drive",
+          "explanation": "That's hibernate."
+        },
+        {
+          "id": "d",
+          "text": "Sleep keeps the work in memory, which uses power",
+          "explanation": "Hibernate saves the work to the drive and uses no battery."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "magnifier-place",
+      "lesson": "control-panel-and-settings",
+      "prompt": "A user with poor eyesight wants the magnifier turned on. Which Control Panel item has it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Internet Options",
+          "explanation": "It has proxy and web security settings."
+        },
+        {
+          "id": "b",
+          "text": "Indexing Options",
+          "explanation": "It chooses which folders are searched quickly."
+        },
+        {
+          "id": "c",
+          "text": "Ease of Access",
+          "explanation": "It has the magnifier, screen reader and other help."
+        },
+        {
+          "id": "d",
+          "text": "Programs and Features",
+          "explanation": "It removes programs and turns Windows features on or off."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "printer-hidden-home",
+      "lesson": "windows-networking",
+      "prompt": "At home, a laptop can browse the web but can't find the family's shared printer. The network profile is Public. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the profile to Private",
+          "explanation": "Public hides the PC and blocks sharing. Private is right for a trusted home network."
+        },
+        {
+          "id": "b",
+          "text": "Join the PC to a domain",
+          "explanation": "A home doesn't have one, and it isn't needed for a shared printer."
+        },
+        {
+          "id": "c",
+          "text": "Set the connection as metered",
+          "explanation": "That holds back large downloads. It doesn't help find devices."
+        },
+        {
+          "id": "d",
+          "text": "Turn off the whole firewall",
+          "explanation": "That removes protection, and the profile is the real cause."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "name-fails-address-works",
+      "lesson": "windows-networking",
+      "prompt": "`\\\\files01\\sales` fails, but `\\\\10.0.0.8\\sales` opens the same folder. What should you check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The network cable",
+          "explanation": "Traffic reaches the server."
+        },
+        {
+          "id": "b",
+          "text": "The share's permissions",
+          "explanation": "The folder opens by address, so the user has access."
+        },
+        {
+          "id": "c",
+          "text": "DNS",
+          "explanation": "The network and share work by address, so finding the name is the problem."
+        },
+        {
+          "id": "d",
+          "text": "The server's power supply",
+          "explanation": "The server is running and answering."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "mac-spotlight",
+      "lesson": "macos",
+      "prompt": "A Mac user wants to find a file quickly by typing part of its name. What should they press?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Command + Space",
+          "explanation": "It opens Spotlight, the Mac's search."
+        },
+        {
+          "id": "b",
+          "text": "Windows + L",
+          "explanation": "It locks the screen on a Windows PC."
+        },
+        {
+          "id": "c",
+          "text": "Command + Q",
+          "explanation": "It closes the current app."
+        },
+        {
+          "id": "d",
+          "text": "Command + Option + Esc",
+          "explanation": "It opens Force Quit for frozen apps."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "filevault-key-lost",
+      "lesson": "macos",
+      "prompt": "A Mac user with FileVault on forgot their password and never saved the recovery key. There's no backup. What does this mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Disk Utility can unlock the drive",
+          "explanation": "It can erase the drive, but it can't get past the encryption."
+        },
+        {
+          "id": "b",
+          "text": "The files can't be recovered",
+          "explanation": "Without the password or the recovery key, the encrypted drive can't be read."
+        },
+        {
+          "id": "c",
+          "text": "Moving the drive to another Mac opens it",
+          "explanation": "Encryption protects the drive wherever it goes."
+        },
+        {
+          "id": "d",
+          "text": "Spotlight can find the key",
+          "explanation": "It searches files on an unlocked Mac."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "account-list-file",
+      "lesson": "linux-basics",
+      "prompt": "A technician wants to see the list of accounts on a Linux server without needing root. Which file has it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`/etc/resolv.conf`",
+          "explanation": "It says which DNS servers to use."
+        },
+        {
+          "id": "b",
+          "text": "`/etc/passwd`",
+          "explanation": "It lists the accounts. The hashed passwords are kept somewhere else."
+        },
+        {
+          "id": "c",
+          "text": "`/etc/fstab`",
+          "explanation": "It lists the drives to mount at startup."
+        },
+        {
+          "id": "d",
+          "text": "`/etc/shadow`",
+          "explanation": "It holds the hashed passwords, and only root can read it."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "chmod-owner-only",
+      "lesson": "linux-commands",
+      "prompt": "A Linux user wants to read and write a private file and give nobody else any access. Which command does this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`chmod 600 notes.txt`",
+          "explanation": "6 is read and write for the owner. The zeros give the group and others nothing."
+        },
+        {
+          "id": "b",
+          "text": "`chmod 644 notes.txt`",
+          "explanation": "It lets the group and everyone else read the file."
+        },
+        {
+          "id": "c",
+          "text": "`chmod 777 notes.txt`",
+          "explanation": "It gives everyone full access."
+        },
+        {
+          "id": "d",
+          "text": "`chown 600 notes.txt`",
+          "explanation": "`chown` changes the owner, not the permissions."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "hidden-files-list",
+      "lesson": "linux-commands",
+      "prompt": "A settings file starts with a dot, and `ls` doesn't show it. Which command does?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`pwd`",
+          "explanation": "It shows which folder you're in."
+        },
+        {
+          "id": "b",
+          "text": "`ls -l`",
+          "explanation": "It adds details but still leaves out hidden files."
+        },
+        {
+          "id": "c",
+          "text": "`ls -a`",
+          "explanation": "It also lists hidden files, whose names start with a dot."
+        },
+        {
+          "id": "d",
+          "text": "`df -h`",
+          "explanation": "It shows free space on each drive."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "x86-folder",
+      "lesson": "installing-applications",
+      "prompt": "On a 64-bit Windows PC, you find a program in `Program Files (x86)`. What does that tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It runs only on ARM processors",
+          "explanation": "The folder name refers to 32-bit x86 programs."
+        },
+        {
+          "id": "b",
+          "text": "It's malware",
+          "explanation": "The folder is a normal part of Windows."
+        },
+        {
+          "id": "c",
+          "text": "It's a 32-bit program",
+          "explanation": "64-bit Windows keeps 32-bit programs in that folder."
+        },
+        {
+          "id": "d",
+          "text": "It's a 64-bit program",
+          "explanation": "Those go in `Program Files`."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "private-link",
+      "lesson": "cloud-productivity",
+      "prompt": "A user must share a salary file from cloud storage with two managers. What's the safest way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use a link that works for anyone",
+          "explanation": "Anyone who gets the link could open the file."
+        },
+        {
+          "id": "b",
+          "text": "Turn off identity synchronization",
+          "explanation": "It keeps accounts matched. It doesn't protect one file."
+        },
+        {
+          "id": "c",
+          "text": "Post it in a company-wide chat",
+          "explanation": "That shows it to far more people than needed."
+        },
+        {
+          "id": "d",
+          "text": "Share it with those two people by name",
+          "explanation": "Only they can open it, even if the link is passed on."
+        }
+      ],
+      "answer": "d"
+    }
+  ]
+}

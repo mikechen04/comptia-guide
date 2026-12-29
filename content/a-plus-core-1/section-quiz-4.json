@@ -1,0 +1,565 @@
+{
+  "status": "needs-review",
+  "questions": [
+    {
+      "id": "snapshot-before-update",
+      "lesson": "virtualization",
+      "prompt": "You want to try a risky update in a VM and be able to go back in seconds if it fails. What should you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add another virtual CPU",
+          "explanation": "More CPU may help speed. It doesn't let you undo an update."
+        },
+        {
+          "id": "b",
+          "text": "Take a snapshot",
+          "explanation": "It saves the VM's state so that you can return to it."
+        },
+        {
+          "id": "c",
+          "text": "Turn on hardware virtualization",
+          "explanation": "It must already be on for most VMs to run, and it doesn't save their state."
+        },
+        {
+          "id": "d",
+          "text": "Convert the VM to a container",
+          "explanation": "A container is a different thing and doesn't undo an update."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "vm-software-on-laptop",
+      "lesson": "virtualization",
+      "prompt": "A student installs a virtual machine program on a normal Windows laptop, like any other app. What type of hypervisor is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Type 2",
+          "explanation": "It runs on top of an operating system."
+        },
+        {
+          "id": "b",
+          "text": "Type 1",
+          "explanation": "It runs directly on the hardware, usually on servers."
+        },
+        {
+          "id": "c",
+          "text": "VDI",
+          "explanation": "That gives workers a desktop that runs in a data center."
+        },
+        {
+          "id": "d",
+          "text": "PaaS",
+          "explanation": "That's a cloud model for running your own code."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "bare-metal-meaning",
+      "lesson": "virtualization",
+      "prompt": "A Type 1 hypervisor is called \"bare metal.\" What does that mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It runs directly on the hardware",
+          "explanation": "There's no normal operating system between it and the hardware, so it's faster."
+        },
+        {
+          "id": "b",
+          "text": "It can't be updated",
+          "explanation": "It can, and updates are the main defense against VM escape."
+        },
+        {
+          "id": "c",
+          "text": "It works only on computers without a case",
+          "explanation": "The term is about software layers, not the case."
+        },
+        {
+          "id": "d",
+          "text": "It runs without any memory",
+          "explanation": "Every hypervisor and VM needs memory."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "vm-escape-defense",
+      "lesson": "virtualization",
+      "prompt": "What's the main defense against an attacker breaking out of a VM and reaching the host?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keeping the hypervisor updated",
+          "explanation": "A VM escape uses a flaw in the hypervisor, and updates fix known flaws."
+        },
+        {
+          "id": "b",
+          "text": "Storing VMs on a hard drive",
+          "explanation": "The type of drive doesn't stop an attack."
+        },
+        {
+          "id": "c",
+          "text": "Giving each VM more memory",
+          "explanation": "That may help speed. It doesn't close a security hole."
+        },
+        {
+          "id": "d",
+          "text": "Using a bigger monitor",
+          "explanation": "A monitor has nothing to do with security."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "vm-needs-antivirus",
+      "lesson": "virtualization",
+      "prompt": "A manager says that virtual machines don't need updates or antivirus because they aren't real computers. What's the best reply?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only VMs with Linux need protection",
+          "explanation": "Every operating system needs updates and care."
+        },
+        {
+          "id": "b",
+          "text": "VMs can't connect to a network",
+          "explanation": "They can, and that's one way they get attacked."
+        },
+        {
+          "id": "c",
+          "text": "The host's antivirus always covers its VMs",
+          "explanation": "The host usually can't see what's happening inside each VM."
+        },
+        {
+          "id": "d",
+          "text": "A VM needs the same protection as a real PC",
+          "explanation": "It runs a full operating system, so it can be infected and attacked."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "new-hire-many-containers",
+      "lesson": "virtualization",
+      "prompt": "A developer needs 40 copies of the same small Linux app to start within seconds on one Linux server. What fits best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "40 full virtual machines",
+          "explanation": "Each would carry its own operating system, using much more memory and time."
+        },
+        {
+          "id": "b",
+          "text": "One dual-boot PC",
+          "explanation": "It runs only one system at a time and doesn't give 40 copies."
+        },
+        {
+          "id": "c",
+          "text": "Containers",
+          "explanation": "They share the host's operating system core, so they're small and start quickly."
+        },
+        {
+          "id": "d",
+          "text": "40 physical servers",
+          "explanation": "That would cost far more and take much longer."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "windows-app-on-linux-host",
+      "lesson": "virtualization",
+      "prompt": "A Linux server must run a program that needs a full copy of Windows. Which should you use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A virtual machine",
+          "explanation": "It has its own operating system, so it can be different from the host's."
+        },
+        {
+          "id": "b",
+          "text": "A container",
+          "explanation": "It shares the host's Linux core, so it can't provide a full copy of Windows."
+        },
+        {
+          "id": "c",
+          "text": "File synchronization",
+          "explanation": "It copies files between devices. It doesn't run programs."
+        },
+        {
+          "id": "d",
+          "text": "A load balancer",
+          "explanation": "It spreads traffic across servers."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "conflicting-old-app",
+      "lesson": "virtualization",
+      "prompt": "One old program conflicts with newer software on staff PCs. The company wants only that program kept separate from the rest. What fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Metered use",
+          "explanation": "That's a way of paying for cloud services."
+        },
+        {
+          "id": "b",
+          "text": "Application virtualization",
+          "explanation": "It runs one program separately from the rest of the computer."
+        },
+        {
+          "id": "c",
+          "text": "RAID 1",
+          "explanation": "It copies a drive to protect against failure."
+        },
+        {
+          "id": "d",
+          "text": "A private cloud",
+          "explanation": "That's a whole cloud for one organization, which is much more than this needs."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "host-storage-for-vms",
+      "lesson": "virtualization",
+      "prompt": "What is a virtual machine's drive on the host computer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A space in the BIOS",
+          "explanation": "The BIOS holds firmware settings, not VM drives."
+        },
+        {
+          "id": "b",
+          "text": "A part of the CPU",
+          "explanation": "The CPU runs the VM but doesn't store its drive."
+        },
+        {
+          "id": "c",
+          "text": "One or more large files",
+          "explanation": "The host stores each VM's drive as files, so an SSD helps a lot."
+        },
+        {
+          "id": "d",
+          "text": "A USB stick that must stay connected",
+          "explanation": "VM files normally sit on the host's own storage."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "vm-own-device-network",
+      "lesson": "virtualization",
+      "prompt": "A test web server in a VM must be reached by other PCs in the office, as if it were a separate computer. How should its network be set up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off the host's network card",
+          "explanation": "The VM would lose its connection too."
+        },
+        {
+          "id": "b",
+          "text": "Use shared folders in place of a network",
+          "explanation": "They pass files to the host. They don't let other PCs reach a website."
+        },
+        {
+          "id": "c",
+          "text": "Join the office network as its own device",
+          "explanation": "It then gets its own address, and other PCs can reach it."
+        },
+        {
+          "id": "d",
+          "text": "Be cut off from every network",
+          "explanation": "That's right for testing malware, but nobody could reach the server."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "hospital-group-cloud",
+      "lesson": "cloud-computing",
+      "prompt": "Six hospitals with the same privacy rules build a cloud that only they can use. Which type is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Private",
+          "explanation": "It's used by one organization only."
+        },
+        {
+          "id": "b",
+          "text": "Hybrid",
+          "explanation": "It mixes two or more types, such as private and public."
+        },
+        {
+          "id": "c",
+          "text": "Public",
+          "explanation": "Anyone can sign up for a public cloud."
+        },
+        {
+          "id": "d",
+          "text": "Community",
+          "explanation": "Several organizations with the same needs share it."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "bank-only-cloud",
+      "lesson": "cloud-computing",
+      "prompt": "A bank wants cloud features, but no other organization may use the same cloud. Which type should it choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Community",
+          "explanation": "Several organizations with the same needs share it."
+        },
+        {
+          "id": "b",
+          "text": "Public",
+          "explanation": "Anyone who signs up can use it."
+        },
+        {
+          "id": "c",
+          "text": "SaaS",
+          "explanation": "That says how much is managed for you, not who can use the cloud."
+        },
+        {
+          "id": "d",
+          "text": "Private",
+          "explanation": "It's used by one organization only."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "iaas-patching",
+      "lesson": "cloud-computing",
+      "prompt": "A company rents a blank virtual server from a cloud provider. Who has to install the operating system's updates?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The cloud provider",
+          "explanation": "The provider looks after the hardware and buildings. In SaaS it would do more."
+        },
+        {
+          "id": "b",
+          "text": "The company",
+          "explanation": "With IaaS, the customer looks after the operating system, programs and data."
+        },
+        {
+          "id": "c",
+          "text": "The internet provider",
+          "explanation": "It only supplies the connection."
+        },
+        {
+          "id": "d",
+          "text": "Nobody, because cloud servers update themselves",
+          "explanation": "A rented server needs updates like any other."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "ingress-free",
+      "lesson": "cloud-computing",
+      "prompt": "A company copies 2 TB from its office up to the cloud, and the bill barely changes. Why?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The files were deleted on arrival",
+          "explanation": "Nothing here suggests that. The price of ingress explains it."
+        },
+        {
+          "id": "b",
+          "text": "Cloud storage never costs money",
+          "explanation": "Storing data is usually charged by the gigabyte."
+        },
+        {
+          "id": "c",
+          "text": "Data coming in is often free",
+          "explanation": "That's ingress. Providers usually charge for egress, which is data going out."
+        },
+        {
+          "id": "d",
+          "text": "Data going out is always free",
+          "explanation": "Egress is the part that often costs money."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "dedicated-hardware",
+      "lesson": "cloud-computing",
+      "prompt": "A company's rules say that its cloud servers must not share hardware with other customers. What should it ask for?",
+      "options": [
+        {
+          "id": "a",
+          "text": "More egress",
+          "explanation": "That's data leaving the cloud."
+        },
+        {
+          "id": "b",
+          "text": "Shared resources",
+          "explanation": "Other customers use the same hardware."
+        },
+        {
+          "id": "c",
+          "text": "Dedicated resources",
+          "explanation": "The hardware is used only by that company, usually at a higher price."
+        },
+        {
+          "id": "d",
+          "text": "File synchronization",
+          "explanation": "It keeps the same files on several devices."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "sync-delete",
+      "lesson": "cloud-computing",
+      "prompt": "A user deletes a folder on their laptop, and it disappears from their phone and the cloud too. What does this show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The cloud provider was hacked",
+          "explanation": "This is how syncing normally works."
+        },
+        {
+          "id": "b",
+          "text": "Sync isn't a backup",
+          "explanation": "Syncing copies every change, including deletions. A real backup is still needed."
+        },
+        {
+          "id": "c",
+          "text": "The laptop has a failing drive",
+          "explanation": "The user deleted the folder, and the change was copied."
+        },
+        {
+          "id": "d",
+          "text": "The phone is out of storage",
+          "explanation": "Low storage wouldn't delete the folder everywhere."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "availability-number",
+      "lesson": "cloud-computing",
+      "prompt": "A provider promises 99.9% availability. What does that mean for a customer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "99.9% of the data is backed up",
+          "explanation": "Availability is about uptime, not backups."
+        },
+        {
+          "id": "b",
+          "text": "The service is 99.9% cheaper",
+          "explanation": "It has nothing to do with the price."
+        },
+        {
+          "id": "c",
+          "text": "The service can never go down",
+          "explanation": "Only 100% would mean that, and no provider can be sure of it."
+        },
+        {
+          "id": "d",
+          "text": "A few hours of downtime a year are still possible",
+          "explanation": "0.1% of a year is almost nine hours."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "forgotten-server",
+      "lesson": "cloud-computing",
+      "prompt": "A test server in the cloud was created months ago and never used, but the company pays for it each month. What should it do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change its password",
+          "explanation": "That may help security, but the server would still cost money."
+        },
+        {
+          "id": "b",
+          "text": "Shut down and remove what it doesn't use",
+          "explanation": "With metered use, a forgotten server keeps costing money."
+        },
+        {
+          "id": "c",
+          "text": "Move it to a different room",
+          "explanation": "The company doesn't own the hardware, so there's nothing to move."
+        },
+        {
+          "id": "d",
+          "text": "Add more servers to share the cost",
+          "explanation": "That would raise the bill."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "shared-responsibility-breach",
+      "lesson": "cloud-computing",
+      "prompt": "A company uses a cloud email service. An attacker gets in because an employee's password was \"password1\" and nothing else was required. Whose job was it to prevent this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The provider's, because it owns the servers",
+          "explanation": "The provider protects the buildings and hardware, not the customer's choice of password."
+        },
+        {
+          "id": "b",
+          "text": "Nobody's, because the cloud is always secure",
+          "explanation": "Security is shared between the provider and the customer."
+        },
+        {
+          "id": "c",
+          "text": "The internet provider's",
+          "explanation": "It carries the traffic and doesn't manage accounts."
+        },
+        {
+          "id": "d",
+          "text": "The company's",
+          "explanation": "The customer is still responsible for passwords, permissions and its own data."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "internet-outage-cloud",
+      "lesson": "cloud-computing",
+      "prompt": "An office does all its work in cloud apps. A road crew cuts its only internet line. What's the best way to prepare for next time?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a second, different internet connection",
+          "explanation": "Cloud work stops when the connection does, so a backup such as cellular helps."
+        },
+        {
+          "id": "b",
+          "text": "Buy a faster plan on the same line",
+          "explanation": "A faster line still stops when it's cut."
+        },
+        {
+          "id": "c",
+          "text": "Add more RAM to each PC",
+          "explanation": "That doesn't restore the connection."
+        },
+        {
+          "id": "d",
+          "text": "Turn on elasticity",
+          "explanation": "It adds cloud resources when demand grows. The office still couldn't reach them."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

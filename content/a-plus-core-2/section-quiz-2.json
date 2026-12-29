@@ -1,0 +1,705 @@
+{
+  "status": "needs-review",
+  "questions": [
+    {
+      "id": "metal-weapon-entry",
+      "lesson": "physical-security",
+      "prompt": "A courthouse wants to find metal weapons on people as they enter. What should it install?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bollards",
+          "explanation": "They stop vehicles, not weapons."
+        },
+        {
+          "id": "b",
+          "text": "A magnetometer",
+          "explanation": "It's a metal detector."
+        },
+        {
+          "id": "c",
+          "text": "A motion sensor",
+          "explanation": "It notices movement, not metal."
+        },
+        {
+          "id": "d",
+          "text": "A badge reader",
+          "explanation": "It checks cards and records who came in."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "stolen-fingerprint",
+      "lesson": "physical-security",
+      "prompt": "Why is it best to combine a fingerprint with something else, such as a PIN?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A PIN is a kind of biometric",
+          "explanation": "A PIN is something you know. Biometrics use the body."
+        },
+        {
+          "id": "b",
+          "text": "A fingerprint can't be changed if it's copied",
+          "explanation": "A stolen password can be replaced. A finger can't."
+        },
+        {
+          "id": "c",
+          "text": "Fingerprints change every month",
+          "explanation": "They stay the same, and that's part of the problem."
+        },
+        {
+          "id": "d",
+          "text": "Readers work only with a PIN",
+          "explanation": "Many work alone. Using both is safer."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "zero-trust-idea",
+      "lesson": "logical-security",
+      "prompt": "A company checks every request again, even from people already inside the office network. Which idea is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Single sign-on",
+          "explanation": "It lets people sign in once to open many apps."
+        },
+        {
+          "id": "b",
+          "text": "Data loss prevention",
+          "explanation": "It stops private data from leaving."
+        },
+        {
+          "id": "c",
+          "text": "Security through a hidden SSID",
+          "explanation": "That only hides a Wi-Fi name."
+        },
+        {
+          "id": "d",
+          "text": "Zero Trust",
+          "explanation": "Nobody is trusted automatically, wherever they are."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "admin-password-vault",
+      "lesson": "logical-security",
+      "prompt": "A company wants administrator passwords locked away, with a record each time one is used. What does it need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Privileged access management",
+          "explanation": "PAM protects powerful accounts and records their use."
+        },
+        {
+          "id": "b",
+          "text": "A guest network",
+          "explanation": "It gives visitors internet access."
+        },
+        {
+          "id": "c",
+          "text": "SAML",
+          "explanation": "It lets a website trust a company's sign-in system."
+        },
+        {
+          "id": "d",
+          "text": "Mobile device management",
+          "explanation": "It controls phones and tablets."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "unexpected-uac",
+      "lesson": "windows-accounts-permissions",
+      "prompt": "A user is reading email when a UAC box asks to let an unknown program make changes. They didn't start anything. What should they do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Choose No and report it",
+          "explanation": "UAC gives them a chance to stop something they didn't start."
+        },
+        {
+          "id": "b",
+          "text": "Turn UAC off",
+          "explanation": "That removes a useful protection."
+        },
+        {
+          "id": "c",
+          "text": "Type their password into an email reply",
+          "explanation": "Passwords should never be sent by email."
+        },
+        {
+          "id": "d",
+          "text": "Choose Yes, so it goes away",
+          "explanation": "That gives the unknown program administrator rights."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "deny-beats-allow",
+      "lesson": "windows-accounts-permissions",
+      "prompt": "A user is in two groups. One is allowed to change a folder, and the other has a Deny on it. Both are set directly on the folder. What happens?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The user becomes an administrator",
+          "explanation": "Folder permissions don't change the type of account."
+        },
+        {
+          "id": "b",
+          "text": "Windows asks which group to use",
+          "explanation": "There's no such question. The rules are applied automatically."
+        },
+        {
+          "id": "c",
+          "text": "The user is denied",
+          "explanation": "Permissions from groups add up, but Deny normally beats Allow."
+        },
+        {
+          "id": "d",
+          "text": "The user can change files",
+          "explanation": "Allow doesn't win when there's also a Deny at the same level."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "port-rule-risk",
+      "lesson": "defender-firewall-active-directory",
+      "prompt": "Why is allowing one app through the Windows firewall better than opening its port?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Port rules work only on Linux",
+          "explanation": "Windows has both kinds of rule."
+        },
+        {
+          "id": "b",
+          "text": "App rules turn off the firewall",
+          "explanation": "The firewall stays on, with one exception."
+        },
+        {
+          "id": "c",
+          "text": "An open port can be used by any program",
+          "explanation": "An app rule works only for that app."
+        },
+        {
+          "id": "d",
+          "text": "App rules make the internet faster",
+          "explanation": "Firewall rules don't increase speed."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "laptop-dies-files-safe",
+      "lesson": "defender-firewall-active-directory",
+      "prompt": "A worker's laptop breaks, but their Documents folder is safe because it was really stored on a server. Which feature did this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Real-time protection",
+          "explanation": "It checks files for malware."
+        },
+        {
+          "id": "b",
+          "text": "An organizational unit",
+          "explanation": "It groups users and computers so that policies can be applied."
+        },
+        {
+          "id": "c",
+          "text": "A login script",
+          "explanation": "It runs at sign-in, for example to connect drives."
+        },
+        {
+          "id": "d",
+          "text": "Folder redirection",
+          "explanation": "Documents look local, but they're kept on the server."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "wpa2-cipher",
+      "lesson": "wireless-security",
+      "prompt": "A router supports only WPA2 and offers TKIP or AES. Which should you choose?",
+      "options": [
+        {
+          "id": "a",
+          "text": "TKIP",
+          "explanation": "It's old and weak."
+        },
+        {
+          "id": "b",
+          "text": "Either, because WPA2 makes them equal",
+          "explanation": "They aren't equal. AES is much stronger."
+        },
+        {
+          "id": "c",
+          "text": "Neither, so use WEP",
+          "explanation": "WEP can be broken in minutes."
+        },
+        {
+          "id": "d",
+          "text": "AES",
+          "explanation": "It's the strong one. TKIP was a quick fix for older devices."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "wps-off",
+      "lesson": "wireless-security",
+      "prompt": "A home router has a WPS button and PIN. What should you do with WPS?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use only its PIN",
+          "explanation": "The PIN is the weak part."
+        },
+        {
+          "id": "b",
+          "text": "Set it to WEP",
+          "explanation": "WEP is a weak kind of encryption. It isn't a WPS setting."
+        },
+        {
+          "id": "c",
+          "text": "Turn it on for guests",
+          "explanation": "A guest network is the safe choice for visitors."
+        },
+        {
+          "id": "d",
+          "text": "Turn it off",
+          "explanation": "The PIN can be guessed, which lets an attacker join the network."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "needs-opened-file",
+      "lesson": "malware",
+      "prompt": "A harmful program attached itself to a document and spreads each time someone opens a copy. What type is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A rootkit",
+          "explanation": "It hides deep in the system so normal tools can't see it."
+        },
+        {
+          "id": "b",
+          "text": "A virus",
+          "explanation": "It attaches to files and needs someone to open them."
+        },
+        {
+          "id": "c",
+          "text": "A cryptominer",
+          "explanation": "It uses the computer to make digital money."
+        },
+        {
+          "id": "d",
+          "text": "Adware",
+          "explanation": "It shows many ads."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "managed-watch",
+      "lesson": "malware",
+      "prompt": "A small company has no security staff. It wants an outside team to watch its computers day and night. What should it buy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "EDR with nobody to watch it",
+          "explanation": "The tool can spot trouble, but the company has no one to respond."
+        },
+        {
+          "id": "b",
+          "text": "A password manager",
+          "explanation": "It stores passwords and doesn't watch computers."
+        },
+        {
+          "id": "c",
+          "text": "MDR",
+          "explanation": "Managed detection and response means that an outside team does the watching."
+        },
+        {
+          "id": "d",
+          "text": "A pop-up blocker",
+          "explanation": "It stops extra browser windows."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "parking-qr",
+      "lesson": "social-engineering",
+      "prompt": "A sticker with a QR code on a parking meter opens a page that asks for card details. The city's real code is under the sticker. What is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vishing",
+          "explanation": "That's done with a voice call."
+        },
+        {
+          "id": "b",
+          "text": "Tailgating",
+          "explanation": "That's following someone through a locked door."
+        },
+        {
+          "id": "c",
+          "text": "Dumpster diving",
+          "explanation": "That's looking through trash for papers."
+        },
+        {
+          "id": "d",
+          "text": "QR phishing",
+          "explanation": "A code hides its address until you scan it, so fake ones are easy to miss."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "train-screen-watch",
+      "lesson": "social-engineering",
+      "prompt": "An employee works on private files on a crowded train, and a stranger reads the screen. What would have helped most?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A paper shredder",
+          "explanation": "It helps against dumpster diving."
+        },
+        {
+          "id": "b",
+          "text": "A privacy filter",
+          "explanation": "It makes the screen hard to read from the side, which stops shoulder surfing."
+        },
+        {
+          "id": "c",
+          "text": "An email gateway",
+          "explanation": "It filters messages before they arrive."
+        },
+        {
+          "id": "d",
+          "text": "A stronger Wi-Fi password",
+          "explanation": "The stranger is reading the screen, not joining the network."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "unhappy-employee-copying",
+      "lesson": "social-engineering",
+      "prompt": "An employee who plans to quit uses their normal access to copy customer lists. What kind of threat is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An insider threat",
+          "explanation": "They already have access, so they don't need to break in."
+        },
+        {
+          "id": "b",
+          "text": "A denial of service",
+          "explanation": "That makes a service stop working."
+        },
+        {
+          "id": "c",
+          "text": "An evil twin",
+          "explanation": "That's a fake Wi-Fi network."
+        },
+        {
+          "id": "d",
+          "text": "Smishing",
+          "explanation": "That's a trick sent by text message."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "script-hits-visitors",
+      "lesson": "attacks-and-vulnerabilities",
+      "prompt": "An attacker posts a comment on a website, and it runs a hidden script in the browser of everyone who reads it. Which attack is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "SQL injection",
+          "explanation": "That sends commands to the site's database."
+        },
+        {
+          "id": "b",
+          "text": "Brute force",
+          "explanation": "That tries every possible password."
+        },
+        {
+          "id": "c",
+          "text": "Cross-site scripting",
+          "explanation": "The script runs in other visitors' browsers and can steal their session."
+        },
+        {
+          "id": "d",
+          "text": "Spoofing",
+          "explanation": "That's pretending to be another address or sender."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "no-patch-exists",
+      "lesson": "attacks-and-vulnerabilities",
+      "prompt": "Attackers are using a flaw that the software's maker learned about only today. No update exists. What is this called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A zero-day",
+          "explanation": "The hole is used before there's a fix, so layers of protection matter."
+        },
+        {
+          "id": "b",
+          "text": "A dictionary attack",
+          "explanation": "That guesses common words as passwords."
+        },
+        {
+          "id": "c",
+          "text": "An unpatched system",
+          "explanation": "That means an update exists but wasn't installed."
+        },
+        {
+          "id": "d",
+          "text": "An end-of-life system",
+          "explanation": "That's a product its maker no longer supports."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "restore-back-on",
+      "lesson": "removing-malware",
+      "prompt": "You've cleaned a Windows Home PC and set up scans and updates. What should you do before you teach the user?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn System Restore off",
+          "explanation": "That was done earlier, before the cleaning."
+        },
+        {
+          "id": "b",
+          "text": "Check whether it's really malware",
+          "explanation": "That's the very first step."
+        },
+        {
+          "id": "c",
+          "text": "Quarantine the PC",
+          "explanation": "That comes right after the malware is confirmed."
+        },
+        {
+          "id": "d",
+          "text": "Turn System Restore on and create a restore point",
+          "explanation": "The PC is clean now, so this saves a good point to return to."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "strong-phrase",
+      "lesson": "workstation-security",
+      "prompt": "Which password is the hardest to crack?",
+      "options": [
+        {
+          "id": "a",
+          "text": "`copper-violin-sunday-lantern`",
+          "explanation": "Length matters most, and four random words are also easy to remember."
+        },
+        {
+          "id": "b",
+          "text": "`qwerty123`",
+          "explanation": "It's one of the most common passwords."
+        },
+        {
+          "id": "c",
+          "text": "`Summer2026`",
+          "explanation": "A season and a year is a very common pattern."
+        },
+        {
+          "id": "d",
+          "text": "`P@ssw0rd!`",
+          "explanation": "It's a common word with well-known swaps, so guessing tools try it early."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "night-login",
+      "lesson": "workstation-security",
+      "prompt": "An office worker's account was used to sign in at 3 a.m., and it wasn't them. They only work days. Which account rule would have blocked this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer screen saver delay",
+          "explanation": "That would leave an unattended PC open for longer."
+        },
+        {
+          "id": "b",
+          "text": "Limited sign-in hours",
+          "explanation": "The account wouldn't work outside the hours that person works."
+        },
+        {
+          "id": "c",
+          "text": "Turning on AutoRun",
+          "explanation": "That adds risk when USB sticks are plugged in."
+        },
+        {
+          "id": "d",
+          "text": "A renamed guest account",
+          "explanation": "The attacker used a worker's account, not the guest one."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "swipe-lock",
+      "lesson": "mobile-device-security",
+      "prompt": "A user's phone opens with a simple swipe. What do you tell them?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A swipe gives no protection, so set a PIN or biometric",
+          "explanation": "Anyone who picks up the phone can open it."
+        },
+        {
+          "id": "b",
+          "text": "A swipe encrypts the phone",
+          "explanation": "On many phones, encryption only truly helps once a real screen lock is set."
+        },
+        {
+          "id": "c",
+          "text": "A swipe is as strong as a six-digit PIN",
+          "explanation": "A swipe asks for no proof at all."
+        },
+        {
+          "id": "d",
+          "text": "A swipe is fine if the phone is new",
+          "explanation": "The phone's age doesn't matter."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "quick-format-sale",
+      "lesson": "data-destruction",
+      "prompt": "A user did a quick format on a hard drive and wants to sell it. What's the risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The buyer will get a virus",
+          "explanation": "A format doesn't add malware."
+        },
+        {
+          "id": "b",
+          "text": "The drive can never be used again",
+          "explanation": "It can be used normally."
+        },
+        {
+          "id": "c",
+          "text": "The old files can often still be recovered",
+          "explanation": "A quick format mostly makes a new, empty file list. The data is still on the drive."
+        },
+        {
+          "id": "d",
+          "text": "The drive loses half its space",
+          "explanation": "A format doesn't shrink the drive."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "empty-lobby-jack",
+      "lesson": "soho-security",
+      "prompt": "A small office has empty network jacks in its lobby. A visitor could plug in a laptop. What's the best fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the router to the lobby",
+          "explanation": "Anyone could then press its reset button."
+        },
+        {
+          "id": "b",
+          "text": "Turn on UPnP",
+          "explanation": "It lets devices open ports on the router, which adds risk."
+        },
+        {
+          "id": "c",
+          "text": "Turn off the unused switch ports",
+          "explanation": "A dead port gives a visitor no way in."
+        },
+        {
+          "id": "d",
+          "text": "Hide the Wi-Fi name",
+          "explanation": "It doesn't affect wired jacks."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "default-ssid-risk",
+      "lesson": "soho-security",
+      "prompt": "Why should you change a router's default network name?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It turns off encryption",
+          "explanation": "Encryption is a separate setting."
+        },
+        {
+          "id": "b",
+          "text": "It often shows the brand and model",
+          "explanation": "That helps an attacker look up known weaknesses."
+        },
+        {
+          "id": "c",
+          "text": "It makes the internet slower",
+          "explanation": "The name has no effect on speed."
+        },
+        {
+          "id": "d",
+          "text": "It stops working after 30 days",
+          "explanation": "Default names don't expire."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "shared-pc-sync",
+      "lesson": "browser-security",
+      "prompt": "A user signs in to their browser on a hotel's shared PC and turns on sync. What's the danger?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Their passwords and bookmarks may stay on that PC",
+          "explanation": "Other guests could then use them."
+        },
+        {
+          "id": "b",
+          "text": "Their browser becomes private",
+          "explanation": "Sync does the opposite. It copies their data to that PC."
+        },
+        {
+          "id": "c",
+          "text": "The hotel's PC will lose its updates",
+          "explanation": "Browser sync doesn't affect updates."
+        },
+        {
+          "id": "d",
+          "text": "Their home PC will be erased",
+          "explanation": "Sync copies data between devices. It doesn't erase a PC."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

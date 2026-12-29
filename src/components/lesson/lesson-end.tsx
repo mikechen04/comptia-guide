@@ -8,7 +8,7 @@ import { isComplete } from "@/lib/progress/progress";
 import { updateProgress } from "@/lib/progress/store";
 import { useProgress } from "@/lib/progress/use-progress";
 
-type Target = { href: string; title: string };
+type Target = { href: string; title: string; label?: string };
 type Props = { lessonId: string; certHref: string; previous?: Target; next?: Target };
 
 /** What's left to do, then the previous and next lessons. */
@@ -50,7 +50,7 @@ export function LessonEnd({ lessonId, certHref, previous, next }: Props) {
         )}
         {next ? (
           <Link href={next.href} className={done ? primaryButton : secondaryButton}>
-            Next lesson: {next.title}
+            {next.label ?? "Next lesson"}: {next.title}
           </Link>
         ) : (
           <Link href={certHref} className={done ? primaryButton : secondaryButton}>

@@ -8,11 +8,13 @@ import {
   examSchema,
   lessonSchema,
   quizSchema,
+  sectionQuizSchema,
   taskSchema,
   type Cert,
   type Exam,
   type LessonMeta,
   type Quiz,
+  type SectionQuiz,
   type Task,
 } from "./schema";
 import { domainOf } from "../exam";
@@ -96,6 +98,26 @@ export function loadExams(cert: Cert, contentDir = CONTENT_DIR): Exam[] {
       if (stray) throw new Error(`${file}: objective ${stray.objective} has no matching domain in cert.json`);
       return { ...exam, slug: name.replace(/\.json$/, "") };
     });
+}
+
+/** Reads the quiz at the end of a section, from section-quiz-<domain number>.json. Null if there isn't one. */
+export function loadSectionQuiz(cert: Cert, domainNumber: number, contentDir = CONTENT_DIR): SectionQuiz | null {
+  const slug = `section-quiz-${domainNumber}`;
+  const file = path.join(/* turbopackIgnore: true */ contentDir, cert.slug, `${slug}.json`);
+  if (!fs.existsSync(/* turbopackIgnore: true */ file)) return null;
+  const quiz = validate(sectionQuizSchema, JSON.parse(fs.readFileSync(file, "utf8")), file);
+  const lessons = cert.domains.find((domain) => domain.number === domainNumber)?.lessons ?? [];
+  const stray = quiz.questions.find((question) => !lessons.some((lesson) => lesson.slug === question.lesson));
+  if (stray) throw new Error(`${file}: question ${stray.id} names the lesson ${stray.lesson}, which isn't in this section`);
+  return { ...quiz, slug };
+}
+
+/** Every section quiz in a cert, with the section it belongs to. */
+export function loadSectionQuizzes(cert: Cert, contentDir = CONTENT_DIR) {
+  return cert.domains.flatMap((domain) => {
+    const quiz = loadSectionQuiz(cert, domain.number, contentDir);
+    return quiz ? [{ domain, quiz }] : [];
+  });
 }
 
 export function loadCerts(contentDir = CONTENT_DIR): Cert[] {

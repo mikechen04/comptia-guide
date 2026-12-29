@@ -1,0 +1,565 @@
+{
+  "status": "needs-review",
+  "questions": [
+    {
+      "id": "loose-ram-after-upgrade",
+      "lesson": "laptop-hardware",
+      "prompt": "You add a memory module to a laptop, and now it won't start. The module is the right type. What should you try first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take the module out and seat it again",
+          "explanation": "A module that isn't fully in is the usual cause, and it takes a minute to check."
+        },
+        {
+          "id": "b",
+          "text": "Replace the motherboard",
+          "explanation": "That's expensive and drastic. Rule out a loose module first."
+        },
+        {
+          "id": "c",
+          "text": "Clone the drive to an SSD",
+          "explanation": "The drive has nothing to do with a problem that began with new memory."
+        },
+        {
+          "id": "d",
+          "text": "Reinstall the operating system",
+          "explanation": "The laptop fails before it even reaches the operating system."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "torn-keyboard-ribbon",
+      "lesson": "laptop-hardware",
+      "prompt": "You're about to disconnect a laptop keyboard from the motherboard. What should you do before pulling its cable?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn the laptop on to test it",
+          "explanation": "The power must be off, with the battery disconnected, while you work inside."
+        },
+        {
+          "id": "b",
+          "text": "Cut the cable near the board",
+          "explanation": "The cable is part of the keyboard, and the connector is made to be opened."
+        },
+        {
+          "id": "c",
+          "text": "Lift the small latch on the connector",
+          "explanation": "Keyboards use a thin, flat ribbon cable. Pulling it with the latch closed can tear it."
+        },
+        {
+          "id": "d",
+          "text": "Heat the cable to loosen it",
+          "explanation": "Heat can damage the cable. The connector has a latch that releases it."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "thin-ssd-choice",
+      "lesson": "laptop-hardware",
+      "prompt": "A thin laptop has no 2.5-inch drive bay. Which kind of storage does it most likely use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A 3.5-inch hard drive",
+          "explanation": "That's the desktop size. It's far too big for a laptop."
+        },
+        {
+          "id": "b",
+          "text": "A 2.5-inch SATA SSD",
+          "explanation": "It has the size of a 2.5-inch hard drive, so it needs the bay this laptop lacks."
+        },
+        {
+          "id": "c",
+          "text": "An M.2 SSD",
+          "explanation": "It's a bare stick that screws to the board, so it takes up very little room."
+        },
+        {
+          "id": "d",
+          "text": "An optical drive",
+          "explanation": "That reads discs, and it's much larger than a thin laptop allows."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "badge-tap-sign-in",
+      "lesson": "laptop-hardware",
+      "prompt": "Staff want to sign in to their work laptops by tapping an ID badge on the case. Which laptop part makes this possible?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A fingerprint reader",
+          "explanation": "That reads a finger, not a badge."
+        },
+        {
+          "id": "b",
+          "text": "A digitizer",
+          "explanation": "That senses touch on a screen."
+        },
+        {
+          "id": "c",
+          "text": "A near-field scanner",
+          "explanation": "It reads a badge or phone held within a few centimeters, using NFC."
+        },
+        {
+          "id": "d",
+          "text": "A webcam with a shutter",
+          "explanation": "A camera could be used for face sign-in, but it doesn't read a tapped badge."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "gps-unit-old-port",
+      "lesson": "connecting-mobile-devices",
+      "prompt": "An older GPS unit has a small port that's a little thicker than Micro-USB. Which cable does it probably need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lightning",
+          "explanation": "Apple's own connector was used on iPhones and iPads, not GPS units."
+        },
+        {
+          "id": "b",
+          "text": "USB-A",
+          "explanation": "That's the wide rectangle on the computer or charger end of the cable."
+        },
+        {
+          "id": "c",
+          "text": "USB-C",
+          "explanation": "It's a rounded oval that fits either way up, and it's found on newer devices."
+        },
+        {
+          "id": "d",
+          "text": "Mini-USB",
+          "explanation": "It was common on older cameras and GPS units, and it's slightly thicker than Micro-USB."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "large-video-transfer",
+      "lesson": "connecting-mobile-devices",
+      "prompt": "A user needs to move 60 GB of video from a phone to a laptop beside it as quickly as possible. What should they use?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A cellular hotspot",
+          "explanation": "It shares an internet connection, and it would use up the data plan."
+        },
+        {
+          "id": "b",
+          "text": "NFC",
+          "explanation": "It's built for tiny amounts of data, such as a payment."
+        },
+        {
+          "id": "c",
+          "text": "A USB data cable",
+          "explanation": "A cable is the best choice for large files when the devices can sit side by side."
+        },
+        {
+          "id": "d",
+          "text": "Bluetooth",
+          "explanation": "It's fine for sound and keystrokes, but 60 GB would take many hours or longer."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "usb-tethering-benefit",
+      "lesson": "connecting-mobile-devices",
+      "prompt": "A user must share a phone's internet with one laptop for a whole workday, and the phone's battery is weak. What's the best way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "NFC pairing",
+          "explanation": "NFC can start a pairing, but it doesn't carry an internet connection."
+        },
+        {
+          "id": "b",
+          "text": "Airplane mode",
+          "explanation": "That turns off the cellular connection the laptop needs."
+        },
+        {
+          "id": "c",
+          "text": "A Wi-Fi hotspot",
+          "explanation": "It works, but it drains the phone's battery quickly."
+        },
+        {
+          "id": "d",
+          "text": "USB tethering",
+          "explanation": "The cable shares the connection and charges the phone at the same time."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "hotspot-stops-midmonth",
+      "lesson": "connecting-mobile-devices",
+      "prompt": "A phone's hotspot worked all month. Today laptops can still join it, but they get no internet. The phone's settings look right. What should you check next?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The carrier's plan and its data limit",
+          "explanation": "Carriers can limit or block hotspot use, often after a set amount of data."
+        },
+        {
+          "id": "b",
+          "text": "The phone's NFC switch",
+          "explanation": "NFC isn't part of sharing an internet connection."
+        },
+        {
+          "id": "c",
+          "text": "The laptops' trackpad drivers",
+          "explanation": "Those have nothing to do with a network connection."
+        },
+        {
+          "id": "d",
+          "text": "The phone's screen lock",
+          "explanation": "Locking the screen doesn't block the hotspot's internet."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "basic-extra-ports",
+      "lesson": "mobile-accessories",
+      "prompt": "A user only needs a few more common ports for a laptop, and it charges with its own adapter. The budget is small. What should you suggest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A drawing pad",
+          "explanation": "That's for drawing with a pen. It doesn't add ports."
+        },
+        {
+          "id": "b",
+          "text": "A port replicator",
+          "explanation": "It adds common ports through a USB cable and costs less than a full dock."
+        },
+        {
+          "id": "c",
+          "text": "An eSIM",
+          "explanation": "That's a phone plan built into a device, not a port."
+        },
+        {
+          "id": "d",
+          "text": "A docking station",
+          "explanation": "It would work, but it costs more and adds charging and display features they don't need."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "dock-black-monitors",
+      "lesson": "mobile-accessories",
+      "prompt": "A new USB-C dock charges a laptop and runs its keyboard, but both monitors stay black. What should you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the dock has a network cable",
+          "explanation": "A wired network connection isn't needed for a picture."
+        },
+        {
+          "id": "b",
+          "text": "Whether the laptop has enough RAM",
+          "explanation": "Too little RAM makes a PC slow. It doesn't turn off both monitors."
+        },
+        {
+          "id": "c",
+          "text": "Whether the keyboard needs batteries",
+          "explanation": "The keyboard already works, and it doesn't affect the monitors."
+        },
+        {
+          "id": "d",
+          "text": "Whether the laptop's USB-C port supports video",
+          "explanation": "Some USB-C ports carry only power and data. The dock can't add video that the port doesn't send."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "active-stylus-stopped",
+      "lesson": "mobile-accessories",
+      "prompt": "An active stylus worked yesterday, but today the tablet ignores it. Touching with a finger still works. What should you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The tablet's camera permission",
+          "explanation": "The stylus doesn't use the camera."
+        },
+        {
+          "id": "b",
+          "text": "The stylus's charge and Bluetooth pairing",
+          "explanation": "An active stylus has electronics inside, so a flat battery or lost pairing stops it."
+        },
+        {
+          "id": "c",
+          "text": "The tablet's SIM card",
+          "explanation": "A SIM is for the cellular plan. It isn't used by a pen."
+        },
+        {
+          "id": "d",
+          "text": "The tablet's digitizer",
+          "explanation": "Finger touch works, so the layer that senses touch is probably fine."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "closed-lid-video",
+      "lesson": "mobile-accessories",
+      "prompt": "A user keeps a laptop closed and connected to a monitor, but must appear on video calls. What do they need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A privacy filter",
+          "explanation": "It narrows the angle from which a screen can be read. It isn't a camera."
+        },
+        {
+          "id": "b",
+          "text": "An external webcam",
+          "explanation": "The built-in camera is covered when the lid is closed. A USB webcam still works."
+        },
+        {
+          "id": "c",
+          "text": "A passive stylus",
+          "explanation": "It's a pen for a touch screen."
+        },
+        {
+          "id": "d",
+          "text": "A larger trackpad",
+          "explanation": "It moves the pointer. It doesn't show the user on video."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "airplane-vs-data",
+      "lesson": "mobile-device-networks",
+      "prompt": "On a flight, a user turns on airplane mode. How can they use their Bluetooth headphones?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn Bluetooth back on by itself",
+          "explanation": "Airplane mode switches the radios off together, but Bluetooth and Wi-Fi can be turned back on one at a time."
+        },
+        {
+          "id": "b",
+          "text": "Remove the SIM card",
+          "explanation": "Bluetooth has nothing to do with the SIM."
+        },
+        {
+          "id": "c",
+          "text": "Turn on cellular data",
+          "explanation": "Headphones don't use cellular data, and it should stay off during the flight."
+        },
+        {
+          "id": "d",
+          "text": "Pair them through GPS",
+          "explanation": "GPS only finds a location. It doesn't connect accessories."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "locked-phone-new-sim",
+      "lesson": "mobile-device-networks",
+      "prompt": "A user puts a new carrier's SIM in a phone they bought from their old carrier. The phone rejects it, but the SIM works in another phone. What's the most likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The phone is locked to the old carrier",
+          "explanation": "A locked phone accepts only its own carrier's SIM until that carrier unlocks it."
+        },
+        {
+          "id": "b",
+          "text": "Location services are off",
+          "explanation": "They have nothing to do with the carrier."
+        },
+        {
+          "id": "c",
+          "text": "The phone's Wi-Fi is off",
+          "explanation": "A phone doesn't need Wi-Fi to accept a SIM."
+        },
+        {
+          "id": "d",
+          "text": "The SIM is damaged",
+          "explanation": "It works in another phone, so the card is fine."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "pairing-code-match",
+      "lesson": "mobile-device-networks",
+      "prompt": "While pairing a phone with a car, both screens show the same six-digit code. What does the matching code prove?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The phone has a strong cellular signal",
+          "explanation": "Pairing uses Bluetooth and says nothing about the cellular signal."
+        },
+        {
+          "id": "b",
+          "text": "The phone is pairing with the right device",
+          "explanation": "Matching codes show that you picked your own car and not some other device nearby."
+        },
+        {
+          "id": "c",
+          "text": "The phone's storage is encrypted",
+          "explanation": "The code is only for the pairing. It doesn't show how storage is protected."
+        },
+        {
+          "id": "d",
+          "text": "The car is connected to the internet",
+          "explanation": "Pairing works without any internet connection."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "hiking-location",
+      "lesson": "mobile-device-networks",
+      "prompt": "A hiker is far from any town, under open sky, with no cell signal or Wi-Fi. How can the phone still find its position?",
+      "options": [
+        {
+          "id": "a",
+          "text": "With cellular location",
+          "explanation": "That estimates a position from nearby towers, and there are none."
+        },
+        {
+          "id": "b",
+          "text": "With an eSIM",
+          "explanation": "An eSIM identifies a phone plan. It doesn't measure a position."
+        },
+        {
+          "id": "c",
+          "text": "With NFC",
+          "explanation": "NFC works within a few centimeters and doesn't find locations."
+        },
+        {
+          "id": "d",
+          "text": "With GPS",
+          "explanation": "GPS listens to satellites, so it needs only a view of the sky."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "camera-off-lab",
+      "lesson": "mobile-device-management",
+      "prompt": "A company must make sure that the cameras on its phones can't be used by staff in a research lab. What's the best way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An MDM policy that disables the camera",
+          "explanation": "MDM applies the rule automatically, and users can't simply turn it back on."
+        },
+        {
+          "id": "b",
+          "text": "An email asking staff not to take photos",
+          "explanation": "That relies on everyone remembering and agreeing."
+        },
+        {
+          "id": "c",
+          "text": "A new Wi-Fi password",
+          "explanation": "The camera works without Wi-Fi."
+        },
+        {
+          "id": "d",
+          "text": "A shorter screen lock time",
+          "explanation": "This protects an unattended phone. It doesn't stop someone from using the camera."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "missing-required-app",
+      "lesson": "mobile-device-management",
+      "prompt": "Every company phone received a new required app except one. That user can still make calls. What should you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the phone has a port replicator",
+          "explanation": "That's an accessory for extra ports."
+        },
+        {
+          "id": "b",
+          "text": "Whether the phone is still enrolled and checking in",
+          "explanation": "MDM can only send apps to a phone that's enrolled and has contacted it recently."
+        },
+        {
+          "id": "c",
+          "text": "Whether the phone supports NFC",
+          "explanation": "Apps are sent over the internet, not by NFC."
+        },
+        {
+          "id": "d",
+          "text": "Whether the user's contacts are synced",
+          "explanation": "Contact syncing is a separate switch and doesn't block app installs."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "full-wipe-owner",
+      "lesson": "mobile-device-management",
+      "prompt": "You're about to erase a lost phone and can choose a full wipe or a selective wipe. What should decide your choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether it uses USB-C",
+          "explanation": "The connector doesn't matter for a remote wipe."
+        },
+        {
+          "id": "b",
+          "text": "How old the phone is",
+          "explanation": "Age has nothing to do with whose data is on it."
+        },
+        {
+          "id": "c",
+          "text": "Which apps were open last",
+          "explanation": "That doesn't change what the company is allowed to erase."
+        },
+        {
+          "id": "d",
+          "text": "Who owns the phone",
+          "explanation": "A company phone can be fully erased. On a personal phone, only the work data should go."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "contacts-one-place",
+      "lesson": "mobile-device-management",
+      "prompt": "A user adds a client's number on a work phone, and it never appears in the address book on their laptop. Their email matches on both. What's the likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The phone needs a physical SIM",
+          "explanation": "Syncing uses the internet connection, not the type of SIM."
+        },
+        {
+          "id": "b",
+          "text": "The laptop's battery is worn out",
+          "explanation": "A weak battery doesn't stop contacts from syncing."
+        },
+        {
+          "id": "c",
+          "text": "Contact syncing is off for the account",
+          "explanation": "Mail, calendar and contacts each have their own switch, so one can be off while the others work."
+        },
+        {
+          "id": "d",
+          "text": "The work account's password is wrong",
+          "explanation": "Email matches on both devices, so the sign-in works."
+        }
+      ],
+      "answer": "c"
+    }
+  ]
+}

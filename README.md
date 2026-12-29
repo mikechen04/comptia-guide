@@ -28,6 +28,10 @@ Every exam objective has at least one lesson, tagged with its objective number. 
 
 Finish the quiz and the task, and the lesson checks itself off.
 
+## Finish a section with a bigger quiz
+
+Each section ends with a **section quiz**: 20 to 25 new questions that cover every lesson in it. You need 80% to pass. Afterward, you see which lessons to go back to. It's optional, so you can move on without it.
+
 ## Take a mock exam
 
 When you're ready, try a full practice exam under **Mock Exams**. There's one for Core 1 and one for Core 2, each with 90 questions and a 90-minute timer.
@@ -42,7 +46,7 @@ The score out of 900 is an estimate, because CompTIA doesn't publish how it work
 
 - **Pick up where you left off.** The dashboard shows your next lesson.
 - **Review your mistakes.** Questions you missed stay on the dashboard until you get them right.
-- **Level up.** Quizzes and tasks earn XP, which raises your level, title and picture frame. Levels are just for fun and never lock a lesson.
+- **Level up.** Lesson quizzes, section quizzes and tasks earn XP, which raises your level, title and picture frame. Levels are just for fun and never lock a lesson.
 - **Join the leaderboard.** With an account, you can add a name and picture and choose to be listed. You're not on it unless you turn it on.
 - **Speak up.** Report a mistake from any lesson or quiz question, or send an idea from the Suggestions page. No account needed.
 - **Study anywhere.** It works on phones, and in light or dark mode.
@@ -115,6 +119,8 @@ No code changes needed. The site finds content by looking at folders, and the bu
 - `task.json`: one of `match`, `order`, `fill-in` or `checklist`.
 
 **A cert** is a folder in `content/` with a `cert.json` that lists its exam domains and weights. A lesson joins a domain through its objective number, so `"2.1"` goes in domain 2.
+
+**A section quiz** is a file in `content/<cert>/` named `section-quiz-<domain number>.json`, with 20 to 25 questions. Each question's `lesson` is the folder name of the lesson it comes from. When you add a lesson, add at least one question about it here too.
 
 **A mock exam** is a file in `content/<cert>/` named `mock-exam-<number>.json`. Copy an existing one. Questions are `choice` (list two or three `answers` for a "Choose two"), `match` or `order`. Keep the number of questions per domain in line with the weights in `cert.json`.
 

@@ -2,18 +2,46 @@
 
 import Link from "next/link";
 import type { LessonMeta } from "@/lib/content/schema";
-import { isComplete, lessonIdOf } from "@/lib/progress/progress";
+import { hasPassedQuiz, isComplete, lessonIdOf } from "@/lib/progress/progress";
 import { useProgress } from "@/lib/progress/use-progress";
 import { StatusBox } from "./status-box";
 
 type Props = { certSlug: string; lesson: LessonMeta };
 
-/** One stop on the roadmap: a status box on a vertical line, then the lesson. */
 export function LessonRow({ certSlug, lesson }: Props) {
   const done = isComplete(useProgress(), lessonIdOf(certSlug, lesson.slug));
   const planned = lesson.status === "planned";
-  const label = planned ? "Coming soon" : done ? "Complete" : "Not complete";
+  return (
+    <Row
+      done={done}
+      label={planned ? "Coming soon" : done ? "Complete" : "Not complete"}
+      title={lesson.title}
+      href={planned ? undefined : `/certs/${certSlug}/${lesson.slug}`}
+      summary={lesson.summary}
+      note={`Objective ${lesson.objective}${planned ? " · Coming soon" : ""}`}
+    />
+  );
+}
 
+/** The last stop of a section. */
+export function SectionQuizRow({ quizId, questionCount }: { quizId: string; questionCount: number }) {
+  const passed = hasPassedQuiz(useProgress(), quizId);
+  return (
+    <Row
+      done={passed}
+      label={passed ? "Passed" : "Not passed"}
+      title="Section quiz"
+      href={`/section-quizzes/${quizId}`}
+      summary="Check what you remember from every lesson in this section."
+      note={`${questionCount} questions`}
+    />
+  );
+}
+
+type RowProps = { done: boolean; label: string; title: string; href?: string; summary: string; note: string };
+
+/** One stop on the roadmap: a status box on a vertical line, then the details. */
+function Row({ done, label, title, href, summary, note }: RowProps) {
   return (
     <li className="group/row relative flex gap-4 py-3">
       <span
@@ -25,20 +53,17 @@ export function LessonRow({ certSlug, lesson }: Props) {
       </span>
       <div className="min-w-0 flex-1">
         <h3 className="font-semibold">
-          {planned ? (
-            lesson.title
-          ) : (
+          {href ? (
             // The link covers the whole row, so it is easy to tap.
-            <Link href={`/certs/${certSlug}/${lesson.slug}`} className="after:absolute after:inset-0 hover:text-accent">
-              {lesson.title}
+            <Link href={href} className="after:absolute after:inset-0 hover:text-accent">
+              {title}
             </Link>
+          ) : (
+            title
           )}
         </h3>
-        <p className="mt-0.5 text-muted">{lesson.summary}</p>
-        <p className="mt-1 text-sm text-muted">
-          Objective {lesson.objective}
-          {planned && " · Coming soon"}
-        </p>
+        <p className="mt-0.5 text-muted">{summary}</p>
+        <p className="mt-1 text-sm text-muted">{note}</p>
       </div>
     </li>
   );

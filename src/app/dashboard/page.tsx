@@ -3,7 +3,7 @@ import { AccountNote } from "@/components/account-note";
 import { Dashboard, type DashboardCert } from "@/components/dashboard";
 import { EraseProgress } from "@/components/erase-progress";
 import { LevelCard } from "@/components/level-card";
-import { getCerts, loadLessonContent } from "@/lib/content/load";
+import { getCerts, loadLessonContent, loadSectionQuizzes } from "@/lib/content/load";
 import { lessonIdOf } from "@/lib/progress/progress";
 
 export const metadata: Metadata = { title: "Dashboard", robots: { index: false } };
@@ -21,6 +21,11 @@ export default function DashboardPage() {
         lesson.status === "planned"
           ? []
           : loadLessonContent(cert.slug, lesson.slug).quiz.questions.map(({ id, answer }) => ({ id, answer })),
+    })),
+    sectionQuizzes: loadSectionQuizzes(cert).map(({ domain, quiz }) => ({
+      id: lessonIdOf(cert.slug, quiz.slug),
+      title: `${domain.title} section`,
+      answers: quiz.questions.map(({ id, answer }) => ({ id, answer })),
     })),
   }));
 

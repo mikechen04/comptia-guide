@@ -1,0 +1,705 @@
+{
+  "status": "needs-review",
+  "questions": [
+    {
+      "id": "three-same-calls",
+      "lesson": "tickets-assets-documents",
+      "prompt": "The help desk has solved the same printer question many times this month. What should it create so that users can fix it themselves?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An NDA",
+          "explanation": "It's a promise not to share secrets."
+        },
+        {
+          "id": "b",
+          "text": "A knowledge base article",
+          "explanation": "It gives users the known problem and its answer."
+        },
+        {
+          "id": "c",
+          "text": "An asset tag",
+          "explanation": "It identifies one device."
+        },
+        {
+          "id": "d",
+          "text": "An incident report",
+          "explanation": "It records one event after it happened."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "last-day-access",
+      "lesson": "tickets-assets-documents",
+      "prompt": "An employee's last day is today. Which document tells you to close their accounts and collect their laptop?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The offboarding checklist",
+          "explanation": "It lists what to do when someone leaves."
+        },
+        {
+          "id": "b",
+          "text": "The EULA",
+          "explanation": "It holds the terms you accept when you install software."
+        },
+        {
+          "id": "c",
+          "text": "The onboarding checklist",
+          "explanation": "It's for new workers who are starting."
+        },
+        {
+          "id": "d",
+          "text": "The SLA",
+          "explanation": "It's a promise about service, such as response times."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "same-steps-every-time",
+      "lesson": "tickets-assets-documents",
+      "prompt": "A manager wants every technician to set up new laptops in exactly the same way. What should be written?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A warranty",
+          "explanation": "It says what the maker will repair, and until when."
+        },
+        {
+          "id": "b",
+          "text": "A chain of custody",
+          "explanation": "It records who held evidence."
+        },
+        {
+          "id": "c",
+          "text": "A standard operating procedure",
+          "explanation": "An SOP gives the steps for doing a task the same way every time."
+        },
+        {
+          "id": "d",
+          "text": "A mutual NDA",
+          "explanation": "It keeps both sides' secrets."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "scope-question",
+      "lesson": "change-management",
+      "prompt": "Which part of a change request says what will be changed and what won't?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Scope",
+          "explanation": "It sets the limits of the change."
+        },
+        {
+          "id": "b",
+          "text": "Purpose",
+          "explanation": "It explains why the change is needed."
+        },
+        {
+          "id": "c",
+          "text": "Rollback plan",
+          "explanation": "It explains how to undo the change."
+        },
+        {
+          "id": "d",
+          "text": "Risk analysis",
+          "explanation": "It covers what could go wrong and how bad it would be."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "monthly-updates-type",
+      "lesson": "change-management",
+      "prompt": "Installing monthly updates in the usual way is low risk and already approved. What type of change is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Frozen",
+          "explanation": "A change freeze is a time when nothing may change. It isn't a type of change."
+        },
+        {
+          "id": "b",
+          "text": "Standard",
+          "explanation": "These changes are done often and are approved in advance."
+        },
+        {
+          "id": "c",
+          "text": "Normal",
+          "explanation": "It needs its own review and approval."
+        },
+        {
+          "id": "d",
+          "text": "Emergency",
+          "explanation": "It can't wait, such as closing a hole that's under attack."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "decide-rollback-time",
+      "lesson": "change-management",
+      "prompt": "During a server update planned for midnight to 6 a.m., things are going wrong. What should have been decided in advance?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To skip the testing if the work runs late",
+          "explanation": "Untested changes can make things worse."
+        },
+        {
+          "id": "b",
+          "text": "To keep trying until it works",
+          "explanation": "The system could still be down when people arrive."
+        },
+        {
+          "id": "c",
+          "text": "Who to blame if it fails",
+          "explanation": "That doesn't help get the system running."
+        },
+        {
+          "id": "d",
+          "text": "A time to stop and roll back",
+          "explanation": "Deciding early leaves enough time to return everything to normal."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "synthetic-full-benefit",
+      "lesson": "backups",
+      "prompt": "What's the main advantage of a synthetic full backup?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It works without any earlier backups",
+          "explanation": "It's built from earlier ones."
+        },
+        {
+          "id": "b",
+          "text": "It never needs to be tested",
+          "explanation": "Every backup should be tested."
+        },
+        {
+          "id": "c",
+          "text": "It copies only today's changes",
+          "explanation": "That describes an incremental made each day."
+        },
+        {
+          "id": "d",
+          "text": "PCs don't have to send all their data again",
+          "explanation": "It's built on the backup system from pieces it already has."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "gfs-monthly",
+      "lesson": "backups",
+      "prompt": "A company keeps daily, weekly and monthly backups with grandfather-father-son. Which one is the grandfather?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The daily backup",
+          "explanation": "That's the son, kept for about a week."
+        },
+        {
+          "id": "b",
+          "text": "The weekly backup",
+          "explanation": "That's the father, kept for about a month."
+        },
+        {
+          "id": "c",
+          "text": "The monthly backup",
+          "explanation": "It's kept the longest, for about a year."
+        },
+        {
+          "id": "d",
+          "text": "The backup made right before a change",
+          "explanation": "It isn't part of this plan."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "ransomware-proof-copy",
+      "lesson": "backups",
+      "prompt": "An office's backup drive is always plugged into the server. Why is that a problem if ransomware gets in?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The backup could be encrypted too",
+          "explanation": "At least one copy should be disconnected or impossible to change."
+        },
+        {
+          "id": "b",
+          "text": "The server will refuse to start",
+          "explanation": "That isn't the risk. Losing the backup is."
+        },
+        {
+          "id": "c",
+          "text": "The backup becomes incremental",
+          "explanation": "Being plugged in doesn't change the type of backup."
+        },
+        {
+          "id": "d",
+          "text": "The drive will run out of letters",
+          "explanation": "Drive letters aren't the danger."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "antistatic-bag-top",
+      "lesson": "safety",
+      "prompt": "A coworker lays a motherboard on top of an antistatic bag while working. What's wrong with that?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The board will get too cold",
+          "explanation": "Temperature isn't the problem."
+        },
+        {
+          "id": "b",
+          "text": "The bag will melt",
+          "explanation": "Bags don't melt at room temperature."
+        },
+        {
+          "id": "c",
+          "text": "The outside of many bags can carry a charge",
+          "explanation": "Put parts inside the bag or on an ESD mat."
+        },
+        {
+          "id": "d",
+          "text": "Nothing, because the top is the safest place",
+          "explanation": "The inside of the bag is what protects the part."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "self-grounding",
+      "lesson": "safety",
+      "prompt": "You must open a PC, but you have no ESD strap or mat. What's the best way to protect the parts?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Wear wool gloves",
+          "explanation": "Wool can create static."
+        },
+        {
+          "id": "b",
+          "text": "Unplug it and touch the bare metal case often",
+          "explanation": "This is self-grounding. It evens out the charge between you and the PC."
+        },
+        {
+          "id": "c",
+          "text": "Leave the PC plugged in and turned on",
+          "explanation": "You could be shocked, and the parts could be damaged."
+        },
+        {
+          "id": "d",
+          "text": "Work on a thick carpet",
+          "explanation": "Carpet builds up static."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "surge-vs-blackout",
+      "lesson": "environment",
+      "prompt": "An office has surge suppressors but no UPS. What happens to its PCs during a blackout?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They run for about an hour",
+          "explanation": "Nothing is supplying power."
+        },
+        {
+          "id": "b",
+          "text": "They change to laptop mode",
+          "explanation": "Desktop PCs have no such mode."
+        },
+        {
+          "id": "c",
+          "text": "They turn off right away",
+          "explanation": "A surge suppressor absorbs extra voltage. It has no battery."
+        },
+        {
+          "id": "d",
+          "text": "They get too much voltage",
+          "explanation": "A blackout is no power at all. A surge is too much."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "laser-on-ups",
+      "lesson": "environment",
+      "prompt": "A UPS shows an overload warning each time someone prints. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the laser printer off the UPS battery outlets",
+          "explanation": "Its heater draws a lot of power and can overload a UPS."
+        },
+        {
+          "id": "b",
+          "text": "Replace the toner",
+          "explanation": "Toner doesn't affect how much power the UPS sees."
+        },
+        {
+          "id": "c",
+          "text": "Plug the UPS into a power strip",
+          "explanation": "That doesn't reduce the load."
+        },
+        {
+          "id": "d",
+          "text": "Add a second laser printer to it",
+          "explanation": "That would make the overload worse."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "us-medical-records",
+      "lesson": "incidents-privacy-licenses",
+      "prompt": "In the U.S., which rules protect the medical records on a clinic's PCs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "MSDS",
+          "explanation": "It describes how to handle a chemical product safely."
+        },
+        {
+          "id": "b",
+          "text": "PCI DSS",
+          "explanation": "It covers payment card data."
+        },
+        {
+          "id": "c",
+          "text": "DRM",
+          "explanation": "It's technology that limits copying."
+        },
+        {
+          "id": "d",
+          "text": "HIPAA",
+          "explanation": "It covers healthcare data in the U.S."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "subscription-ends",
+      "lesson": "incidents-privacy-licenses",
+      "prompt": "A company stops paying for its design software, and the program stops working the next month. What kind of license did it have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A perpetual license",
+          "explanation": "You pay once and can use that version forever."
+        },
+        {
+          "id": "b",
+          "text": "A mutual NDA",
+          "explanation": "It's an agreement about secrets, not a software license."
+        },
+        {
+          "id": "c",
+          "text": "An open-source license",
+          "explanation": "It lets you see and change the code, and it isn't usually tied to monthly payments."
+        },
+        {
+          "id": "d",
+          "text": "A subscription",
+          "explanation": "It works only while you keep paying."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "contractor-secrets",
+      "lesson": "incidents-privacy-licenses",
+      "prompt": "A contractor will see a company's secret product plans. Both sides will share private information. What should they sign?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A mutual NDA",
+          "explanation": "It binds both sides to keep each other's secrets."
+        },
+        {
+          "id": "b",
+          "text": "A EULA",
+          "explanation": "It holds the terms for using a program."
+        },
+        {
+          "id": "c",
+          "text": "An SLA",
+          "explanation": "It promises a level of service."
+        },
+        {
+          "id": "d",
+          "text": "An AUP",
+          "explanation": "It tells workers how they may use company equipment."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "open-question",
+      "lesson": "professionalism",
+      "prompt": "A user says, \"It doesn't work.\" Which question is the best way to begin?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Did you break it?\"",
+          "explanation": "It blames the user and makes them defensive."
+        },
+        {
+          "id": "b",
+          "text": "\"What happens when you try to use it?\"",
+          "explanation": "An open question lets the user describe the problem in their own words."
+        },
+        {
+          "id": "c",
+          "text": "\"Have you read the manual?\"",
+          "explanation": "It sounds dismissive and doesn't gather any facts."
+        },
+        {
+          "id": "d",
+          "text": "\"Is it error 0x80070005?\"",
+          "explanation": "It's too narrow this early, and the user may not know."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "private-papers-desk",
+      "lesson": "professionalism",
+      "prompt": "You arrive to fix a PC, and there are private medical papers on the desk. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Take a photo in case they get lost",
+          "explanation": "That copies private information."
+        },
+        {
+          "id": "b",
+          "text": "Ask the user to put them away",
+          "explanation": "It protects their privacy, and you can then get to work."
+        },
+        {
+          "id": "c",
+          "text": "Read them to learn about the user",
+          "explanation": "You should never look at things you don't need."
+        },
+        {
+          "id": "d",
+          "text": "Move them to the trash",
+          "explanation": "They aren't yours to throw away."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "repair-check-in",
+      "lesson": "professionalism",
+      "prompt": "You fixed a user's laptop on Monday. What's a good thing to do later that week?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Post about the repair on social media",
+          "explanation": "Never share details about users online."
+        },
+        {
+          "id": "b",
+          "text": "Close their account",
+          "explanation": "Nothing suggests that they're leaving."
+        },
+        {
+          "id": "c",
+          "text": "Wait for them to complain",
+          "explanation": "A quick check now may prevent that."
+        },
+        {
+          "id": "d",
+          "text": "Ask whether it's still working well",
+          "explanation": "A short follow-up shows you care and catches problems early."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "bat-file-type",
+      "lesson": "scripting",
+      "prompt": "You find a file named `mapdrives.bat` on a Windows PC. What is it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A Linux shell script",
+          "explanation": "Those normally end in `.sh`."
+        },
+        {
+          "id": "b",
+          "text": "A Python program",
+          "explanation": "Those end in `.py`."
+        },
+        {
+          "id": "c",
+          "text": "A JavaScript file",
+          "explanation": "Those end in `.js`."
+        },
+        {
+          "id": "d",
+          "text": "A batch file",
+          "explanation": "It runs simple Windows commands one after another."
+        }
+      ],
+      "answer": "d"
+    },
+    {
+      "id": "repeat-something",
+      "lesson": "scripting",
+      "prompt": "A script must do the same action for each of 50 computers in a list. Which programming idea fits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A comment",
+          "explanation": "It explains the code to people and doesn't run."
+        },
+        {
+          "id": "b",
+          "text": "A loop",
+          "explanation": "It repeats an action for every item."
+        },
+        {
+          "id": "c",
+          "text": "A license",
+          "explanation": "It's permission to use software."
+        },
+        {
+          "id": "d",
+          "text": "A splash screen",
+          "explanation": "It's a message shown before sign-in."
+        }
+      ],
+      "answer": "b"
+    },
+    {
+      "id": "vnc-protect",
+      "lesson": "remote-access",
+      "prompt": "A technician must use plain VNC to reach a PC in another city. What's the safest way?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run it inside a VPN",
+          "explanation": "Plain VNC may not encrypt the connection, so the VPN protects it."
+        },
+        {
+          "id": "b",
+          "text": "Share the password in a public chat",
+          "explanation": "That gives the password to strangers."
+        },
+        {
+          "id": "c",
+          "text": "Open port 5900 to the internet",
+          "explanation": "Attackers could find it and try to get in."
+        },
+        {
+          "id": "d",
+          "text": "Use Telnet together with it",
+          "explanation": "Telnet sends everything as plain text."
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "firewall-lockout",
+      "lesson": "remote-access",
+      "prompt": "You're about to change the firewall on a server 300 km away. What should you think about first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How to turn off everyone's MFA",
+          "explanation": "MFA protects remote access and should stay on."
+        },
+        {
+          "id": "b",
+          "text": "Whether the server has a printer",
+          "explanation": "That has nothing to do with the firewall."
+        },
+        {
+          "id": "c",
+          "text": "How you'll get back in if the change blocks you",
+          "explanation": "Without another way in, someone would have to travel there."
+        },
+        {
+          "id": "d",
+          "text": "Which users have a mapped drive",
+          "explanation": "That doesn't affect how you connect."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "made-up-setting",
+      "lesson": "artificial-intelligence",
+      "prompt": "An AI tool confidently describes a Windows setting that doesn't exist. What is this called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bias",
+          "explanation": "That's when it repeats unfair patterns from its training data."
+        },
+        {
+          "id": "b",
+          "text": "Plagiarism",
+          "explanation": "That's presenting someone else's work, or AI text, as your own."
+        },
+        {
+          "id": "c",
+          "text": "A hallucination",
+          "explanation": "The AI made something up and stated it as fact."
+        },
+        {
+          "id": "d",
+          "text": "Encryption",
+          "explanation": "That protects data by scrambling it."
+        }
+      ],
+      "answer": "c"
+    },
+    {
+      "id": "error-log-clean",
+      "lesson": "artificial-intelligence",
+      "prompt": "You want a public AI's help with an error log that contains customer names and an access key. What should you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove the names, addresses and keys",
+          "explanation": "Private data that you paste into a public AI can't be taken back."
+        },
+        {
+          "id": "b",
+          "text": "Paste it all, because logs aren't private",
+          "explanation": "This log has customer names and a key in it."
+        },
+        {
+          "id": "c",
+          "text": "Paste it in two halves",
+          "explanation": "All the private data would still be sent."
+        },
+        {
+          "id": "d",
+          "text": "Ask the AI to forget it afterward",
+          "explanation": "You can't be sure that it's deleted."
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

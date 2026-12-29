@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { loadCert, loadCerts, loadExams, loadLessonContent } from "@/lib/content/load";
+import { loadCert, loadCerts, loadExams, loadLessonContent, loadSectionQuiz, loadSectionQuizzes } from "@/lib/content/load";
 import { domainOf } from "@/lib/exam";
 
 const cert = {
@@ -126,6 +126,39 @@ describe("loadExams", () => {
   });
 });
 
+describe("loadSectionQuiz", () => {
+  const questions = Array.from({ length: 10 }, (_, i) => ({
+    id: `q${i}`,
+    lesson: "a",
+    prompt: "p",
+    options: ["a", "b", "c", "d"].map((id) => ({ id, text: id, explanation: "e" })),
+    answer: "a",
+  }));
+  const write = (list: object[]) =>
+    fs.writeFileSync(path.join(dir, "test", "section-quiz-1.json"), JSON.stringify({ status: "needs-review", questions: list }));
+
+  beforeEach(() => {
+    addLesson("a", { objective: "1.1", order: 1 });
+    addLesson("b", { objective: "2.1", order: 2 });
+  });
+
+  it("finds the quiz by its section number, and gives null when there is none", () => {
+    write(questions);
+    const loaded = loadCert("test", dir);
+    expect(loadSectionQuiz(loaded, 1, dir)?.slug).toBe("section-quiz-1");
+    expect(loadSectionQuiz(loaded, 2, dir)).toBeNull();
+  });
+
+  it.each([
+    ["a question from another section's lesson", [...questions, { ...questions[0], id: "x", lesson: "b" }], /isn't in this section/],
+    ["an answer that isn't an option", [...questions, { ...questions[0], id: "x", answer: "z" }], /answer must be one of/],
+    ["more than 25 questions", Array.from({ length: 26 }, (_, i) => ({ ...questions[0], id: `n${i}` })), /section-quiz-1\.json/],
+  ])("rejects %s", (_, list, message) => {
+    write(list);
+    expect(() => loadSectionQuiz(loadCert("test", dir), 1, dir)).toThrow(message);
+  });
+});
+
 describe("loadCerts", () => {
   it("picks up a new cert folder and sorts by order", () => {
     addCert("earlier", { ...cert, order: 0 });
@@ -155,6 +188,25 @@ describe("the real content", () => {
   const written = loadCerts().flatMap((c) => c.lessons.filter((l) => l.status !== "planned").map((l) => [c.slug, l.slug] as const));
   it.each(written)("%s/%s has a valid lesson, quiz and task", (certSlug, lessonSlug) => {
     expect(() => loadLessonContent(certSlug, lessonSlug)).not.toThrow();
+  });
+
+  const sections = loadCerts().flatMap((cert) => cert.domains.map((domain) => ({ cert, domain })));
+  it.each(sections)("$cert.slug section $domain.number ends with a quiz of 20 to 25 questions on every lesson", ({ cert, domain }) => {
+    const questions = loadSectionQuiz(cert, domain.number)?.questions ?? [];
+    expect(questions.length).toBeGreaterThanOrEqual(20);
+    expect(questions.length).toBeLessThanOrEqual(25);
+    expect(new Set(questions.map((q) => q.lesson))).toEqual(new Set(domain.lessons.map((lesson) => lesson.slug)));
+  });
+
+  it("doesn't repeat a lesson quiz or mock exam question in a section quiz", () => {
+    for (const cert of loadCerts()) {
+      const used = new Set([
+        ...cert.lessons.filter((l) => l.status !== "planned").flatMap((l) => loadLessonContent(cert.slug, l.slug).quiz.questions),
+        ...loadExams(cert).flatMap((exam) => exam.questions),
+      ].map((q) => q.prompt));
+      const repeats = loadSectionQuizzes(cert).flatMap(({ quiz }) => quiz.questions.filter((q) => used.has(q.prompt)));
+      expect(repeats).toEqual([]);
+    }
   });
 
   const exams = loadCerts().flatMap((cert) => loadExams(cert).map((exam) => ({ cert, exam })));
