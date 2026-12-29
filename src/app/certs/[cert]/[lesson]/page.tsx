@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ReportMistake } from "@/components/feedback";
 import { Learn } from "@/components/lesson/learn";
 import { LessonEnd } from "@/components/lesson/lesson-end";
 import { Quiz } from "@/components/lesson/quiz";
@@ -82,6 +83,9 @@ export default async function LessonPage({ params }: Props) {
         <Quiz lessonId={lessonId} questions={quiz.questions} />
         <HandsOn lessonId={lessonId} task={task} />
         <LessonEnd lessonId={lessonId} certHref={certHref} previous={target(previous)} next={target(next)} />
+        <div className="mt-8">
+          <ReportMistake />
+        </div>
       </article>
     </div>
   );

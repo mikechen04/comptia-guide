@@ -15,7 +15,8 @@ const atkinson = Atkinson_Hyperlegible_Next({
   adjustFontFallback: false,
 });
 
-const legalPages = [
+const footerPages = [
+  { href: "/suggestions", label: "Suggestions" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
   { href: "/cookies", label: "Cookies" },
@@ -69,8 +70,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="border-t border-line">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-6 text-sm text-muted">
             <p>Not affiliated with CompTIA or Professor Messer.</p>
-            <nav aria-label="Legal" className="flex gap-5">
-              {legalPages.map((page) => (
+            <nav aria-label="Footer" className="flex flex-wrap gap-x-5">
+              {footerPages.map((page) => (
                 <Link key={page.href} href={page.href} className="py-2.5 hover:text-ink">
                   {page.label}
                 </Link>

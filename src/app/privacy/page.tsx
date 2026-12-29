@@ -71,13 +71,26 @@ const sections = [
     ),
   },
   {
+    title: "If you report a mistake or send a suggestion",
+    body: (
+      <>
+        <p>
+          Your message is saved with the time, the page you sent it from and, for a quiz question, which question. If
+          you&apos;re signed in, it&apos;s also linked to your account. Without an account, no name or email is saved
+          with it.
+        </p>
+        <p>Only the person who runs this site can read these messages. They&apos;re used to fix and improve the site.</p>
+      </>
+    ),
+  },
+  {
     title: "Who else handles data",
     body: (
       <>
         <p>Your data isn&apos;t sold, and this site has no ads or tracking of its own. It relies on these services:</p>
         <ul>
           <li>
-            <a href="https://supabase.com/privacy">Supabase</a> stores accounts and progress, in the United States.
+            <a href="https://supabase.com/privacy">Supabase</a> stores accounts, progress and messages, in the United States.
           </li>
           <li>
             <a href="https://vercel.com/legal/privacy-policy">Vercel</a> hosts the site. Like most hosts, it gets your IP
@@ -104,12 +117,13 @@ const sections = [
         </p>
         <p>
           <strong>To delete your account,</strong> use &ldquo;Delete account&rdquo; on your{" "}
-          <Link href="/login">account page</Link>. It deletes your email, password, sign-ins, progress, profile and
-          picture right away, and takes you off the leaderboard. Another browser you were signed in on may keep its own
+          <Link href="/login">account page</Link>. It deletes your email, password, sign-ins, progress, profile,
+          picture, and the reports and suggestions you sent while signed in right away, and takes you off the leaderboard. Another browser you were signed in on may keep its own
           copy of your progress until you clear its data for this site.
         </p>
         <p>
-          Neither can be undone. Account data is kept until you delete it. Supabase and Vercel may keep security logs and
+          Neither can be undone. Account data is kept until you delete it. Reports and
+          suggestions sent without an account are kept until they&apos;re no longer needed. Supabase and Vercel may keep security logs and
           backups for a limited time after that.
         </p>
         {site.contactUrl && (

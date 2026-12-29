@@ -1,4 +1,4 @@
-# CompTIA Guide
+# ITFastPass
 
 **Study for the CompTIA A+ one short lesson at a time.** Pick an exam, follow the lessons in order, and see how far you've come.
 
@@ -44,6 +44,7 @@ The score out of 900 is an estimate, because CompTIA doesn't publish how it work
 - **Review your mistakes.** Questions you missed stay on the dashboard until you get them right.
 - **Level up.** Quizzes and tasks earn XP, which raises your level, title and picture frame. Levels are just for fun and never lock a lesson.
 - **Join the leaderboard.** With an account, you can add a name and picture and choose to be listed. You're not on it unless you turn it on.
+- **Speak up.** Report a mistake from any lesson or quiz question, or send an idea from the Suggestions page. No account needed.
 - **Study anywhere.** It works on phones, and in light or dark mode.
 - **Start over any time.** Erase your progress from the dashboard, or delete your account from the account page.
 
@@ -147,6 +148,8 @@ No code changes needed. The site finds content by looking at folders, and the bu
 Progress is always saved in the browser first. When you sign in, guest progress moves into your account and the two are merged. Finished work is never undone by a merge, and the earliest completion date wins. The database enforces that too.
 
 **Erasing** is the one exception. The account remembers when it was erased (`erased_at`), and every device and the database drop work from before that time, so an old copy can't bring it back. Erasing and deleting an account go through two database functions, `erase_progress()` and `delete_account()`, which only ever touch the caller's own data.
+
+**Reports and suggestions** land in the `feedback` table in Supabase. Open it in the **Table Editor**, and tick `done` on the ones you've dealt with. Visitors can send messages but never read them. To slow down spam, the database accepts 10 an hour per account, and 50 an hour and 200 a day in total. The limits are in `send_feedback` in the migrations. To add the report link to a new kind of question, use `<ReportMistake questionId={question.id} />`.
 
 **The leaderboard** shows only people who turned it on. To hide someone, tick `blocked` on their row in the `profiles` table in Supabase. Quizzes are graded in the browser, so someone technical could fake their XP. That's fine for fun, but don't give prizes based on it.
 
