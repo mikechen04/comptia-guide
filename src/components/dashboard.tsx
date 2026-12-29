@@ -143,7 +143,7 @@ function MissedInLesson({ lessonId, lessonTitle, missed }: MissedProps) {
             </div>
           )}
           <div>
-            <dt className="inline font-semibold text-accent">Correct answer: </dt>
+            <dt className="inline font-semibold text-right-answer">Correct answer: </dt>
             <dd className="inline">
               <InlineCode text={right.text} />
             </dd>

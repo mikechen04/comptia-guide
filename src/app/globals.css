@@ -4,27 +4,29 @@
 
 :root {
   color-scheme: light;
-  --page: #f8faf9;
-  --surface: #ffffff;
-  --ink: #16211d;
-  --muted: #53625c;
-  --line: #d9e1dd;
-  --control: #7b8a84;
-  --accent: #0a6b4c;
+  --page: #ffffff;
+  --surface: #fafafa;
+  --ink: #18181b;
+  --muted: #52525b;
+  --line: #e4e4e7;
+  --control: #82828b;
+  --accent: #4f46e5;
   --on-accent: #ffffff;
+  --right: #15803d;
   --wrong: #b3261e;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --page: #111714;
-  --surface: #19211d;
-  --ink: #e7eeea;
-  --muted: #a0aea8;
-  --line: #2d3833;
-  --control: #75857e;
-  --accent: #63cf9f;
-  --on-accent: #0b1f17;
+  --page: #111113;
+  --surface: #1b1b1f;
+  --ink: #ececf0;
+  --muted: #a1a1aa;
+  --line: #313138;
+  --control: #7c7c87;
+  --accent: #818cf8;
+  --on-accent: #111113;
+  --right: #6bd392;
   --wrong: #f2a19a;
 }
 
@@ -37,6 +39,8 @@
   --color-control: var(--control);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
+  /* Not "right", because Tailwind already has text-right and border-right. */
+  --color-right-answer: var(--right);
   --color-wrong: var(--wrong);
   --font-sans: var(--font-atkinson), system-ui, sans-serif;
 }

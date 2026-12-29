@@ -24,7 +24,7 @@ const xpForLevel = (level: number) => 50 * level * (level - 1);
 const tiers = [
   { from: 12, title: "A+ Legend", frame: "border-fuchsia-600 dark:border-fuchsia-400" },
   { from: 10, title: "Systems Pro", frame: "border-amber-500 dark:border-amber-400" },
-  { from: 8, title: "Network Tamer", frame: "border-violet-600 dark:border-violet-400" },
+  { from: 8, title: "Network Tamer", frame: "border-rose-600 dark:border-rose-400" },
   { from: 6, title: "Bench Tech", frame: "border-sky-600 dark:border-sky-400" },
   { from: 4, title: "Help Desk Hero", frame: "border-accent" },
   { from: 2, title: "Cable Runner", frame: "border-control" },
