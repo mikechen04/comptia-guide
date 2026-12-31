@@ -6,8 +6,9 @@ import { secondaryButton } from "@/components/button";
 import { ReportMistake } from "@/components/feedback";
 import { InlineCode } from "@/components/inline-code";
 import type { Exam, ExamQuestion } from "@/lib/content/schema";
-import { isAnswered, isRight, pickedMatches, pickedOptions, pickedOrder, questionOrder, scaledScore, scoreExam } from "@/lib/exam";
+import { isAnswered, isPbqExam, isRight, pickedMatches, pickedOptions, pickedOrder, questionOrder, scaledScore, scoreExam } from "@/lib/exam";
 import type { Attempt } from "@/lib/progress/progress";
+import { SimulationReview } from "./simulation";
 
 /** Objective number to the lessons that teach it. */
 export type LessonLinks = Record<string, { title: string; href: string }[]>;
@@ -45,7 +46,7 @@ export function ExamResult({ exam, attempt, timeUp, domains, lessons, onClose }:
           {scaled} <span className="text-lg font-normal text-muted">out of 900. You need {exam.passingScore}.</span>
         </p>
         <p className="mt-2 text-muted">
-          {attempt.score} of {attempt.total} right. The score out of 900 is an estimate, because CompTIA doesn&apos;t
+          {attempt.score} of {attempt.total} {isPbqExam(exam.questions) && "settings "}right. The score out of 900 is an estimate, because CompTIA doesn&apos;t
           publish how it works out the real one.
         </p>
         <button type="button" onClick={onClose} className={`${secondaryButton} mt-5`}>
@@ -138,6 +139,8 @@ export function AnswerReview({ question, answer }: { question: ExamQuestion; ans
       </ul>
     );
   }
+
+  if (question.type === "simulation") return <SimulationReview question={question} answer={answer} />;
 
   const items = question.type === "choice" ? question.options : question.steps;
   const rightIds = question.type === "choice" ? question.answers : question.steps.map((step) => step.id);

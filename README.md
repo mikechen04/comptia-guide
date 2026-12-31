@@ -40,6 +40,8 @@ When you're ready, try a full practice exam under **Mock Exams**. There are four
 - **Skip, flag and come back.** Check every question before you finish.
 - **See what to study next.** You get a score for each exam domain, an explanation for every question, and links to the lessons behind the ones you missed.
 
+**PBQ exams** are separate: three for Core 1 and three for Core 2. PBQs are performance-based questions, the hands-on tasks on the real exam. Each PBQ exam has six tasks and a 45-minute timer. You look through a device's screens, type commands and choose settings, and every right setting earns a point.
+
 The score out of 900 is an estimate, because CompTIA doesn't publish how it works out the real one.
 
 ## Follow the roadmap to a job
@@ -136,6 +138,8 @@ No code changes needed. The site finds content by looking at folders, and the bu
 **A section quiz** is a file in `content/<cert>/` named `section-quiz-<domain number>.json`, with 20 to 25 questions. Each question's `lesson` is the folder name of the lesson it comes from. When you add a lesson, add at least one question about it here too.
 
 **A mock exam** is a file in `content/<cert>/` named `mock-exam-<number>.json`. Copy an existing one. Questions are `choice` (list two or three `answers` for a "Choose two"), `match` or `order`. Keep the number of questions per domain in line with the weights in `cert.json`.
+
+**A PBQ exam** is a file named `pbq-exam-<number>.json`. Its questions are `simulation`: a list of `screens`, each with text, a table, plain `output`, a `terminal` with made-up commands, or `fields` to choose. Every field needs a `why` and is worth one point, with at most 100 points in an exam.
 
 **A lab** is a folder in `content/labs/`. The folder name becomes the URL, under `/roadmap/`.
 

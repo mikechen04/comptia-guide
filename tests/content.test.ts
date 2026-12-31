@@ -13,7 +13,7 @@ import {
   loadSectionQuizzes,
 } from "@/lib/content/load";
 import { renderMdx } from "@/lib/content/mdx";
-import { domainOf } from "@/lib/exam";
+import { domainOf, isPbqExam } from "@/lib/exam";
 
 const cert = {
   title: "Test Cert",
@@ -295,7 +295,24 @@ describe("the real content", () => {
     }
   });
 
-  const exams = loadCerts().flatMap((cert) => loadExams(cert).map((exam) => ({ cert, exam })));
+  const allExams = loadCerts().flatMap((cert) => loadExams(cert).map((exam) => ({ cert, exam })));
+  const exams = allExams.filter(({ exam }) => exam.slug.startsWith("mock-"));
+  const pbqExams = allExams.filter(({ exam }) => exam.slug.startsWith("pbq-"));
+
+  it("has three PBQ exams for each cert, with no question id used twice", () => {
+    for (const { slug } of loadCerts()) {
+      const mine = pbqExams.filter(({ cert }) => cert.slug === slug);
+      expect(mine).toHaveLength(3);
+      const ids = mine.flatMap(({ exam }) => exam.questions.map((q) => q.id));
+      expect(new Set(ids).size).toBe(ids.length);
+    }
+  });
+
+  it.each(pbqExams)("$cert.slug/$exam.slug has six simulations and covers every domain", ({ cert, exam }) => {
+    expect(exam.questions).toHaveLength(6);
+    expect(isPbqExam(exam.questions)).toBe(true);
+    expect(new Set(exam.questions.map((q) => domainOf(q.objective)))).toEqual(new Set(cert.domains.map((d) => d.number)));
+  });
 
   it("has a mock exam for each cert", () => {
     expect(new Set(exams.map(({ cert }) => cert.slug)).size).toBe(loadCerts().length);

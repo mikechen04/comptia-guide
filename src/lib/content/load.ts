@@ -23,7 +23,7 @@ import {
   type Stage,
   type Task,
 } from "./schema";
-import { domainOf } from "../exam";
+import { domainOf, pointsOf } from "../exam";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 /** The one folder in content/ that isn't a cert. */
@@ -91,19 +91,21 @@ export function loadLessonContent(certSlug: string, lessonSlug: string, contentD
   return { body, quiz: readJson(quizSchema, "quiz.json"), task: readJson(taskSchema, "task.json") };
 }
 
-/** Reads a cert's mock exams: every mock-exam-*.json file beside its cert.json. */
+/** Reads a cert's mock exams: every mock-exam-*.json and pbq-exam-*.json file beside its cert.json. */
 export function loadExams(cert: Cert, contentDir = CONTENT_DIR): Exam[] {
   const certDir = path.join(/* turbopackIgnore: true */ contentDir, cert.slug);
   const domainNumbers = new Set(cert.domains.map((domain) => domain.number));
   return fs
     .readdirSync(/* turbopackIgnore: true */ certDir)
-    .filter((name) => /^mock-exam-[a-z0-9-]+\.json$/.test(name))
+    .filter((name) => /^(mock|pbq)-exam-[a-z0-9-]+\.json$/.test(name))
     .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
     .map((name) => {
       const file = path.join(/* turbopackIgnore: true */ certDir, name);
       const exam = validate(examSchema, JSON.parse(fs.readFileSync(file, "utf8")), file);
       const stray = exam.questions.find((question) => !domainNumbers.has(domainOf(question.objective)));
       if (stray) throw new Error(`${file}: objective ${stray.objective} has no matching domain in cert.json`);
+      const points = exam.questions.reduce((sum, question) => sum + pointsOf(question), 0);
+      if (points > 100) throw new Error(`${file}: ${points} points in all. The database takes at most 100`);
       return { ...exam, slug: name.replace(/\.json$/, "") };
     });
 }

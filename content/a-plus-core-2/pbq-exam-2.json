@@ -1,0 +1,1765 @@
+{
+  "title": "PBQ exam 2",
+  "status": "needs-review",
+  "minutes": 45,
+  "passingScore": 700,
+  "questions": [
+    {
+      "id": "linux-server",
+      "type": "simulation",
+      "objective": "1.9",
+      "prompt": "Maria's backup script on a Linux server won't run, and the server is slow. Look around with commands, then choose the fixes.",
+      "explanation": "`ls -l` shows permissions, `df` shows full disks, `du` shows full folders and `ps` shows busy programs.",
+      "screens": [
+        {
+          "id": "server",
+          "name": "Server",
+          "text": "Maria is signed in and is in her home folder. Linux cares about capital letters and spaces.",
+          "terminal": {
+            "prompt": "maria@srv1:~$",
+            "commands": [
+              {
+                "run": [
+                  "pwd"
+                ],
+                "output": "/home/maria"
+              },
+              {
+                "run": [
+                  "whoami"
+                ],
+                "output": "maria"
+              },
+              {
+                "run": [
+                  "ls",
+                  "ls -l",
+                  "ls -la"
+                ],
+                "output": "-rw-r--r-- 1 maria staff   412 May  2 09:14 backup.sh\n-rw-rw-rw- 1 maria staff 18233 May  1 16:40 payroll.csv"
+              },
+              {
+                "run": [
+                  "./backup.sh"
+                ],
+                "output": "bash: ./backup.sh: Permission denied"
+              },
+              {
+                "run": [
+                  "df",
+                  "df -h"
+                ],
+                "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda2        50G   49G  1.0G  98% /\n/dev/sdb1       400G  164G  236G  41% /home"
+              },
+              {
+                "run": [
+                  "du -sh /var/*",
+                  "du",
+                  "du -h /var"
+                ],
+                "output": "1.1G    /var/cache\n2.0G    /var/lib\n37G     /var/log"
+              },
+              {
+                "run": [
+                  "ps aux",
+                  "ps",
+                  "top"
+                ],
+                "output": "USER       PID %CPU %MEM COMMAND\nroot         1  0.0  0.1 /sbin/init\nwww-data   901  1.2  2.0 nginx\nmaria     2217 97.4  3.1 convert old.avi"
+              },
+              {
+                "run": [
+                  "cat /etc/os-release"
+                ],
+                "output": "NAME=\"Ubuntu\"\nVERSION=\"24.04 LTS\""
+              }
+            ]
+          }
+        },
+        {
+          "id": "script",
+          "name": "The script and the file",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Why won't backup.sh run?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It belongs to root"
+                },
+                {
+                  "id": "b",
+                  "text": "It has no execute permission"
+                },
+                {
+                  "id": "c",
+                  "text": "It's empty"
+                },
+                {
+                  "id": "d",
+                  "text": "It's in the wrong folder"
+                }
+              ],
+              "answer": "b",
+              "why": "`-rw-r--r--` has no x in it, so nobody can run it."
+            },
+            {
+              "id": "f2",
+              "label": "Which command fixes that for Maria only?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "chmod 644 backup.sh"
+                },
+                {
+                  "id": "b",
+                  "text": "chmod u+x backup.sh"
+                },
+                {
+                  "id": "c",
+                  "text": "chown root backup.sh"
+                },
+                {
+                  "id": "d",
+                  "text": "mv backup.sh /tmp"
+                }
+              ],
+              "answer": "b",
+              "why": "`u+x` adds execute (x) for the user who owns the file (u)."
+            },
+            {
+              "id": "f3",
+              "label": "payroll.csv: Maria reads and writes, her group reads, others get nothing",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "chmod 600 payroll.csv"
+                },
+                {
+                  "id": "b",
+                  "text": "chmod 640 payroll.csv"
+                },
+                {
+                  "id": "c",
+                  "text": "chmod 644 payroll.csv"
+                },
+                {
+                  "id": "d",
+                  "text": "chmod 777 payroll.csv"
+                }
+              ],
+              "answer": "b",
+              "why": "Read is 4 and write is 2. So 6 for the owner, 4 for the group and 0 for others."
+            }
+          ]
+        },
+        {
+          "id": "space",
+          "name": "Space and speed",
+          "fields": [
+            {
+              "id": "f4",
+              "label": "Which file system is nearly full?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "/"
+                },
+                {
+                  "id": "b",
+                  "text": "/dev/sdb1"
+                },
+                {
+                  "id": "c",
+                  "text": "/home"
+                },
+                {
+                  "id": "d",
+                  "text": "/var/cache"
+                }
+              ],
+              "answer": "a",
+              "why": "`df -h` shows 98% used on the one mounted at /."
+            },
+            {
+              "id": "f5",
+              "label": "Which folder takes up most of it?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "/home/maria"
+                },
+                {
+                  "id": "b",
+                  "text": "/var/cache"
+                },
+                {
+                  "id": "c",
+                  "text": "/var/lib"
+                },
+                {
+                  "id": "d",
+                  "text": "/var/log"
+                }
+              ],
+              "answer": "d",
+              "why": "`du` shows 37 GB of log files."
+            },
+            {
+              "id": "f6",
+              "label": "Which command stops the program that uses the CPU?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "kill 1"
+                },
+                {
+                  "id": "b",
+                  "text": "kill 901"
+                },
+                {
+                  "id": "c",
+                  "text": "kill 2217"
+                },
+                {
+                  "id": "d",
+                  "text": "rm old.avi"
+                }
+              ],
+              "answer": "c",
+              "why": "`ps aux` shows PID 2217 at 97.4%. PID 1 starts the whole system, so leave it alone."
+            }
+          ]
+        },
+        {
+          "id": "upkeep",
+          "name": "Upkeep",
+          "fields": [
+            {
+              "id": "f7",
+              "label": "Which tool installs updates on this server?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "apt"
+                },
+                {
+                  "id": "b",
+                  "text": "dnf"
+                },
+                {
+                  "id": "c",
+                  "text": "msiexec"
+                },
+                {
+                  "id": "d",
+                  "text": "winget"
+                }
+              ],
+              "answer": "a",
+              "why": "`/etc/os-release` says Ubuntu, which uses `apt`. Fedora and Red Hat use `dnf`."
+            },
+            {
+              "id": "f8",
+              "label": "What goes before a command that needs root's rights?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "grep"
+                },
+                {
+                  "id": "b",
+                  "text": "man"
+                },
+                {
+                  "id": "c",
+                  "text": "pwd"
+                },
+                {
+                  "id": "d",
+                  "text": "sudo"
+                }
+              ],
+              "answer": "d",
+              "why": "`sudo` runs that one command as root. That's safer than staying signed in as root."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-tools",
+      "type": "simulation",
+      "objective": "1.4",
+      "prompt": "A Windows PC is slow, and there are a few other jobs on the list. Read Task Manager, then pick the right tool for each job.",
+      "explanation": "Check which number is close to 100% and which program causes it. The names help with the tools: \"devmgmt\" is device management, \"diskmgmt\" is disk management.",
+      "screens": [
+        {
+          "id": "tasks",
+          "name": "Task Manager: Processes",
+          "text": "The PC has 8 GB of memory. The CPU is at 14%, memory at 97% and the disk at 100%.",
+          "table": {
+            "columns": [
+              "Name",
+              "CPU",
+              "Memory",
+              "Disk"
+            ],
+            "rows": [
+              [
+                "PhotoStitch",
+                "3%",
+                "5,480 MB",
+                "61 MB/s"
+              ],
+              [
+                "Browser",
+                "6%",
+                "910 MB",
+                "0.2 MB/s"
+              ],
+              [
+                "Antivirus",
+                "2%",
+                "240 MB",
+                "0.5 MB/s"
+              ],
+              [
+                "File Explorer",
+                "1%",
+                "95 MB",
+                "0 MB/s"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "startup",
+          "name": "Task Manager: Startup apps",
+          "table": {
+            "columns": [
+              "Name",
+              "Status",
+              "Startup impact"
+            ],
+            "rows": [
+              [
+                "Antivirus",
+                "Enabled",
+                "Medium"
+              ],
+              [
+                "GameLauncher",
+                "Enabled",
+                "High"
+              ],
+              [
+                "Touchpad driver",
+                "Enabled",
+                "Low"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "slow",
+          "name": "Why is it slow?",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "What is the PC running out of?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "CPU"
+                },
+                {
+                  "id": "b",
+                  "text": "Memory"
+                },
+                {
+                  "id": "c",
+                  "text": "Network"
+                }
+              ],
+              "answer": "b",
+              "why": "Memory is at 97%. Windows then moves data to the disk to make room, so the disk is busy too."
+            },
+            {
+              "id": "f2",
+              "label": "Which program should you close?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Antivirus"
+                },
+                {
+                  "id": "b",
+                  "text": "Browser"
+                },
+                {
+                  "id": "c",
+                  "text": "File Explorer"
+                },
+                {
+                  "id": "d",
+                  "text": "PhotoStitch"
+                }
+              ],
+              "answer": "d",
+              "why": "It uses more than 5 of the 8 GB."
+            },
+            {
+              "id": "f3",
+              "label": "Which startup app should you turn off to sign in faster?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Antivirus"
+                },
+                {
+                  "id": "b",
+                  "text": "GameLauncher"
+                },
+                {
+                  "id": "c",
+                  "text": "Touchpad driver"
+                }
+              ],
+              "answer": "b",
+              "why": "It has the highest impact and isn't needed. Keep the antivirus."
+            }
+          ]
+        },
+        {
+          "id": "jobs",
+          "name": "Which tool?",
+          "fields": [
+            {
+              "id": "f4",
+              "label": "Find out why the PC restarted at 3 am",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "certmgr.msc"
+                },
+                {
+                  "id": "b",
+                  "text": "devmgmt.msc"
+                },
+                {
+                  "id": "c",
+                  "text": "diskmgmt.msc"
+                },
+                {
+                  "id": "d",
+                  "text": "eventvwr.msc"
+                },
+                {
+                  "id": "e",
+                  "text": "lusrmgr.msc"
+                },
+                {
+                  "id": "f",
+                  "text": "perfmon.msc"
+                },
+                {
+                  "id": "g",
+                  "text": "taskschd.msc"
+                }
+              ],
+              "answer": "d",
+              "why": "Event Viewer keeps the logs of errors and restarts."
+            },
+            {
+              "id": "f5",
+              "label": "A new sound card shows a yellow warning sign",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "certmgr.msc"
+                },
+                {
+                  "id": "b",
+                  "text": "devmgmt.msc"
+                },
+                {
+                  "id": "c",
+                  "text": "diskmgmt.msc"
+                },
+                {
+                  "id": "d",
+                  "text": "eventvwr.msc"
+                },
+                {
+                  "id": "e",
+                  "text": "lusrmgr.msc"
+                },
+                {
+                  "id": "f",
+                  "text": "perfmon.msc"
+                },
+                {
+                  "id": "g",
+                  "text": "taskschd.msc"
+                }
+              ],
+              "answer": "b",
+              "why": "Device Manager shows hardware and drivers."
+            },
+            {
+              "id": "f6",
+              "label": "Give a new drive a letter",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "certmgr.msc"
+                },
+                {
+                  "id": "b",
+                  "text": "devmgmt.msc"
+                },
+                {
+                  "id": "c",
+                  "text": "diskmgmt.msc"
+                },
+                {
+                  "id": "d",
+                  "text": "eventvwr.msc"
+                },
+                {
+                  "id": "e",
+                  "text": "lusrmgr.msc"
+                },
+                {
+                  "id": "f",
+                  "text": "perfmon.msc"
+                },
+                {
+                  "id": "g",
+                  "text": "taskschd.msc"
+                }
+              ],
+              "answer": "c",
+              "why": "Disk Management handles partitions and drive letters."
+            },
+            {
+              "id": "f7",
+              "label": "Run a cleanup script every Friday",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "certmgr.msc"
+                },
+                {
+                  "id": "b",
+                  "text": "devmgmt.msc"
+                },
+                {
+                  "id": "c",
+                  "text": "diskmgmt.msc"
+                },
+                {
+                  "id": "d",
+                  "text": "eventvwr.msc"
+                },
+                {
+                  "id": "e",
+                  "text": "lusrmgr.msc"
+                },
+                {
+                  "id": "f",
+                  "text": "perfmon.msc"
+                },
+                {
+                  "id": "g",
+                  "text": "taskschd.msc"
+                }
+              ],
+              "answer": "g",
+              "why": "Task Scheduler starts programs at set times."
+            },
+            {
+              "id": "f8",
+              "label": "Add a local user to a group",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "certmgr.msc"
+                },
+                {
+                  "id": "b",
+                  "text": "devmgmt.msc"
+                },
+                {
+                  "id": "c",
+                  "text": "diskmgmt.msc"
+                },
+                {
+                  "id": "d",
+                  "text": "eventvwr.msc"
+                },
+                {
+                  "id": "e",
+                  "text": "lusrmgr.msc"
+                },
+                {
+                  "id": "f",
+                  "text": "perfmon.msc"
+                },
+                {
+                  "id": "g",
+                  "text": "taskschd.msc"
+                }
+              ],
+              "answer": "e",
+              "why": "Local Users and Groups isn't in the Home edition."
+            },
+            {
+              "id": "f9",
+              "label": "Record memory use for a whole day",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "certmgr.msc"
+                },
+                {
+                  "id": "b",
+                  "text": "devmgmt.msc"
+                },
+                {
+                  "id": "c",
+                  "text": "diskmgmt.msc"
+                },
+                {
+                  "id": "d",
+                  "text": "eventvwr.msc"
+                },
+                {
+                  "id": "e",
+                  "text": "lusrmgr.msc"
+                },
+                {
+                  "id": "f",
+                  "text": "perfmon.msc"
+                },
+                {
+                  "id": "g",
+                  "text": "taskschd.msc"
+                }
+              ],
+              "answer": "f",
+              "why": "Performance Monitor can log numbers over time. Task Manager only shows the last minute."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suspicious-messages",
+      "type": "simulation",
+      "objective": "2.5",
+      "prompt": "Five messages reached the staff of Alder Clinic (alderclinic.example). Choose the most exact name for each one, then choose the right response.",
+      "explanation": "Check the sender's address, look for pressure or secrecy, and ask what they want from you. Confirm through a contact that you already trust.",
+      "screens": [
+        {
+          "id": "m1",
+          "name": "Message 1",
+          "output": "From:    IT Help <support@a1derclinic.example>\nTo:      All staff\nSubject: Password expires TODAY\n\nSign in here within 1 hour or lose your account:\nhttp://a1derclinic.example/login",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "What is message 1?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Phishing by email"
+                },
+                {
+                  "id": "b",
+                  "text": "QR code phishing"
+                },
+                {
+                  "id": "c",
+                  "text": "Real message"
+                },
+                {
+                  "id": "d",
+                  "text": "Text message phishing (smishing)"
+                },
+                {
+                  "id": "e",
+                  "text": "Voice phishing (vishing)"
+                },
+                {
+                  "id": "f",
+                  "text": "Whaling"
+                }
+              ],
+              "answer": "a",
+              "why": "It pushes everyone to sign in on a fake page."
+            },
+            {
+              "id": "f2",
+              "label": "Which clue gives it away?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It has a subject"
+                },
+                {
+                  "id": "b",
+                  "text": "It mentions a password"
+                },
+                {
+                  "id": "c",
+                  "text": "It was sent to all staff"
+                },
+                {
+                  "id": "d",
+                  "text": "The address has a 1 instead of an l"
+                }
+              ],
+              "answer": "d",
+              "why": "The clinic is alderclinic.example. The sender is a1derclinic.example."
+            }
+          ]
+        },
+        {
+          "id": "m2",
+          "name": "Message 2",
+          "output": "Voicemail, 0:41\n\"This is the IT desk. We see a virus on your PC.\nCall me back and read me the code that was just\ntexted to your phone, so I can stop it.\"",
+          "fields": [
+            {
+              "id": "f3",
+              "label": "What is message 2?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Phishing by email"
+                },
+                {
+                  "id": "b",
+                  "text": "QR code phishing"
+                },
+                {
+                  "id": "c",
+                  "text": "Real message"
+                },
+                {
+                  "id": "d",
+                  "text": "Text message phishing (smishing)"
+                },
+                {
+                  "id": "e",
+                  "text": "Voice phishing (vishing)"
+                },
+                {
+                  "id": "f",
+                  "text": "Whaling"
+                }
+              ],
+              "answer": "e",
+              "why": "The attack comes by phone. That code would let the caller sign in as the user."
+            },
+            {
+              "id": "f4",
+              "label": "What should the user do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Call back and ask for proof"
+                },
+                {
+                  "id": "b",
+                  "text": "Call IT on the number the clinic normally uses"
+                },
+                {
+                  "id": "c",
+                  "text": "Read out only half of the code"
+                },
+                {
+                  "id": "d",
+                  "text": "Text the code instead"
+                }
+              ],
+              "answer": "b",
+              "why": "Check through a number you already know, not the one that the message gives you."
+            }
+          ]
+        },
+        {
+          "id": "m3",
+          "name": "Message 3",
+          "output": "From:    Dr. Lin, Director <dr.lin.office@mail.example>\nTo:      Chief financial officer\n\nI'm in a meeting and can't talk. Wire $48,200 to the\nnew supplier before 3 pm. Keep this between us.",
+          "fields": [
+            {
+              "id": "f5",
+              "label": "What is message 3?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Phishing by email"
+                },
+                {
+                  "id": "b",
+                  "text": "QR code phishing"
+                },
+                {
+                  "id": "c",
+                  "text": "Real message"
+                },
+                {
+                  "id": "d",
+                  "text": "Text message phishing (smishing)"
+                },
+                {
+                  "id": "e",
+                  "text": "Voice phishing (vishing)"
+                },
+                {
+                  "id": "f",
+                  "text": "Whaling"
+                }
+              ],
+              "answer": "f",
+              "why": "Whaling goes after a top person, here the head of finance. It pretends to come from the director, but not from a clinic address."
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "name": "Message 4",
+          "output": "Sticker on the parking meter outside the clinic:\n\n  PAY FASTER! SCAN HERE   [QR code]\n  Opens: http://park-pay-now.example/card",
+          "fields": [
+            {
+              "id": "f6",
+              "label": "What is message 4?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Phishing by email"
+                },
+                {
+                  "id": "b",
+                  "text": "QR code phishing"
+                },
+                {
+                  "id": "c",
+                  "text": "Real message"
+                },
+                {
+                  "id": "d",
+                  "text": "Text message phishing (smishing)"
+                },
+                {
+                  "id": "e",
+                  "text": "Voice phishing (vishing)"
+                },
+                {
+                  "id": "f",
+                  "text": "Whaling"
+                }
+              ],
+              "answer": "b",
+              "why": "Someone put a sticker over the real meter. The code opens a page that collects card numbers."
+            }
+          ]
+        },
+        {
+          "id": "m5",
+          "name": "Message 5",
+          "output": "From:    HR <hr@alderclinic.example>\nTo:      All staff\nSubject: Holiday calendar\n\nThe new calendar is on the notice board and on the\nstaff site that you normally use. No need to reply.",
+          "fields": [
+            {
+              "id": "f7",
+              "label": "What is message 5?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Phishing by email"
+                },
+                {
+                  "id": "b",
+                  "text": "QR code phishing"
+                },
+                {
+                  "id": "c",
+                  "text": "Real message"
+                },
+                {
+                  "id": "d",
+                  "text": "Text message phishing (smishing)"
+                },
+                {
+                  "id": "e",
+                  "text": "Voice phishing (vishing)"
+                },
+                {
+                  "id": "f",
+                  "text": "Whaling"
+                }
+              ],
+              "answer": "c",
+              "why": "The address is right. There's no link, no hurry, and it asks for nothing."
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "name": "If someone falls for it",
+          "fields": [
+            {
+              "id": "f8",
+              "label": "Someone typed a password into the page from message 1. What comes first?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Change the password and tell IT"
+                },
+                {
+                  "id": "b",
+                  "text": "Delete the email and say nothing"
+                },
+                {
+                  "id": "c",
+                  "text": "Restart the PC"
+                },
+                {
+                  "id": "d",
+                  "text": "Wait and see if anything happens"
+                }
+              ],
+              "answer": "a",
+              "why": "Every minute counts, because the attacker may sign in right away."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lock-down-pc",
+      "type": "simulation",
+      "objective": "2.7",
+      "prompt": "Set up a reception PC so that it follows the company's rules. Check the accounts and the settings, then choose what to do.",
+      "explanation": "Turn off accounts that nobody needs, take away extra rights, then set passwords, locks and encryption.",
+      "screens": [
+        {
+          "id": "rules",
+          "name": "Company rules",
+          "table": {
+            "columns": [
+              "Rule",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Shortest password",
+                "14 characters"
+              ],
+              [
+                "Wrong tries before an account locks",
+                "5"
+              ],
+              [
+                "Screen locks after",
+                "10 minutes"
+              ],
+              [
+                "Drives",
+                "Encrypted"
+              ],
+              [
+                "Everyday work",
+                "Never from an administrator account"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "accounts",
+          "name": "Accounts on the PC",
+          "table": {
+            "columns": [
+              "Account",
+              "Group",
+              "Last used",
+              "Note"
+            ],
+            "rows": [
+              [
+                "Administrator",
+                "Administrators",
+                "Never",
+                "Built-in account, default name"
+              ],
+              [
+                "Guest",
+                "Guests",
+                "Never",
+                "Turned on"
+              ],
+              [
+                "jcole",
+                "Administrators",
+                "8 months ago",
+                "Left the company"
+              ],
+              [
+                "front1",
+                "Administrators",
+                "Today",
+                "Receptionist's everyday account"
+              ]
+            ]
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Administrator",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Delete the PC's drive"
+                },
+                {
+                  "id": "b",
+                  "text": "Leave it as it is"
+                },
+                {
+                  "id": "c",
+                  "text": "Move it to the Users group"
+                },
+                {
+                  "id": "d",
+                  "text": "Turn the account off"
+                }
+              ],
+              "answer": "d",
+              "why": "Attackers know that this account exists, so they try it first. IT uses its own named account."
+            },
+            {
+              "id": "f2",
+              "label": "Guest",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Delete the PC's drive"
+                },
+                {
+                  "id": "b",
+                  "text": "Leave it as it is"
+                },
+                {
+                  "id": "c",
+                  "text": "Move it to the Users group"
+                },
+                {
+                  "id": "d",
+                  "text": "Turn the account off"
+                }
+              ],
+              "answer": "d",
+              "why": "It lets people in without a name that you can trace."
+            },
+            {
+              "id": "f3",
+              "label": "jcole",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Delete the PC's drive"
+                },
+                {
+                  "id": "b",
+                  "text": "Leave it as it is"
+                },
+                {
+                  "id": "c",
+                  "text": "Move it to the Users group"
+                },
+                {
+                  "id": "d",
+                  "text": "Turn the account off"
+                }
+              ],
+              "answer": "d",
+              "why": "Nobody should be able to use the account of someone who left. Turning it off keeps the files."
+            },
+            {
+              "id": "f4",
+              "label": "front1",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Delete the PC's drive"
+                },
+                {
+                  "id": "b",
+                  "text": "Leave it as it is"
+                },
+                {
+                  "id": "c",
+                  "text": "Move it to the Users group"
+                },
+                {
+                  "id": "d",
+                  "text": "Turn the account off"
+                }
+              ],
+              "answer": "c",
+              "why": "Reception work doesn't need administrator rights. With them, malware would get the same rights."
+            }
+          ]
+        },
+        {
+          "id": "policy",
+          "name": "Settings",
+          "text": "Today: any password length, no lockout, the screen never locks, AutoRun is on, and the drive isn't encrypted.",
+          "fields": [
+            {
+              "id": "f5",
+              "label": "Minimum password length",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "0"
+                },
+                {
+                  "id": "b",
+                  "text": "8"
+                },
+                {
+                  "id": "c",
+                  "text": "10"
+                },
+                {
+                  "id": "d",
+                  "text": "14"
+                }
+              ],
+              "answer": "d",
+              "why": "The company rule says 14. Longer passwords take far longer to guess."
+            },
+            {
+              "id": "f6",
+              "label": "Lock the account after",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "1 wrong try"
+                },
+                {
+                  "id": "b",
+                  "text": "5 wrong tries"
+                },
+                {
+                  "id": "c",
+                  "text": "50 wrong tries"
+                },
+                {
+                  "id": "d",
+                  "text": "Never"
+                }
+              ],
+              "answer": "b",
+              "why": "It stops password guessing but forgives a few typing mistakes."
+            },
+            {
+              "id": "f7",
+              "label": "Lock the screen after",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "2 hours"
+                },
+                {
+                  "id": "b",
+                  "text": "10 minutes"
+                },
+                {
+                  "id": "c",
+                  "text": "60 minutes"
+                },
+                {
+                  "id": "d",
+                  "text": "Never"
+                }
+              ],
+              "answer": "b",
+              "why": "A reception PC stands where visitors can reach it."
+            },
+            {
+              "id": "f8",
+              "label": "AutoRun for USB drives",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Off"
+                },
+                {
+                  "id": "b",
+                  "text": "On"
+                }
+              ],
+              "answer": "a",
+              "why": "With AutoRun on, a USB stick could start a program by itself."
+            },
+            {
+              "id": "f9",
+              "label": "Protect the drive if the PC is stolen",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "BitLocker"
+                },
+                {
+                  "id": "b",
+                  "text": "Disk Cleanup"
+                },
+                {
+                  "id": "c",
+                  "text": "NTFS permissions"
+                },
+                {
+                  "id": "d",
+                  "text": "Windows Firewall"
+                }
+              ],
+              "answer": "a",
+              "why": "BitLocker encrypts the whole drive. NTFS permissions don't help once the drive is in another PC."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wont-start",
+      "type": "simulation",
+      "objective": "3.1",
+      "prompt": "Four Windows PCs have problems when they start. Read what happens on each one, then choose the cause and the repair.",
+      "explanation": "Ask what changed and who is affected. One user points to a profile, one update points to a driver, and a message before the logo points to the startup files.",
+      "screens": [
+        {
+          "id": "pc1",
+          "name": "PC 1",
+          "text": "This is the recovery command prompt. The PC starts in legacy mode.",
+          "output": "Recovery: Your PC needs to be repaired\nThe Boot Configuration Data file is missing\nsome required information.\nError code: 0xc0000034",
+          "terminal": {
+            "prompt": "X:\\Windows\\System32>",
+            "commands": [
+              {
+                "run": [
+                  "bootrec /scanos"
+                ],
+                "output": "Scanning all disks for Windows installations.\nTotal identified Windows installations: 1\n[1]  D:\\Windows\nThe operation completed successfully."
+              },
+              {
+                "run": [
+                  "chkdsk d:",
+                  "chkdsk"
+                ],
+                "output": "Windows has scanned the file system and found no problems."
+              }
+            ]
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Cause (PC 1)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A new graphics driver"
+                },
+                {
+                  "id": "b",
+                  "text": "A service that didn't start"
+                },
+                {
+                  "id": "c",
+                  "text": "Damaged startup files"
+                },
+                {
+                  "id": "d",
+                  "text": "Damaged user profile"
+                }
+              ],
+              "answer": "c",
+              "why": "The disk is healthy and Windows is there. Only the list that tells the PC how to start it is broken."
+            },
+            {
+              "id": "f2",
+              "label": "Repair (PC 1)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Rebuild the startup files with bootrec"
+                },
+                {
+                  "id": "b",
+                  "text": "Rebuild the user's profile"
+                },
+                {
+                  "id": "c",
+                  "text": "Start in Safe Mode and roll back the driver"
+                },
+                {
+                  "id": "d",
+                  "text": "Start the service and set it to Automatic"
+                }
+              ],
+              "answer": "a",
+              "why": "`bootrec /rebuildbcd` finds Windows and writes that list again."
+            }
+          ]
+        },
+        {
+          "id": "pc2",
+          "name": "PC 2",
+          "output": "10:02  Updated: graphics driver 31.0 to 32.1\n10:03  Restarted\n10:04  Windows logo, then a black screen\n10:20  Started in Safe Mode: picture is fine",
+          "fields": [
+            {
+              "id": "f3",
+              "label": "Cause (PC 2)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A new graphics driver"
+                },
+                {
+                  "id": "b",
+                  "text": "A service that didn't start"
+                },
+                {
+                  "id": "c",
+                  "text": "Damaged startup files"
+                },
+                {
+                  "id": "d",
+                  "text": "Damaged user profile"
+                }
+              ],
+              "answer": "a",
+              "why": "It began right after the update. Safe Mode uses a basic driver, and there the picture is fine."
+            },
+            {
+              "id": "f4",
+              "label": "Repair (PC 2)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Rebuild the startup files with bootrec"
+                },
+                {
+                  "id": "b",
+                  "text": "Rebuild the user's profile"
+                },
+                {
+                  "id": "c",
+                  "text": "Start in Safe Mode and roll back the driver"
+                },
+                {
+                  "id": "d",
+                  "text": "Start the service and set it to Automatic"
+                }
+              ],
+              "answer": "c",
+              "why": "Device Manager has a Roll Back Driver button."
+            }
+          ]
+        },
+        {
+          "id": "pc3",
+          "name": "PC 3",
+          "output": "On screen for Sam:\n  \"We can't sign in to your account.\"\n  \"You've been signed in with a temporary profile.\"\nDesktop and settings are gone.\nAnother user on the same PC has no trouble.",
+          "fields": [
+            {
+              "id": "f5",
+              "label": "Cause (PC 3)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A new graphics driver"
+                },
+                {
+                  "id": "b",
+                  "text": "A service that didn't start"
+                },
+                {
+                  "id": "c",
+                  "text": "Damaged startup files"
+                },
+                {
+                  "id": "d",
+                  "text": "Damaged user profile"
+                }
+              ],
+              "answer": "d",
+              "why": "Only Sam is affected, so Windows itself is fine."
+            },
+            {
+              "id": "f6",
+              "label": "Repair (PC 3)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Rebuild the startup files with bootrec"
+                },
+                {
+                  "id": "b",
+                  "text": "Rebuild the user's profile"
+                },
+                {
+                  "id": "c",
+                  "text": "Start in Safe Mode and roll back the driver"
+                },
+                {
+                  "id": "d",
+                  "text": "Start the service and set it to Automatic"
+                }
+              ],
+              "answer": "b",
+              "why": "Copy Sam's files first. Then remove the broken profile, and Windows makes a new one at sign-in."
+            }
+          ]
+        },
+        {
+          "id": "pc4",
+          "name": "PC 4",
+          "output": "Event Viewer: System\n  08:00:11  Error  The Print Spooler service terminated unexpectedly.\n  08:00:12  Info   Startup type is Manual\nUser: \"After each restart I can't print until IT does something.\"",
+          "fields": [
+            {
+              "id": "f7",
+              "label": "Cause (PC 4)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A new graphics driver"
+                },
+                {
+                  "id": "b",
+                  "text": "A service that didn't start"
+                },
+                {
+                  "id": "c",
+                  "text": "Damaged startup files"
+                },
+                {
+                  "id": "d",
+                  "text": "Damaged user profile"
+                }
+              ],
+              "answer": "b",
+              "why": "The Print Spooler sends jobs to the printer. Without it, nothing prints."
+            },
+            {
+              "id": "f8",
+              "label": "Repair (PC 4)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Rebuild the startup files with bootrec"
+                },
+                {
+                  "id": "b",
+                  "text": "Rebuild the user's profile"
+                },
+                {
+                  "id": "c",
+                  "text": "Start in Safe Mode and roll back the driver"
+                },
+                {
+                  "id": "d",
+                  "text": "Start the service and set it to Automatic"
+                }
+              ],
+              "answer": "d",
+              "why": "Automatic starts it with Windows every time."
+            }
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "id": "f9",
+          "label": "Which tool changes how a service starts?",
+          "options": [
+            {
+              "id": "a",
+              "text": "certmgr.msc"
+            },
+            {
+              "id": "b",
+              "text": "diskmgmt.msc"
+            },
+            {
+              "id": "c",
+              "text": "services.msc"
+            },
+            {
+              "id": "d",
+              "text": "winver"
+            }
+          ],
+          "answer": "c",
+          "why": "The Services tool lists every service, with its state and startup type."
+        }
+      ]
+    },
+    {
+      "id": "change-request",
+      "type": "simulation",
+      "objective": "4.2",
+      "prompt": "The main network switch has to be replaced. Fill in the change request, then sort three other changes.",
+      "explanation": "A change request answers why, what, when, how risky, how to go back and how you tested it. Then the right people approve it.",
+      "screens": [
+        {
+          "id": "facts",
+          "name": "Facts",
+          "table": {
+            "columns": [
+              "Topic",
+              "Detail"
+            ],
+            "rows": [
+              [
+                "Reason",
+                "The old switch restarts by itself twice a week"
+              ],
+              [
+                "Who uses it",
+                "All 85 employees, the phones and the file server"
+              ],
+              [
+                "If it goes wrong",
+                "Nobody can work or call"
+              ],
+              [
+                "Working hours",
+                "Monday to Friday, 7 am to 6 pm"
+              ],
+              [
+                "Change freeze",
+                "The last three days of each month, for accounting"
+              ],
+              [
+                "Today",
+                "Wednesday the 10th"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "form",
+          "name": "Change request",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Purpose",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Move the accounting files"
+                },
+                {
+                  "id": "b",
+                  "text": "Stop the network outages"
+                },
+                {
+                  "id": "c",
+                  "text": "Try a new brand"
+                },
+                {
+                  "id": "d",
+                  "text": "Use up the budget"
+                }
+              ],
+              "answer": "b",
+              "why": "The purpose is the problem that the change solves."
+            },
+            {
+              "id": "f2",
+              "label": "Scope",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Only the accounting PCs"
+                },
+                {
+                  "id": "b",
+                  "text": "Only the switch's own web page"
+                },
+                {
+                  "id": "c",
+                  "text": "The whole office network and the phones"
+                }
+              ],
+              "answer": "c",
+              "why": "Everything connected to the switch goes down while you swap it."
+            },
+            {
+              "id": "f3",
+              "label": "Risk level",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "High"
+                },
+                {
+                  "id": "b",
+                  "text": "Low"
+                },
+                {
+                  "id": "c",
+                  "text": "None"
+                }
+              ],
+              "answer": "a",
+              "why": "If it fails, 85 people can't work."
+            },
+            {
+              "id": "f4",
+              "label": "Date and time",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Friday the 12th, noon"
+                },
+                {
+                  "id": "b",
+                  "text": "Monday the 15th, 9 am"
+                },
+                {
+                  "id": "c",
+                  "text": "Saturday the 13th, 8 pm"
+                },
+                {
+                  "id": "d",
+                  "text": "Tuesday the 30th, 8 pm"
+                }
+              ],
+              "answer": "c",
+              "why": "Choose a time when nobody works. The 30th is inside the change freeze."
+            },
+            {
+              "id": "f5",
+              "label": "Rollback plan",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Buy a third switch"
+                },
+                {
+                  "id": "b",
+                  "text": "Put the old switch back with its saved settings"
+                },
+                {
+                  "id": "c",
+                  "text": "Tell staff to use their phones"
+                },
+                {
+                  "id": "d",
+                  "text": "Wait for the manufacturer"
+                }
+              ],
+              "answer": "b",
+              "why": "A rollback plan returns everything to how it was. The old switch still mostly works."
+            },
+            {
+              "id": "f6",
+              "label": "Test before the change",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Ask the vendor if it's good"
+                },
+                {
+                  "id": "b",
+                  "text": "Load the settings on the new switch and try it with two PCs"
+                },
+                {
+                  "id": "c",
+                  "text": "Test it on Monday with all staff"
+                },
+                {
+                  "id": "d",
+                  "text": "Turn off the old switch for a day"
+                }
+              ],
+              "answer": "b",
+              "why": "A test away from the live network is called a sandbox test."
+            }
+          ]
+        },
+        {
+          "id": "types",
+          "name": "Other changes",
+          "fields": [
+            {
+              "id": "f7",
+              "label": "Monthly updates, always done the same way and approved in advance",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Emergency change"
+                },
+                {
+                  "id": "b",
+                  "text": "Normal change"
+                },
+                {
+                  "id": "c",
+                  "text": "Standard change"
+                }
+              ],
+              "answer": "c",
+              "why": "It's routine and low risk, so it doesn't need approval each time."
+            },
+            {
+              "id": "f8",
+              "label": "Attackers are using a hole in the VPN right now",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Emergency change"
+                },
+                {
+                  "id": "b",
+                  "text": "Normal change"
+                },
+                {
+                  "id": "c",
+                  "text": "Standard change"
+                }
+              ],
+              "answer": "a",
+              "why": "It can't wait for the next meeting. Fix it now and finish the paperwork after."
+            },
+            {
+              "id": "f9",
+              "label": "Move the company to a new mail system in spring",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Emergency change"
+                },
+                {
+                  "id": "b",
+                  "text": "Normal change"
+                },
+                {
+                  "id": "c",
+                  "text": "Standard change"
+                }
+              ],
+              "answer": "b",
+              "why": "It's planned and has real risk, so it goes through the full review and approval."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

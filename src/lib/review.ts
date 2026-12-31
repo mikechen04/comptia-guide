@@ -1,5 +1,5 @@
 import type { ExamQuestion } from "./content/schema";
-import { matchAnswer } from "./exam";
+import { fieldsAnswer, fieldsOf, matchAnswer } from "./exam";
 import type { Attempt, Progress } from "./progress/progress";
 import type { Answers } from "./quiz";
 
@@ -26,6 +26,9 @@ export type PracticeQuestion = {
 export function rightAnswer(question: ExamQuestion): string {
   if (question.type === "choice") return [...question.answers].sort().join(",");
   if (question.type === "match") return matchAnswer(question, Object.fromEntries(question.pairs.map((pair) => [pair.id, pair.right])));
+  if (question.type === "simulation") {
+    return fieldsAnswer(question, Object.fromEntries(fieldsOf(question).map((field) => [field.id, field.answer])));
+  }
   return question.steps.map((step) => step.id).join(",");
 }
 

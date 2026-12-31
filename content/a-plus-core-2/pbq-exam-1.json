@@ -1,0 +1,1598 @@
+{
+  "title": "PBQ exam 1",
+  "status": "needs-review",
+  "minutes": 45,
+  "passingScore": 700,
+  "questions": [
+    {
+      "id": "command-line-checkup",
+      "type": "simulation",
+      "objective": "1.5",
+      "prompt": "A user says a finance PC is unreliable. Use the command line to find the facts, then choose the command that fixes each problem.",
+      "explanation": "Look first with commands that only read, such as `hostname`, `gpresult` and `chkdsk` without switches. Then run the one that changes something.",
+      "screens": [
+        {
+          "id": "pc",
+          "name": "The PC",
+          "text": "The sticker on the case says FIN-07. The ticket says that shared drives are missing, that apps crash, and that something already uses port 8080.",
+          "terminal": {
+            "prompt": "C:\\Windows\\System32>",
+            "commands": [
+              {
+                "run": [
+                  "hostname"
+                ],
+                "output": "FIN-07B"
+              },
+              {
+                "run": [
+                  "whoami"
+                ],
+                "output": "corp\\dlopez"
+              },
+              {
+                "run": [
+                  "chkdsk",
+                  "chkdsk c:"
+                ],
+                "output": "The type of the file system is NTFS.\nWARNING!  /F parameter not specified.\nRunning CHKDSK in read-only mode.\n\nWindows has found errors on the file system.\nRun CHKDSK with the /F (fix) option to correct these."
+              },
+              {
+                "run": [
+                  "sfc /scannow"
+                ],
+                "output": "Verification 100% complete.\nWindows Resource Protection found corrupt files but was\nunable to fix some of them."
+              },
+              {
+                "run": [
+                  "gpresult /r",
+                  "gpresult"
+                ],
+                "output": "USER SETTINGS\n    Last time Group Policy was applied: 23 days ago\n    Applied Group Policy Objects\n        Default Domain Policy"
+              },
+              {
+                "run": [
+                  "netstat",
+                  "netstat -ano",
+                  "netstat -a",
+                  "netstat -ab"
+                ],
+                "output": "  Proto  Local Address       State        PID\n  TCP    0.0.0.0:445         LISTENING    4\n  TCP    0.0.0.0:8080        LISTENING    4312\n  TCP    10.0.4.17:51544     ESTABLISHED  7720"
+              },
+              {
+                "run": [
+                  "tasklist"
+                ],
+                "output": "Image Name            PID   Mem Usage\nSystem                  4        148 K\nreportsvc.exe        4312     61,204 K\nchrome.exe           7720    312,880 K"
+              }
+            ]
+          }
+        },
+        {
+          "id": "facts",
+          "name": "What you found",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "The PC's real name",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "CORP"
+                },
+                {
+                  "id": "b",
+                  "text": "DLOPEZ"
+                },
+                {
+                  "id": "c",
+                  "text": "FIN-07"
+                },
+                {
+                  "id": "d",
+                  "text": "FIN-07B"
+                }
+              ],
+              "answer": "d",
+              "why": "`hostname` shows the real name. Stickers go out of date."
+            },
+            {
+              "id": "f2",
+              "label": "The program that uses port 8080",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "chrome.exe"
+                },
+                {
+                  "id": "b",
+                  "text": "reportsvc.exe"
+                },
+                {
+                  "id": "c",
+                  "text": "svchost.exe"
+                },
+                {
+                  "id": "d",
+                  "text": "System"
+                }
+              ],
+              "answer": "b",
+              "why": "`netstat -ano` gives PID 4312 for port 8080, and `tasklist` shows which program has that PID."
+            }
+          ]
+        },
+        {
+          "id": "fixes",
+          "name": "Fixes",
+          "fields": [
+            {
+              "id": "f3",
+              "label": "Repair the errors on drive C:",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "chkdsk c: /f"
+                },
+                {
+                  "id": "b",
+                  "text": "diskpart clean"
+                },
+                {
+                  "id": "c",
+                  "text": "format c: /q"
+                },
+                {
+                  "id": "d",
+                  "text": "sfc /verifyonly"
+                }
+              ],
+              "answer": "a",
+              "why": "`/f` fixes file system errors. On the drive Windows runs from, it does so at the next restart."
+            },
+            {
+              "id": "f4",
+              "label": "sfc couldn't fix every file",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "chkdsk c: /r"
+                },
+                {
+                  "id": "b",
+                  "text": "DISM /Online /Cleanup-Image /RestoreHealth"
+                },
+                {
+                  "id": "c",
+                  "text": "gpupdate /force"
+                },
+                {
+                  "id": "d",
+                  "text": "winver"
+                }
+              ],
+              "answer": "b",
+              "why": "DISM repairs the store of good copies that `sfc` takes its files from. Then run `sfc /scannow` again."
+            },
+            {
+              "id": "f5",
+              "label": "Get the missing drive settings from the domain now",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "gpresult /r"
+                },
+                {
+                  "id": "b",
+                  "text": "gpupdate /force"
+                },
+                {
+                  "id": "c",
+                  "text": "ipconfig /flushdns"
+                },
+                {
+                  "id": "d",
+                  "text": "net user"
+                }
+              ],
+              "answer": "b",
+              "why": "`gpresult` only shows the policies. `gpupdate /force` gets them again."
+            },
+            {
+              "id": "f6",
+              "label": "Copy 200 GB of folders with their permissions, and retry after errors",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "copy"
+                },
+                {
+                  "id": "b",
+                  "text": "md"
+                },
+                {
+                  "id": "c",
+                  "text": "move"
+                },
+                {
+                  "id": "d",
+                  "text": "robocopy"
+                }
+              ],
+              "answer": "d",
+              "why": "`robocopy` is made for big copies. It can retry, continue and keep permissions."
+            },
+            {
+              "id": "f7",
+              "label": "See every switch that a command has",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Add /? to it"
+                },
+                {
+                  "id": "b",
+                  "text": "Add /all to it"
+                },
+                {
+                  "id": "c",
+                  "text": "Add /f to it"
+                },
+                {
+                  "id": "d",
+                  "text": "Run winver"
+                }
+              ],
+              "answer": "a",
+              "why": "`/?` shows the help for almost any Windows command."
+            },
+            {
+              "id": "f8",
+              "label": "See which Windows version is installed",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "hostname"
+                },
+                {
+                  "id": "b",
+                  "text": "netstat"
+                },
+                {
+                  "id": "c",
+                  "text": "whoami"
+                },
+                {
+                  "id": "d",
+                  "text": "winver"
+                }
+              ],
+              "answer": "d",
+              "why": "`winver` opens a small window with the version and build."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-11-plan",
+      "type": "simulation",
+      "objective": "1.2",
+      "prompt": "A clinic wants Windows 11 on its computers. Check each PC against the requirements and choose how to get it there.",
+      "explanation": "Check the hardware first. Then ask if anything has to be kept: if it does, upgrade, and if it doesn't, install clean.",
+      "screens": [
+        {
+          "id": "needs",
+          "name": "Requirements",
+          "table": {
+            "columns": [
+              "Part",
+              "Windows 11 needs"
+            ],
+            "rows": [
+              [
+                "Firmware",
+                "UEFI that supports Secure Boot"
+              ],
+              [
+                "Security chip",
+                "TPM 2.0"
+              ],
+              [
+                "Memory",
+                "4 GB"
+              ],
+              [
+                "Storage",
+                "64 GB"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pcs",
+          "name": "PCs",
+          "table": {
+            "columns": [
+              "PC",
+              "Today",
+              "Firmware and disk",
+              "TPM",
+              "Note"
+            ],
+            "rows": [
+              [
+                "A",
+                "Windows 10",
+                "UEFI, GPT",
+                "2.0",
+                "Keep the files and apps"
+              ],
+              [
+                "B",
+                "Windows 10",
+                "Legacy mode, MBR. The board supports UEFI",
+                "2.0",
+                "Keep the files and apps"
+              ],
+              [
+                "C",
+                "Windows 10",
+                "UEFI, GPT",
+                "2.0",
+                "Goes to a new employee. Had malware twice"
+              ],
+              [
+                "D",
+                "Windows 10",
+                "Legacy BIOS only, MBR",
+                "None",
+                "From 2012"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "plan",
+          "name": "Plan",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "PC A",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Clean install"
+                },
+                {
+                  "id": "b",
+                  "text": "Convert the disk to GPT, switch to UEFI, then upgrade"
+                },
+                {
+                  "id": "c",
+                  "text": "In-place upgrade"
+                },
+                {
+                  "id": "d",
+                  "text": "Replace the computer"
+                }
+              ],
+              "answer": "c",
+              "why": "It meets every requirement, and an in-place upgrade keeps files and apps."
+            },
+            {
+              "id": "f2",
+              "label": "PC B",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Clean install"
+                },
+                {
+                  "id": "b",
+                  "text": "Convert the disk to GPT, switch to UEFI, then upgrade"
+                },
+                {
+                  "id": "c",
+                  "text": "In-place upgrade"
+                },
+                {
+                  "id": "d",
+                  "text": "Replace the computer"
+                }
+              ],
+              "answer": "b",
+              "why": "UEFI starts Windows from a GPT disk. Windows has a tool, MBR2GPT, that converts it without erasing."
+            },
+            {
+              "id": "f3",
+              "label": "PC C",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Clean install"
+                },
+                {
+                  "id": "b",
+                  "text": "Convert the disk to GPT, switch to UEFI, then upgrade"
+                },
+                {
+                  "id": "c",
+                  "text": "In-place upgrade"
+                },
+                {
+                  "id": "d",
+                  "text": "Replace the computer"
+                }
+              ],
+              "answer": "a",
+              "why": "Nothing needs to be kept, and starting clean leaves no trace of the malware."
+            },
+            {
+              "id": "f4",
+              "label": "PC D",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Clean install"
+                },
+                {
+                  "id": "b",
+                  "text": "Convert the disk to GPT, switch to UEFI, then upgrade"
+                },
+                {
+                  "id": "c",
+                  "text": "In-place upgrade"
+                },
+                {
+                  "id": "d",
+                  "text": "Replace the computer"
+                }
+              ],
+              "answer": "d",
+              "why": "It has no TPM and no UEFI, so it can't meet the requirements."
+            },
+            {
+              "id": "f5",
+              "label": "First step for A and B, before any change",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Back up the files"
+                },
+                {
+                  "id": "b",
+                  "text": "Delete the recovery partition"
+                },
+                {
+                  "id": "c",
+                  "text": "Remove the TPM"
+                },
+                {
+                  "id": "d",
+                  "text": "Turn off the firewall"
+                }
+              ],
+              "answer": "a",
+              "why": "An upgrade or a disk conversion can fail, so you need a copy first."
+            }
+          ]
+        },
+        {
+          "id": "more",
+          "name": "Other jobs",
+          "fields": [
+            {
+              "id": "f6",
+              "label": "60 new, identical laptops need the same setup",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Deploy an image over the network"
+                },
+                {
+                  "id": "b",
+                  "text": "Install each one from a USB stick by hand"
+                },
+                {
+                  "id": "c",
+                  "text": "Repair the installation on each one"
+                },
+                {
+                  "id": "d",
+                  "text": "Upgrade each one from Windows 7"
+                }
+              ],
+              "answer": "a",
+              "why": "Set up one, turn it into an image, and send that to the rest."
+            },
+            {
+              "id": "f7",
+              "label": "File system for a USB drive with 10 GB videos, used on Windows and Mac",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "exFAT"
+                },
+                {
+                  "id": "b",
+                  "text": "ext4"
+                },
+                {
+                  "id": "c",
+                  "text": "FAT32"
+                },
+                {
+                  "id": "d",
+                  "text": "NTFS"
+                }
+              ],
+              "answer": "a",
+              "why": "Both systems can write to exFAT. FAT32 stops at 4 GB per file, and a Mac can only read NTFS."
+            },
+            {
+              "id": "f8",
+              "label": "File system for the drive that Windows starts from",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "APFS"
+                },
+                {
+                  "id": "b",
+                  "text": "exFAT"
+                },
+                {
+                  "id": "c",
+                  "text": "FAT32"
+                },
+                {
+                  "id": "d",
+                  "text": "NTFS"
+                }
+              ],
+              "answer": "d",
+              "why": "Windows is installed on NTFS, which has permissions and encryption."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soho-router",
+      "type": "simulation",
+      "objective": "2.10",
+      "prompt": "Harbor Dental uses its router exactly as it came out of the box. Look at the settings and choose what each one should be.",
+      "explanation": "Change what came from the factory, update it, turn off what you don't use, and keep guests and strangers off the office network.",
+      "screens": [
+        {
+          "id": "now",
+          "name": "Settings today",
+          "table": {
+            "columns": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Admin password",
+                "admin"
+              ],
+              [
+                "Firmware",
+                "1.0.2 (1.3.0 is available, \"fixes security holes\")"
+              ],
+              [
+                "Network name (SSID)",
+                "Netlink-AX55-Setup"
+              ],
+              [
+                "Wi-Fi security",
+                "WPA2 with TKIP"
+              ],
+              [
+                "UPnP",
+                "On"
+              ],
+              [
+                "Manage router from the internet",
+                "On"
+              ],
+              [
+                "Guest Wi-Fi",
+                "Off. Patients use the office password"
+              ],
+              [
+                "Port forwarding",
+                "3389 to the front desk PC, \"so the owner can work from home\""
+              ],
+              [
+                "Location",
+                "Shelf in the waiting room"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "admin",
+          "name": "Admin",
+          "text": "Every device in the office is less than two years old and supports WPA3.",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Admin password",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A long, unique password"
+                },
+                {
+                  "id": "b",
+                  "text": "admin, but hidden from guests"
+                },
+                {
+                  "id": "c",
+                  "text": "Blank"
+                },
+                {
+                  "id": "d",
+                  "text": "The network name"
+                }
+              ],
+              "answer": "a",
+              "why": "Default passwords are listed online for every model."
+            },
+            {
+              "id": "f2",
+              "label": "Firmware",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Go back to 1.0.0"
+                },
+                {
+                  "id": "b",
+                  "text": "Install 1.3.0"
+                },
+                {
+                  "id": "c",
+                  "text": "Stay on 1.0.2 until something breaks"
+                }
+              ],
+              "answer": "b",
+              "why": "The update closes holes that attackers already know about."
+            },
+            {
+              "id": "f3",
+              "label": "Manage router from the internet",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Off"
+                },
+                {
+                  "id": "b",
+                  "text": "On"
+                }
+              ],
+              "answer": "a",
+              "why": "Nobody outside needs the settings page. Leaving it on lets anyone try to sign in."
+            },
+            {
+              "id": "f4",
+              "label": "UPnP",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Off"
+                },
+                {
+                  "id": "b",
+                  "text": "On"
+                }
+              ],
+              "answer": "a",
+              "why": "UPnP lets any device open ports by itself, malware included."
+            }
+          ]
+        },
+        {
+          "id": "wifi",
+          "name": "Wi-Fi",
+          "fields": [
+            {
+              "id": "f5",
+              "label": "Network name (SSID)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "admin-WPA3-key"
+                },
+                {
+                  "id": "b",
+                  "text": "HD-Staff"
+                },
+                {
+                  "id": "c",
+                  "text": "Netlink-AX55"
+                },
+                {
+                  "id": "d",
+                  "text": "Netlink-AX55-Setup"
+                }
+              ],
+              "answer": "b",
+              "why": "The name shouldn't give away the router's brand or model, because that tells an attacker which holes to try."
+            },
+            {
+              "id": "f6",
+              "label": "Wi-Fi security",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Open"
+                },
+                {
+                  "id": "b",
+                  "text": "WEP"
+                },
+                {
+                  "id": "c",
+                  "text": "WPA2 with TKIP"
+                },
+                {
+                  "id": "d",
+                  "text": "WPA3"
+                }
+              ],
+              "answer": "d",
+              "why": "Every device supports WPA3, the strongest choice. TKIP is old and weak."
+            },
+            {
+              "id": "f7",
+              "label": "Wi-Fi for patients",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A guest network, kept apart from the office"
+                },
+                {
+                  "id": "b",
+                  "text": "Open Wi-Fi on the office network"
+                },
+                {
+                  "id": "c",
+                  "text": "The office password on a sign"
+                }
+              ],
+              "answer": "a",
+              "why": "A guest network gives internet access without a way to the office PCs."
+            }
+          ]
+        },
+        {
+          "id": "access",
+          "name": "Access",
+          "fields": [
+            {
+              "id": "f8",
+              "label": "The owner's work from home",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Forward port 23 as well"
+                },
+                {
+                  "id": "b",
+                  "text": "Forward port 3389 to every PC"
+                },
+                {
+                  "id": "c",
+                  "text": "Keep the forward and turn off the firewall"
+                },
+                {
+                  "id": "d",
+                  "text": "Remove the port forward and use a VPN"
+                }
+              ],
+              "answer": "d",
+              "why": "Remote Desktop that's open to the internet is attacked all day. A VPN lets the owner in first, over an encrypted link."
+            },
+            {
+              "id": "f9",
+              "label": "Location",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A locked cabinet or room"
+                },
+                {
+                  "id": "b",
+                  "text": "The front window"
+                },
+                {
+                  "id": "c",
+                  "text": "The waiting room, higher up"
+                }
+              ],
+              "answer": "a",
+              "why": "Anyone who can touch the router can press its reset button."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "folder-access",
+      "type": "simulation",
+      "objective": "2.2",
+      "prompt": "Work out what each person can do in the Payroll folder. Share permissions and NTFS permissions are both set.",
+      "explanation": "Add up the groups on each side, then take the stricter side. Any Deny wins, and at the server itself only NTFS counts.",
+      "screens": [
+        {
+          "id": "people",
+          "name": "People",
+          "table": {
+            "columns": [
+              "Person",
+              "Groups"
+            ],
+            "rows": [
+              [
+                "Ana",
+                "Staff, HR"
+              ],
+              [
+                "Ben",
+                "Staff"
+              ],
+              [
+                "Cruz",
+                "Staff, HR, Interns"
+              ],
+              [
+                "Dee",
+                "None of these"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "perms",
+          "name": "Permissions on \\\\FS01\\Payroll",
+          "table": {
+            "columns": [
+              "Group",
+              "Share permission",
+              "NTFS permission"
+            ],
+            "rows": [
+              [
+                "Staff",
+                "Read",
+                "Modify"
+              ],
+              [
+                "HR",
+                "Change",
+                "Modify"
+              ],
+              [
+                "Interns",
+                "Not listed",
+                "Deny Full control"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "access",
+          "name": "Who can do what?",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Ana, over the network",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "No access"
+                },
+                {
+                  "id": "b",
+                  "text": "Read and change files"
+                },
+                {
+                  "id": "c",
+                  "text": "Read only"
+                }
+              ],
+              "answer": "b",
+              "why": "The share gives HR Change and NTFS gives Modify, so both let Ana edit."
+            },
+            {
+              "id": "f2",
+              "label": "Ben, over the network",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "No access"
+                },
+                {
+                  "id": "b",
+                  "text": "Read and change files"
+                },
+                {
+                  "id": "c",
+                  "text": "Read only"
+                }
+              ],
+              "answer": "c",
+              "why": "Over the network, the stricter of the two counts. The share only gives Staff Read."
+            },
+            {
+              "id": "f3",
+              "label": "Ben, signed in at the server itself",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "No access"
+                },
+                {
+                  "id": "b",
+                  "text": "Read and change files"
+                },
+                {
+                  "id": "c",
+                  "text": "Read only"
+                }
+              ],
+              "answer": "b",
+              "why": "Share permissions only count over the network. At the server, only NTFS counts, and that's Modify."
+            },
+            {
+              "id": "f4",
+              "label": "Cruz, over the network",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "No access"
+                },
+                {
+                  "id": "b",
+                  "text": "Read and change files"
+                },
+                {
+                  "id": "c",
+                  "text": "Read only"
+                }
+              ],
+              "answer": "a",
+              "why": "Cruz is in HR, but also in Interns. Deny beats Allow."
+            },
+            {
+              "id": "f5",
+              "label": "Dee, over the network",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "No access"
+                },
+                {
+                  "id": "b",
+                  "text": "Read and change files"
+                },
+                {
+                  "id": "c",
+                  "text": "Read only"
+                }
+              ],
+              "answer": "a",
+              "why": "Nobody gave Dee anything, and no permission means no access."
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "name": "Changes",
+          "fields": [
+            {
+              "id": "f6",
+              "label": "All of Staff should now edit over the network. What do you change?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Add Staff to Interns"
+                },
+                {
+                  "id": "b",
+                  "text": "Give Staff Full control in NTFS"
+                },
+                {
+                  "id": "c",
+                  "text": "Give Staff the Change share permission"
+                },
+                {
+                  "id": "d",
+                  "text": "Remove the NTFS permissions"
+                }
+              ],
+              "answer": "c",
+              "why": "NTFS already allows it. The share is the part that holds Staff back."
+            },
+            {
+              "id": "f7",
+              "label": "You make a new folder inside Payroll. Which permissions does it get?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Full control for everyone"
+                },
+                {
+                  "id": "b",
+                  "text": "None until you set them"
+                },
+                {
+                  "id": "c",
+                  "text": "Only your own"
+                },
+                {
+                  "id": "d",
+                  "text": "The same as Payroll"
+                }
+              ],
+              "answer": "d",
+              "why": "New folders inherit from the folder they're in."
+            },
+            {
+              "id": "f8",
+              "label": "A standard user starts an installer. What does UAC ask for?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A BitLocker recovery key"
+                },
+                {
+                  "id": "b",
+                  "text": "An administrator's name and password"
+                },
+                {
+                  "id": "c",
+                  "text": "Only a click on Yes"
+                },
+                {
+                  "id": "d",
+                  "text": "The Wi-Fi password"
+                }
+              ],
+              "answer": "b",
+              "why": "An administrator only has to click Yes. A standard user needs an administrator's sign-in."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sick-pcs",
+      "type": "simulation",
+      "objective": "3.4",
+      "prompt": "Four PCs act strangely. Look at the evidence, say what's going on, and choose what to do first.",
+      "explanation": "Look at what changed: files, CPU use, addresses or only a web page. If something is spreading, take the PC off the network first.",
+      "screens": [
+        {
+          "id": "pc1",
+          "name": "PC 1",
+          "output": "C:\\Users\\mia\\Documents\n  budget.xlsx.l0ck3d\n  contract.docx.l0ck3d\n  READ_ME_TO_GET_FILES_BACK.txt\n\nMore files on the shared drive are changing right now.",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "What is it? (PC 1)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Cryptominer"
+                },
+                {
+                  "id": "b",
+                  "text": "Fake security warning"
+                },
+                {
+                  "id": "c",
+                  "text": "Hosts file changed by malware"
+                },
+                {
+                  "id": "d",
+                  "text": "Ransomware"
+                }
+              ],
+              "answer": "d",
+              "why": "It encrypts files and asks for money to unlock them."
+            },
+            {
+              "id": "f2",
+              "label": "What do you do first? (PC 1)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Disconnect it from the network"
+                },
+                {
+                  "id": "b",
+                  "text": "Pay the ransom"
+                },
+                {
+                  "id": "c",
+                  "text": "Rename the files back"
+                },
+                {
+                  "id": "d",
+                  "text": "Run Disk Cleanup"
+                }
+              ],
+              "answer": "a",
+              "why": "It's still locking files on the shared drive. Cut it off, then deal with the PC."
+            }
+          ]
+        },
+        {
+          "id": "pc2",
+          "name": "PC 2",
+          "table": {
+            "columns": [
+              "Program",
+              "CPU",
+              "Publisher",
+              "Runs from"
+            ],
+            "rows": [
+              [
+                "xmrsvc.exe",
+                "94%",
+                "Unknown",
+                "C:\\Users\\Public\\tmp"
+              ],
+              [
+                "explorer.exe",
+                "1%",
+                "Microsoft",
+                "C:\\Windows"
+              ],
+              [
+                "chrome.exe",
+                "2%",
+                "Google",
+                "C:\\Program Files\\Google"
+              ]
+            ]
+          },
+          "fields": [
+            {
+              "id": "f3",
+              "label": "What is it? (PC 2)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Cryptominer"
+                },
+                {
+                  "id": "b",
+                  "text": "Fake security warning"
+                },
+                {
+                  "id": "c",
+                  "text": "Hosts file changed by malware"
+                },
+                {
+                  "id": "d",
+                  "text": "Ransomware"
+                }
+              ],
+              "answer": "a",
+              "why": "An unknown program in a temp folder uses almost the whole CPU. It makes digital money for someone else."
+            },
+            {
+              "id": "f4",
+              "label": "What clue matters most?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "An unknown publisher and an odd folder"
+                },
+                {
+                  "id": "b",
+                  "text": "Chrome is open"
+                },
+                {
+                  "id": "c",
+                  "text": "Chrome uses more than Explorer"
+                },
+                {
+                  "id": "d",
+                  "text": "Explorer uses 1%"
+                }
+              ],
+              "answer": "a",
+              "why": "Real Windows programs come from Microsoft and run from the Windows folder."
+            }
+          ]
+        },
+        {
+          "id": "pc3",
+          "name": "PC 3",
+          "text": "The bank's address opens a page that looks slightly wrong. Other PCs open the real one.",
+          "terminal": {
+            "prompt": "C:\\>",
+            "commands": [
+              {
+                "run": [
+                  "type c:\\windows\\system32\\drivers\\etc\\hosts",
+                  "type hosts"
+                ],
+                "output": "# Copyright (c) Microsoft Corp.\n203.0.113.66    www.mybank.example\n203.0.113.66    login.mybank.example"
+              },
+              {
+                "run": [
+                  "nslookup www.mybank.example"
+                ],
+                "output": "Name:    www.mybank.example\nAddress: 198.51.100.20"
+              },
+              {
+                "run": [
+                  "ping www.mybank.example"
+                ],
+                "output": "Pinging www.mybank.example [203.0.113.66] with 32 bytes of data:\nReply from 203.0.113.66: bytes=32 time=88ms TTL=49"
+              }
+            ]
+          },
+          "fields": [
+            {
+              "id": "f5",
+              "label": "What is it? (PC 3)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Cryptominer"
+                },
+                {
+                  "id": "b",
+                  "text": "Fake security warning"
+                },
+                {
+                  "id": "c",
+                  "text": "Hosts file changed by malware"
+                },
+                {
+                  "id": "d",
+                  "text": "Ransomware"
+                }
+              ],
+              "answer": "c",
+              "why": "DNS gives the right address, but the hosts file comes first and sends the PC to a fake site."
+            },
+            {
+              "id": "f6",
+              "label": "How do you repair it, after a malware scan?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Buy a new network card"
+                },
+                {
+                  "id": "b",
+                  "text": "Clear the browser history"
+                },
+                {
+                  "id": "c",
+                  "text": "Remove the two bank lines from the hosts file"
+                },
+                {
+                  "id": "d",
+                  "text": "Use another bank"
+                }
+              ],
+              "answer": "c",
+              "why": "The PC then asks DNS again and gets the real address."
+            }
+          ]
+        },
+        {
+          "id": "pc4",
+          "name": "PC 4",
+          "output": "[Full-screen browser page]\n  VIRUS FOUND! Your PC is locked.\n  Call Windows Support now: 555-0142\n  Do NOT turn off your computer.\nTask Manager: only the browser is running.\nMicrosoft Defender: no threats found.",
+          "fields": [
+            {
+              "id": "f7",
+              "label": "What is it? (PC 4)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Cryptominer"
+                },
+                {
+                  "id": "b",
+                  "text": "Fake security warning"
+                },
+                {
+                  "id": "c",
+                  "text": "Hosts file changed by malware"
+                },
+                {
+                  "id": "d",
+                  "text": "Ransomware"
+                }
+              ],
+              "answer": "b",
+              "why": "It's only a web page. Real warnings don't give you a phone number to call."
+            },
+            {
+              "id": "f8",
+              "label": "What do you do first? (PC 4)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Allow remote access to the caller"
+                },
+                {
+                  "id": "b",
+                  "text": "Call the number"
+                },
+                {
+                  "id": "c",
+                  "text": "Close the browser from Task Manager"
+                },
+                {
+                  "id": "d",
+                  "text": "Reinstall Windows at once"
+                }
+              ],
+              "answer": "c",
+              "why": "End the browser and don't restore its tabs. Then run a scan to be sure."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backup-plan",
+      "type": "simulation",
+      "objective": "4.3",
+      "prompt": "A server failed on Thursday at noon. Plan the restore from the backup log, then repair the weak spots in the backup plan.",
+      "explanation": "Incremental is quick to make and slow to restore. Differential is the other way around. Neither helps if every copy burns down together.",
+      "screens": [
+        {
+          "id": "log",
+          "name": "Backup log",
+          "table": {
+            "columns": [
+              "Backup at 10 pm",
+              "File server",
+              "Database server"
+            ],
+            "rows": [
+              [
+                "Sunday",
+                "Full",
+                "Full"
+              ],
+              [
+                "Monday",
+                "Incremental",
+                "Differential"
+              ],
+              [
+                "Tuesday",
+                "Incremental",
+                "Differential"
+              ],
+              [
+                "Wednesday",
+                "Incremental",
+                "Differential"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "restore",
+          "name": "Restore",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "File server: which backups do you need?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Sunday and Wednesday"
+                },
+                {
+                  "id": "b",
+                  "text": "Sunday only"
+                },
+                {
+                  "id": "c",
+                  "text": "Sunday, Monday, Tuesday and Wednesday"
+                },
+                {
+                  "id": "d",
+                  "text": "Wednesday only"
+                }
+              ],
+              "answer": "c",
+              "why": "Each incremental only holds what changed since the backup before it, so you need them all."
+            },
+            {
+              "id": "f2",
+              "label": "Database server: which backups do you need?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Sunday and Wednesday"
+                },
+                {
+                  "id": "b",
+                  "text": "Sunday only"
+                },
+                {
+                  "id": "c",
+                  "text": "Sunday, Monday, Tuesday and Wednesday"
+                },
+                {
+                  "id": "d",
+                  "text": "Wednesday only"
+                }
+              ],
+              "answer": "a",
+              "why": "A differential holds everything since the last full backup, so the newest one is enough."
+            },
+            {
+              "id": "f3",
+              "label": "How many hours of work are lost?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "10 hours"
+                },
+                {
+                  "id": "b",
+                  "text": "14 hours"
+                },
+                {
+                  "id": "c",
+                  "text": "24 hours"
+                },
+                {
+                  "id": "d",
+                  "text": "86 hours"
+                }
+              ],
+              "answer": "b",
+              "why": "The last backup ran on Wednesday at 10 pm, 14 hours before Thursday noon."
+            },
+            {
+              "id": "f4",
+              "label": "Which server's nightly backup grows during the week?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Both the same"
+                },
+                {
+                  "id": "b",
+                  "text": "Database server"
+                },
+                {
+                  "id": "c",
+                  "text": "File server"
+                }
+              ],
+              "answer": "b",
+              "why": "Every differential includes all changes since Sunday, so it gets bigger each night."
+            }
+          ]
+        },
+        {
+          "id": "plan",
+          "name": "The plan",
+          "text": "There are three copies: the servers themselves, a storage box in the server room, and a second storage box beside it. Nobody has tried a restore since 2023.",
+          "fields": [
+            {
+              "id": "f5",
+              "label": "Which part of the 3-2-1 rule is missing?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A copy in another place"
+                },
+                {
+                  "id": "b",
+                  "text": "A copy on the same drive"
+                },
+                {
+                  "id": "c",
+                  "text": "A fourth server"
+                },
+                {
+                  "id": "d",
+                  "text": "A larger storage box"
+                }
+              ],
+              "answer": "a",
+              "why": "The rule is three copies, on two kinds of storage, with one somewhere else. A fire would destroy all of these."
+            },
+            {
+              "id": "f6",
+              "label": "How do you know that backups work?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Check that the box has power"
+                },
+                {
+                  "id": "b",
+                  "text": "Look at the size of the backup"
+                },
+                {
+                  "id": "c",
+                  "text": "Restore some files on a schedule"
+                },
+                {
+                  "id": "d",
+                  "text": "Wait for the next failure"
+                }
+              ],
+              "answer": "c",
+              "why": "Only a restore proves that you can get data back."
+            },
+            {
+              "id": "f7",
+              "label": "Make a new full backup from the old ones, without reading the server again",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Differential"
+                },
+                {
+                  "id": "b",
+                  "text": "Incremental"
+                },
+                {
+                  "id": "c",
+                  "text": "Snapshot of one file"
+                },
+                {
+                  "id": "d",
+                  "text": "Synthetic full"
+                }
+              ],
+              "answer": "d",
+              "why": "It joins the last full backup with the later changes on the backup system."
+            },
+            {
+              "id": "f8",
+              "label": "A user wants yesterday's file back but also keep today's",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Delete today's file first"
+                },
+                {
+                  "id": "b",
+                  "text": "Restore it over today's file"
+                },
+                {
+                  "id": "c",
+                  "text": "Restore it to a different folder"
+                },
+                {
+                  "id": "d",
+                  "text": "Restore the whole server"
+                }
+              ],
+              "answer": "c",
+              "why": "Restoring to another place leaves the current file alone."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
