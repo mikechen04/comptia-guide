@@ -180,6 +180,63 @@ export const examSchema = z.strictObject({
   questions: z.array(examQuestionSchema).min(1).max(100).refine(uniqueIds, "question ids must be unique"),
 });
 
+/** The stages of the Roadmap page, in order. A stage with a cert starts with that cert's lessons. */
+export const roadmapSchema = z.strictObject({
+  stages: z
+    .array(
+      z.strictObject({
+        id,
+        title: z.string().min(1),
+        summary: z.string().min(1),
+        /** The folder name of a cert. */
+        cert: id.optional(),
+      }),
+    )
+    .min(1)
+    .refine(uniqueIds, "stage ids must be unique"),
+});
+
+export const labSchema = z.strictObject({
+  title: z.string().min(1),
+  /** The id of a stage in roadmap.json. */
+  stage: id,
+  /** Position within the stage, lowest first. */
+  order: z.number().int(),
+  summary: z.string().min(1),
+  minutes: z.number().int().positive(),
+  requirements: z.strictObject({
+    memory: z.string().min(1),
+    disk: z.string().min(1),
+    software: z.string().min(1),
+    /** Say so here if anything asks for a credit card. */
+    cost: z.string().min(1),
+  }),
+  /** Related lessons, as "cert/lesson". Each of them links back to this lab. */
+  lessons: z.array(z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+$/, 'must look like "a-plus-core-1/memory"')),
+  status: z.enum(["needs-review", "reviewed"]),
+  steps: z
+    .array(
+      z.strictObject({
+        /** Saved when someone ticks the step, so don't change it once the lab is live. */
+        id,
+        title: z.string().min(1),
+        /** How to do it, in Markdown. */
+        body: z.string().min(1),
+      }),
+    )
+    .min(2)
+    // The database stores at most 100 ticks per lab.
+    .max(50)
+    .refine(uniqueIds, "step ids must be unique"),
+});
+
+/** The headings every lab.mdx has, in this order. */
+export const labHeadings = ["Goal", "What you need", "Check your work", "If it breaks"] as const;
+
+export type LabMeta = z.infer<typeof labSchema> & { slug: string };
+export type LabSections = Record<(typeof labHeadings)[number], string>;
+export type Stage = Omit<z.infer<typeof roadmapSchema>["stages"][number], "cert"> & { cert?: Cert; labs: LabMeta[] };
+
 export type Exam = z.infer<typeof examSchema> & { slug: string };
 export type ExamQuestion = z.infer<typeof examQuestionSchema>;
 export type ExamQuestionOf<T extends ExamQuestion["type"]> = Extract<ExamQuestion, { type: T }>;

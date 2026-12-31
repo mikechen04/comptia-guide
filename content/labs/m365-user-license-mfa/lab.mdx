@@ -1,0 +1,100 @@
+---
+title: "Add a user, assign a license, turn on MFA"
+stage: microsoft-365
+order: 1
+summary: "Plan a new hire's Microsoft 365 account like an admin, and set up MFA for real on a free account."
+minutes: 60
+requirements:
+  memory: "Whatever your PC has"
+  disk: "None"
+  software: "A web browser, a phone and a free personal Microsoft account"
+  cost: "Free, with no card. The optional part at the end uses a trial that needs a credit card."
+lessons:
+  - a-plus-core-2/cloud-productivity
+status: needs-review
+steps:
+  - id: learn-words
+    title: "Learn the five words"
+    body: |
+      **Microsoft 365** is a paid package that companies use for email, Office apps, Teams and file storage. Write your own one-line meaning for each of these:
+
+      - **Tenant:** one company's private space in Microsoft 365.
+      - **License:** permission for one person to use certain apps. The company pays for each one.
+      - **Admin center:** the website where IT manages users and licenses.
+      - **Microsoft Entra ID:** the sign-in system behind Microsoft 365. It's like Active Directory for the cloud.
+      - **MFA (multifactor authentication):** a second proof when you sign in, such as a code on your phone.
+  - id: new-hire
+    title: "Plan the new hire's account"
+    body: |
+      The ticket says:
+
+      > Maya Lopez starts on Monday in Sales. She needs email, Teams, and Word and Excel installed on her laptop. She's based in the United States.
+
+      Open Microsoft's guide, [Add users](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/add-users). Write down what you'd enter on each page: names, username, password choice, location, license, and role.
+
+      Two hints. Should you tick **Require this user to change their password when they first sign in**? And does Maya need an admin role?
+  - id: choose-license
+    title: "Choose the license"
+    body: |
+      Compare the business plans on [Microsoft's website](https://www.microsoft.com/en-us/microsoft-365/business/compare-all-microsoft-365-business-products). Find the cheapest one that covers everything in the ticket. Look closely at which plans include apps that you **install**, and not only use in the browser.
+
+      Write one sentence to Maya's manager that explains your choice.
+  - id: steps
+    title: "Write the steps for assigning a license"
+    body: |
+      Maya's account exists, but her email doesn't work. Someone forgot the license. Use [Microsoft's guide](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/assign-licenses-to-users?view=o365-worldwide) to write the exact clicks that fix it, starting from **Users**, **Active users**.
+
+      A step list like this is an **SOP** (standard operating procedure). Keep it so clear that a new coworker could follow it.
+  - id: mfa-real
+    title: "Turn on two-step verification for real"
+    body: |
+      Do this on your own free Microsoft account. If you don't have one, [create it](https://signup.live.com/signup) first.
+
+      1. Sign in at [account.microsoft.com/security](https://account.microsoft.com/security).
+      2. Open **Manage how I sign in**.
+      3. Under **Additional security**, find **Two-step verification** and choose **Turn on**.
+      4. Follow the steps. An authenticator app is a good choice.
+
+      **Before you finish, add at least two ways to reach you**, such as a second email address and a phone number. If you lose your only one, [getting back in can take 30 days, or fail](https://support.microsoft.com/en-us/accounts-billing/security/how-to-use-two-step-verification-with-your-microsoft-account).
+  - id: mfa-test
+    title: "Test it like a user would"
+    body: |
+      Open a private browser window and sign in to the same account. Write down each thing you see. New users call the help desk about this screen, so you should be able to describe it from memory.
+  - id: mfa-company
+    title: "Explain MFA for a whole company"
+    body: |
+      A company can turn on MFA for everyone with **security defaults**. Read [how it works](https://learn.microsoft.com/en-us/microsoft-365/admin/security-and-compliance/set-up-multi-factor-authentication), then answer:
+
+      - Where is the setting?
+      - Which tenants already have it on?
+      - A user calls: "I got a new phone and can't sign in." What must you check before you reset their MFA?
+---
+
+## Goal
+
+You'll handle a new hire from start to finish: the account, the license and the second sign-in step. On Microsoft 365 teams, this is daily work.
+
+## What you need
+
+Everything in the steps is free and works **without a company account**. The admin center only opens for a paid or trial company account, so you'll plan those clicks from Microsoft's guides, and do the MFA part for real.
+
+<Note title="Optional: do it in the real admin center">
+Microsoft has a [30-day business trial](https://learn.microsoft.com/microsoft-365/commerce/try-or-buy-microsoft-365) with 25 licenses. **It needs a credit or debit card, and it turns into a paid plan by itself.** To avoid a charge, turn off recurring billing in the admin center, under **Billing**, **Your products**, on the day you start.
+
+The free Microsoft 365 developer account is no way around this. It's [only for certain paid customers and partners](https://learn.microsoft.com/office/developer-program/microsoft-365-developer-program-faq).
+</Note>
+
+## Check your work
+
+- Maya must change her password at first sign-in, and she has no admin role.
+- You chose a plan with installed Word and Excel, plus email and Teams. At the end of 2026, that's Business Standard, in the version with Teams. Business Basic only has Word and Excel in the browser.
+- Your steps for the license include selecting the user, opening **Licenses and apps**, and saving.
+- Your own account asks for a second proof in a private window.
+- Before you reset anyone's MFA, you check that they are who they say they are.
+
+## If it breaks
+
+- **You can't open the admin center.** That's normal with a personal account. Use the guides.
+- **The menus in the guide look different.** Microsoft changes them often. Look for the same words, or use the search box.
+- **You're worried about locking yourself out.** Check your backup email and phone number first. You can also turn two-step verification off again on the same page.
+- **An old mail app stops working.** Some older apps can't ask for a code. The security page can make an **app password** for them.

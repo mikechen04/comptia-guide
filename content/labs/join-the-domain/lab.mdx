@@ -1,0 +1,109 @@
+---
+title: "Join a Windows PC to the domain"
+stage: active-directory
+order: 2
+summary: "Connect a PC to your company network, and fix the DNS mistake that stops most people."
+minutes: 45
+requirements:
+  memory: "16 GB in your PC. Two virtual machines run at once and use 8 GB."
+  disk: "Nothing extra after the earlier labs"
+  software: "Your DC1 and CLIENT1 virtual machines"
+  cost: "Free"
+lessons:
+  - a-plus-core-2/defender-firewall-active-directory
+status: needs-review
+steps:
+  - id: edition
+    title: "Check the Windows edition"
+    body: |
+      Start `CLIENT1` and run `winver`. It must be [Pro, Enterprise or Education](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/join-computer-to-domain). **Windows Home can't join a domain.** Your VM has Enterprise, so it can.
+
+      Check under **Settings**, **System**, **Activation** that it's active. It loses the internet in the next step.
+  - id: same-network
+    title: "Put the PC on the lab network"
+    body: |
+      Shut `CLIENT1` down and take a snapshot called `before domain`. Then open its **Settings**, **Network**, and change **Attached to** to **Internal Network**, with the name `adlab`. It must match the server's exactly.
+
+      Start `DC1` first, then `CLIENT1`.
+  - id: address
+    title: "Give the PC an address"
+    body: |
+      Nothing hands out addresses on this network, so set one by hand. On `CLIENT1`, open **Terminal (Admin)**:
+
+      ```
+      New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.20 -PrefixLength 24
+      ping 10.10.10.10
+      ```
+
+      The server should answer.
+  - id: dns
+    title: "Point the PC at the domain's DNS"
+    body: |
+      First, see it fail:
+
+      ```
+      nslookup lab.test
+      ```
+
+      A PC finds its domain by asking DNS. It isn't asking your server yet. Fix that, and try again:
+
+      ```
+      Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10
+      nslookup lab.test
+      ```
+
+      Now it answers with `10.10.10.10`. Wrong DNS is the first thing to check when a PC can't find its domain.
+  - id: join
+    title: "Join the domain"
+    body: |
+      ```
+      Add-Computer -DomainName "lab.test" -Credential "LAB\Administrator" -Restart
+      ```
+
+      Type the domain administrator's password. The PC restarts.
+
+      At work, you might use the menus: **Settings**, **Accounts**, **Access work or school**, **Connect**, then **Join this device to a local Active Directory domain**.
+  - id: sign-in
+    title: "Sign in with a domain account"
+    body: |
+      At the sign-in screen, choose **Other user**. Sign in as `LAB\Administrator`. Then open a terminal and run:
+
+      ```
+      whoami
+      ```
+
+      It says `lab\administrator`. Your account lives on the server now, not on this PC.
+
+      Signing in to a normal PC as a domain administrator is a bad habit at work, because malware on that PC could steal the account. You'll make normal users in the next lab.
+  - id: find-computer
+    title: "Find the PC in Active Directory"
+    body: |
+      On `DC1`, open **Active Directory Users and Computers** from the Start menu. Open `lab.test`, then **Computers**. `CLIENT1` is there.
+
+      Take a snapshot of both VMs, with both shut down. Name them `joined`.
+---
+
+## Goal
+
+You'll connect a PC to your domain, so that anyone in the company can sign in to it with their own account.
+
+## What you need
+
+- `DC1` from [Install Windows Server and create a domain](/roadmap/build-a-domain).
+- `CLIENT1` from [Install Windows in a VM](/roadmap/install-windows-vm). It's a 90-day trial, so check that it hasn't ended.
+
+Both VMs stay on the private `adlab` network, so they can't affect your home Wi-Fi.
+
+## Check your work
+
+- `whoami` on the PC shows a name that starts with `lab\`.
+- `CLIENT1` is in the **Computers** folder on the server.
+- You can explain why `nslookup` failed before you changed DNS.
+
+## If it breaks
+
+- **Ping to the server fails.** Check that both VMs are on the same network name, that both have a `10.10.10` address, and that the server is running.
+- **"The specified domain either does not exist or could not be contacted".** It's nearly always DNS. Run `ipconfig /all` and check that the DNS server is `10.10.10.10`.
+- **The join fails because of the time.** Both computers' clocks must be close. Set the right time and time zone on each.
+- **You can't sign in after the restart.** Type `LAB\` before the name. For the local account you made first, type `.\labadmin`.
+- **The PC says it lost its trust with the domain.** This happens if you restore an old snapshot of only one VM. Restore both to the same point, or join again.

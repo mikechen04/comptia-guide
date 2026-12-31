@@ -1,0 +1,102 @@
+---
+title: "Map your home network"
+stage: core-1
+order: 2
+summary: "Find every device on your network, and draw how they reach the internet."
+minutes: 45
+requirements:
+  memory: "Whatever your PC has"
+  disk: "None"
+  software: "Windows 10 or 11, any edition"
+  cost: "Free"
+lessons:
+  - a-plus-core-1/ip-addressing
+  - a-plus-core-1/dns-records
+status: needs-review
+steps:
+  - id: own-address
+    title: "Find your own address"
+    body: |
+      Right-click the Start button and open **Terminal** or **Windows PowerShell**. Type:
+
+      ```
+      ipconfig /all
+      ```
+
+      Find the adapter you're using, Wi-Fi or Ethernet. Write down:
+
+      - **IPv4 Address:** your PC's address on this network
+      - **Subnet Mask:** says which addresses are on the same network
+      - **Default Gateway:** your router, the way out to the internet
+      - **DHCP Server:** the device that hands out addresses, usually the router
+      - **DNS Servers:** what turns names into addresses
+  - id: ping
+    title: "Test each hop with ping"
+    body: |
+      `ping` sends a small message and waits for a reply. Test from near to far. Put your own gateway address in the first line.
+
+      ```
+      ping 192.168.1.1
+      ping 8.8.8.8
+      ping example.com
+      ```
+
+      The first tests your router, the second the internet, and the third DNS as well. When one fails and the ones before it work, you know where to look.
+  - id: neighbors
+    title: "List the devices your PC has talked to"
+    body: |
+      ```
+      arp -a
+      ```
+
+      Each line pairs an IP address with a **MAC address**, the fixed ID of a network card. Ignore the ones marked `static`. This list only has devices that your PC has talked to recently, so it's never the full picture.
+  - id: router-list
+    title: "Get the full list from your router"
+    body: |
+      Type your default gateway address into a web browser, and sign in to your router. The first password is often on a sticker on the router. If your internet provider gave you the router, you may need its app instead.
+
+      Look for a page called something like **Connected devices**, **Clients** or **DHCP**. Match each device to something you own: phones, TVs, printers, consoles.
+
+      Only look around. Don't change settings in this lab. And only do this on a network that you own or have permission to check.
+  - id: dns
+    title: "Look up three DNS records"
+    body: |
+      `nslookup` asks a DNS server a question.
+
+      ```
+      nslookup example.com
+      nslookup -type=MX microsoft.com
+      nslookup -type=TXT microsoft.com
+      ```
+
+      The first gives the site's address. **MX** says which servers receive its email. **TXT** holds notes, such as rules against fake email.
+  - id: diagram
+    title: "Draw the map"
+    body: |
+      Use paper or a free tool such as [diagrams.net](https://www.diagrams.net/). Draw the internet, your modem and router, and every device. For each device, add its name, its address, and whether it uses a cable or Wi-Fi.
+
+      Before you share the drawing, leave out your public IP address, your Wi-Fi name and your MAC addresses.
+---
+
+## Goal
+
+You'll make a diagram of your home network that someone else could use to fix it. Good IT teams keep one for every office.
+
+## What you need
+
+A Windows PC on your home network, and the sign-in for your router if you have it.
+
+Microsoft documents these tools: [ipconfig](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig), [arp](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/arp) and [nslookup](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup).
+
+## Check your work
+
+- Your PC's address and the gateway start with the same numbers. For example, both start with `192.168.1` when the subnet mask is `255.255.255.0`.
+- Every device in the router's list is on your map, or marked "unknown".
+- You can explain what would stop working if the DNS server failed but the router was fine.
+
+## If it breaks
+
+- **Ping to the router fails but the internet works.** Some routers don't answer ping. Carry on.
+- **Your address starts with `169.254`.** Your PC couldn't get one from DHCP. Reconnect to the network, or restart the router.
+- **There's a device you don't know.** Phones often hide behind a random MAC address. Turn off Wi-Fi on your devices one at a time, and see which entry goes away. If nobody owns it, change your Wi-Fi password.
+- **`nslookup` says "Non-authoritative answer".** That isn't an error. It means the answer came from a saved copy.

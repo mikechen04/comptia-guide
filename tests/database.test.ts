@@ -117,6 +117,11 @@ describe("profiles", () => {
     expect((await board(bob))[1]).toMatchObject({ xp: 50 });
   });
 
+  it("gives no XP for labs", async () => {
+    await as(bob, "insert into lesson_progress (lesson_id, checked) values ('labs/one', '{a,b}')");
+    expect((await board(bob))[1]).toMatchObject({ xp: 50 });
+  });
+
   it("can't touch someone else's profile", async () => {
     expect(await as(bob, `update profiles set display_name = 'Hacked' where user_id = '${ann}' returning display_name`)).toHaveLength(0);
     await expect(as(bob, `update profiles set user_id = '${ann}'`)).rejects.toThrow(/row-level security|duplicate key/);

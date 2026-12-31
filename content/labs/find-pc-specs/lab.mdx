@@ -1,0 +1,91 @@
+---
+title: "Find your PC's hardware specs"
+stage: core-1
+order: 1
+summary: "Find out what's inside your computer without opening it, and what you could upgrade."
+minutes: 30
+requirements:
+  memory: "Whatever your PC has"
+  disk: "None"
+  software: "Windows 10 or 11, any edition"
+  cost: "Free"
+lessons:
+  - a-plus-core-1/memory
+  - a-plus-core-1/storage-devices
+  - a-plus-core-1/motherboards
+status: needs-review
+steps:
+  - id: windows-version
+    title: "Find your Windows version and edition"
+    body: |
+      Press the Windows key and R together. This opens the **Run** box. Type `winver` and press Enter.
+
+      Write down the edition (such as Home or Pro) and the version. The edition matters later, because Windows Home can't join a company network.
+  - id: system-information
+    title: "Open System Information"
+    body: |
+      Open the Run box again, type `msinfo32`, and press Enter. **System Information** is a built-in list of what's in your PC.
+
+      Write down these lines:
+
+      - **Processor**
+      - **BIOS Mode** (UEFI is the modern kind of startup software, and Legacy is the old kind)
+      - **Installed Physical Memory (RAM)**
+      - **BaseBoard Product**, which is your motherboard model
+  - id: memory
+    title: "List your memory sticks"
+    body: |
+      Right-click the Start button and open **Terminal** or **Windows PowerShell**. PowerShell is a window where you type commands. Paste this:
+
+      ```
+      Get-CimInstance Win32_PhysicalMemory | Select-Object DeviceLocator, Capacity, ConfiguredClockSpeed
+      ```
+
+      Each row is one stick, or a chip soldered to the board. `DeviceLocator` is its slot. `Capacity` is in bytes, so divide by 1,073,741,824 to get gigabytes. `ConfiguredClockSpeed` is the speed it runs at now.
+  - id: slots
+    title: "Count your memory slots"
+    body: |
+      ```
+      Get-CimInstance Win32_PhysicalMemoryArray | Select-Object MemoryDevices
+      ```
+
+      This is the number of slots the PC reports. If it's higher than the number of rows in the last step, you may have a free slot. Laptops with soldered memory can report slots that you can't use, so check the manual before you buy anything.
+  - id: storage
+    title: "Find your drive type"
+    body: |
+      ```
+      Get-PhysicalDisk | Select-Object FriendlyName, MediaType, BusType, Size
+      ```
+
+      - `MediaType` says SSD (fast, no moving parts) or HDD (slower, spinning disks).
+      - `BusType` says how it connects. NVMe is faster than SATA.
+  - id: upgrade
+    title: "Choose one upgrade and check that it fits"
+    body: |
+      Search the maker's website for your PC or motherboard model, and open its manual or specifications page. Find the most memory it supports and the type it takes, such as DDR4 or DDR5.
+
+      Then answer this in one or two sentences: if a customer said this PC was slow, what would you upgrade first, and why?
+---
+
+## Goal
+
+You'll write a short spec sheet for your own PC. Technicians do this before every upgrade, because the wrong part is wasted money.
+
+## What you need
+
+A Windows PC. You won't change or open anything, so this is safe on a computer you use every day.
+
+Microsoft documents the commands here: [Win32_PhysicalMemory](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-physicalmemory) and [Get-PhysicalDisk](https://learn.microsoft.com/en-us/powershell/module/storage/get-physicaldisk?view=windowsserver2025-ps).
+
+## Check your work
+
+- The sizes of your memory sticks add up to the total in System Information.
+- You can say whether your main drive is an SSD or a hard drive.
+- You know your motherboard or laptop model.
+- Your upgrade matches the type and limit in the maker's manual.
+
+## If it breaks
+
+- **`MediaType` says Unspecified.** Some drives and most virtual machines don't report it. Search for the drive's `FriendlyName` online instead.
+- **The BaseBoard line is blank or says "To be filled".** The maker didn't record it. On a laptop, use the model on the sticker underneath. On a desktop, read it off the motherboard.
+- **A command shows red text.** Copy the whole line again. A missing letter is the usual cause.

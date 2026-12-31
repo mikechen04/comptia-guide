@@ -2,7 +2,17 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { loadCert, loadCerts, loadExams, loadLessonContent, loadSectionQuiz, loadSectionQuizzes } from "@/lib/content/load";
+import {
+  loadCert,
+  loadCerts,
+  loadExams,
+  loadLabContent,
+  loadLessonContent,
+  loadRoadmap,
+  loadSectionQuiz,
+  loadSectionQuizzes,
+} from "@/lib/content/load";
+import { renderMdx } from "@/lib/content/mdx";
 import { domainOf } from "@/lib/exam";
 
 const cert = {
@@ -166,6 +176,60 @@ describe("loadCerts", () => {
   });
 });
 
+describe("loadRoadmap", () => {
+  const body = "## Goal\nx\n## What you need\nx\n## Check your work\nx\n## If it breaks\nx\n";
+  function addLab(slug: string, { stage = "one", order = 1, lesson = "test/a", stepIds = ["s1", "s2"], text = body } = {}) {
+    const lab = path.join(dir, "labs", slug);
+    fs.mkdirSync(lab, { recursive: true });
+    const steps = stepIds.map((id) => `  - id: ${id}\n    title: t\n    body: b\n`).join("");
+    fs.writeFileSync(
+      path.join(lab, "lab.mdx"),
+      `---\ntitle: ${slug}\nstage: ${stage}\norder: ${order}\nsummary: x\nminutes: 10\nrequirements: { memory: x, disk: x, software: x, cost: x }\nlessons: ["${lesson}"]\nstatus: needs-review\nsteps:\n${steps}---\n${text}`,
+    );
+    fs.writeFileSync(path.join(lab, "write-up.md"), "# Template");
+  }
+  const load = () => loadRoadmap(loadCerts(dir), dir);
+
+  beforeEach(() => {
+    addLesson("a");
+    const stages = [
+      { id: "one", title: "One", summary: "x", cert: "test" },
+      { id: "two", title: "Two", summary: "x" },
+    ];
+    fs.writeFileSync(path.join(dir, "roadmap.json"), JSON.stringify({ stages }));
+  });
+
+  it("groups labs by stage, sorts them, and doesn't take the labs folder for a cert", () => {
+    addLab("late", { order: 2 });
+    addLab("early");
+    addLab("other", { stage: "two" });
+    expect(load().map((stage) => [stage.cert?.slug, stage.labs.map((lab) => lab.slug)])).toEqual([
+      ["test", ["early", "late"]],
+      [undefined, ["other"]],
+    ]);
+  });
+
+  it.each([
+    ["a stage that doesn't exist", { stage: "nine" }, /no stage nine/],
+    ["a lesson that doesn't exist", { lesson: "test/missing" }, /no lesson test\/missing/],
+    ["two steps with the same id", { stepIds: ["s1", "s1"] }, /step ids must be unique/],
+  ])("rejects %s", (_, fields, message) => {
+    addLab("bad", fields);
+    expect(load).toThrow(message);
+  });
+
+  it("rejects two labs in the same spot", () => {
+    addLab("a");
+    addLab("b");
+    expect(load).toThrow(/already used by a/);
+  });
+
+  it("rejects a lab with a missing section", () => {
+    addLab("bad", { text: body.replace("## If it breaks\nx\n", "") });
+    expect(() => loadLabContent("bad", dir)).toThrow(/needs these headings/);
+  });
+});
+
 /** Every objective number on each exam, as "domain: how many objectives it has". */
 const examObjectives = {
   "a-plus-core-1": { 1: 3, 2: 8, 3: 8, 4: 2, 5: 6 },
@@ -206,6 +270,28 @@ describe("the real content", () => {
       ].map((q) => q.prompt));
       const repeats = loadSectionQuizzes(cert).flatMap(({ quiz }) => quiz.questions.filter((q) => used.has(q.prompt)));
       expect(repeats).toEqual([]);
+    }
+  });
+
+  const stages = loadRoadmap(loadCerts());
+  const labs = stages.flatMap((stage) => stage.labs);
+
+  it("has six stages, and something to do in each", () => {
+    expect(stages).toHaveLength(6);
+    expect(stages.map((stage) => stage.labs.length)).toEqual([3, 3, 5, 2, 2, 1]);
+  });
+
+  it.each(labs)("lab $slug has every section, and all of its text renders", async ({ slug, steps }) => {
+    const { sections, writeUp } = loadLabContent(slug);
+    expect(writeUp).toMatch(/^# /);
+    for (const text of [...Object.values(sections), ...steps.map((step) => step.body)]) await renderMdx(text);
+  });
+
+  it("only links to lessons and labs that exist", () => {
+    const pages = new Set(["/roadmap", ...labs.map((lab) => `/roadmap/${lab.slug}`)]);
+    for (const { slug, steps } of labs) {
+      const text = [...Object.values(loadLabContent(slug).sections), ...steps.map((step) => step.body)].join("\n");
+      for (const [, href] of text.matchAll(/\]\((\/[^)#]*)/g)) expect(pages).toContain(href);
     }
   });
 

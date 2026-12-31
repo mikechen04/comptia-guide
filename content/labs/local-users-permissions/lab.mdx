@@ -1,0 +1,99 @@
+---
+title: "Local users and folder permissions"
+stage: core-2
+order: 3
+summary: "Give two people different access to the same folder, and prove that it works."
+minutes: 45
+requirements:
+  memory: "12 GB in your PC. The virtual machine uses 4 GB."
+  disk: "Nothing extra after the Windows VM lab"
+  software: "Your CLIENT1 virtual machine"
+  cost: "Free"
+lessons:
+  - a-plus-core-2/windows-accounts-permissions
+status: needs-review
+steps:
+  - id: create-users
+    title: "Create two standard users"
+    body: |
+      Start `CLIENT1` and open **Terminal (Admin)**. Make an account for Ana. The first line asks for a password and hides it as you type.
+
+      ```
+      $Password = Read-Host -AsSecureString
+      New-LocalUser -Name "ana" -FullName "Ana Reyes" -Password $Password
+      Add-LocalGroupMember -Group "Users" -Member "ana"
+      ```
+
+      Do the same for `ben`, with the full name `Ben Cole`.
+
+      The last line matters. It puts the person in the **Users** group, which makes them a standard user. A standard user can work, but can't change the whole PC.
+  - id: create-group
+    title: "Create a group"
+    body: |
+      ```
+      New-LocalGroup -Name "Accounting"
+      Add-LocalGroupMember -Group "Accounting" -Member "ana"
+      ```
+
+      Give access to groups, not to single people. When someone changes jobs, you only change the group.
+  - id: create-folder
+    title: "Create the folder"
+    body: |
+      ```
+      New-Item -ItemType Directory -Path "C:\Lab\Accounting"
+      Set-Content -Path "C:\Lab\Accounting\budget.txt" -Value "Budget draft"
+      icacls "C:\Lab\Accounting"
+      ```
+
+      `icacls` lists who can do what. **F** is full control, **M** is modify, and **RX** is read and run. **(I)** means the permission is **inherited**: it came from the folder above.
+  - id: set-permissions
+    title: "Let only Accounting in"
+    body: |
+      1. In File Explorer, right-click `C:\Lab\Accounting` and choose **Properties**, then the **Security** tab, then **Advanced**.
+      2. Click **Disable inheritance**, and choose to **convert** the permissions, so you start from a copy and don't lose your own access.
+      3. Remove every entry for **Users** and **Authenticated Users**. Keep **SYSTEM** and **Administrators**.
+      4. Click **Add**, then **Select a principal**, type `Accounting`, and choose **Modify**.
+      5. Click **OK** until the windows close. Run `icacls "C:\Lab\Accounting"` again and see what changed.
+  - id: test
+    title: "Test as both people"
+    body: |
+      Sign out. Sign in as `ana`, open the folder, and change the file. It should work.
+
+      Sign out, and sign in as `ben`. Windows should refuse to open the folder. If it offers to continue with an administrator password, cancel.
+
+      Always test as the person, not as yourself. You're an administrator, so you see things they don't.
+  - id: move-ben
+    title: "Move Ben to Accounting"
+    body: |
+      Sign in as your administrator again:
+
+      ```
+      Add-LocalGroupMember -Group "Accounting" -Member "ben"
+      ```
+
+      Sign in as `ben` and open the folder. It works now. Windows reads your groups when you sign in, so a person has to sign out and in again before a change counts.
+---
+
+## Goal
+
+You'll give people only the access they need. This is called **least privilege**, and "I can't open the folder" is a very common ticket.
+
+## What you need
+
+The `CLIENT1` VM from [Install Windows in a VM](/roadmap/install-windows-vm). Take a snapshot first.
+
+Microsoft documents [New-LocalUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.localaccounts/new-localuser?view=powershell-5.1) and [icacls](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls).
+
+## Check your work
+
+- `Get-LocalGroupMember Accounting` lists `ana` and `ben`.
+- `icacls` shows `Accounting` with **M**, and no line for **Users**.
+- Ben was refused before he joined the group, and got in afterward.
+- You can explain what inheritance does.
+
+## If it breaks
+
+- **Ben can still open the folder.** An entry for **Users** or **Authenticated Users** is left. Check with `icacls`.
+- **Ben still can't open it after joining.** He has to sign out fully. Locking the screen isn't enough.
+- **The new user isn't on the sign-in screen.** The account isn't in the **Users** group. Run the `Add-LocalGroupMember` line again.
+- **You locked yourself out.** Restore the snapshot. On a real PC, an administrator can take ownership under **Advanced**.

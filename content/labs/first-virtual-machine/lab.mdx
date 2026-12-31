@@ -1,0 +1,97 @@
+---
+title: "Make your first virtual machine in VirtualBox"
+stage: core-1
+order: 3
+summary: "Run a second computer inside your own, and learn to undo any mistake."
+minutes: 90
+requirements:
+  memory: "8 GB in your PC. The virtual machine uses 4 GB."
+  disk: "About 35 GB: a 6 GB download, plus up to 25 GB for the virtual machine"
+  software: "VirtualBox and Ubuntu 24.04 LTS"
+  cost: "Free. No account or card needed."
+lessons:
+  - a-plus-core-1/virtualization
+status: needs-review
+steps:
+  - id: virtualization-on
+    title: "Check that virtualization is on"
+    body: |
+      Your processor needs a feature called **hardware virtualization**. Open **Task Manager** (Ctrl + Shift + Esc), then **Performance**, then **CPU**. Look for **Virtualization: Enabled**.
+
+      If it says Disabled, turn it on in your PC's startup settings, called **UEFI** or **BIOS**. Microsoft has [steps for this](https://support.microsoft.com/en-us/windows/experience/enable-virtualization-on-windows). The setting is often called Intel VT-x or AMD SVM.
+  - id: install-virtualbox
+    title: "Install VirtualBox"
+    body: |
+      Download it from the [official VirtualBox page](https://www.virtualbox.org/wiki/Downloads). Choose the package for your own computer, which is called the **host**. Run the installer and keep the default choices. Your internet may drop for a moment while it adds its network parts.
+
+      You don't need the Extension Pack for these labs.
+  - id: download-ubuntu
+    title: "Download Ubuntu 24.04"
+    body: |
+      Ubuntu is a free version of **Linux**, an operating system like Windows. Go to [releases.ubuntu.com/24.04](https://releases.ubuntu.com/24.04/) and download the **desktop image**. It's a 6 GB **ISO** file, which is a copy of an installation disc.
+
+      There's a newer Ubuntu, but choose 24.04. It needs less memory, and the ticketing lab later on doesn't work with the software in 26.04.
+  - id: create-vm
+    title: "Create the virtual machine"
+    body: |
+      In VirtualBox, click **New** and set:
+
+      - **Name:** `ubuntu-lab`
+      - **ISO Image:** the file you downloaded
+      - **Unattended installation:** turn it off, so you see each installation step yourself
+      - **Base Memory:** 4096 MB
+      - **Processors:** 2
+      - **Disk size:** 25 GB. The file starts small and grows as you use it.
+
+      If you don't see these options, make the experience level **Expert** in VirtualBox's settings.
+  - id: install-ubuntu
+    title: "Install Ubuntu"
+    body: |
+      Select the VM and click **Start**. Choose **Try or Install Ubuntu**, then follow the installer:
+
+      1. Choose your language and keyboard.
+      2. Choose **Install Ubuntu**, then **Interactive installation**, then **Default selection**.
+      3. Choose **Erase disk and install Ubuntu**. This erases only the virtual disk, not your real one.
+      4. Make a username and password, and write them down.
+      5. Click **Install**. When it ends, click **Restart Now**. If it asks you to remove the installation medium, press Enter.
+  - id: snapshot
+    title: "Take a snapshot"
+    body: |
+      A **snapshot** saves the whole VM as it is now. In the VM window, open the **Machine** menu and choose **Take Snapshot**. Name it `clean install`.
+  - id: break-and-restore
+    title: "Break something, then go back"
+    body: |
+      In the VM, make a file on the desktop and change the wallpaper. Then shut the VM down.
+
+      In VirtualBox, open the VM's **Snapshots** list, select `clean install`, and click **Restore**. If it offers to save the current state first, say no. Start the VM. Your changes are gone.
+---
+
+## Goal
+
+You'll build a safe practice computer that you can break and repair as often as you like. Most of the later labs run in virtual machines.
+
+## What you need
+
+A Windows, Linux or Intel Mac computer with a 64-bit processor.
+
+- **VirtualBox** is the program that runs the virtual machine. The virtual machine (**VM**) is called the **guest**.
+- **Apple silicon Macs** (M1 and newer): VirtualBox runs on them, but only with ARM versions of the guest system. The Windows labs later on use downloads for Intel and AMD, so they won't work.
+- [VirtualBox's user guide](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/working-with-vms.html) and [Ubuntu's install guide](https://ubuntu.com/desktop/docs/en/24.04/tutorial/install-ubuntu-desktop/) have more detail.
+
+## Check your work
+
+- The VM starts to the Ubuntu desktop, and you can sign in.
+- A web page opens in the VM's browser. That works because VirtualBox's default network, **NAT**, shares your PC's connection.
+- After you restored the snapshot, your test file was gone.
+- You can explain the difference between the host and the guest.
+
+## If it breaks
+
+- **"VT-x is disabled" or "AMD-V is disabled".** Virtualization is off. Go back to step 1.
+- **The VM is very slow.** Close other programs on the host. In the VM's settings, keep memory and processors in the green part of the slider.
+- **The Ubuntu installer starts again after you finished.** The ISO is still in the virtual drive. Shut down, open **Settings**, then **Storage**, and remove the disc.
+- **Your mouse is stuck in the VM.** Press the **host key**, which is the right Ctrl key on Windows.
+
+<Note title="TODO: not confirmed">
+The names on Task Manager's CPU page, and the default host key, come from general knowledge and not from an official page. Check them when you review this lab.
+</Note>

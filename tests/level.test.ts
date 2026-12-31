@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { nameProblem } from "@/lib/account/profile";
 import { levelOf, xpOf } from "@/lib/level";
-import { emptyLesson, emptyProgress, finishTask, mergeProgress } from "@/lib/progress/progress";
+import { emptyLesson, emptyProgress, finishTask, labIdOf, mergeProgress, toggleStep } from "@/lib/progress/progress";
 
 const day = "2026-01-01T00:00:00.000Z";
 
@@ -17,6 +17,10 @@ describe("XP", () => {
     const done = finishTask(emptyProgress, "c/one", day);
     expect(xpOf(mergeProgress(done, done))).toBe(30);
   });
+});
+
+it("gives no XP for labs", () => {
+  expect(xpOf(toggleStep(emptyProgress, labIdOf("one"), "step"))).toBe(0);
 });
 
 describe("levels", () => {

@@ -1,5 +1,5 @@
-export function ProgressBar({ label, done, total }: { label: string; done: number; total: number }) {
-  const text = `${done} of ${total} lessons complete`;
+export function ProgressBar({ label, done, total, unit = "lessons" }: { label: string; done: number; total: number; unit?: string }) {
+  const text = `${done} of ${total} ${unit} complete`;
   return (
     <div>
       <p className="text-sm text-muted tabular-nums">{text}</p>

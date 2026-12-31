@@ -1,0 +1,124 @@
+---
+title: "Diagnose and repair with Windows commands"
+stage: core-2
+order: 2
+summary: "Break the network on purpose, find the fault with commands, and repair Windows files."
+minutes: 60
+requirements:
+  memory: "12 GB in your PC. The virtual machine uses 4 GB."
+  disk: "Nothing extra after the Windows VM lab"
+  software: "Your CLIENT1 virtual machine"
+  cost: "Free"
+lessons:
+  - a-plus-core-2/windows-commands
+  - a-plus-core-2/windows-network-commands
+status: needs-review
+steps:
+  - id: open-admin
+    title: "Open an administrator terminal"
+    body: |
+      Start `CLIENT1` and sign in. Right-click the Start button and choose **Terminal (Admin)**, then **Yes**.
+
+      Some repairs need administrator rights. Always check that you're typing in the VM and not on your real PC.
+  - id: baseline
+    title: "Record what healthy looks like"
+    body: |
+      Run each command, and save the results in Notepad:
+
+      ```
+      ipconfig /all
+      ping 8.8.8.8
+      nslookup example.com
+      netstat -ano
+      ```
+
+      `netstat -ano` lists the PC's connections. The last column, the **PID**, is the number of the program that owns each one. You can look it up in Task Manager under **Details**.
+
+      You need a healthy copy, because you can't spot what's wrong if you don't know what's normal.
+  - id: break-dns
+    title: "Break DNS on purpose"
+    body: |
+      First, find the name of your network adapter:
+
+      ```
+      Get-NetAdapter
+      ```
+
+      It's usually `Ethernet`. This points the VM at a DNS server that doesn't exist:
+
+      ```
+      Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.0.2.1
+      Clear-DnsClientCache
+      ```
+
+      The address `192.0.2.1` is reserved for examples, so nothing will answer.
+  - id: find-fault
+    title: "Find the fault as if a user had called"
+    body: |
+      The ticket says: "The internet is down." Test from near to far:
+
+      ```
+      ping 8.8.8.8
+      ping example.com
+      nslookup example.com
+      ipconfig /all
+      ```
+
+      The address works, but the name doesn't. So the connection is fine and DNS is the problem. Compare the **DNS Servers** line with your healthy copy.
+  - id: fix-dns
+    title: "Fix it and prove it"
+    body: |
+      This tells the adapter to get its DNS server automatically again:
+
+      ```
+      Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ResetServerAddresses
+      Clear-DnsClientCache
+      nslookup example.com
+      ```
+
+      Then open a website. A fix isn't done until you've tested what the user was trying to do.
+  - id: repair-files
+    title: "Repair Windows system files"
+    body: |
+      Run these two, in this order. Each can take several minutes.
+
+      ```
+      DISM.exe /Online /Cleanup-Image /RestoreHealth
+      sfc /scannow
+      ```
+
+      **DISM** repairs the spare copy of Windows files, and needs the internet. Then **SFC** (System File Checker) uses that copy to replace damaged files. Write down the message that `sfc` ends with. Microsoft [explains each one](https://support.microsoft.com/en-us/windows/experience/backup-recovery/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files).
+  - id: check-disk
+    title: "Check the disk"
+    body: |
+      ```
+      chkdsk C: /scan
+      ```
+
+      This looks for errors while Windows is running. Plain `chkdsk` only reports. `chkdsk C: /f` also fixes, but it needs the disk to itself, so it offers to run at the next restart.
+---
+
+## Goal
+
+You'll practice a troubleshooting order: know what's normal, narrow down the fault, fix it, then prove it's fixed.
+
+## What you need
+
+The `CLIENT1` VM from [Install Windows in a VM](/roadmap/install-windows-vm). Take a snapshot before you start.
+
+Do this lab in the VM, not on your everyday PC, because you'll break its network settings.
+
+## Check your work
+
+- While DNS was broken, `ping 8.8.8.8` worked and `ping example.com` failed.
+- After the fix, `nslookup example.com` gives an address.
+- `sfc /scannow` ended with a message, and you know what it means.
+- You can explain why DISM comes before SFC.
+
+## If it breaks
+
+- **"You must be an administrator".** Close the window and open **Terminal (Admin)**.
+- **"No matching MSFT_DNSClientServerAddress objects found".** Your adapter has another name. Use the one that `Get-NetAdapter` shows.
+- **`tracert` shows only stars.** VirtualBox's default network doesn't handle it reliably. `ping` still works. Try `tracert` on your real PC, where it's safe.
+- **DISM fails.** Check that the VM is online, then try again.
+- **Nothing helps.** Restore your snapshot. That's what it's for.

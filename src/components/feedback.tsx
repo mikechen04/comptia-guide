@@ -9,7 +9,7 @@ import { primaryButton, secondaryButton } from "./button";
  * A "Report a mistake" link that opens a small form in place. Give it a question id when it's about one question,
  * and a page when the question belongs to a different page than this one.
  */
-export function ReportMistake({ questionId, page }: { questionId?: string; page?: string }) {
+export function ReportMistake({ questionId, page, on = "lesson" }: { questionId?: string; page?: string; on?: "lesson" | "lab" }) {
   const [state, setState] = useState<"closed" | "open" | "sent">("closed");
   const opener = useRef<HTMLButtonElement>(null);
   if (!signInAvailable) return null;
@@ -30,7 +30,7 @@ export function ReportMistake({ questionId, page }: { questionId?: string; page?
         onClick={() => setState(state === "open" ? "closed" : "open")}
         className="py-2.5 text-sm text-muted underline underline-offset-4 hover:text-ink"
       >
-        {questionId ? "Report a mistake in this question" : "Report a mistake in this lesson"}
+        {questionId ? "Report a mistake in this question" : `Report a mistake in this ${on}`}
       </button>
       {state === "open" && (
         <MessageBox

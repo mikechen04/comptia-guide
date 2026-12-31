@@ -1,0 +1,107 @@
+---
+title: "Fix common Outlook and Teams problems"
+stage: microsoft-365
+order: 2
+summary: "Cause four everyday problems on a free account, then find and fix each one."
+minutes: 60
+requirements:
+  memory: "Whatever your PC has"
+  disk: "Under 2 GB for the Outlook and Teams apps"
+  software: "Windows 10 or 11, the new Outlook, Teams, and a free personal Microsoft account"
+  cost: "Free. No card needed."
+lessons:
+  - a-plus-core-2/cloud-productivity
+status: needs-review
+steps:
+  - id: set-up
+    title: "Set up Outlook and Teams"
+    body: |
+      - Open the **new Outlook**, which [comes free with Windows](https://www.microsoft.com/en-us/microsoft-365/outlook/outlook-for-windows). Sign in with your free Microsoft account.
+      - Install the [free Teams app](https://www.microsoft.com/en-us/microsoft-teams/free) and sign in with the same account.
+
+      If you'd rather keep your own mailbox out of it, make a new account just for this lab.
+  - id: missing-email
+    title: "Ticket 1: emails are missing"
+    body: |
+      **Cause it.** Send yourself an email. In Outlook, right-click it, choose **Rules**, then **Create rule**, and pick a folder such as Archive. Send yourself another one.
+
+      **Now act as the technician.** The user says: "My emails aren't arriving." Check in this order:
+
+      1. **Junk Email**
+      2. The **Other** tab, if the inbox has Focused and Other
+      3. **Deleted Items**
+      4. The **Filter** above the message list. Set it to **All**.
+      5. **Rules**, under **Settings**, **Mail**, **Rules**
+      6. **Archive**
+
+      Delete the rule, send one more email, and check that it reaches the inbox. An unknown rule can also mean that someone broke into the account, so at work you'd ask who made it.
+  - id: auto-reply
+    title: "Ticket 2: everyone gets an out-of-office reply"
+    body: |
+      **Cause it.** Go to [Outlook.com](https://outlook.com), open **Settings**, **Accounts**, **Automatic replies**. Turn them on without an end date, and save.
+
+      **Act as the technician.** The user came back from vacation two weeks ago. Turn the replies off. Then write one sentence that tells the user how to stop this next time. Hint: look at **Send replies only during a time period**.
+  - id: stuck-email
+    title: "Ticket 3: an email won't send"
+    body: |
+      Try to attach a file bigger than 25 MB to an email, such as a long video. Write down the message that Outlook shows.
+
+      Then fix it the way you would for a user: put the file in **OneDrive**, Microsoft's online storage, and send a link. Microsoft suggests this for [attachments over 20 MB](https://support.microsoft.com/en-us/outlook/i-can-t-send-or-receive-messages-in-outlook).
+  - id: microphone
+    title: "Ticket 4: nobody can hear me in Teams"
+    body: |
+      **Cause it.** Open **Settings**, **Privacy & security**, **Microphone**, and turn off **Microphone access**. Start a Teams meeting on your own, and check whether your microphone works.
+
+      **Act as the technician.** Go from simple to deep:
+
+      1. Is the microphone muted in the meeting, or by a switch on the headset?
+      2. Did Teams pick the right microphone, in the meeting's audio settings?
+      3. Does Windows let apps use the microphone?
+      4. Is it muted in **Settings**, **System**, **Sound**?
+
+      Turn the access on again, restart Teams, and test. Microsoft has the [full list of checks](https://support.microsoft.com/en-us/teams/meetings/my-microphone-isn-t-working-in-microsoft-teams).
+  - id: cache
+    title: "Reset Teams"
+    body: |
+      When Teams behaves strangely, clearing its saved files often helps. This is called **clearing the cache**. Open **Settings**, **Apps**, **Installed apps**, find **Microsoft Teams**, and open **Advanced options** from its three dots. Choose **Reset**, then start Teams again.
+
+      It removes your settings in the app, so tell the user first. Microsoft [says not to do it](https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-administration/clear-teams-cache) for missing messages, because it deletes the logs that help find the cause.
+  - id: classic
+    title: "Learn the fixes for classic Outlook"
+    body: |
+      Many companies still use **classic Outlook**, the older program that comes with Office. You can't practice it on a free account, so learn the order from [Microsoft's page](https://support.microsoft.com/en-us/outlook/classic-outlook-not-responding-stuck-at-processing-stopped-working-or-freezes) and write it down:
+
+      1. Close Outlook. Open the Run box, and start it with `outlook.exe /safe`. **Safe mode** starts it without extras called **add-ins**.
+      2. Repair Office from **Control Panel**, **Programs and Features**.
+      3. Make a new **profile**, which is Outlook's saved account setup, from **Control Panel**, **Mail**.
+
+      If it works in safe mode, what does that tell you?
+---
+
+## Goal
+
+You'll fix four problems that fill help desk queues. You cause each one yourself, so you know for sure when you've found the reason.
+
+## What you need
+
+A free personal Microsoft account. You don't need a company account or a trial for any step.
+
+The free apps look a little different from the ones at work, but the problems and the order of checks are the same.
+
+## Check your work
+
+- A new email reaches your inbox, and the rule is gone.
+- Automatic replies are off.
+- Your microphone works in Teams again.
+- You can explain what safe mode proves. (If Outlook works in it, an add-in is probably the cause.)
+
+## If it breaks
+
+- **There's no Rules choice when you right-click.** You may be in classic Outlook. Look for the switch to the new Outlook, or use Outlook.com.
+- **The rule didn't move your test email.** Send it from a different address, or check who the rule looks for.
+- **Teams asks for a work account.** You opened a version for work or school. Choose to sign in with a personal account.
+- **Teams still can't use the microphone.** Close every app and restart the PC. Then check that the microphone isn't turned off in **Sound**.
+
+<Note title="TODO: not confirmed">
+The exact attachment limit for free Outlook accounts isn't on the page that this lab links to. Microsoft only documents the rules menu for the new Outlook app, so the menus on Outlook.com may differ. The Teams reset steps are from the page for the work version. Check these when you review this lab.
+</Note>

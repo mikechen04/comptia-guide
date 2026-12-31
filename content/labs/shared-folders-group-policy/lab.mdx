@@ -1,0 +1,111 @@
+---
+title: "Shared folders and Group Policy"
+stage: active-directory
+order: 4
+summary: "Share a folder with one team, connect it as a drive automatically, and set a rule for everyone."
+minutes: 75
+requirements:
+  memory: "16 GB in your PC. Two virtual machines run at once and use 8 GB."
+  disk: "Nothing extra after the earlier labs"
+  software: "Your DC1 and CLIENT1 virtual machines"
+  cost: "Free"
+lessons:
+  - a-plus-core-2/defender-firewall-active-directory
+status: needs-review
+steps:
+  - id: folder
+    title: "Create the folder and set file permissions"
+    body: |
+      On `DC1`, open **PowerShell** as administrator:
+
+      ```
+      New-Item -ItemType Directory -Path "C:\Shares\Sales"
+      Set-Content -Path "C:\Shares\Sales\prices.txt" -Value "Price list"
+      icacls "C:\Shares\Sales" /grant "LAB\Sales:(OI)(CI)M"
+      ```
+
+      The last line gives the `Sales` group **Modify** (`M`). `(OI)(CI)` means files and folders inside get the same.
+
+      In a real company, shared files go on a separate file server. One server keeps your lab small.
+  - id: share
+    title: "Share it with the Sales group"
+    body: |
+      ```
+      New-SmbShare -Name "Sales" -Path "C:\Shares\Sales" -ChangeAccess "LAB\Sales" -FullAccess "LAB\Domain Admins"
+      Get-SmbShareAccess -Name "Sales"
+      ```
+
+      A shared folder has two locks: **share permissions** for the network, and **NTFS permissions** on the files. A person needs to get through both, so the stricter one wins.
+  - id: test-share
+    title: "Test it as two people"
+    body: |
+      On `CLIENT1`, sign in as `LAB\areyes`, who is in Sales. Open File Explorer and type `\\DC1\Sales` in the address bar. Open the file and change it.
+
+      Sign out, and sign in as `LAB\pshah`, who isn't in Sales. The same address should be refused.
+  - id: gpo
+    title: "Create a Group Policy that connects the drive"
+    body: |
+      **Group Policy** sends settings to users and PCs. One set of rules is a **GPO** (Group Policy Object).
+
+      1. On `DC1`, open **Group Policy Management**. Right-click the `Staff` OU and choose **Create a GPO in this domain, and Link it here**. Name it `Staff settings`.
+      2. Right-click it and choose **Edit**.
+      3. Open **User Configuration**, **Preferences**, **Windows Settings**. Right-click **Drive Maps**, then **New**, then **Mapped Drive**.
+      4. Set **Action** to **Update**, **Location** to `\\DC1\Sales`, tick **Reconnect**, and choose the letter `S`.
+  - id: target
+    title: "Send the drive only to Sales"
+    body: |
+      In the same window, open the **Common** tab. Tick **Item-level targeting** and click **Targeting**. Choose **New Item**, then **Security Group**, and pick `LAB\Sales`. Click **OK** until it closes.
+
+      Everyone in `Staff` gets this policy, but only people in Sales get the drive.
+  - id: rule
+    title: "Add a rule for all staff"
+    body: |
+      In the same GPO, open **User Configuration**, **Policies**, **Administrative Templates**, **Control Panel**. Open **Prohibit access to Control Panel and PC settings**, set it to **Enabled**, and click **OK**.
+
+      Some companies do this so that users can't change settings by accident.
+  - id: apply
+    title: "Apply it and read the report"
+    body: |
+      On `CLIENT1`, sign in as `LAB\areyes` and run:
+
+      ```
+      gpupdate /force
+      ```
+
+      Sign out and in again. The `S:` drive should be in File Explorer, and Settings should refuse to open. Then run:
+
+      ```
+      gpresult /r
+      ```
+
+      It lists the policies that reached this user. Look for `Staff settings`. This command is the fastest way to answer "Why didn't my policy work?"
+  - id: undo
+    title: "Turn the rule off again"
+    body: |
+      Set **Prohibit access to Control Panel and PC settings** back to **Not Configured**, so it doesn't get in your way later. Run `gpupdate /force` on the PC and check that Settings opens.
+---
+
+## Goal
+
+You'll give one team a shared drive that appears by itself when they sign in. Then you'll see how one rule reaches every user.
+
+## What you need
+
+Both VMs and the users from [Create users and groups](/roadmap/users-groups-passwords), running on the `adlab` network.
+
+Microsoft documents [New-SmbShare](https://learn.microsoft.com/en-us/powershell/module/smbshare/new-smbshare) and [drive maps in Group Policy](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581924%28v=ws.11%29).
+
+## Check your work
+
+- Ana gets an `S:` drive when she signs in. Priya doesn't.
+- Ana can change `prices.txt`. Priya can't open `\\DC1\Sales`.
+- `gpresult /r` as Ana lists `Staff settings`.
+- You can explain which permission wins when share and NTFS permissions differ.
+
+## If it breaks
+
+- **`\\DC1\Sales` can't be found.** Check that `DC1` is running and that `ping DC1` works from the PC. If ping by name fails, check DNS.
+- **Ana gets "access denied".** She joined the group after signing in. Sign out fully and in again.
+- **The policy isn't in `gpresult`.** The user must be inside the `Staff` OU. A GPO linked to an OU doesn't reach people outside it.
+- **The policy is listed, but there's no drive.** Check the targeting, and that the location has two backslashes at the start.
+- **`gpresult` shows nothing about the computer.** That part needs an administrator terminal. You only need the user part.

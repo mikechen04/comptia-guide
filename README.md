@@ -42,6 +42,18 @@ When you're ready, try a full practice exam under **Mock Exams**. There are thre
 
 The score out of 900 is an estimate, because CompTIA doesn't publish how it works out the real one.
 
+## Follow the roadmap to a job
+
+The **Roadmap** goes from zero to ready for an entry-level IT job, in six stages: Core 1, Core 2, Active Directory, Microsoft 365, ticketing, and a portfolio project. Nothing is locked, so start anywhere.
+
+It adds 16 **hands-on labs** that you do on your own computer. You build a small company network in virtual machines, fix it when it breaks, and publish your work on GitHub.
+
+- **Free to do.** No lab needs a credit card. Each one says how much memory, disk space and time it takes.
+- **Safe for your home network.** The company network runs on a private one of its own.
+- **Tick off steps as you go.** A lab is complete when every step is ticked. Labs don't earn XP.
+
+The biggest labs need a PC with 16 GB of memory. The Windows ones don't run on Apple silicon Macs.
+
 ## Keep track of your progress
 
 - **Pick up where you left off.** The dashboard shows your next lesson.
@@ -57,7 +69,7 @@ Your progress is saved in your browser, so clearing your browser data erases it.
 
 ## Good to know
 
-- **Lessons marked "Needs review"** haven't been checked by a person yet, so they may have mistakes. Compare them with the videos and the official CompTIA exam objectives.
+- **Lessons and labs marked "Needs review"** haven't been checked by a person yet, so they may have mistakes. Compare them with the videos and the official CompTIA exam objectives.
 - **The quiz and mock exam questions are original.** They're for practice and aren't real exam questions.
 
 ---
@@ -125,6 +137,14 @@ No code changes needed. The site finds content by looking at folders, and the bu
 
 **A mock exam** is a file in `content/<cert>/` named `mock-exam-<number>.json`. Copy an existing one. Questions are `choice` (list two or three `answers` for a "Choose two"), `match` or `order`. Keep the number of questions per domain in line with the weights in `cert.json`.
 
+**A lab** is a folder in `content/labs/`. The folder name becomes the URL, under `/roadmap/`.
+
+- `lab.mdx`: details and `steps` at the top, then four headings in this order: Goal, What you need, Check your work, If it breaks. `stage` is an id from `content/roadmap.json`. `lessons` lists related lessons, and each of them links back to the lab.
+- `write-up.md`: the template that people copy into GitHub.
+- Mark anything you couldn't confirm in official docs with `<Note title="TODO: not confirmed">`. Search for `TODO` to find what's left to check.
+
+**A roadmap stage** is an entry in `content/roadmap.json`. Give it a `cert` to include that cert's lessons.
+
 **Lesson status**
 
 | Status | Meaning |
@@ -137,7 +157,7 @@ No code changes needed. The site finds content by looking at folders, and the bu
 
 - Write everything yourself, based on the official CompTIA objectives. Don't copy from Professor Messer or use real exam questions.
 - Only use a YouTube ID you've confirmed on the official channel. Otherwise set `youtubeId: "TODO"`.
-- Don't rename a lesson folder or change question ids after people have used them. Saved progress refers to both.
+- Don't rename a lesson or lab folder, or change question or step ids, after people have used them. Saved progress refers to them.
 
 </details>
 
@@ -148,6 +168,7 @@ No code changes needed. The site finds content by looking at folders, and the bu
 - `src/app/sitemap.ts` and `src/app/robots.ts`: help search engines find the pages. New lessons, exams and certs join the sitemap by themselves. The main address is `url` in `src/lib/site.ts`, so change it there if the site moves.
 - `src/lib/content/`: finds and checks the content files with Zod.
 - `src/lib/progress/`: progress rules, merging, and saving in the browser.
+- **Lab progress** is saved with the lessons, under `labs/<folder name>`, so it needs no table of its own. Only the ticked steps are saved, with no dates. XP is counted from dates, both in `level.ts` and in the leaderboard's SQL, so labs earn none. Saving a date for a lab would give it XP.
 - `src/lib/review.ts`: missed questions, practice and domain scores, all worked out from saved attempts. A practice answer is saved as an attempt under `practice:<quiz id>`, so it syncs and erases like the rest. It gives no XP and doesn't change domain scores.
 - `src/lib/exam.ts` and `src/lib/exam-draft.ts`: mock exam scoring, and the exam in progress. Results are saved as quiz attempts, so they sync the same way.
 - `src/lib/account/`: sign-in, and syncing with Supabase.

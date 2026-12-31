@@ -1,0 +1,108 @@
+---
+title: "Install Windows in a VM"
+stage: core-2
+order: 1
+summary: "Do a clean Windows 11 install, the way you would on a customer's new PC."
+minutes: 90
+requirements:
+  memory: "12 GB in your PC, or 16 GB if you'll do the Active Directory labs. The virtual machine uses 4 GB."
+  disk: "About 80 GB: the download, plus up to 64 GB for the virtual machine"
+  software: "VirtualBox and the Windows 11 Enterprise evaluation"
+  cost: "Free for 90 days. You fill in a registration form. No product key is needed."
+lessons:
+  - a-plus-core-2/installing-and-upgrading
+status: needs-review
+steps:
+  - id: download
+    title: "Download the Windows 11 Enterprise evaluation"
+    body: |
+      Open [Microsoft's download page](https://www.microsoft.com/en-us/evalcenter/download-windows-11-enterprise) and register. Choose the **ISO, 64-bit edition**, in English. Not the LTSC one.
+
+      An **evaluation** is a full trial. This one lasts 90 days from when you install it. Use Enterprise because it can join a company domain, which you'll do in a later lab. Windows Home can't.
+  - id: create-vm
+    title: "Create the virtual machine"
+    body: |
+      In VirtualBox, click **New** and set:
+
+      - **Name:** `CLIENT1`
+      - **ISO Image:** the Windows file
+      - **OS version:** Windows 11 (64-bit)
+      - **Unattended installation:** turn it off
+      - **Base Memory:** 4096 MB
+      - **Processors:** 2
+      - **Disk size:** 64 GB. The file starts small and grows.
+  - id: requirements
+    title: "Check the Windows 11 requirements"
+    body: |
+      Windows 11 needs [4 GB of memory, 64 GB of storage, UEFI with Secure Boot, and TPM 2.0](https://www.microsoft.com/en-us/windows/windows-11-specifications).
+
+      - **UEFI** is the modern startup software in a PC.
+      - **Secure Boot** only lets trusted systems start.
+      - A **TPM** is a security chip that protects keys and passwords.
+
+      Select the VM, open **Settings**, then **System**, then **Motherboard**. Check that **TPM Version** is 2.0 and that **UEFI** and **Secure Boot** are on. VirtualBox imitates all three.
+  - id: install
+    title: "Install Windows"
+    body: |
+      Start the VM. Press a key right away if it says "Press any key to boot from CD or DVD". Then:
+
+      1. Choose your language and keyboard.
+      2. Choose to install Windows, and accept the license terms.
+      3. Choose the empty 64 GB disk, and continue. You don't need to make partitions, because Windows makes its own.
+
+      The VM restarts a few times. Don't press a key when it asks again about the CD, or setup will start over.
+  - id: first-account
+    title: "Create the first account"
+    body: |
+      When Windows asks how to set up the PC, choose **work or school**. Then look for **Sign-in options** and **Domain join instead**. It makes a **local account**, which exists only on this PC. Use the name `labadmin` and a password you'll remember.
+
+      If you don't see that choice, sign in with a Microsoft account. That's what Microsoft's page says the evaluation needs. You can make local accounts later.
+  - id: activate
+    title: "Check activation, and note the end date"
+    body: |
+      Leave the VM online for a few minutes. Then open **Settings**, **System**, **Activation**, and check that Windows is active.
+
+      Press the Windows key and R, and type `winver`. Write down the date the evaluation ends. After that date, or if it was never activated, the desktop turns black and [the PC shuts down every hour](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-11-enterprise).
+  - id: updates
+    title: "Update Windows and install Guest Additions"
+    body: |
+      Open **Settings**, then **Windows Update**, and install everything. Restart and check again until nothing is left.
+
+      Then install **Guest Additions**, VirtualBox's drivers for the screen and mouse. In the VM window, open **Devices** and choose **Insert Guest Additions CD Image**. In File Explorer, open the CD, run `VBoxWindowsAdditions.exe`, and restart.
+  - id: snapshot
+    title: "Rename the PC and take a snapshot"
+    body: |
+      Open **Settings**, **System**, **About**, and choose **Rename this PC**. Name it `CLIENT1` and restart.
+
+      Shut the VM down. In VirtualBox, open its **Snapshots** and take one called `clean install`. You'll come back to it in the next two labs.
+---
+
+## Goal
+
+You'll do a **clean install**, which means Windows on an empty disk. It's one of the most common jobs for a new technician.
+
+## What you need
+
+- VirtualBox, from [Make your first virtual machine](/roadmap/first-virtual-machine).
+- A Windows, Linux or Intel Mac computer. This download is for Intel and AMD processors, so an Apple silicon Mac can't run it.
+- An email address for Microsoft's registration form.
+
+The 90 days start when you install, not when you download. If you plan to do the Active Directory labs, do them within that time.
+
+## Check your work
+
+- `winver` says Windows 11 Enterprise Evaluation, and shows an end date.
+- **Settings**, **System**, **Activation** says Windows is active.
+- Windows Update finds nothing more.
+- The PC's name is `CLIENT1`, and you have a snapshot.
+
+## If it breaks
+
+- **"This PC can't run Windows 11".** The VM is missing TPM 2.0, Secure Boot, memory or disk space. Shut it down and check step 3.
+- **It says no bootable device was found.** You missed "Press any key". Restart the VM, click inside its window, and press a key.
+- **Setup starts over after a restart.** You pressed a key at the CD message. Shut down, remove the ISO under **Settings**, **Storage**, and start again.
+- **The desktop is black and the VM keeps shutting down.** The trial ended, or it wasn't activated. Put it online to activate. If the 90 days are over, install it again.
+
+<Note title="TODO: not confirmed">
+Microsoft's page says setup needs a Microsoft account. People on Microsoft's own forum report that "Domain join instead" works, but Microsoft doesn't document it. The exact download size isn't on Microsoft's page either. Check both when you review this lab.
+</Note>

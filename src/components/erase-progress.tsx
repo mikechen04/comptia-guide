@@ -26,7 +26,7 @@ export function EraseProgress() {
         }}
       >
         <p>
-          This removes your finished lessons, quiz and exam results, missed questions, XP and level
+          This removes your finished lessons, lab steps, quiz and exam results, missed questions, XP and level
           {signedIn ? " on every device. Your account and profile stay." : " from this browser."}
         </p>
         <p className="mt-3">You can&apos;t undo this.</p>

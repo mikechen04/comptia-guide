@@ -1,0 +1,103 @@
+---
+title: "Publish the labs as one GitHub project"
+stage: portfolio
+order: 1
+summary: "Turn your notes into a portfolio that a hiring manager can read in two minutes."
+minutes: 120
+requirements:
+  memory: "Whatever your PC has"
+  disk: "Under 1 GB for screenshots"
+  software: "A web browser and a free GitHub account"
+  cost: "Free. No card needed."
+lessons:
+  - a-plus-core-2/tickets-assets-documents
+status: needs-review
+steps:
+  - id: choose
+    title: "Choose your best labs"
+    body: |
+      Pick four to six labs that match the job you want. For a help desk job, these say the most: the domain, users and passwords, shared folders and Group Policy, the PowerShell script, and the five tickets.
+
+      A few good write-ups beat sixteen thin ones.
+  - id: clean
+    title: "Remove private details"
+    body: |
+      Go through every note and screenshot. Take out:
+
+      - passwords, even from the lab
+      - your public IP address, Wi-Fi name and MAC addresses
+      - serial numbers and license keys
+      - real names, emails and anything from a real workplace
+
+      Crop screenshots, or cover the private part with a solid box. Blur can sometimes be undone. GitHub keeps old versions, so deleting something later may not remove it.
+  - id: create-repo
+    title: "Create the repository"
+    body: |
+      **GitHub** is a website for sharing projects. A **repository** (repo) is one project's folder. Sign up at [github.com](https://github.com/), then [create a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository):
+
+      1. Open the **+** menu at the top right, and choose **New repository**.
+      2. Name it `it-home-lab`.
+      3. Make it **public**, so employers can open it.
+      4. Add a **README**, the page that people see first.
+      5. Click **Create repository**.
+  - id: add-labs
+    title: "Add one page for each lab"
+    body: |
+      In your repo, choose **Add file**, then **Create new file**. Type a name with a folder, such as `active-directory/build-the-domain.md`. The `/` makes the folder.
+
+      Paste your write-up and commit it. **Commit** means "save this version". The write-ups use **Markdown**, a simple way to format text: `#` makes a heading, and `-` makes a list.
+  - id: screenshots
+    title: "Add screenshots that prove something"
+    body: |
+      Choose **Add file**, then **Upload files**, and drag your pictures into a folder called `images`. [Each file can be up to 25 MB](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository) in the browser.
+
+      Show one in a page inside the `active-directory` folder like this:
+
+      ```
+      ![Ana's S: drive appears after she signs in](../images/s-drive.png)
+      ```
+
+      The words in brackets describe the picture for people who can't see it. One screenshot of the result is better than ten of the installer.
+  - id: readme
+    title: "Write the README"
+    body: |
+      Use the template under **Write it up**, and delete every line that isn't true for you. Put the most important thing first: what you built, and what it shows that you can do.
+
+      Be honest that it's a home lab. "I built a test domain at home" is strong. Making it sound like a job isn't, and an interviewer will find out.
+  - id: review
+    title: "Test it as a stranger"
+    body: |
+      Open your repo in a private browser window and on your phone. Click every link. Then ask someone to read the README for two minutes and tell you what you can do. If they can't, make it shorter.
+  - id: share
+    title: "Use it in your job search"
+    body: |
+      1. **Pin** the repo on your GitHub profile.
+      2. Add the link to your resume and LinkedIn.
+      3. Write one resume line, such as: "Built a Windows Server domain in a home lab, automated new accounts with PowerShell, and documented five support tickets."
+      4. Practice telling one story out loud: what broke, how you found the cause, and how you fixed it. Keep it under two minutes.
+---
+
+## Goal
+
+You'll finish with one link that shows an employer what you can do. When you don't have job experience yet, this is the next best proof.
+
+## What you need
+
+Your write-ups and screenshots from the other labs. If you skipped the write-ups, start with your two favorite labs.
+
+GitHub's own guide for beginners is [Hello World](https://docs.github.com/en/get-started/using-github/hello-world).
+
+## Check your work
+
+- The repo opens in a private window, without signing in.
+- The README says what you built in its first two lines.
+- Every link and picture works.
+- There are no passwords, private addresses or real people's details.
+- You can explain everything in it without notes. If you can't, do that lab again.
+
+## If it breaks
+
+- **A picture doesn't show.** Check the path and the spelling. Capital letters count on GitHub.
+- **The page is one long block of text.** Markdown needs an empty line between paragraphs, and a space after `#`.
+- **You published something private.** If it's a password that you use anywhere, change it right away. For the rest, the simplest fix is to delete the repo and make a new one.
+- **People see "404".** The repo is private. Change it to public in the repo's settings.

@@ -1,0 +1,117 @@
+---
+title: "Work 5 realistic tickets using the AD lab"
+stage: ticketing
+order: 2
+summary: "Break your own network five ways, then fix each one and write it up like a pro."
+minutes: 120
+requirements:
+  memory: "16 GB in your PC. DC1 and CLIENT1 use 8 GB, so close the Ubuntu VM while they run."
+  disk: "Nothing extra after the earlier labs"
+  software: "Your DC1, CLIENT1 and ubuntu-lab virtual machines"
+  cost: "Free"
+lessons:
+  - a-plus-core-2/tickets-assets-documents
+  - a-plus-core-2/defender-firewall-active-directory
+status: needs-review
+steps:
+  - id: open-tickets
+    title: "Open all five tickets"
+    body: |
+      Start `ubuntu-lab`. In osTicket, open these as the user, using the user's own words:
+
+      | # | From | Issue summary |
+      |---|---|---|
+      | 1 | Ana Reyes | I forgot my password |
+      | 2 | Ben Cole | My account keeps locking |
+      | 3 | Priya Shah, manager | New hire on Monday: Leo Grant, Sales |
+      | 4 | Ben Cole | I can't open the Sales folder anymore |
+      | 5 | Ana Reyes | My PC says it can't find the company network |
+
+      Then set each ticket's **priority**. Ask two things: how many people are affected, and can they still work? Write one line about why you ranked them that way.
+
+      The help desk VM and the Windows VMs aren't connected, on purpose. You read the ticket in one and do the work in the other. If your PC has 16 GB, shut Ubuntu down while you work, and start it again to update the tickets.
+  - id: password
+    title: "Ticket 1: a forgotten password"
+    body: |
+      - **Check first:** how do you know it's really Ana? Write your answer in an internal note.
+      - **Fix:** reset the password on `DC1`, and make her change it at the next sign-in.
+      - **Prove it:** sign in as Ana on `CLIENT1`.
+      - **Reply:** tell her what to do next. Never put a password in a ticket, because other people can read it.
+  - id: lockout
+    title: "Ticket 2: an account that keeps locking"
+    body: |
+      **Break it:** type Ben's password wrong on `CLIENT1` until he's locked out.
+
+      Unlock him on `DC1`. But "keeps locking" means that something is still trying his old password. Write three questions that would help you find it. For example, did he change his password lately? Does his phone still have the old one?
+  - id: new-hire
+    title: "Ticket 3: a new hire"
+    body: |
+      Create Leo Grant (`lgrant`) in the `Staff` OU and add him to `Sales`. You can use your PowerShell script, or do it by hand.
+
+      Sign in as Leo and check that he gets the `S:` drive. Then turn what you did into an **onboarding checklist** in the ticket, so the next hire takes half the time.
+  - id: access
+    title: "Ticket 4: a folder that stopped opening"
+    body: |
+      **Break it:** on `DC1`, take Ben out of the group:
+
+      ```
+      Remove-ADGroupMember -Identity Sales -Members bcole -Confirm:$false
+      ```
+
+      Sign Ben out and in, and see the error. Then find the cause without guessing. Which groups is he in?
+
+      ```
+      Get-ADPrincipalGroupMembership -Identity bcole | Select-Object Name
+      ```
+
+      Before you put him back, ask who approves access to Sales. At work, somebody may have removed him for a reason. Then add him, and remind him to sign out and in.
+  - id: network
+    title: "Ticket 5: a PC that can't find the domain"
+    body: |
+      **Break it:** on `CLIENT1`, in an administrator terminal:
+
+      ```
+      Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.99
+      Clear-DnsClientCache
+      ```
+
+      Work from near to far: `ipconfig /all`, `ping 10.10.10.10`, then `nslookup lab.test`. The server answers by address, but not by name. You've seen this before. Fix the DNS address, and prove it with `nslookup` and `gpupdate`.
+  - id: close
+    title: "Write up and close all five"
+    body: |
+      In osTicket, give each ticket an **internal note** with the cause, the fix and how you tested it. Add a **reply** in plain words. Then close it.
+
+      Read your notes again as if you were the next technician. Could you fix the same problem in half the time?
+  - id: article
+    title: "Write one knowledge base article"
+    body: |
+      Pick the problem that would come back most often. Write a short article that a **user** could follow without you. Use numbered steps and no technical words that you don't explain.
+---
+
+## Goal
+
+You'll work like a help desk technician: read, rank, check, fix, test and write it down. Good notes are what interviewers and team leads notice.
+
+## What you need
+
+- osTicket from [Set up osTicket](/roadmap/set-up-osticket).
+- The domain, users, shared folder and `S:` drive from the [Active Directory labs](/roadmap#active-directory).
+
+Take a snapshot of `DC1` and `CLIENT1` together before you start, with both shut down.
+
+The Windows VMs stay on the private `adlab` network, so nothing you break here can reach your home Wi-Fi.
+
+## Check your work
+
+- All five tickets are closed, each with a note and a reply.
+- Every note says the cause, the fix and the test.
+- No ticket contains a password.
+- Ben can open the Sales folder, and `CLIENT1` finds `lab.test`.
+- Your article makes sense to someone who isn't technical. Ask a friend to read it.
+
+## If it breaks
+
+- **Ben never gets locked out.** Check that you set the lockout threshold in [the users lab](/roadmap/users-groups-passwords).
+- **Ben can still open the folder after you removed him.** He's still signed in with his old groups. Sign out fully.
+- **The PC lets you sign in even though DNS is broken.** Windows remembers people who signed in before, so it can let them in without the server. That's normal, and it can hide the real problem.
+- **You broke something and can't fix it.** Restore both Windows VMs to the snapshot. Restoring only one can break the PC's trust with the domain.
