@@ -3,7 +3,7 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { primaryButton } from "@/components/button";
 import type { Exam } from "@/lib/content/schema";
-import { isAnswered, scoreExam } from "@/lib/exam";
+import { isAnswered, isPbqExam, scoreExam } from "@/lib/exam";
 import { parseDraft, readDraftText, subscribeToDrafts, writeDraft, type Draft } from "@/lib/exam-draft";
 import { newId } from "@/lib/new-id";
 import { addExamAttempt } from "@/lib/progress/progress";
@@ -73,12 +73,18 @@ export function MockExam({ examId, exam, domains, lessons }: Props) {
     );
   }
 
+  const pbq = isPbqExam(exam.questions);
   return (
     <>
       <ul className="mt-8 max-w-2xl list-disc space-y-2 pl-5 text-muted">
         <li>The clock keeps running if you close the page. Your answers are kept in this browser.</li>
         <li>You can skip questions, flag them and come back. A blank answer counts as wrong.</li>
-        <li>Questions with several parts need every part right.</li>
+        <li>
+          {pbq
+            ? "You get a point for each right setting, even if the rest of the question is wrong."
+            : "Questions with several parts need every part right."}
+        </li>
+        {pbq && <li>Some screens have a command line. Type help to see which commands work there.</li>}
         <li>You see the answers and explanations at the end.</li>
       </ul>
       <button type="button" onClick={start} className={`${primaryButton} mt-8`}>

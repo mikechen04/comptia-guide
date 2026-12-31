@@ -1,0 +1,1873 @@
+{
+  "title": "PBQ exam 2",
+  "status": "needs-review",
+  "minutes": 45,
+  "passingScore": 675,
+  "questions": [
+    {
+      "id": "laptop-parts",
+      "type": "simulation",
+      "objective": "1.1",
+      "prompt": "A laptop needs a bigger drive and more memory. Choose the right parts, put the work in order, and explain the problem that shows up afterward.",
+      "explanation": "Match parts by size and by interface. Inside a laptop, the battery comes off before you touch any part and goes back on last.",
+      "screens": [
+        {
+          "id": "specs",
+          "name": "Laptop manual",
+          "table": {
+            "columns": [
+              "Slot",
+              "What fits"
+            ],
+            "rows": [
+              [
+                "Storage",
+                "M.2 2280, PCIe NVMe only"
+              ],
+              [
+                "Memory",
+                "2 SODIMM slots, DDR5"
+              ],
+              [
+                "Wireless",
+                "M.2 card with two antenna wires"
+              ],
+              [
+                "Battery",
+                "Internal, one connector on the board"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "parts",
+          "name": "Parts",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Drive",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "2.5-inch SATA SSD, 1 TB"
+                },
+                {
+                  "id": "b",
+                  "text": "M.2 2242 NVMe SSD, 1 TB"
+                },
+                {
+                  "id": "c",
+                  "text": "M.2 2280 NVMe SSD, 1 TB"
+                },
+                {
+                  "id": "d",
+                  "text": "M.2 2280 SATA SSD, 1 TB"
+                }
+              ],
+              "answer": "c",
+              "why": "It has to match the length (2280 is 22 mm wide and 80 mm long) and the interface (NVMe, not SATA)."
+            },
+            {
+              "id": "f2",
+              "label": "Memory",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "DDR4 SODIMM, 2 x 16 GB"
+                },
+                {
+                  "id": "b",
+                  "text": "DDR5 DIMM, 2 x 16 GB"
+                },
+                {
+                  "id": "c",
+                  "text": "DDR5 SODIMM, 2 x 16 GB"
+                }
+              ],
+              "answer": "c",
+              "why": "Laptops with memory slots use the short SODIMM. DDR4 has its notch in a different place and won't fit."
+            }
+          ]
+        },
+        {
+          "id": "work",
+          "name": "Order of work",
+          "fields": [
+            {
+              "id": "f3",
+              "label": "Step 1",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Back up the files"
+                },
+                {
+                  "id": "b",
+                  "text": "Disconnect the battery inside the case"
+                },
+                {
+                  "id": "c",
+                  "text": "Open the case"
+                },
+                {
+                  "id": "d",
+                  "text": "Power on and check that UEFI sees the new parts"
+                },
+                {
+                  "id": "e",
+                  "text": "Reconnect the battery and close the case"
+                },
+                {
+                  "id": "f",
+                  "text": "Shut down and unplug the charger"
+                },
+                {
+                  "id": "g",
+                  "text": "Swap the drive and memory"
+                }
+              ],
+              "answer": "a",
+              "why": "Do this while the laptop still runs."
+            },
+            {
+              "id": "f4",
+              "label": "Step 2",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Back up the files"
+                },
+                {
+                  "id": "b",
+                  "text": "Disconnect the battery inside the case"
+                },
+                {
+                  "id": "c",
+                  "text": "Open the case"
+                },
+                {
+                  "id": "d",
+                  "text": "Power on and check that UEFI sees the new parts"
+                },
+                {
+                  "id": "e",
+                  "text": "Reconnect the battery and close the case"
+                },
+                {
+                  "id": "f",
+                  "text": "Shut down and unplug the charger"
+                },
+                {
+                  "id": "g",
+                  "text": "Swap the drive and memory"
+                }
+              ],
+              "answer": "f",
+              "why": "Turn off the power before you open anything."
+            },
+            {
+              "id": "f5",
+              "label": "Step 3",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Back up the files"
+                },
+                {
+                  "id": "b",
+                  "text": "Disconnect the battery inside the case"
+                },
+                {
+                  "id": "c",
+                  "text": "Open the case"
+                },
+                {
+                  "id": "d",
+                  "text": "Power on and check that UEFI sees the new parts"
+                },
+                {
+                  "id": "e",
+                  "text": "Reconnect the battery and close the case"
+                },
+                {
+                  "id": "f",
+                  "text": "Shut down and unplug the charger"
+                },
+                {
+                  "id": "g",
+                  "text": "Swap the drive and memory"
+                }
+              ],
+              "answer": "c",
+              "why": "The battery is inside, so the case comes first."
+            },
+            {
+              "id": "f6",
+              "label": "Step 4",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Back up the files"
+                },
+                {
+                  "id": "b",
+                  "text": "Disconnect the battery inside the case"
+                },
+                {
+                  "id": "c",
+                  "text": "Open the case"
+                },
+                {
+                  "id": "d",
+                  "text": "Power on and check that UEFI sees the new parts"
+                },
+                {
+                  "id": "e",
+                  "text": "Reconnect the battery and close the case"
+                },
+                {
+                  "id": "f",
+                  "text": "Shut down and unplug the charger"
+                },
+                {
+                  "id": "g",
+                  "text": "Swap the drive and memory"
+                }
+              ],
+              "answer": "b",
+              "why": "The board still has power until the battery is off."
+            },
+            {
+              "id": "f7",
+              "label": "Step 5",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Back up the files"
+                },
+                {
+                  "id": "b",
+                  "text": "Disconnect the battery inside the case"
+                },
+                {
+                  "id": "c",
+                  "text": "Open the case"
+                },
+                {
+                  "id": "d",
+                  "text": "Power on and check that UEFI sees the new parts"
+                },
+                {
+                  "id": "e",
+                  "text": "Reconnect the battery and close the case"
+                },
+                {
+                  "id": "f",
+                  "text": "Shut down and unplug the charger"
+                },
+                {
+                  "id": "g",
+                  "text": "Swap the drive and memory"
+                }
+              ],
+              "answer": "g",
+              "why": "It's now safe to touch the parts."
+            },
+            {
+              "id": "f8",
+              "label": "Step 6",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Back up the files"
+                },
+                {
+                  "id": "b",
+                  "text": "Disconnect the battery inside the case"
+                },
+                {
+                  "id": "c",
+                  "text": "Open the case"
+                },
+                {
+                  "id": "d",
+                  "text": "Power on and check that UEFI sees the new parts"
+                },
+                {
+                  "id": "e",
+                  "text": "Reconnect the battery and close the case"
+                },
+                {
+                  "id": "f",
+                  "text": "Shut down and unplug the charger"
+                },
+                {
+                  "id": "g",
+                  "text": "Swap the drive and memory"
+                }
+              ],
+              "answer": "e",
+              "why": "The laptop needs the battery back before the test."
+            },
+            {
+              "id": "f9",
+              "label": "Step 7",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Back up the files"
+                },
+                {
+                  "id": "b",
+                  "text": "Disconnect the battery inside the case"
+                },
+                {
+                  "id": "c",
+                  "text": "Open the case"
+                },
+                {
+                  "id": "d",
+                  "text": "Power on and check that UEFI sees the new parts"
+                },
+                {
+                  "id": "e",
+                  "text": "Reconnect the battery and close the case"
+                },
+                {
+                  "id": "f",
+                  "text": "Shut down and unplug the charger"
+                },
+                {
+                  "id": "g",
+                  "text": "Swap the drive and memory"
+                }
+              ],
+              "answer": "d",
+              "why": "Check the parts before you put Windows and the files back."
+            }
+          ]
+        },
+        {
+          "id": "after",
+          "name": "Afterward",
+          "output": "User, one day later:\n\"It's fast now, but Wi-Fi only works right next to the router.\nIt was fine before you opened it.\"",
+          "fields": [
+            {
+              "id": "f10",
+              "label": "Most likely cause",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "An antenna wire came off the wireless card"
+                },
+                {
+                  "id": "b",
+                  "text": "The new memory is too slow"
+                },
+                {
+                  "id": "c",
+                  "text": "The router needs new firmware"
+                },
+                {
+                  "id": "d",
+                  "text": "The SSD uses the same radio channel"
+                }
+              ],
+              "answer": "a",
+              "why": "The antenna wires run around the screen and clip onto the card. They pop off easily during repairs, and the signal gets very weak."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "address-plan",
+      "type": "simulation",
+      "objective": "2.6",
+      "prompt": "Plan the addresses for a new office. Some addresses are already taken. Finish the router's settings and give the other devices an address.",
+      "explanation": "Keep fixed addresses out of the DHCP range, or two devices can end up with the same one.",
+      "screens": [
+        {
+          "id": "plan",
+          "name": "Plan",
+          "text": "The office network is 10.20.30.0/24. Addresses from .2 to .99 are for devices with a fixed address. PCs and phones share .100 to .200.",
+          "table": {
+            "columns": [
+              "Address",
+              "Used by"
+            ],
+            "rows": [
+              [
+                "10.20.30.1",
+                "Router"
+              ],
+              [
+                "10.20.30.10",
+                "File server"
+              ],
+              [
+                "10.20.30.11",
+                "Access point"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "router",
+          "name": "Router: DHCP",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Subnet mask",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "255.0.0.0"
+                },
+                {
+                  "id": "b",
+                  "text": "255.255.0.0"
+                },
+                {
+                  "id": "c",
+                  "text": "255.255.255.0"
+                },
+                {
+                  "id": "d",
+                  "text": "255.255.255.255"
+                }
+              ],
+              "answer": "c",
+              "why": "/24 means the first 24 bits are the network part, which is 255.255.255.0."
+            },
+            {
+              "id": "f2",
+              "label": "First address to hand out",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "10.20.30.0"
+                },
+                {
+                  "id": "b",
+                  "text": "10.20.30.1"
+                },
+                {
+                  "id": "c",
+                  "text": "10.20.30.11"
+                },
+                {
+                  "id": "d",
+                  "text": "10.20.30.100"
+                }
+              ],
+              "answer": "d",
+              "why": "The plan gives .100 to .200 to PCs and phones. .1 and .11 are taken, and .0 is the network itself."
+            },
+            {
+              "id": "f3",
+              "label": "Last address to hand out",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "10.20.30.99"
+                },
+                {
+                  "id": "b",
+                  "text": "10.20.30.200"
+                },
+                {
+                  "id": "c",
+                  "text": "10.20.30.255"
+                },
+                {
+                  "id": "d",
+                  "text": "10.20.31.200"
+                }
+              ],
+              "answer": "b",
+              "why": ".255 is the broadcast address, and 10.20.31.200 is on another network."
+            },
+            {
+              "id": "f4",
+              "label": "Default gateway to hand out",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "10.20.30.1"
+                },
+                {
+                  "id": "b",
+                  "text": "10.20.30.10"
+                },
+                {
+                  "id": "c",
+                  "text": "10.20.30.100"
+                },
+                {
+                  "id": "d",
+                  "text": "255.255.255.0"
+                }
+              ],
+              "answer": "a",
+              "why": "The gateway is the router's address inside the office."
+            }
+          ]
+        },
+        {
+          "id": "devices",
+          "name": "Other devices",
+          "fields": [
+            {
+              "id": "f5",
+              "label": "Camera recorder: a fixed address typed in by hand",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "10.20.3.50"
+                },
+                {
+                  "id": "b",
+                  "text": "10.20.30.10"
+                },
+                {
+                  "id": "c",
+                  "text": "10.20.30.50"
+                },
+                {
+                  "id": "d",
+                  "text": "10.20.30.150"
+                }
+              ],
+              "answer": "c",
+              "why": "It must be free, on the same network and outside the DHCP range. .150 could be handed to a PC later."
+            },
+            {
+              "id": "f6",
+              "label": "Printer: must always get the same address from DHCP",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Add a reservation for its MAC address"
+                },
+                {
+                  "id": "b",
+                  "text": "Add a second gateway"
+                },
+                {
+                  "id": "c",
+                  "text": "Give it a shorter lease"
+                },
+                {
+                  "id": "d",
+                  "text": "Turn off its DNS server"
+                }
+              ],
+              "answer": "a",
+              "why": "A reservation ties one address to the printer's MAC address."
+            }
+          ]
+        },
+        {
+          "id": "check",
+          "name": "Quick check",
+          "terminal": {
+            "prompt": "C:\\>",
+            "commands": [
+              {
+                "run": [
+                  "ipconfig",
+                  "ipconfig /all"
+                ],
+                "output": "   IPv4 Address. . . . . . . : 10.20.30.104\n   Subnet Mask . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . : 10.20.30.1\n   Link-local IPv6 Address . : fe80::9c1:44ff:fe20:77ab%12"
+              }
+            ]
+          },
+          "fields": [
+            {
+              "id": "f7",
+              "label": "What kind of IPv4 address does this PC have?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "APIPA"
+                },
+                {
+                  "id": "b",
+                  "text": "Loopback"
+                },
+                {
+                  "id": "c",
+                  "text": "Private"
+                },
+                {
+                  "id": "d",
+                  "text": "Public"
+                }
+              ],
+              "answer": "c",
+              "why": "10.x.x.x is one of the private ranges, with 172.16 to 172.31 and 192.168. The router's NAT gets it onto the internet."
+            },
+            {
+              "id": "f8",
+              "label": "What is its IPv6 address good for?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Reaching any website"
+                },
+                {
+                  "id": "b",
+                  "text": "Replacing the gateway"
+                },
+                {
+                  "id": "c",
+                  "text": "Showing that DHCP failed"
+                },
+                {
+                  "id": "d",
+                  "text": "Talking to devices on the same network only"
+                }
+              ],
+              "answer": "d",
+              "why": "Addresses that start with fe80 are link-local. Every PC makes one, and routers don't pass them on."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wifi-plan",
+      "type": "simulation",
+      "objective": "2.2",
+      "prompt": "An office has three access points in a row: West, Middle and East. Users complain about slow Wi-Fi. Use the survey to set the channels and solve the other requests.",
+      "explanation": "On 2.4 GHz, stick to channels 1, 6 and 11, and check what the neighbors use. Choose 5 or 6 GHz for speed nearby and 2.4 GHz for reach.",
+      "screens": [
+        {
+          "id": "survey",
+          "name": "Survey",
+          "text": "All three access points can hear each other a little, so each one needs its own channel on 2.4 GHz. Middle has to stay on channel 6.",
+          "table": {
+            "columns": [
+              "Heard at",
+              "Network",
+              "Channel (2.4 GHz)",
+              "Signal"
+            ],
+            "rows": [
+              [
+                "West",
+                "Cafe next door",
+                "1",
+                "Strong"
+              ],
+              [
+                "West",
+                "Middle",
+                "6",
+                "Medium"
+              ],
+              [
+                "Middle",
+                "West",
+                "3",
+                "Medium"
+              ],
+              [
+                "Middle",
+                "East",
+                "8",
+                "Medium"
+              ],
+              [
+                "East",
+                "Middle",
+                "6",
+                "Medium"
+              ],
+              [
+                "East",
+                "Cafe next door",
+                "Not heard",
+                "None"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "aps",
+          "name": "Access points",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "West, 2.4 GHz channel",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "1"
+                },
+                {
+                  "id": "b",
+                  "text": "3"
+                },
+                {
+                  "id": "c",
+                  "text": "6"
+                },
+                {
+                  "id": "d",
+                  "text": "8"
+                },
+                {
+                  "id": "e",
+                  "text": "9"
+                },
+                {
+                  "id": "f",
+                  "text": "11"
+                }
+              ],
+              "answer": "f",
+              "why": "Only 1, 6 and 11 don't overlap. Middle has 6, and the cafe is strong on 1 here."
+            },
+            {
+              "id": "f2",
+              "label": "East, 2.4 GHz channel",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "1"
+                },
+                {
+                  "id": "b",
+                  "text": "3"
+                },
+                {
+                  "id": "c",
+                  "text": "6"
+                },
+                {
+                  "id": "d",
+                  "text": "8"
+                },
+                {
+                  "id": "e",
+                  "text": "9"
+                },
+                {
+                  "id": "f",
+                  "text": "11"
+                }
+              ],
+              "answer": "a",
+              "why": "West took 11 and Middle has 6. East can't hear the cafe, so 1 is clear."
+            },
+            {
+              "id": "f3",
+              "label": "Channel width on 2.4 GHz",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "20 MHz"
+                },
+                {
+                  "id": "b",
+                  "text": "40 MHz"
+                },
+                {
+                  "id": "c",
+                  "text": "80 MHz"
+                },
+                {
+                  "id": "d",
+                  "text": "160 MHz"
+                }
+              ],
+              "answer": "a",
+              "why": "Wider channels overlap the neighbors on 2.4 GHz, because the band is so narrow."
+            }
+          ]
+        },
+        {
+          "id": "requests",
+          "name": "Requests",
+          "fields": [
+            {
+              "id": "f4",
+              "label": "Meeting room next to an access point: fastest band the 802.11ac laptops can use",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "2.4 GHz"
+                },
+                {
+                  "id": "b",
+                  "text": "5 GHz"
+                },
+                {
+                  "id": "c",
+                  "text": "6 GHz"
+                }
+              ],
+              "answer": "b",
+              "why": "802.11ac works on 5 GHz only. 6 GHz needs Wi-Fi 6E or Wi-Fi 7."
+            },
+            {
+              "id": "f5",
+              "label": "Storage room far away, behind two walls: band that reaches best",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "2.4 GHz"
+                },
+                {
+                  "id": "b",
+                  "text": "5 GHz"
+                },
+                {
+                  "id": "c",
+                  "text": "6 GHz"
+                }
+              ],
+              "answer": "a",
+              "why": "Lower frequencies travel farther and get through walls better."
+            },
+            {
+              "id": "f6",
+              "label": "Break room Wi-Fi drops on 2.4 GHz every day at noon",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The cafe's website"
+                },
+                {
+                  "id": "b",
+                  "text": "The DHCP lease time"
+                },
+                {
+                  "id": "c",
+                  "text": "The microwave oven"
+                },
+                {
+                  "id": "d",
+                  "text": "The phone chargers"
+                }
+              ],
+              "answer": "c",
+              "why": "Microwave ovens leak noise on 2.4 GHz. Move those devices to 5 GHz."
+            },
+            {
+              "id": "f7",
+              "label": "Pay at the counter by tapping a phone",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Bluetooth"
+                },
+                {
+                  "id": "b",
+                  "text": "NFC"
+                },
+                {
+                  "id": "c",
+                  "text": "RFID door badges"
+                },
+                {
+                  "id": "d",
+                  "text": "Wi-Fi 6"
+                }
+              ],
+              "answer": "b",
+              "why": "NFC works over a few centimeters, which suits payments."
+            },
+            {
+              "id": "f8",
+              "label": "Send Wi-Fi in a narrow beam to a shed across the yard",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Directional antenna"
+                },
+                {
+                  "id": "b",
+                  "text": "Omnidirectional antenna"
+                },
+                {
+                  "id": "c",
+                  "text": "Wi-Fi extender in the break room"
+                },
+                {
+                  "id": "d",
+                  "text": "Wider channel"
+                }
+              ],
+              "answer": "a",
+              "why": "A directional antenna aims its signal one way. An omnidirectional one spreads it all around."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workstation-build",
+      "type": "simulation",
+      "objective": "3.5",
+      "prompt": "You're building a workstation. Read the board manual and the parts list, then say where each cable and card goes and which power supply to buy.",
+      "explanation": "Most \"dead\" new builds come from three missed cables: the 24-pin, the 8-pin CPU power and the front panel.",
+      "screens": [
+        {
+          "id": "manual",
+          "name": "Board manual",
+          "table": {
+            "columns": [
+              "Label",
+              "Connector"
+            ],
+            "rows": [
+              [
+                "CPU_FAN",
+                "4-pin fan header"
+              ],
+              [
+                "SYS_FAN1",
+                "4-pin fan header"
+              ],
+              [
+                "F_PANEL",
+                "Small pins for the case buttons and lights"
+              ],
+              [
+                "EATX12V",
+                "8-pin power, next to the CPU"
+              ],
+              [
+                "EATXPWR",
+                "24-pin power"
+              ],
+              [
+                "PCIEX16",
+                "Slot, 16 lanes from the CPU"
+              ],
+              [
+                "PCIEX4",
+                "Slot, 4 lanes"
+              ],
+              [
+                "M2_1",
+                "M.2 socket, PCIe x4"
+              ],
+              [
+                "SATA_1 to 4",
+                "SATA data"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "power",
+          "name": "Parts and power use",
+          "text": "The seller recommends a power supply with at least 25% more than the total.",
+          "table": {
+            "columns": [
+              "Part",
+              "Watts"
+            ],
+            "rows": [
+              [
+                "CPU",
+                "170"
+              ],
+              [
+                "Graphics card (has its own 8-pin socket)",
+                "300"
+              ],
+              [
+                "Board, memory, drives, fans",
+                "80"
+              ]
+            ]
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Total power use",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "470 W"
+                },
+                {
+                  "id": "b",
+                  "text": "520 W"
+                },
+                {
+                  "id": "c",
+                  "text": "550 W"
+                },
+                {
+                  "id": "d",
+                  "text": "650 W"
+                }
+              ],
+              "answer": "c",
+              "why": "170 + 300 + 80 is 550 W."
+            },
+            {
+              "id": "f2",
+              "label": "Smallest power supply that follows the advice",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "500 W"
+                },
+                {
+                  "id": "b",
+                  "text": "550 W"
+                },
+                {
+                  "id": "c",
+                  "text": "650 W"
+                },
+                {
+                  "id": "d",
+                  "text": "750 W"
+                },
+                {
+                  "id": "e",
+                  "text": "1000 W"
+                }
+              ],
+              "answer": "d",
+              "why": "25% more than 550 W is about 688 W, so 650 W is just too small."
+            }
+          ]
+        },
+        {
+          "id": "connect",
+          "name": "Connections",
+          "fields": [
+            {
+              "id": "f3",
+              "label": "The case's power button",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "CPU_FAN"
+                },
+                {
+                  "id": "b",
+                  "text": "EATX12V"
+                },
+                {
+                  "id": "c",
+                  "text": "EATXPWR"
+                },
+                {
+                  "id": "d",
+                  "text": "F_PANEL"
+                },
+                {
+                  "id": "e",
+                  "text": "M2_1"
+                },
+                {
+                  "id": "f",
+                  "text": "PCIEX4"
+                },
+                {
+                  "id": "g",
+                  "text": "PCIEX16"
+                },
+                {
+                  "id": "h",
+                  "text": "SATA_1"
+                },
+                {
+                  "id": "i",
+                  "text": "SYS_FAN1"
+                }
+              ],
+              "answer": "d",
+              "why": "Case buttons and lights go to the front panel header. If the PC seems dead after a build, check here first."
+            },
+            {
+              "id": "f4",
+              "label": "The CPU cooler's fan",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "CPU_FAN"
+                },
+                {
+                  "id": "b",
+                  "text": "EATX12V"
+                },
+                {
+                  "id": "c",
+                  "text": "EATXPWR"
+                },
+                {
+                  "id": "d",
+                  "text": "F_PANEL"
+                },
+                {
+                  "id": "e",
+                  "text": "M2_1"
+                },
+                {
+                  "id": "f",
+                  "text": "PCIEX4"
+                },
+                {
+                  "id": "g",
+                  "text": "PCIEX16"
+                },
+                {
+                  "id": "h",
+                  "text": "SATA_1"
+                },
+                {
+                  "id": "i",
+                  "text": "SYS_FAN1"
+                }
+              ],
+              "answer": "a",
+              "why": "The board watches this header and may refuse to start without a fan on it."
+            },
+            {
+              "id": "f5",
+              "label": "24-pin cable from the power supply",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "CPU_FAN"
+                },
+                {
+                  "id": "b",
+                  "text": "EATX12V"
+                },
+                {
+                  "id": "c",
+                  "text": "EATXPWR"
+                },
+                {
+                  "id": "d",
+                  "text": "F_PANEL"
+                },
+                {
+                  "id": "e",
+                  "text": "M2_1"
+                },
+                {
+                  "id": "f",
+                  "text": "PCIEX4"
+                },
+                {
+                  "id": "g",
+                  "text": "PCIEX16"
+                },
+                {
+                  "id": "h",
+                  "text": "SATA_1"
+                },
+                {
+                  "id": "i",
+                  "text": "SYS_FAN1"
+                }
+              ],
+              "answer": "c",
+              "why": "This is the board's main power."
+            },
+            {
+              "id": "f6",
+              "label": "8-pin cable marked CPU",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "CPU_FAN"
+                },
+                {
+                  "id": "b",
+                  "text": "EATX12V"
+                },
+                {
+                  "id": "c",
+                  "text": "EATXPWR"
+                },
+                {
+                  "id": "d",
+                  "text": "F_PANEL"
+                },
+                {
+                  "id": "e",
+                  "text": "M2_1"
+                },
+                {
+                  "id": "f",
+                  "text": "PCIEX4"
+                },
+                {
+                  "id": "g",
+                  "text": "PCIEX16"
+                },
+                {
+                  "id": "h",
+                  "text": "SATA_1"
+                },
+                {
+                  "id": "i",
+                  "text": "SYS_FAN1"
+                }
+              ],
+              "answer": "b",
+              "why": "The CPU has its own power. Without it, fans may spin but nothing starts."
+            },
+            {
+              "id": "f7",
+              "label": "Graphics card",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "CPU_FAN"
+                },
+                {
+                  "id": "b",
+                  "text": "EATX12V"
+                },
+                {
+                  "id": "c",
+                  "text": "EATXPWR"
+                },
+                {
+                  "id": "d",
+                  "text": "F_PANEL"
+                },
+                {
+                  "id": "e",
+                  "text": "M2_1"
+                },
+                {
+                  "id": "f",
+                  "text": "PCIEX4"
+                },
+                {
+                  "id": "g",
+                  "text": "PCIEX16"
+                },
+                {
+                  "id": "h",
+                  "text": "SATA_1"
+                },
+                {
+                  "id": "i",
+                  "text": "SYS_FAN1"
+                }
+              ],
+              "answer": "g",
+              "why": "A graphics card needs the slot with the most lanes."
+            },
+            {
+              "id": "f8",
+              "label": "10-gigabit network card, PCIe x4",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "CPU_FAN"
+                },
+                {
+                  "id": "b",
+                  "text": "EATX12V"
+                },
+                {
+                  "id": "c",
+                  "text": "EATXPWR"
+                },
+                {
+                  "id": "d",
+                  "text": "F_PANEL"
+                },
+                {
+                  "id": "e",
+                  "text": "M2_1"
+                },
+                {
+                  "id": "f",
+                  "text": "PCIEX4"
+                },
+                {
+                  "id": "g",
+                  "text": "PCIEX16"
+                },
+                {
+                  "id": "h",
+                  "text": "SATA_1"
+                },
+                {
+                  "id": "i",
+                  "text": "SYS_FAN1"
+                }
+              ],
+              "answer": "f",
+              "why": "It fits its own slot, which leaves the x16 slot for graphics."
+            },
+            {
+              "id": "f9",
+              "label": "What powers the graphics card's 8-pin socket?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A SATA data cable"
+                },
+                {
+                  "id": "b",
+                  "text": "The 8-pin CPU cable"
+                },
+                {
+                  "id": "c",
+                  "text": "The 8-pin PCIe cable"
+                },
+                {
+                  "id": "d",
+                  "text": "The F_PANEL pins"
+                }
+              ],
+              "answer": "c",
+              "why": "The CPU and PCIe 8-pin plugs look alike but are wired differently, so don't swap them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud-match",
+      "type": "simulation",
+      "objective": "4.2",
+      "prompt": "Six customers want to move to the cloud. Choose the kind of cloud or feature that each one describes.",
+      "explanation": "The more the provider runs, the higher the model: IaaS gives you machines, PaaS a place for code, SaaS a finished app.",
+      "screens": [
+        {
+          "id": "customers",
+          "name": "Customers",
+          "table": {
+            "columns": [
+              "Customer",
+              "Request"
+            ],
+            "rows": [
+              [
+                "Bakery",
+                "\"We just want email and documents in the browser. No servers to look after.\""
+              ],
+              [
+                "App studio",
+                "\"We bring our code. Someone else runs the servers and the OS.\""
+              ],
+              [
+                "Game server host",
+                "\"We want to rent virtual machines and install our own Linux on them.\""
+              ],
+              [
+                "Hospital",
+                "\"Records stay in our building. The website can run at a provider.\""
+              ],
+              [
+                "Five colleges",
+                "\"We want one cloud that only our five schools share and pay for.\""
+              ],
+              [
+                "Ticket shop",
+                "\"On sale days we need 40 servers for an hour. Then two are enough.\""
+              ]
+            ]
+          }
+        },
+        {
+          "id": "models",
+          "name": "Models",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Bakery",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "IaaS"
+                },
+                {
+                  "id": "b",
+                  "text": "PaaS"
+                },
+                {
+                  "id": "c",
+                  "text": "SaaS"
+                }
+              ],
+              "answer": "c",
+              "why": "Software as a service is a finished app that you just use."
+            },
+            {
+              "id": "f2",
+              "label": "App studio",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "IaaS"
+                },
+                {
+                  "id": "b",
+                  "text": "PaaS"
+                },
+                {
+                  "id": "c",
+                  "text": "SaaS"
+                }
+              ],
+              "answer": "b",
+              "why": "Platform as a service gives you a place to run code, and the provider looks after the OS."
+            },
+            {
+              "id": "f3",
+              "label": "Game server host",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "IaaS"
+                },
+                {
+                  "id": "b",
+                  "text": "PaaS"
+                },
+                {
+                  "id": "c",
+                  "text": "SaaS"
+                }
+              ],
+              "answer": "a",
+              "why": "Infrastructure as a service rents out virtual machines, and you manage what's on them."
+            },
+            {
+              "id": "f4",
+              "label": "Hospital",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Community cloud"
+                },
+                {
+                  "id": "b",
+                  "text": "Hybrid cloud"
+                },
+                {
+                  "id": "c",
+                  "text": "Private cloud"
+                },
+                {
+                  "id": "d",
+                  "text": "Public cloud"
+                }
+              ],
+              "answer": "b",
+              "why": "Part private and part public is a hybrid cloud."
+            },
+            {
+              "id": "f5",
+              "label": "Five colleges",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Community cloud"
+                },
+                {
+                  "id": "b",
+                  "text": "Hybrid cloud"
+                },
+                {
+                  "id": "c",
+                  "text": "Private cloud"
+                },
+                {
+                  "id": "d",
+                  "text": "Public cloud"
+                }
+              ],
+              "answer": "a",
+              "why": "A community cloud is shared by a group with the same needs."
+            }
+          ]
+        },
+        {
+          "id": "features",
+          "name": "Features and bills",
+          "fields": [
+            {
+              "id": "f6",
+              "label": "Ticket shop: servers appear and go away as needed",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "File synchronization"
+                },
+                {
+                  "id": "b",
+                  "text": "Metered utilization"
+                },
+                {
+                  "id": "c",
+                  "text": "Multitenancy"
+                },
+                {
+                  "id": "d",
+                  "text": "Rapid elasticity"
+                }
+              ],
+              "answer": "d",
+              "why": "Elasticity means that resources grow and shrink with demand."
+            },
+            {
+              "id": "f7",
+              "label": "The bill shows hours used and gigabytes stored",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "High availability"
+                },
+                {
+                  "id": "b",
+                  "text": "Metered utilization"
+                },
+                {
+                  "id": "c",
+                  "text": "Rapid elasticity"
+                },
+                {
+                  "id": "d",
+                  "text": "Shared resources"
+                }
+              ],
+              "answer": "b",
+              "why": "Metered means you pay for what you use, like electricity."
+            },
+            {
+              "id": "f8",
+              "label": "The bill has a line for data sent out of the cloud",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Egress"
+                },
+                {
+                  "id": "b",
+                  "text": "Ingress"
+                },
+                {
+                  "id": "c",
+                  "text": "Latency"
+                },
+                {
+                  "id": "d",
+                  "text": "Snapshot"
+                }
+              ],
+              "answer": "a",
+              "why": "Egress is data going out, and providers often charge for it. Ingress is data coming in."
+            },
+            {
+              "id": "f9",
+              "label": "Game server host: who installs Linux updates?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The customer"
+                },
+                {
+                  "id": "b",
+                  "text": "The internet provider"
+                },
+                {
+                  "id": "c",
+                  "text": "The provider"
+                }
+              ],
+              "answer": "a",
+              "why": "With IaaS, the provider only looks after the hardware and the virtualization."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drive-faults",
+      "type": "simulation",
+      "objective": "5.2",
+      "prompt": "Four computers have storage trouble. Check the readings on each one, then choose the cause and what to do.",
+      "explanation": "Look at the evidence before you replace a drive. Of these four, one is failing, one has failed inside an array, and two are healthy.",
+      "screens": [
+        {
+          "id": "w1",
+          "name": "Reception PC",
+          "text": "The user hears clicking. Opening files takes minutes.",
+          "table": {
+            "columns": [
+              "SMART reading",
+              "Last month",
+              "Today"
+            ],
+            "rows": [
+              [
+                "Reallocated sectors",
+                "12",
+                "1,204"
+              ],
+              [
+                "Sectors waiting to be moved",
+                "0",
+                "310"
+              ],
+              [
+                "Temperature",
+                "36 C",
+                "37 C"
+              ],
+              [
+                "Overall status",
+                "OK",
+                "Caution"
+              ]
+            ]
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Cause (reception)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A drive in the array has failed"
+                },
+                {
+                  "id": "b",
+                  "text": "The drive is almost full"
+                },
+                {
+                  "id": "c",
+                  "text": "The drive is wearing out and about to fail"
+                },
+                {
+                  "id": "d",
+                  "text": "The PC is trying to start from the wrong device"
+                }
+              ],
+              "answer": "c",
+              "why": "The drive keeps swapping bad sectors for spare ones, and the number is rising fast. Clicking points the same way."
+            },
+            {
+              "id": "f2",
+              "label": "What to do (reception)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Back up the files now, then replace the drive"
+                },
+                {
+                  "id": "b",
+                  "text": "Free up space on the drive"
+                },
+                {
+                  "id": "c",
+                  "text": "Remove the USB stick and put the drive first in the boot order"
+                },
+                {
+                  "id": "d",
+                  "text": "Replace the failed drive and let the array rebuild"
+                }
+              ],
+              "answer": "a",
+              "why": "Copy the data first, because the drive could stop at any time."
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "name": "Training room PC",
+          "output": "No bootable device found.\n\nBoot order:\n  1. USB: Kingston 32 GB   (connected)\n  2. Network\n  3. NVMe: 512 GB          (healthy)",
+          "fields": [
+            {
+              "id": "f3",
+              "label": "Cause (training room)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A drive in the array has failed"
+                },
+                {
+                  "id": "b",
+                  "text": "The drive is almost full"
+                },
+                {
+                  "id": "c",
+                  "text": "The drive is wearing out and about to fail"
+                },
+                {
+                  "id": "d",
+                  "text": "The PC is trying to start from the wrong device"
+                }
+              ],
+              "answer": "d",
+              "why": "The internal drive is healthy, but the PC looks at a USB stick with no OS on it first."
+            },
+            {
+              "id": "f4",
+              "label": "What to do (training room)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Back up the files now, then replace the drive"
+                },
+                {
+                  "id": "b",
+                  "text": "Free up space on the drive"
+                },
+                {
+                  "id": "c",
+                  "text": "Remove the USB stick and put the drive first in the boot order"
+                },
+                {
+                  "id": "d",
+                  "text": "Replace the failed drive and let the array rebuild"
+                }
+              ],
+              "answer": "c",
+              "why": "Nothing needs repair. The settings only need to point at the right drive."
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "name": "Studio PC",
+          "terminal": {
+            "prompt": "PS C:\\>",
+            "commands": [
+              {
+                "run": [
+                  "get-volume"
+                ],
+                "output": "DriveLetter FileSystem HealthStatus SizeRemaining      Size\nC           NTFS       Healthy             1.1 GB 237.0 GB"
+              },
+              {
+                "run": [
+                  "get-physicaldisk"
+                ],
+                "output": "FriendlyName   MediaType HealthStatus      Size\nSamsung SSD    SSD       Healthy         238 GB"
+              }
+            ]
+          },
+          "fields": [
+            {
+              "id": "f5",
+              "label": "Cause (studio)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A drive in the array has failed"
+                },
+                {
+                  "id": "b",
+                  "text": "The drive is almost full"
+                },
+                {
+                  "id": "c",
+                  "text": "The drive is wearing out and about to fail"
+                },
+                {
+                  "id": "d",
+                  "text": "The PC is trying to start from the wrong device"
+                }
+              ],
+              "answer": "b",
+              "why": "Only 1.1 GB of 237 GB is free. SSDs and Windows both slow down when there's no room to work."
+            },
+            {
+              "id": "f6",
+              "label": "What to do (studio)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Back up the files now, then replace the drive"
+                },
+                {
+                  "id": "b",
+                  "text": "Free up space on the drive"
+                },
+                {
+                  "id": "c",
+                  "text": "Remove the USB stick and put the drive first in the boot order"
+                },
+                {
+                  "id": "d",
+                  "text": "Replace the failed drive and let the array rebuild"
+                }
+              ],
+              "answer": "b",
+              "why": "The drive is healthy, so clear it out or move files before you buy anything."
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "name": "File server",
+          "output": "RAID controller: BEEPING\nArray 0:  RAID 1    State: Degraded\n  Bay 0:  2 TB      Online\n  Bay 1:  2 TB      Failed\nShared folders: working",
+          "fields": [
+            {
+              "id": "f7",
+              "label": "Cause (file server)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A drive in the array has failed"
+                },
+                {
+                  "id": "b",
+                  "text": "The drive is almost full"
+                },
+                {
+                  "id": "c",
+                  "text": "The drive is wearing out and about to fail"
+                },
+                {
+                  "id": "d",
+                  "text": "The PC is trying to start from the wrong device"
+                }
+              ],
+              "answer": "a",
+              "why": "One half of the mirror is gone. The other half keeps the folders working."
+            },
+            {
+              "id": "f8",
+              "label": "What to do (file server)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Back up the files now, then replace the drive"
+                },
+                {
+                  "id": "b",
+                  "text": "Free up space on the drive"
+                },
+                {
+                  "id": "c",
+                  "text": "Remove the USB stick and put the drive first in the boot order"
+                },
+                {
+                  "id": "d",
+                  "text": "Replace the failed drive and let the array rebuild"
+                }
+              ],
+              "answer": "d",
+              "why": "Until the rebuild is done, there's no protection against another failure."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

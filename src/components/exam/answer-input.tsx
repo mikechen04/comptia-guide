@@ -6,12 +6,14 @@ import { MoveButton } from "@/components/move-button";
 import type { ExamQuestion, ExamQuestionOf } from "@/lib/content/schema";
 import { matchAnswer, orderAnswer, pickedMatches, pickedOptions, pickedOrder, pickOption, shuffle } from "@/lib/exam";
 import { mixUp } from "@/lib/task";
+import { SimulationInput } from "./simulation";
 
 type InputProps<T> = { question: T; seed: string; answer: string | undefined; onAnswer: (answer: string) => void };
 
 export function AnswerInput({ question, ...rest }: InputProps<ExamQuestion>) {
   if (question.type === "choice") return <ChoiceInput question={question} {...rest} />;
   if (question.type === "match") return <MatchInput question={question} {...rest} />;
+  if (question.type === "simulation") return <SimulationInput question={question} {...rest} />;
   return <OrderInput question={question} {...rest} />;
 }
 

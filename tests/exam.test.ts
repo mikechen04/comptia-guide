@@ -1,8 +1,24 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ExamQuestion, ExamQuestionOf } from "@/lib/content/schema";
-import { clock, isAnswered, isRight, matchAnswer, pickedMatches, pickOption, questionOrder, scaledScore, scoreExam, shuffle } from "@/lib/exam";
+import {
+  clock,
+  fieldsAnswer,
+  isAnswered,
+  isRight,
+  matchAnswer,
+  pickedFields,
+  pickedMatches,
+  pickOption,
+  pointsFor,
+  questionOrder,
+  runCommand,
+  scaledScore,
+  scoreExam,
+  shuffle,
+} from "@/lib/exam";
 import { parseDraft, readDraftText, subscribeToDrafts, writeDraft, type Draft } from "@/lib/exam-draft";
 import { addExamAttempt, changesSince, emptyProgress, mergeProgress } from "@/lib/progress/progress";
+import { rightAnswer } from "@/lib/review";
 import { fakeStorage } from "./fake-storage";
 
 const base = { objective: "1.1", prompt: "p", explanation: "e" };
@@ -72,6 +88,45 @@ describe("scoring", () => {
     [68, 704],
   ])("%i of 90 is about %i out of 900", (score, scaled) => {
     expect(scaledScore(score, 90)).toBe(scaled);
+  });
+});
+
+describe("simulations", () => {
+  const field = (id: string) => ({ id, label: id, options: options.slice(0, 2), answer: "b", why: "w" });
+  const pbq: ExamQuestionOf<"simulation"> = {
+    ...base,
+    id: "pbq",
+    type: "simulation",
+    screens: [
+      { id: "s1", name: "PC", text: "t" },
+      { id: "s2", name: "Router", fields: [field("f1"), field("f2")] },
+    ],
+    fields: [field("f3")],
+  };
+
+  it("saves picks in field order, whatever order they were made in", () => {
+    const answer = fieldsAnswer(pbq, { f3: "a", f1: "b" });
+    expect(answer).toBe("f1:b,f3:a");
+    expect(pickedFields(answer)).toEqual({ f1: "b", f3: "a" });
+    expect(fieldsAnswer(pbq, { f3: "b", f2: "b", f1: "b" })).toBe(rightAnswer(pbq));
+  });
+
+  it("gives a point for each right field", () => {
+    expect([undefined, "", "f1:b", "f1:b,f2:a,f3:b", rightAnswer(pbq)].map((answer) => pointsFor(pbq, answer))).toEqual([0, 0, 1, 2, 3]);
+    expect(scoreExam([pbq, one], { pbq: "f1:b,f2:a,f3:b", one: "b" })).toMatchObject({ score: 3, total: 4 });
+  });
+
+  it("is answered when every field is, and right when every field is right", () => {
+    expect(["f1:b", "f1:b,f2:a,f3:b", rightAnswer(pbq)].map((answer) => [isAnswered(pbq, answer), isRight(pbq, answer)])).toEqual([
+      [false, false],
+      [true, false],
+      [true, true],
+    ]);
+  });
+
+  it("knows a command by any of its spellings, and nothing else", () => {
+    const commands = [{ run: ["ipconfig", "ipconfig /all"], output: "ok" }];
+    expect(["IPCONFIG", " ipconfig   /ALL ", "ping"].map((typed) => runCommand(commands, typed))).toEqual(["ok", "ok", null]);
   });
 });
 

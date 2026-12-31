@@ -1,0 +1,1870 @@
+{
+  "title": "PBQ exam 1",
+  "status": "needs-review",
+  "minutes": 45,
+  "passingScore": 675,
+  "questions": [
+    {
+      "id": "phone-setup",
+      "type": "simulation",
+      "objective": "1.3",
+      "prompt": "Rosa is flying abroad for work tomorrow. Set up Rosa's phone from the ticket. Open each screen and choose every setting.",
+      "explanation": "Match each need in the ticket to one setting. Mail that must look the same everywhere means IMAP, and a second plan on one phone means an eSIM.",
+      "screens": [
+        {
+          "id": "ticket",
+          "name": "Ticket",
+          "text": "Rosa reads mail on this phone and on a laptop, and wants both to show the same folders and read messages. The home number must keep working for calls. Mobile data abroad should use the prepaid plan, not the home carrier.",
+          "table": {
+            "columns": [
+              "Item",
+              "Detail"
+            ],
+            "rows": [
+              [
+                "Incoming mail",
+                "imap.halden.example, encrypted from the start (TLS)"
+              ],
+              [
+                "Outgoing mail",
+                "smtp.halden.example, STARTTLS on the submission port"
+              ],
+              [
+                "Home line",
+                "Physical SIM, roaming data is billed per MB"
+              ],
+              [
+                "Prepaid plan",
+                "10 GB abroad, sent as a QR code to scan"
+              ],
+              [
+                "Laptop",
+                "Wi-Fi only, needs internet in the taxi"
+              ],
+              [
+                "Headset",
+                "Bluetooth, never used with this phone"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "mail",
+          "name": "Mail account",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Account type",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "IMAP"
+                },
+                {
+                  "id": "b",
+                  "text": "POP3"
+                },
+                {
+                  "id": "c",
+                  "text": "SMTP only"
+                }
+              ],
+              "answer": "a",
+              "why": "IMAP keeps the mail on the server, so every device shows the same folders. POP3 usually downloads it to one device."
+            },
+            {
+              "id": "f2",
+              "label": "Incoming port",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "110"
+                },
+                {
+                  "id": "b",
+                  "text": "143"
+                },
+                {
+                  "id": "c",
+                  "text": "587"
+                },
+                {
+                  "id": "d",
+                  "text": "993"
+                },
+                {
+                  "id": "e",
+                  "text": "995"
+                }
+              ],
+              "answer": "d",
+              "why": "993 is IMAP over TLS. 143 is IMAP without encryption from the start, and 995 is POP3 over TLS."
+            },
+            {
+              "id": "f3",
+              "label": "Outgoing server",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "imap.halden.example"
+                },
+                {
+                  "id": "b",
+                  "text": "smtp.halden.example"
+                },
+                {
+                  "id": "c",
+                  "text": "www.halden.example"
+                }
+              ],
+              "answer": "b",
+              "why": "SMTP is the protocol that sends mail."
+            },
+            {
+              "id": "f4",
+              "label": "Outgoing port",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "25"
+                },
+                {
+                  "id": "b",
+                  "text": "143"
+                },
+                {
+                  "id": "c",
+                  "text": "587"
+                },
+                {
+                  "id": "d",
+                  "text": "993"
+                }
+              ],
+              "answer": "c",
+              "why": "587 is the submission port, where phones and mail apps hand over mail. 25 is for mail between servers."
+            }
+          ]
+        },
+        {
+          "id": "cellular",
+          "name": "Cellular",
+          "fields": [
+            {
+              "id": "f5",
+              "label": "Mobile data line",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Home SIM"
+                },
+                {
+                  "id": "b",
+                  "text": "Prepaid eSIM"
+                }
+              ],
+              "answer": "b",
+              "why": "The QR code installs the prepaid plan as an eSIM. It can work next to the physical SIM."
+            },
+            {
+              "id": "f6",
+              "label": "Data roaming on the home line",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Off"
+                },
+                {
+                  "id": "b",
+                  "text": "On"
+                }
+              ],
+              "answer": "a",
+              "why": "With roaming data off, the home line still takes calls but can't run up a data bill."
+            }
+          ]
+        },
+        {
+          "id": "sharing",
+          "name": "Sharing and Bluetooth",
+          "fields": [
+            {
+              "id": "f7",
+              "label": "Give the laptop internet in the taxi",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Pair it as a Bluetooth headset"
+                },
+                {
+                  "id": "b",
+                  "text": "Turn on airplane mode"
+                },
+                {
+                  "id": "c",
+                  "text": "Turn on NFC"
+                },
+                {
+                  "id": "d",
+                  "text": "Turn on the hotspot"
+                }
+              ],
+              "answer": "d",
+              "why": "A hotspot shares the phone's mobile data over Wi-Fi."
+            },
+            {
+              "id": "f8",
+              "label": "First step to connect the headset",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Put the headset in pairing mode"
+                },
+                {
+                  "id": "b",
+                  "text": "Restart the phone"
+                },
+                {
+                  "id": "c",
+                  "text": "Send the headset a text message"
+                },
+                {
+                  "id": "d",
+                  "text": "Type the Wi-Fi password into the headset"
+                }
+              ],
+              "answer": "a",
+              "why": "The phone only finds a new Bluetooth device while that device is in pairing mode."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "firewall-rules",
+      "type": "simulation",
+      "objective": "2.1",
+      "prompt": "A small office has a new firewall. It blocks everything until a rule allows it. Finish the rules so that each need works and nothing extra is open.",
+      "explanation": "Read the need, name the protocol, then use its port. A firewall list ends with a rule that denies the rest.",
+      "screens": [
+        {
+          "id": "needs",
+          "name": "Needs",
+          "table": {
+            "columns": [
+              "From",
+              "To",
+              "Need"
+            ],
+            "rows": [
+              [
+                "Internet",
+                "Web server",
+                "Customers open the site over an encrypted connection only"
+              ],
+              [
+                "Internet",
+                "Mail server",
+                "Other companies' mail servers deliver mail"
+              ],
+              [
+                "Office PCs",
+                "File server",
+                "Staff open Windows shared folders"
+              ],
+              [
+                "Office PCs",
+                "Domain controller",
+                "Apps look up users in the directory"
+              ],
+              [
+                "Office PCs",
+                "DNS server",
+                "Names are turned into IP addresses"
+              ],
+              [
+                "IT PCs",
+                "Windows servers",
+                "Admins use the graphical desktop from their desks"
+              ],
+              [
+                "IT PCs",
+                "Linux server",
+                "Admins type commands over an encrypted connection"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "rules",
+          "name": "Rules",
+          "text": "The rules are read from top to bottom. The first one that fits is used.",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Internet to web server, TCP port",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "22"
+                },
+                {
+                  "id": "b",
+                  "text": "23"
+                },
+                {
+                  "id": "c",
+                  "text": "25"
+                },
+                {
+                  "id": "d",
+                  "text": "53"
+                },
+                {
+                  "id": "e",
+                  "text": "80"
+                },
+                {
+                  "id": "f",
+                  "text": "110"
+                },
+                {
+                  "id": "g",
+                  "text": "143"
+                },
+                {
+                  "id": "h",
+                  "text": "389"
+                },
+                {
+                  "id": "i",
+                  "text": "443"
+                },
+                {
+                  "id": "j",
+                  "text": "445"
+                },
+                {
+                  "id": "k",
+                  "text": "3389"
+                }
+              ],
+              "answer": "i",
+              "why": "HTTPS uses 443. Port 80 is HTTP, which isn't encrypted."
+            },
+            {
+              "id": "f2",
+              "label": "Internet to mail server, TCP port",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "22"
+                },
+                {
+                  "id": "b",
+                  "text": "23"
+                },
+                {
+                  "id": "c",
+                  "text": "25"
+                },
+                {
+                  "id": "d",
+                  "text": "53"
+                },
+                {
+                  "id": "e",
+                  "text": "80"
+                },
+                {
+                  "id": "f",
+                  "text": "110"
+                },
+                {
+                  "id": "g",
+                  "text": "143"
+                },
+                {
+                  "id": "h",
+                  "text": "389"
+                },
+                {
+                  "id": "i",
+                  "text": "443"
+                },
+                {
+                  "id": "j",
+                  "text": "445"
+                },
+                {
+                  "id": "k",
+                  "text": "3389"
+                }
+              ],
+              "answer": "c",
+              "why": "Mail servers pass mail to each other with SMTP on port 25."
+            },
+            {
+              "id": "f3",
+              "label": "Office PCs to file server, TCP port",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "22"
+                },
+                {
+                  "id": "b",
+                  "text": "23"
+                },
+                {
+                  "id": "c",
+                  "text": "25"
+                },
+                {
+                  "id": "d",
+                  "text": "53"
+                },
+                {
+                  "id": "e",
+                  "text": "80"
+                },
+                {
+                  "id": "f",
+                  "text": "110"
+                },
+                {
+                  "id": "g",
+                  "text": "143"
+                },
+                {
+                  "id": "h",
+                  "text": "389"
+                },
+                {
+                  "id": "i",
+                  "text": "443"
+                },
+                {
+                  "id": "j",
+                  "text": "445"
+                },
+                {
+                  "id": "k",
+                  "text": "3389"
+                }
+              ],
+              "answer": "j",
+              "why": "Windows shared folders use SMB on port 445."
+            },
+            {
+              "id": "f4",
+              "label": "Office PCs to domain controller, TCP port",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "22"
+                },
+                {
+                  "id": "b",
+                  "text": "23"
+                },
+                {
+                  "id": "c",
+                  "text": "25"
+                },
+                {
+                  "id": "d",
+                  "text": "53"
+                },
+                {
+                  "id": "e",
+                  "text": "80"
+                },
+                {
+                  "id": "f",
+                  "text": "110"
+                },
+                {
+                  "id": "g",
+                  "text": "143"
+                },
+                {
+                  "id": "h",
+                  "text": "389"
+                },
+                {
+                  "id": "i",
+                  "text": "443"
+                },
+                {
+                  "id": "j",
+                  "text": "445"
+                },
+                {
+                  "id": "k",
+                  "text": "3389"
+                }
+              ],
+              "answer": "h",
+              "why": "Directory lookups use LDAP on port 389."
+            },
+            {
+              "id": "f5",
+              "label": "Office PCs to DNS server, port",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "22"
+                },
+                {
+                  "id": "b",
+                  "text": "23"
+                },
+                {
+                  "id": "c",
+                  "text": "25"
+                },
+                {
+                  "id": "d",
+                  "text": "53"
+                },
+                {
+                  "id": "e",
+                  "text": "80"
+                },
+                {
+                  "id": "f",
+                  "text": "110"
+                },
+                {
+                  "id": "g",
+                  "text": "143"
+                },
+                {
+                  "id": "h",
+                  "text": "389"
+                },
+                {
+                  "id": "i",
+                  "text": "443"
+                },
+                {
+                  "id": "j",
+                  "text": "445"
+                },
+                {
+                  "id": "k",
+                  "text": "3389"
+                }
+              ],
+              "answer": "d",
+              "why": "DNS uses port 53, normally over UDP for lookups."
+            },
+            {
+              "id": "f6",
+              "label": "IT PCs to Windows servers, TCP port",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "22"
+                },
+                {
+                  "id": "b",
+                  "text": "23"
+                },
+                {
+                  "id": "c",
+                  "text": "25"
+                },
+                {
+                  "id": "d",
+                  "text": "53"
+                },
+                {
+                  "id": "e",
+                  "text": "80"
+                },
+                {
+                  "id": "f",
+                  "text": "110"
+                },
+                {
+                  "id": "g",
+                  "text": "143"
+                },
+                {
+                  "id": "h",
+                  "text": "389"
+                },
+                {
+                  "id": "i",
+                  "text": "443"
+                },
+                {
+                  "id": "j",
+                  "text": "445"
+                },
+                {
+                  "id": "k",
+                  "text": "3389"
+                }
+              ],
+              "answer": "k",
+              "why": "Remote Desktop (RDP) uses port 3389."
+            },
+            {
+              "id": "f7",
+              "label": "IT PCs to Linux server, TCP port",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "22"
+                },
+                {
+                  "id": "b",
+                  "text": "23"
+                },
+                {
+                  "id": "c",
+                  "text": "25"
+                },
+                {
+                  "id": "d",
+                  "text": "53"
+                },
+                {
+                  "id": "e",
+                  "text": "80"
+                },
+                {
+                  "id": "f",
+                  "text": "110"
+                },
+                {
+                  "id": "g",
+                  "text": "143"
+                },
+                {
+                  "id": "h",
+                  "text": "389"
+                },
+                {
+                  "id": "i",
+                  "text": "443"
+                },
+                {
+                  "id": "j",
+                  "text": "445"
+                },
+                {
+                  "id": "k",
+                  "text": "3389"
+                }
+              ],
+              "answer": "a",
+              "why": "SSH uses port 22. Telnet on port 23 also gives a command line, but sends everything as plain text."
+            },
+            {
+              "id": "f8",
+              "label": "Last rule, from anywhere to anywhere",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Allow"
+                },
+                {
+                  "id": "b",
+                  "text": "Deny"
+                }
+              ],
+              "answer": "b",
+              "why": "Anything that no earlier rule allowed should be dropped. An \"allow\" here would undo the whole list."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raid-choices",
+      "type": "simulation",
+      "objective": "3.4",
+      "prompt": "Four servers need their drives set up, and one of them later reports a problem. Choose the RAID level for each server and work out the space it gives.",
+      "explanation": "Mirrors cost half the space, RAID 5 costs one drive, RAID 6 costs two and RAID 0 costs nothing but protects nothing. None of them replaces a backup.",
+      "screens": [
+        {
+          "id": "servers",
+          "name": "Servers",
+          "table": {
+            "columns": [
+              "Server",
+              "Drives",
+              "What the owner needs"
+            ],
+            "rows": [
+              [
+                "SRV-A",
+                "2 x 2 TB",
+                "Keeps running if one drive dies"
+              ],
+              [
+                "SRV-B",
+                "4 x 4 TB",
+                "The most space that still survives any one drive dying"
+              ],
+              [
+                "SRV-C",
+                "4 x 4 TB",
+                "Survives any two drives dying at once"
+              ],
+              [
+                "SRV-D",
+                "3 x 1 TB",
+                "The fastest scratch space. Nothing on it matters"
+              ]
+            ]
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "label": "SRV-A level",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "RAID 0"
+                },
+                {
+                  "id": "b",
+                  "text": "RAID 1"
+                },
+                {
+                  "id": "c",
+                  "text": "RAID 5"
+                },
+                {
+                  "id": "d",
+                  "text": "RAID 6"
+                }
+              ],
+              "answer": "b",
+              "why": "RAID 1 mirrors two drives, so either one can fail."
+            },
+            {
+              "id": "f2",
+              "label": "SRV-A usable space",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "1 TB"
+                },
+                {
+                  "id": "b",
+                  "text": "2 TB"
+                },
+                {
+                  "id": "c",
+                  "text": "3 TB"
+                },
+                {
+                  "id": "d",
+                  "text": "4 TB"
+                },
+                {
+                  "id": "e",
+                  "text": "8 TB"
+                },
+                {
+                  "id": "f",
+                  "text": "12 TB"
+                },
+                {
+                  "id": "g",
+                  "text": "16 TB"
+                }
+              ],
+              "answer": "b",
+              "why": "Both drives hold the same data, so you get the size of one."
+            },
+            {
+              "id": "f3",
+              "label": "SRV-B level",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "RAID 0"
+                },
+                {
+                  "id": "b",
+                  "text": "RAID 1"
+                },
+                {
+                  "id": "c",
+                  "text": "RAID 5"
+                },
+                {
+                  "id": "d",
+                  "text": "RAID 6"
+                }
+              ],
+              "answer": "c",
+              "why": "RAID 5 survives one failure and gives up only one drive's worth of space."
+            },
+            {
+              "id": "f4",
+              "label": "SRV-B usable space",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "1 TB"
+                },
+                {
+                  "id": "b",
+                  "text": "2 TB"
+                },
+                {
+                  "id": "c",
+                  "text": "3 TB"
+                },
+                {
+                  "id": "d",
+                  "text": "4 TB"
+                },
+                {
+                  "id": "e",
+                  "text": "8 TB"
+                },
+                {
+                  "id": "f",
+                  "text": "12 TB"
+                },
+                {
+                  "id": "g",
+                  "text": "16 TB"
+                }
+              ],
+              "answer": "f",
+              "why": "One of the four drives' space goes to parity, which leaves 3 x 4 TB."
+            },
+            {
+              "id": "f5",
+              "label": "SRV-C level",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "RAID 0"
+                },
+                {
+                  "id": "b",
+                  "text": "RAID 1"
+                },
+                {
+                  "id": "c",
+                  "text": "RAID 5"
+                },
+                {
+                  "id": "d",
+                  "text": "RAID 6"
+                }
+              ],
+              "answer": "d",
+              "why": "RAID 6 keeps two sets of parity, so any two drives can fail."
+            },
+            {
+              "id": "f6",
+              "label": "SRV-C usable space",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "1 TB"
+                },
+                {
+                  "id": "b",
+                  "text": "2 TB"
+                },
+                {
+                  "id": "c",
+                  "text": "3 TB"
+                },
+                {
+                  "id": "d",
+                  "text": "4 TB"
+                },
+                {
+                  "id": "e",
+                  "text": "8 TB"
+                },
+                {
+                  "id": "f",
+                  "text": "12 TB"
+                },
+                {
+                  "id": "g",
+                  "text": "16 TB"
+                }
+              ],
+              "answer": "e",
+              "why": "Two drives' worth goes to parity, which leaves 2 x 4 TB."
+            },
+            {
+              "id": "f7",
+              "label": "SRV-D level",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "RAID 0"
+                },
+                {
+                  "id": "b",
+                  "text": "RAID 1"
+                },
+                {
+                  "id": "c",
+                  "text": "RAID 5"
+                },
+                {
+                  "id": "d",
+                  "text": "RAID 6"
+                }
+              ],
+              "answer": "a",
+              "why": "RAID 0 splits data over all drives for speed. One failure loses everything, which is fine here."
+            },
+            {
+              "id": "f8",
+              "label": "SRV-D usable space",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "1 TB"
+                },
+                {
+                  "id": "b",
+                  "text": "2 TB"
+                },
+                {
+                  "id": "c",
+                  "text": "3 TB"
+                },
+                {
+                  "id": "d",
+                  "text": "4 TB"
+                },
+                {
+                  "id": "e",
+                  "text": "8 TB"
+                },
+                {
+                  "id": "f",
+                  "text": "12 TB"
+                },
+                {
+                  "id": "g",
+                  "text": "16 TB"
+                }
+              ],
+              "answer": "c",
+              "why": "RAID 0 keeps no spare copy, so you get all 3 x 1 TB."
+            }
+          ]
+        },
+        {
+          "id": "alert",
+          "name": "Alert on SRV-B",
+          "output": "Array:   DATA (4 members)\nState:   DEGRADED\nDrive 1  Online\nDrive 2  FAILED\nDrive 3  Online\nDrive 4  Online\nVolume:  readable and writable",
+          "fields": [
+            {
+              "id": "f9",
+              "label": "What should you do?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Create the array again from scratch"
+                },
+                {
+                  "id": "b",
+                  "text": "Remove drive 3 as well to balance it"
+                },
+                {
+                  "id": "c",
+                  "text": "Replace drive 2 and let the array rebuild"
+                },
+                {
+                  "id": "d",
+                  "text": "Wait until a second drive fails"
+                }
+              ],
+              "answer": "c",
+              "why": "A degraded RAID 5 still works, but another failure loses the data. Replace the failed drive soon."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vm-host",
+      "type": "simulation",
+      "objective": "4.1",
+      "prompt": "Set up one computer that runs virtual machines (VMs) for a small company. Use the host details and requests to finish the settings.",
+      "explanation": "Add up memory before starting VMs, and choose the network by who has to reach the VM.",
+      "screens": [
+        {
+          "id": "host",
+          "name": "Host",
+          "output": "Host:            VMHOST1\nMemory:          32 GB\nHypervisor:      installed straight on the hardware, no other OS\nCPU:             Intel, 8 cores\nError at start:  \"Hardware virtualization is turned off\"",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Which kind of hypervisor is this?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Type 1"
+                },
+                {
+                  "id": "b",
+                  "text": "Type 2"
+                }
+              ],
+              "answer": "a",
+              "why": "A Type 1 hypervisor runs right on the hardware. A Type 2 runs as an app inside another OS."
+            },
+            {
+              "id": "f2",
+              "label": "What fixes the error at start?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Add a second network card"
+                },
+                {
+                  "id": "b",
+                  "text": "Install a Type 2 hypervisor"
+                },
+                {
+                  "id": "c",
+                  "text": "Turn off Secure Boot"
+                },
+                {
+                  "id": "d",
+                  "text": "Turn on VT-x in the UEFI settings"
+                }
+              ],
+              "answer": "d",
+              "why": "Intel's virtualization feature is called VT-x, and it's switched on in the firmware settings. AMD's is AMD-V."
+            }
+          ]
+        },
+        {
+          "id": "vms",
+          "name": "VMs",
+          "text": "The host itself needs 4 GB. The VMs can't be given more than what's left.",
+          "table": {
+            "columns": [
+              "VM",
+              "Memory given",
+              "Most ever used",
+              "Job"
+            ],
+            "rows": [
+              [
+                "BUILD",
+                "16 GB",
+                "3 GB",
+                "Builds test software"
+              ],
+              [
+                "WEB",
+                "8 GB",
+                "7 GB",
+                "Company intranet site"
+              ],
+              [
+                "DATA",
+                "12 GB",
+                "11 GB",
+                "Database"
+              ]
+            ]
+          },
+          "fields": [
+            {
+              "id": "f3",
+              "label": "Which VM should get less memory?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "BUILD"
+                },
+                {
+                  "id": "b",
+                  "text": "DATA"
+                },
+                {
+                  "id": "c",
+                  "text": "WEB"
+                }
+              ],
+              "answer": "a",
+              "why": "The VMs add up to 36 GB, but only 28 GB is free for them. BUILD has 13 GB that it never uses."
+            },
+            {
+              "id": "f4",
+              "label": "How much should that VM get?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "2 GB"
+                },
+                {
+                  "id": "b",
+                  "text": "8 GB"
+                },
+                {
+                  "id": "c",
+                  "text": "12 GB"
+                },
+                {
+                  "id": "d",
+                  "text": "14 GB"
+                }
+              ],
+              "answer": "b",
+              "why": "8 + 8 + 12 is 28 GB, which fits. 2 GB is less than it needs, and 12 GB is still too much in total."
+            }
+          ]
+        },
+        {
+          "id": "networks",
+          "name": "Networks",
+          "fields": [
+            {
+              "id": "f5",
+              "label": "WEB: office PCs must reach it at its own office address",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Bridged"
+                },
+                {
+                  "id": "b",
+                  "text": "Host-only"
+                },
+                {
+                  "id": "c",
+                  "text": "NAT"
+                },
+                {
+                  "id": "d",
+                  "text": "No network"
+                }
+              ],
+              "answer": "a",
+              "why": "Bridged puts the VM on the office network like any other computer."
+            },
+            {
+              "id": "f6",
+              "label": "BUILD: needs to download files, but nobody should reach it",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Bridged"
+                },
+                {
+                  "id": "b",
+                  "text": "Host-only"
+                },
+                {
+                  "id": "c",
+                  "text": "NAT"
+                },
+                {
+                  "id": "d",
+                  "text": "No network"
+                }
+              ],
+              "answer": "c",
+              "why": "With NAT, the VM shares the host's address to go out, and other computers can't start a connection to it."
+            },
+            {
+              "id": "f7",
+              "label": "New VM for opening suspicious files",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Bridged"
+                },
+                {
+                  "id": "b",
+                  "text": "NAT"
+                },
+                {
+                  "id": "c",
+                  "text": "No network"
+                }
+              ],
+              "answer": "c",
+              "why": "Malware in a VM with no network can't spread. This use of a VM is called a sandbox."
+            },
+            {
+              "id": "f8",
+              "label": "Before installing a risky update in DATA",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Delete the old backups"
+                },
+                {
+                  "id": "b",
+                  "text": "Give it more memory"
+                },
+                {
+                  "id": "c",
+                  "text": "Switch it to NAT"
+                },
+                {
+                  "id": "d",
+                  "text": "Take a snapshot"
+                }
+              ],
+              "answer": "d",
+              "why": "A snapshot saves the VM as it is now, so you can go back if the update breaks it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-pcs",
+      "type": "simulation",
+      "objective": "5.5",
+      "prompt": "Four PCs on the same network have trouble. Run commands on each one, compare it with the network details, and say what's wrong and how to fix it.",
+      "explanation": "Compare each line of `ipconfig` with the network details. Then use `ping` to see how far the PC gets: the local network, the internet by number, or the internet by name.",
+      "screens": [
+        {
+          "id": "notes",
+          "name": "Network details",
+          "table": {
+            "columns": [
+              "Setting",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Network",
+                "192.168.10.0"
+              ],
+              [
+                "Subnet mask",
+                "255.255.255.0"
+              ],
+              [
+                "Router",
+                "192.168.10.1"
+              ],
+              [
+                "DNS server",
+                "192.168.10.5"
+              ],
+              [
+                "DHCP range",
+                "192.168.10.100 to 192.168.10.199"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "pc1",
+          "name": "PC-01",
+          "terminal": {
+            "prompt": "C:\\>",
+            "commands": [
+              {
+                "run": [
+                  "ipconfig",
+                  "ipconfig /all"
+                ],
+                "output": "Ethernet adapter Ethernet:\n   DHCP Enabled. . . . . . . : Yes\n   Autoconfiguration IPv4  . : 169.254.88.12\n   Subnet Mask . . . . . . . : 255.255.0.0\n   Default Gateway . . . . . :"
+              },
+              {
+                "run": [
+                  "ping 192.168.10.1"
+                ],
+                "output": "PING: transmit failed. General failure."
+              }
+            ]
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "label": "What's wrong with PC-01?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The address is already used by another device"
+                },
+                {
+                  "id": "b",
+                  "text": "The DNS server address is wrong"
+                },
+                {
+                  "id": "c",
+                  "text": "The gateway address is wrong"
+                },
+                {
+                  "id": "d",
+                  "text": "The PC got no answer from DHCP"
+                },
+                {
+                  "id": "e",
+                  "text": "The subnet mask is wrong"
+                }
+              ],
+              "answer": "d",
+              "why": "Windows gives itself a 169.254 address when no DHCP server answers."
+            },
+            {
+              "id": "f2",
+              "label": "Fix for PC-01",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Check the cable and the DHCP server, then renew the address"
+                },
+                {
+                  "id": "b",
+                  "text": "Set the DNS server to 192.168.10.5"
+                },
+                {
+                  "id": "c",
+                  "text": "Set the gateway to 192.168.10.1"
+                },
+                {
+                  "id": "d",
+                  "text": "Set the PC to get its address automatically"
+                },
+                {
+                  "id": "e",
+                  "text": "Set the subnet mask to 255.255.0.0"
+                }
+              ],
+              "answer": "a",
+              "why": "Once DHCP can be reached, ipconfig /renew gets a real address."
+            }
+          ]
+        },
+        {
+          "id": "pc2",
+          "name": "PC-02",
+          "terminal": {
+            "prompt": "C:\\>",
+            "commands": [
+              {
+                "run": [
+                  "ipconfig",
+                  "ipconfig /all"
+                ],
+                "output": "Ethernet adapter Ethernet:\n   DHCP Enabled. . . . . . . : No\n   IPv4 Address. . . . . . . : 192.168.10.60\n   Subnet Mask . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . : 192.168.10.11\n   DNS Servers . . . . . . . : 192.168.10.5"
+              },
+              {
+                "run": [
+                  "ping 192.168.10.5"
+                ],
+                "output": "Reply from 192.168.10.5: bytes=32 time<1ms TTL=128"
+              },
+              {
+                "run": [
+                  "ping 8.8.8.8"
+                ],
+                "output": "Reply from 192.168.10.60: Destination host unreachable."
+              }
+            ]
+          },
+          "fields": [
+            {
+              "id": "f3",
+              "label": "What's wrong with PC-02?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The address is already used by another device"
+                },
+                {
+                  "id": "b",
+                  "text": "The DNS server address is wrong"
+                },
+                {
+                  "id": "c",
+                  "text": "The gateway address is wrong"
+                },
+                {
+                  "id": "d",
+                  "text": "The PC got no answer from DHCP"
+                },
+                {
+                  "id": "e",
+                  "text": "The subnet mask is wrong"
+                }
+              ],
+              "answer": "c",
+              "why": "It reaches the local network but not the internet, and its gateway is .11 instead of .1."
+            },
+            {
+              "id": "f4",
+              "label": "Fix for PC-02",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Check the cable and the DHCP server, then renew the address"
+                },
+                {
+                  "id": "b",
+                  "text": "Set the DNS server to 192.168.10.5"
+                },
+                {
+                  "id": "c",
+                  "text": "Set the gateway to 192.168.10.1"
+                },
+                {
+                  "id": "d",
+                  "text": "Set the PC to get its address automatically"
+                },
+                {
+                  "id": "e",
+                  "text": "Set the subnet mask to 255.255.0.0"
+                }
+              ],
+              "answer": "c",
+              "why": "The gateway is the router, which passes traffic to other networks."
+            }
+          ]
+        },
+        {
+          "id": "pc3",
+          "name": "PC-03",
+          "terminal": {
+            "prompt": "C:\\>",
+            "commands": [
+              {
+                "run": [
+                  "ipconfig",
+                  "ipconfig /all"
+                ],
+                "output": "Ethernet adapter Ethernet:\n   DHCP Enabled. . . . . . . : No\n   IPv4 Address. . . . . . . : 192.168.10.61\n   Subnet Mask . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . : 192.168.10.1\n   DNS Servers . . . . . . . : 192.168.10.50"
+              },
+              {
+                "run": [
+                  "ping 8.8.8.8"
+                ],
+                "output": "Reply from 8.8.8.8: bytes=32 time=14ms TTL=117"
+              },
+              {
+                "run": [
+                  "ping www.example.com"
+                ],
+                "output": "Ping request could not find host www.example.com. Please check the name and try again."
+              }
+            ]
+          },
+          "fields": [
+            {
+              "id": "f5",
+              "label": "What's wrong with PC-03?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The address is already used by another device"
+                },
+                {
+                  "id": "b",
+                  "text": "The DNS server address is wrong"
+                },
+                {
+                  "id": "c",
+                  "text": "The gateway address is wrong"
+                },
+                {
+                  "id": "d",
+                  "text": "The PC got no answer from DHCP"
+                },
+                {
+                  "id": "e",
+                  "text": "The subnet mask is wrong"
+                }
+              ],
+              "answer": "b",
+              "why": "It reaches the internet by number but not by name, and its DNS server is .50 instead of .5."
+            },
+            {
+              "id": "f6",
+              "label": "Fix for PC-03",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Check the cable and the DHCP server, then renew the address"
+                },
+                {
+                  "id": "b",
+                  "text": "Set the DNS server to 192.168.10.5"
+                },
+                {
+                  "id": "c",
+                  "text": "Set the gateway to 192.168.10.1"
+                },
+                {
+                  "id": "d",
+                  "text": "Set the PC to get its address automatically"
+                },
+                {
+                  "id": "e",
+                  "text": "Set the subnet mask to 255.255.0.0"
+                }
+              ],
+              "answer": "b",
+              "why": "DNS turns names into addresses, so the PC needs the right server for it."
+            }
+          ]
+        },
+        {
+          "id": "pc4",
+          "name": "PC-04",
+          "terminal": {
+            "prompt": "C:\\>",
+            "commands": [
+              {
+                "run": [
+                  "ipconfig",
+                  "ipconfig /all"
+                ],
+                "output": "Ethernet adapter Ethernet:\n   DHCP Enabled. . . . . . . : No\n   IPv4 Address. . . . . . . : 192.168.10.5(Duplicate)\n   Subnet Mask . . . . . . . : 255.255.255.0\n   Default Gateway . . . . . : 192.168.10.1\n   DNS Servers . . . . . . . : 192.168.10.5"
+              },
+              {
+                "run": [
+                  "ping 192.168.10.1"
+                ],
+                "output": "PING: transmit failed. General failure."
+              }
+            ]
+          },
+          "fields": [
+            {
+              "id": "f7",
+              "label": "What's wrong with PC-04?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "The address is already used by another device"
+                },
+                {
+                  "id": "b",
+                  "text": "The DNS server address is wrong"
+                },
+                {
+                  "id": "c",
+                  "text": "The gateway address is wrong"
+                },
+                {
+                  "id": "d",
+                  "text": "The PC got no answer from DHCP"
+                },
+                {
+                  "id": "e",
+                  "text": "The subnet mask is wrong"
+                }
+              ],
+              "answer": "a",
+              "why": "Someone typed in the DNS server's own address. Two devices can't share one."
+            },
+            {
+              "id": "f8",
+              "label": "Fix for PC-04",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Check the cable and the DHCP server, then renew the address"
+                },
+                {
+                  "id": "b",
+                  "text": "Set the DNS server to 192.168.10.5"
+                },
+                {
+                  "id": "c",
+                  "text": "Set the gateway to 192.168.10.1"
+                },
+                {
+                  "id": "d",
+                  "text": "Set the PC to get its address automatically"
+                },
+                {
+                  "id": "e",
+                  "text": "Set the subnet mask to 255.255.0.0"
+                }
+              ],
+              "answer": "d",
+              "why": "DHCP hands out an address that nothing else is using."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "printer-faults",
+      "type": "simulation",
+      "objective": "5.6",
+      "prompt": "Four printers have open tickets. Look at what each one printed, then choose the cause and the repair.",
+      "explanation": "First decide if the fault is in the printer or on one PC. For marks that repeat, measure the gap and match it to a part's turn.",
+      "screens": [
+        {
+          "id": "p1",
+          "name": "Laser, 2nd floor",
+          "output": "Ticket: \"The page looks perfect, but the text wipes off on my sleeve.\"\nTest page: text sharp and dark. Toner rubs off with a finger.",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Cause (2nd floor)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Damaged imaging drum"
+                },
+                {
+                  "id": "b",
+                  "text": "Fuser not heating enough"
+                },
+                {
+                  "id": "c",
+                  "text": "Receipt paper loaded wrong side up"
+                },
+                {
+                  "id": "d",
+                  "text": "Worn pickup roller"
+                },
+                {
+                  "id": "e",
+                  "text": "Wrong printer driver"
+                }
+              ],
+              "answer": "b",
+              "why": "The fuser melts toner into the paper. If it's too cool, the toner stays loose."
+            },
+            {
+              "id": "f2",
+              "label": "Repair (2nd floor)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Install the driver for this model"
+                },
+                {
+                  "id": "b",
+                  "text": "Replace the drum"
+                },
+                {
+                  "id": "c",
+                  "text": "Replace the fuser"
+                },
+                {
+                  "id": "d",
+                  "text": "Replace the pickup roller"
+                },
+                {
+                  "id": "e",
+                  "text": "Turn the paper roll around"
+                }
+              ],
+              "answer": "c",
+              "why": "Let it cool first, because a working fuser gets hot enough to burn."
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "name": "Laser, lobby",
+          "output": "Ticket: \"Same black dot on every page, several times.\"\nTest page: a dot in the same column every 94 mm, top to bottom.\nService manual: drum goes around once every 94 mm.\nService manual: fuser roller goes around once every 78 mm.",
+          "fields": [
+            {
+              "id": "f3",
+              "label": "Cause (lobby)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Damaged imaging drum"
+                },
+                {
+                  "id": "b",
+                  "text": "Fuser not heating enough"
+                },
+                {
+                  "id": "c",
+                  "text": "Receipt paper loaded wrong side up"
+                },
+                {
+                  "id": "d",
+                  "text": "Worn pickup roller"
+                },
+                {
+                  "id": "e",
+                  "text": "Wrong printer driver"
+                }
+              ],
+              "answer": "a",
+              "why": "The marks are 94 mm apart, which is exactly one turn of the drum."
+            },
+            {
+              "id": "f4",
+              "label": "Repair (lobby)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Install the driver for this model"
+                },
+                {
+                  "id": "b",
+                  "text": "Replace the drum"
+                },
+                {
+                  "id": "c",
+                  "text": "Replace the fuser"
+                },
+                {
+                  "id": "d",
+                  "text": "Replace the pickup roller"
+                },
+                {
+                  "id": "e",
+                  "text": "Turn the paper roll around"
+                }
+              ],
+              "answer": "b",
+              "why": "A scratch on the drum marks the paper once each time it turns."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "name": "Receipt printer",
+          "output": "Ticket: \"I put in a new roll and now receipts come out blank.\"\nTest: paper feeds and cuts normally. Nothing is printed.\nScratch test: one side of the paper turns dark, the other doesn't.",
+          "fields": [
+            {
+              "id": "f5",
+              "label": "Cause (receipts)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Damaged imaging drum"
+                },
+                {
+                  "id": "b",
+                  "text": "Fuser not heating enough"
+                },
+                {
+                  "id": "c",
+                  "text": "Receipt paper loaded wrong side up"
+                },
+                {
+                  "id": "d",
+                  "text": "Worn pickup roller"
+                },
+                {
+                  "id": "e",
+                  "text": "Wrong printer driver"
+                }
+              ],
+              "answer": "c",
+              "why": "Thermal paper is coated on one side only, and that side has to face the print head."
+            },
+            {
+              "id": "f6",
+              "label": "Repair (receipts)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Install the driver for this model"
+                },
+                {
+                  "id": "b",
+                  "text": "Replace the drum"
+                },
+                {
+                  "id": "c",
+                  "text": "Replace the fuser"
+                },
+                {
+                  "id": "d",
+                  "text": "Replace the pickup roller"
+                },
+                {
+                  "id": "e",
+                  "text": "Turn the paper roll around"
+                }
+              ],
+              "answer": "e",
+              "why": "There's no ink in a thermal printer. The heat darkens the coating."
+            }
+          ]
+        },
+        {
+          "id": "p4",
+          "name": "Laser, accounting",
+          "output": "Ticket: \"From my new PC I get pages of random symbols.\"\nSample:  %-12345X@PJL ~~ {{ 0x1B E &l0O\nOther PCs print to it normally.\nThe printer's own test page is fine.",
+          "fields": [
+            {
+              "id": "f7",
+              "label": "Cause (accounting)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Damaged imaging drum"
+                },
+                {
+                  "id": "b",
+                  "text": "Fuser not heating enough"
+                },
+                {
+                  "id": "c",
+                  "text": "Receipt paper loaded wrong side up"
+                },
+                {
+                  "id": "d",
+                  "text": "Worn pickup roller"
+                },
+                {
+                  "id": "e",
+                  "text": "Wrong printer driver"
+                }
+              ],
+              "answer": "e",
+              "why": "The printer works for everyone else, so the problem is on the new PC. Symbols mean it sends a language the printer doesn't read."
+            },
+            {
+              "id": "f8",
+              "label": "Repair (accounting)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Install the driver for this model"
+                },
+                {
+                  "id": "b",
+                  "text": "Replace the drum"
+                },
+                {
+                  "id": "c",
+                  "text": "Replace the fuser"
+                },
+                {
+                  "id": "d",
+                  "text": "Replace the pickup roller"
+                },
+                {
+                  "id": "e",
+                  "text": "Turn the paper roll around"
+                }
+              ],
+              "answer": "a",
+              "why": "The right driver speaks the printer's language, such as PCL or PostScript."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

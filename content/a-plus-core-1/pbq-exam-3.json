@@ -1,0 +1,1861 @@
+{
+  "title": "PBQ exam 3",
+  "status": "needs-review",
+  "minutes": 45,
+  "passingScore": 675,
+  "questions": [
+    {
+      "id": "desk-setup",
+      "type": "simulation",
+      "objective": "1.2",
+      "prompt": "Set up a shared desk and a box of accessories. Pick the right connection or accessory for each person.",
+      "explanation": "Look at the port's shape first, then at what the cable can carry. Two cables with the same plug can do very different things.",
+      "screens": [
+        {
+          "id": "gear",
+          "name": "Devices",
+          "table": {
+            "columns": [
+              "Person",
+              "Device",
+              "Ports it has"
+            ],
+            "rows": [
+              [
+                "Priya",
+                "Thin laptop",
+                "One Thunderbolt 4 (USB-C) port, nothing else"
+              ],
+              [
+                "Omar",
+                "iPhone 13",
+                "Lightning"
+              ],
+              [
+                "Lena",
+                "iPhone 15",
+                "USB-C"
+              ],
+              [
+                "Theo",
+                "Older Android phone",
+                "Small port, wider at the bottom, fits one way only"
+              ],
+              [
+                "Grace",
+                "Tablet with touch screen",
+                "USB-C"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "desk",
+          "name": "Shared desk",
+          "text": "Priya wants to plug in one cable and get two monitors, wired internet, a keyboard and power.",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "What goes on the desk?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Bluetooth keyboard only"
+                },
+                {
+                  "id": "b",
+                  "text": "HDMI cable"
+                },
+                {
+                  "id": "c",
+                  "text": "Thunderbolt docking station"
+                },
+                {
+                  "id": "d",
+                  "text": "USB flash drive"
+                }
+              ],
+              "answer": "c",
+              "why": "A dock turns one port into many and charges the laptop. Thunderbolt has the speed for two monitors."
+            },
+            {
+              "id": "f2",
+              "label": "Which cable connects it to the laptop?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "HDMI"
+                },
+                {
+                  "id": "b",
+                  "text": "Thunderbolt 4"
+                },
+                {
+                  "id": "c",
+                  "text": "USB 2.0 with USB-C plugs"
+                },
+                {
+                  "id": "d",
+                  "text": "USB-A to Micro-B"
+                }
+              ],
+              "answer": "b",
+              "why": "USB-C is only the shape of the plug. A USB 2.0 cable fits, but it can't carry the monitors."
+            }
+          ]
+        },
+        {
+          "id": "cables",
+          "name": "Charging cables",
+          "fields": [
+            {
+              "id": "f3",
+              "label": "Omar",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Lightning"
+                },
+                {
+                  "id": "b",
+                  "text": "Micro-B"
+                },
+                {
+                  "id": "c",
+                  "text": "Mini-B"
+                },
+                {
+                  "id": "d",
+                  "text": "USB-A"
+                },
+                {
+                  "id": "e",
+                  "text": "USB-C"
+                }
+              ],
+              "answer": "a",
+              "why": "iPhones used Lightning up to the iPhone 14."
+            },
+            {
+              "id": "f4",
+              "label": "Lena",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Lightning"
+                },
+                {
+                  "id": "b",
+                  "text": "Micro-B"
+                },
+                {
+                  "id": "c",
+                  "text": "Mini-B"
+                },
+                {
+                  "id": "d",
+                  "text": "USB-A"
+                },
+                {
+                  "id": "e",
+                  "text": "USB-C"
+                }
+              ],
+              "answer": "e",
+              "why": "The iPhone 15 was the first iPhone with USB-C."
+            },
+            {
+              "id": "f5",
+              "label": "Theo",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Lightning"
+                },
+                {
+                  "id": "b",
+                  "text": "Micro-B"
+                },
+                {
+                  "id": "c",
+                  "text": "Mini-B"
+                },
+                {
+                  "id": "d",
+                  "text": "USB-A"
+                },
+                {
+                  "id": "e",
+                  "text": "USB-C"
+                }
+              ],
+              "answer": "b",
+              "why": "Older Android phones use Micro-B, a flat plug that fits one way only."
+            }
+          ]
+        },
+        {
+          "id": "extras",
+          "name": "Accessories",
+          "fields": [
+            {
+              "id": "f6",
+              "label": "Grace signs forms and draws small details on the tablet",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Port replicator"
+                },
+                {
+                  "id": "b",
+                  "text": "Stylus"
+                },
+                {
+                  "id": "c",
+                  "text": "Trackpad"
+                },
+                {
+                  "id": "d",
+                  "text": "Webcam"
+                }
+              ],
+              "answer": "b",
+              "why": "A stylus is a pen for a touch screen."
+            },
+            {
+              "id": "f7",
+              "label": "Omar takes calls while driving, with no cable",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Bluetooth headset"
+                },
+                {
+                  "id": "b",
+                  "text": "NFC tag"
+                },
+                {
+                  "id": "c",
+                  "text": "USB-C earphones"
+                },
+                {
+                  "id": "d",
+                  "text": "Wired speaker"
+                }
+              ],
+              "answer": "a",
+              "why": "Bluetooth carries sound over a short distance without a cable."
+            },
+            {
+              "id": "f8",
+              "label": "Omar's phone asks \"Does 4821 match?\" while pairing. What is this for?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Checking that it's the right device"
+                },
+                {
+                  "id": "b",
+                  "text": "Choosing the volume"
+                },
+                {
+                  "id": "c",
+                  "text": "Finding the Wi-Fi channel"
+                },
+                {
+                  "id": "d",
+                  "text": "Paying for the headset"
+                }
+              ],
+              "answer": "a",
+              "why": "Both devices show the same code, so you know that you didn't connect to someone else's."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dns-zone",
+      "type": "simulation",
+      "objective": "2.4",
+      "prompt": "Corvid Bikes moved to a new web server and a new mail provider. Check what DNS says today, then finish the records.",
+      "explanation": "A and AAAA point to addresses, CNAME to a name, MX to mail servers. Mail protection lives in TXT records.",
+      "screens": [
+        {
+          "id": "goals",
+          "name": "What they need",
+          "table": {
+            "columns": [
+              "Name",
+              "Goal"
+            ],
+            "rows": [
+              [
+                "www",
+                "Opens the new web server at 203.0.113.20"
+              ],
+              [
+                "www",
+                "Also works over IPv6 at 2001:db8::20"
+              ],
+              [
+                "shop",
+                "Is another name for stores.hostco.example"
+              ],
+              [
+                "corvid.example",
+                "Mail goes to mail1 first, and to mail2 if mail1 is down"
+              ],
+              [
+                "corvid.example",
+                "Lists the servers that may send mail for Corvid"
+              ],
+              [
+                "corvid.example",
+                "Tells others to reject mail that fails the checks"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "check",
+          "name": "Check today's records",
+          "terminal": {
+            "prompt": "C:\\>",
+            "commands": [
+              {
+                "run": [
+                  "nslookup www.corvid.example",
+                  "nslookup www"
+                ],
+                "output": "Name:    www.corvid.example\nAddress: 198.51.100.7"
+              },
+              {
+                "run": [
+                  "nslookup -type=mx corvid.example",
+                  "nslookup -q=mx corvid.example"
+                ],
+                "output": "corvid.example  MX preference = 20, mail exchanger = mail2.corvid.example"
+              },
+              {
+                "run": [
+                  "nslookup -type=txt corvid.example",
+                  "nslookup -q=txt corvid.example"
+                ],
+                "output": "*** No text records found for corvid.example"
+              }
+            ]
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "label": "What's wrong with www today?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It has no address at all"
+                },
+                {
+                  "id": "b",
+                  "text": "It points to another address than the new server"
+                },
+                {
+                  "id": "c",
+                  "text": "It's an MX record"
+                },
+                {
+                  "id": "d",
+                  "text": "It's only in the TXT list"
+                }
+              ],
+              "answer": "b",
+              "why": "It gives 198.51.100.7, but the new server is at 203.0.113.20."
+            },
+            {
+              "id": "f2",
+              "label": "What's missing for mail?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A record for mail1"
+                },
+                {
+                  "id": "b",
+                  "text": "A record for mail2"
+                },
+                {
+                  "id": "c",
+                  "text": "A second www record"
+                },
+                {
+                  "id": "d",
+                  "text": "A shorter domain name"
+                }
+              ],
+              "answer": "a",
+              "why": "Only the backup server, mail2, is listed."
+            }
+          ]
+        },
+        {
+          "id": "records",
+          "name": "New records",
+          "fields": [
+            {
+              "id": "f3",
+              "label": "www to 203.0.113.20",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A"
+                },
+                {
+                  "id": "b",
+                  "text": "AAAA"
+                },
+                {
+                  "id": "c",
+                  "text": "CNAME"
+                },
+                {
+                  "id": "d",
+                  "text": "MX"
+                },
+                {
+                  "id": "e",
+                  "text": "TXT"
+                }
+              ],
+              "answer": "a",
+              "why": "An A record points a name to an IPv4 address."
+            },
+            {
+              "id": "f4",
+              "label": "www to 2001:db8::20",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A"
+                },
+                {
+                  "id": "b",
+                  "text": "AAAA"
+                },
+                {
+                  "id": "c",
+                  "text": "CNAME"
+                },
+                {
+                  "id": "d",
+                  "text": "MX"
+                },
+                {
+                  "id": "e",
+                  "text": "TXT"
+                }
+              ],
+              "answer": "b",
+              "why": "AAAA does the same for IPv6."
+            },
+            {
+              "id": "f5",
+              "label": "shop to stores.hostco.example",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A"
+                },
+                {
+                  "id": "b",
+                  "text": "AAAA"
+                },
+                {
+                  "id": "c",
+                  "text": "CNAME"
+                },
+                {
+                  "id": "d",
+                  "text": "MX"
+                },
+                {
+                  "id": "e",
+                  "text": "TXT"
+                }
+              ],
+              "answer": "c",
+              "why": "A CNAME points a name to another name."
+            },
+            {
+              "id": "f6",
+              "label": "Mail to mail1.corvid.example",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A"
+                },
+                {
+                  "id": "b",
+                  "text": "AAAA"
+                },
+                {
+                  "id": "c",
+                  "text": "CNAME"
+                },
+                {
+                  "id": "d",
+                  "text": "MX"
+                },
+                {
+                  "id": "e",
+                  "text": "TXT"
+                }
+              ],
+              "answer": "d",
+              "why": "MX records say which servers take the domain's mail."
+            },
+            {
+              "id": "f7",
+              "label": "Priority for mail1, if mail2 has 20",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "10"
+                },
+                {
+                  "id": "b",
+                  "text": "20"
+                },
+                {
+                  "id": "c",
+                  "text": "30"
+                }
+              ],
+              "answer": "a",
+              "why": "The lowest number is tried first."
+            },
+            {
+              "id": "f8",
+              "label": "The list of servers that may send mail: record type",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A"
+                },
+                {
+                  "id": "b",
+                  "text": "AAAA"
+                },
+                {
+                  "id": "c",
+                  "text": "CNAME"
+                },
+                {
+                  "id": "d",
+                  "text": "MX"
+                },
+                {
+                  "id": "e",
+                  "text": "TXT"
+                }
+              ],
+              "answer": "e",
+              "why": "SPF is written as text in a TXT record. DKIM and DMARC are too."
+            },
+            {
+              "id": "f9",
+              "label": "Which one tells others to reject mail that fails?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "DHCP"
+                },
+                {
+                  "id": "b",
+                  "text": "DKIM"
+                },
+                {
+                  "id": "c",
+                  "text": "DMARC"
+                },
+                {
+                  "id": "d",
+                  "text": "SPF"
+                }
+              ],
+              "answer": "c",
+              "why": "DMARC is the policy. SPF lists the allowed servers, and DKIM signs each message."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t568b",
+      "type": "simulation",
+      "objective": "3.2",
+      "prompt": "Put a plug on a network cable using the T568B standard. Choose the wire for each pin, counting from the left. Hold the plug with the clip facing away from you and the cable end pointing down. Then answer the questions about the job.",
+      "explanation": "T568B is orange, green, blue, brown, with the green pair wrapped around the blue one. Use the same standard at both ends.",
+      "screens": [
+        {
+          "id": "plug",
+          "name": "Plug",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Pin 1",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Blue"
+                },
+                {
+                  "id": "b",
+                  "text": "Brown"
+                },
+                {
+                  "id": "c",
+                  "text": "Green"
+                },
+                {
+                  "id": "d",
+                  "text": "Orange"
+                },
+                {
+                  "id": "e",
+                  "text": "White/blue"
+                },
+                {
+                  "id": "f",
+                  "text": "White/brown"
+                },
+                {
+                  "id": "g",
+                  "text": "White/green"
+                },
+                {
+                  "id": "h",
+                  "text": "White/orange"
+                }
+              ],
+              "answer": "h",
+              "why": "T568B starts with the orange pair. T568A starts with green."
+            },
+            {
+              "id": "f2",
+              "label": "Pin 2",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Blue"
+                },
+                {
+                  "id": "b",
+                  "text": "Brown"
+                },
+                {
+                  "id": "c",
+                  "text": "Green"
+                },
+                {
+                  "id": "d",
+                  "text": "Orange"
+                },
+                {
+                  "id": "e",
+                  "text": "White/blue"
+                },
+                {
+                  "id": "f",
+                  "text": "White/brown"
+                },
+                {
+                  "id": "g",
+                  "text": "White/green"
+                },
+                {
+                  "id": "h",
+                  "text": "White/orange"
+                }
+              ],
+              "answer": "d",
+              "why": "Pins 1 and 2 are one pair."
+            },
+            {
+              "id": "f3",
+              "label": "Pin 3",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Blue"
+                },
+                {
+                  "id": "b",
+                  "text": "Brown"
+                },
+                {
+                  "id": "c",
+                  "text": "Green"
+                },
+                {
+                  "id": "d",
+                  "text": "Orange"
+                },
+                {
+                  "id": "e",
+                  "text": "White/blue"
+                },
+                {
+                  "id": "f",
+                  "text": "White/brown"
+                },
+                {
+                  "id": "g",
+                  "text": "White/green"
+                },
+                {
+                  "id": "h",
+                  "text": "White/orange"
+                }
+              ],
+              "answer": "g",
+              "why": "The green pair is split over pins 3 and 6."
+            },
+            {
+              "id": "f4",
+              "label": "Pin 4",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Blue"
+                },
+                {
+                  "id": "b",
+                  "text": "Brown"
+                },
+                {
+                  "id": "c",
+                  "text": "Green"
+                },
+                {
+                  "id": "d",
+                  "text": "Orange"
+                },
+                {
+                  "id": "e",
+                  "text": "White/blue"
+                },
+                {
+                  "id": "f",
+                  "text": "White/brown"
+                },
+                {
+                  "id": "g",
+                  "text": "White/green"
+                },
+                {
+                  "id": "h",
+                  "text": "White/orange"
+                }
+              ],
+              "answer": "a",
+              "why": "Blue comes before white/blue. This is the spot that people mix up most."
+            },
+            {
+              "id": "f5",
+              "label": "Pin 5",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Blue"
+                },
+                {
+                  "id": "b",
+                  "text": "Brown"
+                },
+                {
+                  "id": "c",
+                  "text": "Green"
+                },
+                {
+                  "id": "d",
+                  "text": "Orange"
+                },
+                {
+                  "id": "e",
+                  "text": "White/blue"
+                },
+                {
+                  "id": "f",
+                  "text": "White/brown"
+                },
+                {
+                  "id": "g",
+                  "text": "White/green"
+                },
+                {
+                  "id": "h",
+                  "text": "White/orange"
+                }
+              ],
+              "answer": "e",
+              "why": "Pins 4 and 5 are the blue pair."
+            },
+            {
+              "id": "f6",
+              "label": "Pin 6",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Blue"
+                },
+                {
+                  "id": "b",
+                  "text": "Brown"
+                },
+                {
+                  "id": "c",
+                  "text": "Green"
+                },
+                {
+                  "id": "d",
+                  "text": "Orange"
+                },
+                {
+                  "id": "e",
+                  "text": "White/blue"
+                },
+                {
+                  "id": "f",
+                  "text": "White/brown"
+                },
+                {
+                  "id": "g",
+                  "text": "White/green"
+                },
+                {
+                  "id": "h",
+                  "text": "White/orange"
+                }
+              ],
+              "answer": "c",
+              "why": "This is the other half of the green pair."
+            },
+            {
+              "id": "f7",
+              "label": "Pin 7",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Blue"
+                },
+                {
+                  "id": "b",
+                  "text": "Brown"
+                },
+                {
+                  "id": "c",
+                  "text": "Green"
+                },
+                {
+                  "id": "d",
+                  "text": "Orange"
+                },
+                {
+                  "id": "e",
+                  "text": "White/blue"
+                },
+                {
+                  "id": "f",
+                  "text": "White/brown"
+                },
+                {
+                  "id": "g",
+                  "text": "White/green"
+                },
+                {
+                  "id": "h",
+                  "text": "White/orange"
+                }
+              ],
+              "answer": "f",
+              "why": "The brown pair comes last."
+            },
+            {
+              "id": "f8",
+              "label": "Pin 8",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Blue"
+                },
+                {
+                  "id": "b",
+                  "text": "Brown"
+                },
+                {
+                  "id": "c",
+                  "text": "Green"
+                },
+                {
+                  "id": "d",
+                  "text": "Orange"
+                },
+                {
+                  "id": "e",
+                  "text": "White/blue"
+                },
+                {
+                  "id": "f",
+                  "text": "White/brown"
+                },
+                {
+                  "id": "g",
+                  "text": "White/green"
+                },
+                {
+                  "id": "h",
+                  "text": "White/orange"
+                }
+              ],
+              "answer": "b",
+              "why": "Pins 7 and 8 are the brown pair."
+            }
+          ]
+        },
+        {
+          "id": "job",
+          "name": "The job",
+          "text": "The cable runs 60 meters above a drop ceiling. Air for the building's ventilation flows through that space. The switch and the PC both run at 10 gigabits.",
+          "fields": [
+            {
+              "id": "f9",
+              "label": "Tool that attaches the plug",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Crimper"
+                },
+                {
+                  "id": "b",
+                  "text": "Loopback plug"
+                },
+                {
+                  "id": "c",
+                  "text": "Punchdown tool"
+                },
+                {
+                  "id": "d",
+                  "text": "Toner probe"
+                }
+              ],
+              "answer": "a",
+              "why": "A crimper squeezes the plug onto the wires. A punchdown tool is for wall jacks and patch panels."
+            },
+            {
+              "id": "f10",
+              "label": "Kind of cable jacket",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Direct burial"
+                },
+                {
+                  "id": "b",
+                  "text": "Plain PVC"
+                },
+                {
+                  "id": "c",
+                  "text": "Plenum"
+                }
+              ],
+              "answer": "c",
+              "why": "Plenum cable gives off less smoke in a fire, which matters where the building's air flows."
+            },
+            {
+              "id": "f11",
+              "label": "Cable category",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Cat 5"
+                },
+                {
+                  "id": "b",
+                  "text": "Cat 5e"
+                },
+                {
+                  "id": "c",
+                  "text": "Cat 6"
+                },
+                {
+                  "id": "d",
+                  "text": "Cat 6a"
+                }
+              ],
+              "answer": "d",
+              "why": "Cat 6a carries 10 gigabits up to 100 meters. Cat 6 only manages about 55 meters at that speed."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "office-printer",
+      "type": "simulation",
+      "objective": "3.7",
+      "prompt": "A new multifunction printer serves the whole second floor. Use the requests to choose its settings.",
+      "explanation": "Take the requests one at a time: how it connects, which driver, then the default settings for paper, privacy and scanning.",
+      "screens": [
+        {
+          "id": "requests",
+          "name": "Requests",
+          "table": {
+            "columns": [
+              "From",
+              "Request"
+            ],
+            "rows": [
+              [
+                "Everyone",
+                "Print even when nobody else's PC is on"
+              ],
+              [
+                "Design team",
+                "Their layout app only prints well in PostScript"
+              ],
+              [
+                "Finance",
+                "Wide tables should fit across the page"
+              ],
+              [
+                "Payroll",
+                "Pay slips mustn't lie in the tray for others to see"
+              ],
+              [
+                "Manager",
+                "Use half as much paper"
+              ],
+              [
+                "Manager",
+                "See who printed what last month"
+              ],
+              [
+                "Front desk",
+                "Scan 40 loose pages in one go"
+              ],
+              [
+                "Front desk",
+                "Scans should land in a shared folder on the server"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "connect",
+          "name": "Connection and driver",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "How should the printer connect?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "By Bluetooth to one laptop"
+                },
+                {
+                  "id": "b",
+                  "text": "By Ethernet to the network"
+                },
+                {
+                  "id": "c",
+                  "text": "By USB to a shared PC"
+                }
+              ],
+              "answer": "b",
+              "why": "On the network, the printer doesn't depend on any PC being on."
+            },
+            {
+              "id": "f2",
+              "label": "Driver for the design team",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Generic text"
+                },
+                {
+                  "id": "b",
+                  "text": "PCL"
+                },
+                {
+                  "id": "c",
+                  "text": "PostScript"
+                }
+              ],
+              "answer": "c",
+              "why": "PCL suits office documents, but this app needs PostScript."
+            }
+          ]
+        },
+        {
+          "id": "print",
+          "name": "Print settings",
+          "fields": [
+            {
+              "id": "f3",
+              "label": "Finance",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Duplex"
+                },
+                {
+                  "id": "b",
+                  "text": "Landscape"
+                },
+                {
+                  "id": "c",
+                  "text": "Portrait"
+                },
+                {
+                  "id": "d",
+                  "text": "Two trays"
+                }
+              ],
+              "answer": "b",
+              "why": "Landscape turns the page sideways."
+            },
+            {
+              "id": "f4",
+              "label": "Payroll",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Hold the job until a badge or PIN is used"
+                },
+                {
+                  "id": "b",
+                  "text": "Print in draft quality"
+                },
+                {
+                  "id": "c",
+                  "text": "Print in the lobby"
+                },
+                {
+                  "id": "d",
+                  "text": "Use the bypass tray"
+                }
+              ],
+              "answer": "a",
+              "why": "Secured print waits until the owner is standing at the printer."
+            },
+            {
+              "id": "f5",
+              "label": "Manager, less paper",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Duplex on by default"
+                },
+                {
+                  "id": "b",
+                  "text": "Landscape on by default"
+                },
+                {
+                  "id": "c",
+                  "text": "Lower resolution"
+                },
+                {
+                  "id": "d",
+                  "text": "Smaller toner cartridge"
+                }
+              ],
+              "answer": "a",
+              "why": "Duplex prints on both sides."
+            },
+            {
+              "id": "f6",
+              "label": "Manager, who printed what",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Audit log"
+                },
+                {
+                  "id": "b",
+                  "text": "Duplex log"
+                },
+                {
+                  "id": "c",
+                  "text": "Firmware update"
+                },
+                {
+                  "id": "d",
+                  "text": "Test page"
+                }
+              ],
+              "answer": "a",
+              "why": "The audit log records the user, the time and the document."
+            }
+          ]
+        },
+        {
+          "id": "scan",
+          "name": "Scan settings",
+          "fields": [
+            {
+              "id": "f7",
+              "label": "40 loose pages at once",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Use the automatic document feeder"
+                },
+                {
+                  "id": "b",
+                  "text": "Use the duplex tray"
+                },
+                {
+                  "id": "c",
+                  "text": "Use the flatbed glass"
+                },
+                {
+                  "id": "d",
+                  "text": "Use the staple tray"
+                }
+              ],
+              "answer": "a",
+              "why": "The feeder pulls in a stack. The glass takes one page at a time."
+            },
+            {
+              "id": "f8",
+              "label": "Where scans go",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "A POP3 mailbox"
+                },
+                {
+                  "id": "b",
+                  "text": "An SMB share"
+                },
+                {
+                  "id": "c",
+                  "text": "An SSID"
+                },
+                {
+                  "id": "d",
+                  "text": "The printer's fuser"
+                }
+              ],
+              "answer": "b",
+              "why": "SMB is how Windows shares folders, so the printer saves the scan straight to the server."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud-bill",
+      "type": "simulation",
+      "objective": "4.2",
+      "prompt": "A company's cloud bill doubled. Look at last month's report and choose the best action for each virtual machine, then answer the questions.",
+      "explanation": "Averages hide peaks. Look at when a machine is busy, not only at how busy it is.",
+      "screens": [
+        {
+          "id": "report",
+          "name": "Report",
+          "table": {
+            "columns": [
+              "VM",
+              "Size",
+              "Average CPU",
+              "Hours on",
+              "Note"
+            ],
+            "rows": [
+              [
+                "intranet",
+                "16 cores",
+                "4%",
+                "720",
+                "Busy all month at the same low level"
+              ],
+              [
+                "test-lab",
+                "8 cores",
+                "31%",
+                "720",
+                "Used Monday to Friday, 9 to 5"
+              ],
+              [
+                "old-promo",
+                "4 cores",
+                "0%",
+                "720",
+                "Owner: \"That campaign ended in March\""
+              ],
+              [
+                "shop",
+                "2 cores",
+                "22%",
+                "720",
+                "100% from 6 to 9 pm, customers see errors"
+              ],
+              [
+                "database",
+                "8 cores",
+                "58%",
+                "720",
+                "No complaints"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "actions",
+          "name": "Actions",
+          "fields": [
+            {
+              "id": "f1",
+              "label": "intranet",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Add servers automatically at busy times"
+                },
+                {
+                  "id": "b",
+                  "text": "Back it up, then delete it"
+                },
+                {
+                  "id": "c",
+                  "text": "Leave it as it is"
+                },
+                {
+                  "id": "d",
+                  "text": "Move it to a smaller size"
+                },
+                {
+                  "id": "e",
+                  "text": "Turn it off outside working hours"
+                }
+              ],
+              "answer": "d",
+              "why": "It uses 4% of 16 cores and is needed all the time, so make it smaller."
+            },
+            {
+              "id": "f2",
+              "label": "test-lab",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Add servers automatically at busy times"
+                },
+                {
+                  "id": "b",
+                  "text": "Back it up, then delete it"
+                },
+                {
+                  "id": "c",
+                  "text": "Leave it as it is"
+                },
+                {
+                  "id": "d",
+                  "text": "Move it to a smaller size"
+                },
+                {
+                  "id": "e",
+                  "text": "Turn it off outside working hours"
+                }
+              ],
+              "answer": "e",
+              "why": "It runs 720 hours but is used for about 170. Switched off, it stops costing compute time."
+            },
+            {
+              "id": "f3",
+              "label": "old-promo",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Add servers automatically at busy times"
+                },
+                {
+                  "id": "b",
+                  "text": "Back it up, then delete it"
+                },
+                {
+                  "id": "c",
+                  "text": "Leave it as it is"
+                },
+                {
+                  "id": "d",
+                  "text": "Move it to a smaller size"
+                },
+                {
+                  "id": "e",
+                  "text": "Turn it off outside working hours"
+                }
+              ],
+              "answer": "b",
+              "why": "Nobody needs it. A backup is cheap in case someone asks for the files."
+            },
+            {
+              "id": "f4",
+              "label": "shop",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Add servers automatically at busy times"
+                },
+                {
+                  "id": "b",
+                  "text": "Back it up, then delete it"
+                },
+                {
+                  "id": "c",
+                  "text": "Leave it as it is"
+                },
+                {
+                  "id": "d",
+                  "text": "Move it to a smaller size"
+                },
+                {
+                  "id": "e",
+                  "text": "Turn it off outside working hours"
+                }
+              ],
+              "answer": "a",
+              "why": "The average looks low, but it's overloaded every evening. This is what elasticity is for."
+            },
+            {
+              "id": "f5",
+              "label": "database",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Add servers automatically at busy times"
+                },
+                {
+                  "id": "b",
+                  "text": "Back it up, then delete it"
+                },
+                {
+                  "id": "c",
+                  "text": "Leave it as it is"
+                },
+                {
+                  "id": "d",
+                  "text": "Move it to a smaller size"
+                },
+                {
+                  "id": "e",
+                  "text": "Turn it off outside working hours"
+                }
+              ],
+              "answer": "c",
+              "why": "58% leaves some room and wastes little."
+            }
+          ]
+        },
+        {
+          "id": "questions",
+          "name": "Questions",
+          "fields": [
+            {
+              "id": "f6",
+              "label": "Why does an idle VM still cost money?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "It uses the owner's own electricity"
+                },
+                {
+                  "id": "b",
+                  "text": "Private clouds are always free"
+                },
+                {
+                  "id": "c",
+                  "text": "The license is paid per visitor"
+                },
+                {
+                  "id": "d",
+                  "text": "The meter counts hours on, not work done"
+                }
+              ],
+              "answer": "d",
+              "why": "Metered use counts what you reserve. A VM that's on is reserved for you."
+            },
+            {
+              "id": "f7",
+              "label": "The provider's building loses power and the shop must stay up",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Buy a bigger VM"
+                },
+                {
+                  "id": "b",
+                  "text": "Run it in a second location too"
+                },
+                {
+                  "id": "c",
+                  "text": "Take a snapshot every year"
+                },
+                {
+                  "id": "d",
+                  "text": "Turn on file synchronization"
+                }
+              ],
+              "answer": "b",
+              "why": "High availability means having another copy somewhere that the same outage can't reach."
+            },
+            {
+              "id": "f8",
+              "label": "Other customers' VMs run on the same hardware. What's this called?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Egress"
+                },
+                {
+                  "id": "b",
+                  "text": "Hybrid cloud"
+                },
+                {
+                  "id": "c",
+                  "text": "Multitenancy"
+                },
+                {
+                  "id": "d",
+                  "text": "Synchronization"
+                }
+              ],
+              "answer": "c",
+              "why": "Many customers share the hardware but can't see each other's data."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-the-fault",
+      "type": "simulation",
+      "objective": "5.5",
+      "prompt": "Four branch offices report network trouble. Run the tests at each one, find where the fault is, and choose the fix.",
+      "explanation": "Work outward: the PC, its cable or Wi-Fi, the router, then the provider. The last thing that answers shows where to look.",
+      "screens": [
+        {
+          "id": "b1",
+          "name": "Bend",
+          "text": "Nobody can open websites. The file server works. The router is 10.1.1.1.",
+          "terminal": {
+            "prompt": "C:\\>",
+            "commands": [
+              {
+                "run": [
+                  "ping 10.1.1.1"
+                ],
+                "output": "Reply from 10.1.1.1: bytes=32 time<1ms TTL=64"
+              },
+              {
+                "run": [
+                  "tracert 8.8.8.8",
+                  "tracert -d 8.8.8.8"
+                ],
+                "output": "  1    <1 ms    <1 ms    <1 ms  10.1.1.1\n  2     *        *        *     Request timed out.\n  3     *        *        *     Request timed out."
+              }
+            ]
+          },
+          "fields": [
+            {
+              "id": "f1",
+              "label": "Cause (Bend)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Bad network cable"
+                },
+                {
+                  "id": "b",
+                  "text": "Internet provider's line is down"
+                },
+                {
+                  "id": "c",
+                  "text": "Voice traffic gets no priority"
+                },
+                {
+                  "id": "d",
+                  "text": "Wi-Fi signal is too weak"
+                }
+              ],
+              "answer": "b",
+              "why": "Everything works up to the router, and nothing answers after it."
+            },
+            {
+              "id": "f2",
+              "label": "Fix (Bend)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Add an access point closer to the users"
+                },
+                {
+                  "id": "b",
+                  "text": "Call the internet provider"
+                },
+                {
+                  "id": "c",
+                  "text": "Replace the cable"
+                },
+                {
+                  "id": "d",
+                  "text": "Turn on QoS for the phones"
+                }
+              ],
+              "answer": "b",
+              "why": "The next step after your router belongs to the provider."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "name": "Salem",
+          "text": "One PC keeps losing its connection. The PC next to it is fine.",
+          "terminal": {
+            "prompt": "C:\\>",
+            "commands": [
+              {
+                "run": [
+                  "ping 10.1.2.1"
+                ],
+                "output": "Reply from 10.1.2.1: bytes=32 time<1ms TTL=64\nRequest timed out.\nReply from 10.1.2.1: bytes=32 time<1ms TTL=64\nRequest timed out.\n    Packets: Sent = 4, Received = 2, Lost = 2 (50% loss)"
+              }
+            ]
+          },
+          "output": "Cable tester:  1 2 3 4 5 6 7 8\n               | | - | | | | |\n               Pin 3: open, comes and goes when the plug is moved",
+          "fields": [
+            {
+              "id": "f3",
+              "label": "Cause (Salem)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Bad network cable"
+                },
+                {
+                  "id": "b",
+                  "text": "Internet provider's line is down"
+                },
+                {
+                  "id": "c",
+                  "text": "Voice traffic gets no priority"
+                },
+                {
+                  "id": "d",
+                  "text": "Wi-Fi signal is too weak"
+                }
+              ],
+              "answer": "a",
+              "why": "Pin 3 loses contact, and only this PC is affected."
+            },
+            {
+              "id": "f4",
+              "label": "Fix (Salem)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Add an access point closer to the users"
+                },
+                {
+                  "id": "b",
+                  "text": "Call the internet provider"
+                },
+                {
+                  "id": "c",
+                  "text": "Replace the cable"
+                },
+                {
+                  "id": "d",
+                  "text": "Turn on QoS for the phones"
+                }
+              ],
+              "answer": "c",
+              "why": "Put in a known good cable, or put a new plug on this one."
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "name": "Eugene",
+          "text": "Web pages are fine, but voices on the internet phones break up when someone uploads large files.",
+          "terminal": {
+            "prompt": "C:\\>",
+            "commands": [
+              {
+                "run": [
+                  "ping 10.1.3.1"
+                ],
+                "output": "Reply from 10.1.3.1: bytes=32 time=2ms TTL=64\nReply from 10.1.3.1: bytes=32 time=190ms TTL=64\nReply from 10.1.3.1: bytes=32 time=3ms TTL=64\nReply from 10.1.3.1: bytes=32 time=240ms TTL=64\n    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)"
+              }
+            ]
+          },
+          "fields": [
+            {
+              "id": "f5",
+              "label": "Cause (Eugene)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Bad network cable"
+                },
+                {
+                  "id": "b",
+                  "text": "Internet provider's line is down"
+                },
+                {
+                  "id": "c",
+                  "text": "Voice traffic gets no priority"
+                },
+                {
+                  "id": "d",
+                  "text": "Wi-Fi signal is too weak"
+                }
+              ],
+              "answer": "c",
+              "why": "Nothing is lost, but the delay jumps around. That's jitter, and calls suffer from it first."
+            },
+            {
+              "id": "f6",
+              "label": "Fix (Eugene)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Add an access point closer to the users"
+                },
+                {
+                  "id": "b",
+                  "text": "Call the internet provider"
+                },
+                {
+                  "id": "c",
+                  "text": "Replace the cable"
+                },
+                {
+                  "id": "d",
+                  "text": "Turn on QoS for the phones"
+                }
+              ],
+              "answer": "d",
+              "why": "Quality of service sends voice ahead of big uploads."
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "name": "Yreka",
+          "text": "Laptops in the new wing drop off Wi-Fi. Wired PCs there are fine.",
+          "table": {
+            "columns": [
+              "Spot",
+              "Signal",
+              "Speed"
+            ],
+            "rows": [
+              [
+                "Next to the access point",
+                "-42 dBm",
+                "866 Mbps"
+              ],
+              [
+                "Hallway",
+                "-66 dBm",
+                "300 Mbps"
+              ],
+              [
+                "New wing",
+                "-84 dBm",
+                "6 Mbps"
+              ]
+            ]
+          },
+          "fields": [
+            {
+              "id": "f7",
+              "label": "Cause (Yreka)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Bad network cable"
+                },
+                {
+                  "id": "b",
+                  "text": "Internet provider's line is down"
+                },
+                {
+                  "id": "c",
+                  "text": "Voice traffic gets no priority"
+                },
+                {
+                  "id": "d",
+                  "text": "Wi-Fi signal is too weak"
+                }
+              ],
+              "answer": "d",
+              "why": "The closer the number is to zero, the stronger the signal. -84 dBm is very weak."
+            },
+            {
+              "id": "f8",
+              "label": "Fix (Yreka)",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Add an access point closer to the users"
+                },
+                {
+                  "id": "b",
+                  "text": "Call the internet provider"
+                },
+                {
+                  "id": "c",
+                  "text": "Replace the cable"
+                },
+                {
+                  "id": "d",
+                  "text": "Turn on QoS for the phones"
+                }
+              ],
+              "answer": "a",
+              "why": "The new wing is too far from the only access point."
+            }
+          ]
+        }
+      ],
+      "fields": [
+        {
+          "id": "f9",
+          "label": "Salem also has an unlabeled cable in the wall. Which tool finds its other end?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cable stripper"
+            },
+            {
+              "id": "b",
+              "text": "Crimper"
+            },
+            {
+              "id": "c",
+              "text": "Loopback plug"
+            },
+            {
+              "id": "d",
+              "text": "Toner probe"
+            }
+          ],
+          "answer": "d",
+          "why": "A toner sends a sound through the cable, and the probe picks it up at the other end."
+        }
+      ]
+    }
+  ]
+}

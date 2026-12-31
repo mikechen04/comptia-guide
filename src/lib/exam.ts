@@ -6,6 +6,7 @@ import type { Answers } from "./quiz";
  *   choice: the picked option ids, such as "a,c"
  *   match:  each item and the pair whose answer was picked, such as "a:b,b:a"
  *   order:  the step ids from first to last, such as "c,a,b"
+ *   simulation: each field and the option picked for it, such as "f1:b,f2:a"
  */
 
 export const domainOf = (objective: string) => Number(objective.split(".")[0]);
@@ -44,10 +45,33 @@ export const orderAnswer = (stepIds: string[]) => stepIds.join(",");
 /** Null until the steps have been moved. */
 export const pickedOrder = (answer: string | undefined) => (answer ? list(answer) : null);
 
+/** Every field of a simulation, screen by screen. */
+export const fieldsOf = (question: ExamQuestionOf<"simulation">) => [
+  ...question.screens.flatMap((screen) => screen.fields ?? []),
+  ...(question.fields ?? []),
+];
+
+/** The picked option id for each field id. */
+export const pickedFields = (answer: string | undefined): Record<string, string> =>
+  Object.fromEntries(list(answer).map((part) => part.split(":")));
+
+/** Always in the order of the fields, so the same picks give the same text. */
+export const fieldsAnswer = (question: ExamQuestionOf<"simulation">, picks: Record<string, string>) =>
+  fieldsOf(question)
+    .flatMap(({ id }) => (picks[id] ? [`${id}:${picks[id]}`] : []))
+    .join(",");
+
+/** What a command prints, or null if this command line doesn't know it. Capitals and extra spaces don't matter. */
+export function runCommand(commands: { run: string[]; output: string }[], typed: string): string | null {
+  const tidy = (text: string) => text.trim().replace(/\s+/g, " ").toLowerCase();
+  return commands.find((command) => command.run.some((run) => tidy(run) === tidy(typed)))?.output ?? null;
+}
+
 /** True once nothing is left to fill in, such as both picks of a "Choose two". */
 export function isAnswered(question: ExamQuestion, answer: string | undefined): boolean {
   if (question.type === "choice") return list(answer).length === question.answers.length;
   if (question.type === "match") return Object.keys(pickedMatches(question, answer)).length === question.pairs.length;
+  if (question.type === "simulation") return list(answer).length === fieldsOf(question).length;
   return Boolean(answer);
 }
 
@@ -58,8 +82,22 @@ export function isRight(question: ExamQuestion, answer: string | undefined): boo
     const picks = pickedMatches(question, answer);
     return question.pairs.every((pair) => picks[pair.id] === pair.right);
   }
+  if (question.type === "simulation") return pointsFor(question, answer) === pointsOf(question);
   return answer === orderAnswer(question.steps.map((step) => step.id));
 }
+
+/** What a question is worth: a point per field in a simulation, else one. */
+export const pointsOf = (question: ExamQuestion) => (question.type === "simulation" ? fieldsOf(question).length : 1);
+
+/** The points an answer earns. Only simulations give part of their points, as CompTIA says its own may. */
+export function pointsFor(question: ExamQuestion, answer: string | undefined): number {
+  if (question.type !== "simulation") return isRight(question, answer) ? 1 : 0;
+  const picks = pickedFields(answer);
+  return fieldsOf(question).filter((field) => picks[field.id] === field.answer).length;
+}
+
+/** An exam made of performance-based questions. */
+export const isPbqExam = (questions: ExamQuestion[]) => questions.every((question) => question.type === "simulation");
 
 /**
  * Places a result on CompTIA's scale of 100 to 900. CompTIA doesn't publish how
@@ -70,15 +108,18 @@ export function scaledScore(score: number, total: number): number {
 }
 
 export function scoreExam(questions: ExamQuestion[], answers: Answers) {
-  const right = questions.filter((question) => isRight(question, answers[question.id]));
+  let [score, total] = [0, 0];
   const byDomain = new Map<number, { score: number; total: number }>();
   for (const question of questions) {
     const domain = byDomain.get(domainOf(question.objective)) ?? { score: 0, total: 0 };
-    domain.total++;
-    if (right.includes(question)) domain.score++;
+    const earned = pointsFor(question, answers[question.id]);
+    domain.total += pointsOf(question);
+    domain.score += earned;
+    total += pointsOf(question);
+    score += earned;
     byDomain.set(domainOf(question.objective), domain);
   }
-  return { score: right.length, total: questions.length, byDomain };
+  return { score, total, byDomain };
 }
 
 /** Shuffles a list. The same seed always gives the same order, so nothing extra needs saving. */
@@ -99,7 +140,7 @@ export function shuffle<T>(items: T[], seed: string): T[] {
   return result;
 }
 
-/** Mixes the questions, with the matching and ordering ones first. */
+/** Mixes the questions, with multiple choice last. */
 export function questionOrder(questions: ExamQuestion[], seed: string): ExamQuestion[] {
   const mixed = shuffle(questions, seed);
   return [...mixed.filter((q) => q.type !== "choice"), ...mixed.filter((q) => q.type === "choice")];

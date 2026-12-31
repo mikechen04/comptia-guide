@@ -142,6 +142,41 @@ const examBase = {
   explanation: z.string().min(1),
 };
 
+/** One setting to choose in a simulation. Each one that's right earns a point. */
+const simulationField = z
+  .strictObject({
+    id,
+    label: z.string().min(1),
+    /** Shown in this order, so sort them by name or number. */
+    options: z.array(textItem).min(2).refine(uniqueIds, "option ids must be unique"),
+    /** The id of the right option. */
+    answer: id,
+    /** Shown afterwards. Says why the answer is right. */
+    why: z.string().min(1),
+  })
+  .refine((field) => field.options.some((option) => option.id === field.answer), "answer must be an option id");
+
+/** Something to look at, such as a PC, a settings page or a log. It needs at least one of its parts. */
+const simulationScreen = z.strictObject({
+  id,
+  name: z.string().min(1),
+  text: z.string().min(1).optional(),
+  table: z
+    .strictObject({ columns: z.array(z.string()).min(2), rows: z.array(z.array(z.string())).min(1) })
+    .refine((table) => table.rows.every((row) => row.length === table.columns.length), "every row needs one cell per column")
+    .optional(),
+  /** Shown exactly as written, such as a log or an email. */
+  output: z.string().min(1).optional(),
+  /** A command line. `run` lists the ways to type a command, and any of them gives the output. */
+  terminal: z
+    .strictObject({
+      prompt: z.string().min(1),
+      commands: z.array(z.strictObject({ run: z.array(z.string().min(1)).min(1), output: z.string().min(1) })).min(1),
+    })
+    .optional(),
+  fields: z.array(simulationField).min(1).optional(),
+});
+
 export const examQuestionSchema = z.discriminatedUnion("type", [
   /** Pick one option, or more when there are several answers. */
   z
@@ -168,6 +203,19 @@ export const examQuestionSchema = z.discriminatedUnion("type", [
     ...examBase,
     steps: z.array(textItem).min(3).refine(uniqueIds, "step ids must be unique"),
   }),
+  /** A performance-based question (PBQ): look through the screens and choose the settings. */
+  z
+    .strictObject({
+      type: z.literal("simulation"),
+      ...examBase,
+      screens: z.array(simulationScreen).min(1).refine(uniqueIds, "screen ids must be unique"),
+      /** Fields that stay in view under every screen. */
+      fields: z.array(simulationField).min(1).optional(),
+    })
+    .refine((q) => {
+      const fields = [...q.screens.flatMap((screen) => screen.fields ?? []), ...(q.fields ?? [])];
+      return fields.length > 0 && uniqueIds(fields);
+    }, "a simulation needs fields, and their ids must be unique"),
 ]);
 
 export const examSchema = z.strictObject({
@@ -176,7 +224,7 @@ export const examSchema = z.strictObject({
   minutes: z.number().int().positive(),
   /** On CompTIA's scale of 100 to 900. */
   passingScore: z.number().int().min(100).max(900),
-  /** At most 100, which is also the limit in the database. */
+  /** At most 100 points in all, which is also the limit in the database. A simulation has a point per field. */
   questions: z.array(examQuestionSchema).min(1).max(100).refine(uniqueIds, "question ids must be unique"),
 });
 
