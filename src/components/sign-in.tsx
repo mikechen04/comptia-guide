@@ -10,10 +10,11 @@ import { useAccount } from "@/lib/account/use-account";
 import { AccountNote } from "./account-note";
 import { primaryButton, secondaryButton } from "./button";
 import { DeleteAccount } from "./delete-account";
+import { field } from "./field";
+import { PasswordField } from "./password-field";
 import { ProfileForm } from "./profile-form";
 
 const heading = "text-4xl font-bold tracking-tight";
-const field = "mt-2 min-h-11 w-full rounded-md border border-control bg-surface px-3";
 
 export function SignIn() {
   const account = useAccount();
@@ -91,7 +92,6 @@ function SignInForm() {
   const [creating, setCreating] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [google, setGoogle] = useState(false);
   const [busy, setBusy] = useState(false);
   const [confirmAt, setConfirmAt] = useState("");
@@ -158,37 +158,23 @@ function SignInForm() {
           autoComplete="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
+          aria-describedby={creating ? "email-help" : undefined}
           className={field}
         />
-
-        <label htmlFor="password" className="mt-5 block font-semibold">
-          Password
-        </label>
-        <input
-          id="password"
-          type={showPassword ? "text" : "password"}
-          required
-          minLength={creating ? 8 : undefined}
-          autoComplete={creating ? "new-password" : "current-password"}
-          autoCapitalize="off"
-          spellCheck={false}
-          aria-describedby={creating ? "password-help" : undefined}
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          className={field}
-        />
-        <label className="mt-3 flex w-fit items-center gap-2.5 text-muted">
-          <input
-            type="checkbox"
-            checked={showPassword}
-            onChange={(event) => setShowPassword(event.target.checked)}
-            className="size-4 accent-accent"
-          />
-          Show password
-        </label>
         {creating && (
-          <p id="password-help" className="mt-3 text-muted">
-            Use at least 8 characters, and save it somewhere safe. This site can&apos;t reset a forgotten password yet.
+          <p id="email-help" className="mt-3 text-muted">
+            Check it for typos. If you forget your password, the reset link goes here.
+          </p>
+        )}
+
+        <div className="mt-5">
+          <PasswordField label="Password" value={password} onChange={setPassword} isNew={creating} />
+        </div>
+        {!creating && (
+          <p className="mt-3">
+            <Link href="/forgot-password" className="text-accent underline underline-offset-4">
+              Forgot your password?
+            </Link>
           </p>
         )}
 

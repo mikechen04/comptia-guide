@@ -177,6 +177,28 @@ export function finishSignIn(code: string): Promise<void> {
   return exchange.done;
 }
 
+/** Emails a link to /reset-password. Supabase reports success even if there's no such account. */
+export async function sendPasswordReset(email: string) {
+  const supabase = await connect();
+  const { error } = await supabase.auth.resetPasswordForEmail(email);
+  if (error) throw error;
+}
+
+let usedResetToken = "";
+
+/** Signs in with the token from a reset email, then changes the password. Supabase signs out the account's other devices. */
+export async function resetPassword(token: string, password: string) {
+  const supabase = await connect();
+  // A token works once, so a second try after a rejected password must not send it again.
+  if (usedResetToken !== token) {
+    const { error } = await supabase.auth.verifyOtp({ type: "recovery", token_hash: token });
+    if (error) throw error;
+    usedResetToken = token;
+  }
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) throw error;
+}
+
 export async function signOut() {
   await current?.sync?.flush();
   const supabase = await connect();
