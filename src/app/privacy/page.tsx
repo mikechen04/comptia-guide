@@ -28,7 +28,7 @@ const sections = [
         <ul>
           <li>Your email address.</li>
           <li>Your password, if you made one. It&apos;s stored scrambled (hashed), so it can&apos;t be read back.</li>
-          <li>Your progress: finished lessons, ticked tasks, quiz and mock exam answers and scores, and the last lesson you opened.</li>
+          <li>Your progress: finished lessons, ticked tasks and lab steps, quiz and mock exam answers and scores, and the last lesson you opened.</li>
           <li>Your profile, if you make one: display name, picture and whether you&apos;re on the leaderboard.</li>
           <li>Sign-in records, such as the time, IP address and browser, which help keep accounts secure.</li>
         </ul>
@@ -111,7 +111,7 @@ const sections = [
       <>
         <p>
           <strong>To erase your progress,</strong> use &ldquo;Erase all progress&rdquo; on your{" "}
-          <Link href="/dashboard">dashboard</Link>. It removes finished lessons, ticked tasks, and quiz, exam and practice results.
+          <Link href="/dashboard">dashboard</Link>. It removes finished lessons, ticked tasks and lab steps, and quiz, exam and practice results.
           If you&apos;re signed in, it clears them from your account, and your other devices drop their copies the next
           time they connect. Your account and profile stay.
         </p>

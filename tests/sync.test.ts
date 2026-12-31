@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { startSync } from "@/lib/account/sync";
-import { addAttempt, emptyProgress, finishTask, isComplete, mergeProgress, type Progress } from "@/lib/progress/progress";
+import { addAttempt, emptyProgress, finishTask, isComplete, labIdOf, mergeProgress, toggleStep, type Progress } from "@/lib/progress/progress";
 import { getProgress, GUEST_KEY, readProgress, setActiveKey, updateProgress, userKey, writeProgress } from "@/lib/progress/store";
 import { fakeStorage } from "./fake-storage";
 
@@ -54,6 +54,15 @@ describe("signing in", () => {
     expect(completed(remote.data)).toEqual(["c/account", "c/guest"]);
     expect(completed(getProgress())).toEqual(["c/account", "c/guest"]);
     expect(remote.data.attempts).toHaveLength(2);
+    sync.stop();
+  });
+
+  it("saves a guest's lab steps to the account", async () => {
+    writeProgress(GUEST_KEY, toggleStep(emptyProgress, labIdOf("one"), "a"));
+    const remote = fakeRemote();
+    const sync = startSync("ann", remote);
+    await sync.flush();
+    expect(remote.data.lessons["labs/one"]?.checked).toEqual(["a"]);
     sync.stop();
   });
 

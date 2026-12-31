@@ -8,7 +8,7 @@ const lessonProgressSchema = z.object({
   taskDoneAt: z.nullable(time),
   /** Set once both parts are done. Never cleared after that. */
   completedAt: z.nullable(time),
-  /** Ticked items of a checklist task. */
+  /** Ticked items of a checklist task, or steps of a lab. */
   checked: z.array(z.string()),
 });
 
@@ -26,7 +26,10 @@ const attemptSchema = z.object({
 });
 
 export const progressSchema = z.object({
-  /** Keyed by lesson id, which is "cert/lesson". A section quiz has an entry too, but no task, so it's never "complete". */
+  /**
+   * Keyed by lesson id, which is "cert/lesson". A section quiz has an entry too, but no task, so it's never "complete".
+   * So does a lab, with only its ticked steps (see labIdOf).
+   */
   lessons: z.record(z.string(), lessonProgressSchema),
   attempts: z.array(attemptSchema),
   lastLesson: z.nullable(z.object({ lessonId: z.string(), at: time })),
@@ -164,6 +167,23 @@ function newest<T extends { at: string }>(a: T | null, b: T | null): T | null {
 
 export const hasPassedQuiz = (progress: Progress, lessonId: string) => Boolean(progress.lessons[lessonId]?.quizPassedAt);
 export const isComplete = (progress: Progress, lessonId: string) => Boolean(progress.lessons[lessonId]?.completedAt);
+
+/**
+ * Labs are saved beside lessons, under an id such as "labs/build-a-domain".
+ * Only the ticked steps are saved, never a finish date, because XP counts dates.
+ * The leaderboard's SQL does the same, so labs give no XP there either.
+ */
+export const labIdOf = (labSlug: string) => `labs/${labSlug}`;
+
+/** A lab is complete while every step is ticked. */
+export const isLabComplete = (progress: Progress, labId: string, stepIds: string[]) =>
+  stepIds.every((id) => progress.lessons[labId]?.checked.includes(id));
+
+/** Ticks or unticks one step. */
+export function toggleStep(progress: Progress, labId: string, stepId: string): Progress {
+  const checked = progress.lessons[labId]?.checked ?? [];
+  return setChecked(progress, labId, checked.includes(stepId) ? checked.filter((id) => id !== stepId) : [...checked, stepId]);
+}
 
 /**
  * The lesson to offer next, given a cert's lesson ids in order: the last one

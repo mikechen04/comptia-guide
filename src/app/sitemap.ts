@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getCerts, loadExams } from "@/lib/content/load";
+import { getCerts, getRoadmap, loadExams } from "@/lib/content/load";
 import { site } from "@/lib/site";
 
 /** Lists the study pages for search engines. New content joins by itself. */
@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
     "/mock-exams",
+    "/roadmap",
+    ...getRoadmap().flatMap((stage) => stage.labs.map((lab) => `/roadmap/${lab.slug}`)),
     ...certs.flatMap((cert) => [
       `/certs/${cert.slug}`,
       // Planned lessons have no page yet.

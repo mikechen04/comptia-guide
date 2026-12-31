@@ -1,0 +1,144 @@
+---
+title: "Create users from a CSV with PowerShell"
+stage: active-directory
+order: 5
+summary: "Turn a list of new hires into accounts with one script, instead of an hour of clicking."
+minutes: 60
+requirements:
+  memory: "8 GB in your PC if only DC1 runs, or 16 GB to test on CLIENT1 too"
+  disk: "Nothing extra after the earlier labs"
+  software: "Your DC1 virtual machine"
+  cost: "Free"
+lessons:
+  - a-plus-core-2/scripting
+  - a-plus-core-2/defender-firewall-active-directory
+status: needs-review
+steps:
+  - id: csv
+    title: "Make the list of new hires"
+    body: |
+      A **CSV** is a plain text table with commas between the columns. HR often sends one from a spreadsheet.
+
+      On `DC1`, make a folder called `C:\Scripts`. Open Notepad, paste this, and save it there as `new-hires.csv`. Choose **All files** as the type, so Notepad doesn't add `.txt`.
+
+      ```
+      FirstName,LastName,Username,Group
+      Maya,Lopez,mlopez,Sales
+      Owen,Park,opark,Accounting
+      Lena,Fischer,lfischer,Sales
+      Sam,Osei,sosei,Accounting
+      ```
+  - id: read-csv
+    title: "Read the list in PowerShell"
+    body: |
+      ```
+      Import-Csv C:\Scripts\new-hires.csv | Format-Table
+      ```
+
+      PowerShell turns each line into an object with named parts, such as `FirstName`. Check that you see four people in four columns.
+  - id: dry-run
+    title: "Do a dry run first"
+    body: |
+      A **dry run** shows what would happen without doing it. In PowerShell, that's `-WhatIf`:
+
+      ```
+      Import-Csv C:\Scripts\new-hires.csv | ForEach-Object {
+        New-ADUser -Name "$($_.FirstName) $($_.LastName)" -SamAccountName $_.Username -WhatIf
+      }
+      ```
+
+      You see four lines that start with "What if". Nothing was created.
+  - id: script
+    title: "Write the script"
+    body: |
+      Save this as `C:\Scripts\New-Hires.ps1`:
+
+      ```
+      # Creates an account for each person in new-hires.csv.
+      $ou = "OU=Staff,DC=lab,DC=test"
+      $password = Read-Host "Temporary password for everyone" -AsSecureString
+
+      foreach ($person in Import-Csv C:\Scripts\new-hires.csv) {
+        $username = $person.Username
+
+        # Skip people who already have an account, so it's safe to run twice.
+        if (Get-ADUser -Filter "SamAccountName -eq '$username'") {
+          Write-Host "Skipped $username. The account already exists."
+          continue
+        }
+
+        try {
+          $user = @{
+            Name                  = "$($person.FirstName) $($person.LastName)"
+            GivenName             = $person.FirstName
+            Surname               = $person.LastName
+            SamAccountName        = $username
+            UserPrincipalName     = "$username@lab.test"
+            Path                  = $ou
+            AccountPassword       = $password
+            ChangePasswordAtLogon = $true
+            Enabled               = $true
+            ErrorAction           = "Stop"
+          }
+          New-ADUser @user
+          Add-ADGroupMember -Identity $person.Group -Members $username -ErrorAction Stop
+          Write-Host "Created $username in $($person.Group)."
+        }
+        catch {
+          Write-Host "Problem with ${username}: $_"
+        }
+      }
+      ```
+
+      Read it line by line before you run it. The password is typed in, never saved in the file, because anyone who opens the script could read it.
+  - id: run
+    title: "Run it, then run it again"
+    body: |
+      ```
+      C:\Scripts\New-Hires.ps1
+      ```
+
+      Type a temporary password that follows the domain's rules. You should see four "Created" lines. Run it again, and you should see four "Skipped" lines.
+  - id: bad-row
+    title: "Test it with a mistake"
+    body: |
+      Add this line to the CSV and run the script again:
+
+      ```
+      Test,Person,tperson,Marketing
+      ```
+
+      There's no `Marketing` group. The script reports the problem and keeps going. But look in Active Directory: the account was created, only without its group. A good technician checks what a failed script left behind. Delete the test account and the line.
+  - id: verify
+    title: "Check the accounts"
+    body: |
+      ```
+      Get-ADUser -Filter * -SearchBase "OU=Staff,DC=lab,DC=test" | Select-Object Name, SamAccountName, Enabled
+      Get-ADGroupMember -Identity Sales | Select-Object Name
+      ```
+
+      If your PC has the memory for it, start `CLIENT1` and sign in as `LAB\mlopez`. The `S:` drive from the last lab should be there.
+---
+
+## Goal
+
+You'll automate a real job: ten new hires start on Monday, and they all need accounts. A script like this is a good story for an interview.
+
+## What you need
+
+`DC1`, with the `Staff` OU and the `Sales` and `Accounting` groups from [Create users and groups](/roadmap/users-groups-passwords).
+
+Microsoft documents [New-ADUser](https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-aduser), including how to use it with a CSV.
+
+## Check your work
+
+- Four new users are in `Staff`, all turned on, each in the right group.
+- Running the script twice doesn't make duplicates or errors.
+- You can explain what `foreach`, `if` and `try` do in your script.
+
+## If it breaks
+
+- **"Cannot find path".** The file is probably called `new-hires.csv.txt`. In File Explorer, turn on **View**, **File name extensions**, and rename it.
+- **"Running scripts is disabled on this system".** Windows Server normally allows scripts written on the same computer. Check the setting with `Get-ExecutionPolicy`. The [default for servers](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1) is `RemoteSigned`.
+- **"The password does not meet the requirements".** The account may exist but be turned off. Delete it, and run the script with a stronger password.
+- **"Directory object not found".** The OU or group name doesn't match. Check the spelling.

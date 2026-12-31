@@ -5,14 +5,37 @@ import {
   emptyProgress,
   finishTask,
   isComplete,
+  isLabComplete,
+  labIdOf,
   mergeProgress,
   nextUp,
   setChecked,
+  toggleStep,
   type Progress,
 } from "@/lib/progress/progress";
 
 const day = (n: number) => `2026-01-0${n}T00:00:00.000Z`;
 const attempt = (id: string, n: number, answers = {}) => ({ id, lessonId: "c/one", at: day(n), score: 0, total: 5, answers });
+
+describe("labs", () => {
+  const lab = labIdOf("one");
+  const ticked = (...steps: string[]) => steps.reduce((progress, step) => toggleStep(progress, lab, step), emptyProgress);
+
+  it("are complete only while every step is ticked", () => {
+    expect(isLabComplete(emptyProgress, lab, ["a", "b"])).toBe(false);
+    expect(isLabComplete(ticked("a"), lab, ["a", "b"])).toBe(false);
+    expect(isLabComplete(ticked("a", "b"), lab, ["a", "b"])).toBe(true);
+    expect(isLabComplete(ticked("a", "b", "a"), lab, ["a", "b"])).toBe(false);
+  });
+
+  it("join the steps ticked on two devices", () => {
+    expect(isLabComplete(mergeProgress(ticked("a"), ticked("b")), lab, ["a", "b"])).toBe(true);
+  });
+
+  it("are erased with everything else", () => {
+    expect(mergeProgress(ticked("a"), { ...emptyProgress, erasedAt: day(1) }).lessons).toEqual({});
+  });
+});
 
 describe("completing a lesson", () => {
   it("needs both the quiz and the task, in either order", () => {

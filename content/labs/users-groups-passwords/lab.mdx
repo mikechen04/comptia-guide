@@ -1,0 +1,115 @@
+---
+title: "Create users and groups, reset passwords, unlock accounts"
+stage: active-directory
+order: 3
+summary: "Practice the three requests that a help desk gets every day."
+minutes: 60
+requirements:
+  memory: "16 GB in your PC. Two virtual machines run at once and use 8 GB."
+  disk: "Nothing extra after the earlier labs"
+  software: "Your DC1 and CLIENT1 virtual machines"
+  cost: "Free"
+lessons:
+  - a-plus-core-2/defender-firewall-active-directory
+status: needs-review
+steps:
+  - id: ous
+    title: "Create an organizational unit"
+    body: |
+      An **organizational unit (OU)** is a folder in Active Directory for users or computers. Later, you can apply rules to everyone in it.
+
+      On `DC1`, open **Active Directory Users and Computers**. Right-click `lab.test`, choose **New**, then **Organizational Unit**, and name it `Staff`.
+  - id: users
+    title: "Create three users"
+    body: |
+      Right-click `Staff`, choose **New**, then **User**. Make these people:
+
+      | Full name | User logon name |
+      |---|---|
+      | Ana Reyes | `areyes` |
+      | Ben Cole | `bcole` |
+      | Priya Shah | `pshah` |
+
+      Give each one a temporary password, and leave **User must change password at next logon** ticked. That way, only the user knows the final password.
+  - id: groups
+    title: "Create groups and add people"
+    body: |
+      Right-click `Staff`, choose **New**, then **Group**. Make `Sales` and `Accounting`. Keep the choices **Global** and **Security**. A **security group** is a list of people who get the same access.
+
+      Double-click a group, open **Members**, and add people: Ana and Ben to `Sales`, and Priya to `Accounting`.
+  - id: first-sign-in
+    title: "Sign in as a new user"
+    body: |
+      On `CLIENT1`, choose **Other user** and sign in as `LAB\areyes`. Windows asks for a new password. Set one, and check that the desktop opens.
+
+      Do the same for Ben.
+  - id: reset
+    title: "Reset a password"
+    body: |
+      Ana calls: "I forgot my password." At work, **check who's calling first**. Attackers use this trick to get in. Follow your company's rule, such as calling back on the number in the directory.
+
+      In Active Directory, right-click Ana and choose **Reset Password**. Type a temporary one, leave **User must change password at next logon** ticked, and click **OK**. Test it on `CLIENT1`.
+  - id: lockout-policy
+    title: "Turn on account lockout"
+    body: |
+      A **lockout** blocks an account after too many wrong passwords. It's [off in a new domain](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/account-lockout-threshold), so turn it on.
+
+      1. On `DC1`, open **Group Policy Management** from the Start menu.
+      2. Open **Forest**, **Domains**, `lab.test`. Right-click **Default Domain Policy** and choose **Edit**.
+      3. Go to **Computer Configuration**, **Policies**, **Windows Settings**, **Security Settings**, **Account Policies**, **Account Lockout Policy**.
+      4. Set **Account lockout threshold** to 5, and accept the other values that it suggests.
+      5. Open PowerShell and run `gpupdate /force`.
+
+      Five makes this lab quick. Microsoft's current baseline suggests 10 for real companies.
+  - id: unlock
+    title: "Lock an account, then unlock it"
+    body: |
+      On `CLIENT1`, type a wrong password for Ben until Windows says the account is locked.
+
+      On `DC1`, find him and unlock him:
+
+      ```
+      Search-ADAccount -LockedOut | Select-Object Name, SamAccountName
+      Unlock-ADAccount -Identity bcole
+      ```
+
+      You can also use the menus: open **Reset Password** for the user, and tick **Unlock the user account**.
+
+      Unlocking isn't the whole job. Ask why it happened. A phone or a mapped drive with an old saved password will lock the account again.
+  - id: disable
+    title: "Disable an account"
+    body: |
+      Priya is leaving the company. Right-click her account and choose **Disable Account**. Try to sign in as `LAB\pshah`, and see the message.
+
+      Companies usually disable accounts first and delete them later, because a deleted account's access is hard to bring back. Turn her account on again when you finish.
+---
+
+## Goal
+
+You'll do the daily work of a help desk: new accounts, forgotten passwords and locked accounts. Interviewers ask about these a lot.
+
+## What you need
+
+Both VMs from [Join a Windows PC to the domain](/roadmap/join-the-domain), running on the `adlab` network. Start `DC1` first.
+
+Microsoft's guide to these menus: [Manage user accounts](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage-user-accounts-in-windows-server).
+
+## Check your work
+
+Run this on `DC1`:
+
+```
+Get-ADUser -Filter * -SearchBase "OU=Staff,DC=lab,DC=test" | Select-Object Name, SamAccountName, Enabled
+Get-ADGroupMember -Identity Sales | Select-Object Name
+```
+
+- You see three users, and Ana and Ben are in Sales.
+- `Search-ADAccount -LockedOut` returns nothing after you unlock Ben.
+- You can say why you check who's calling before you reset a password.
+
+## If it breaks
+
+- **"The password does not meet the password policy requirements".** A new domain asks for a mix of upper case, lower case, numbers and symbols, and no part of the user's name.
+- **Ben never gets locked.** The policy hasn't applied. Run `gpupdate /force` on `DC1`, and check that you edited **Default Domain Policy**.
+- **You can't find Group Policy Management.** Open **Server Manager**, then the **Tools** menu.
+- **You can't delete an OU.** It's protected against accidents. Turn on **Advanced Features** in the **View** menu, open the OU's **Object** tab, and clear the protection box.

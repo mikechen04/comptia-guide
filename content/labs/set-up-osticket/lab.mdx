@@ -1,0 +1,140 @@
+---
+title: "Set up osTicket"
+stage: ticketing
+order: 1
+summary: "Install a real help desk system, and follow one ticket from open to closed."
+minutes: 90
+requirements:
+  memory: "8 GB in your PC. The virtual machine uses 4 GB."
+  disk: "Nothing extra if you kept the Ubuntu VM. About 35 GB if you start over."
+  software: "Your Ubuntu 24.04 virtual machine and osTicket"
+  cost: "Free. No account or card needed."
+lessons:
+  - a-plus-core-2/tickets-assets-documents
+status: needs-review
+steps:
+  - id: vm
+    title: "Start your Ubuntu VM"
+    body: |
+      Use `ubuntu-lab` from [Make your first virtual machine](/roadmap/first-virtual-machine). Take a snapshot called `before osticket`. Leave its network on **NAT**, so that it can download programs.
+
+      It must be Ubuntu **24.04**. osTicket needs [PHP 8.2 to 8.4](https://docs.osticket.com/en/latest/Getting%20Started/Installation.html), and Ubuntu 26.04 comes with a newer version that isn't on osTicket's list.
+  - id: install-parts
+    title: "Install the web server, database and PHP"
+    body: |
+      osTicket is a website that you run yourself. It needs three parts: **Apache** (sends the pages), **MySQL** (stores the tickets), and **PHP** (runs the code).
+
+      Open the **Terminal** and run:
+
+      ```
+      sudo apt update
+      sudo apt install apache2 mysql-server php libapache2-mod-php php-mysql php-gd php-imap php-xml php-mbstring php-intl php-apcu unzip
+      ```
+
+      `sudo` means "run as administrator". It asks for your password, and shows nothing as you type.
+  - id: database
+    title: "Create the database"
+    body: |
+      ```
+      sudo mysql
+      ```
+
+      Paste these lines one at a time. Choose your own password in place of `ChangeThisPassword`.
+
+      ```
+      CREATE DATABASE osticket;
+      CREATE USER 'osticket'@'localhost' IDENTIFIED BY 'ChangeThisPassword';
+      GRANT ALL PRIVILEGES ON osticket.* TO 'osticket'@'localhost';
+      EXIT;
+      ```
+
+      osTicket gets its own account that can only touch its own database. That's least privilege again.
+  - id: download
+    title: "Download osTicket and put it in place"
+    body: |
+      In the VM's browser, open [osticket.com/download](https://osticket.com/download/). Choose the newest version (1.18.5 at the time of writing). You don't need plugins or languages. Then, in the Terminal:
+
+      ```
+      cd ~/Downloads
+      unzip osTicket*.zip -d osticket
+      sudo cp -r osticket/upload /var/www/html/osticket
+      cd /var/www/html/osticket
+      sudo cp include/ost-sampleconfig.php include/ost-config.php
+      sudo chown -R www-data:www-data /var/www/html/osticket
+      ```
+
+      `/var/www/html` is the folder that Apache shares as a website. The last line lets Apache's own user, `www-data`, write to it.
+  - id: installer
+    title: "Run the web installer"
+    body: |
+      In the VM's browser, open `http://localhost/osticket/setup/`. **localhost** means "this computer". Check that the required items have a green tick, and click **Continue**. Fill in:
+
+      - **Helpdesk URL:** `http://localhost/osticket/`
+      - **Helpdesk Name:** `Lab Help Desk`
+      - **Default Email:** `help@lab.test`
+      - **Admin User:** your name, the email `admin@lab.test`, and a username and password. The two email addresses must be different.
+      - **MySQL Database** and **MySQL Username:** `osticket`, with the password that you chose
+
+      Click **Install Now**, and wait for "Congratulations!"
+  - id: clean-up
+    title: "Clean up after the install"
+    body: |
+      ```
+      sudo chmod 0644 /var/www/html/osticket/include/ost-config.php
+      sudo rm -r /var/www/html/osticket/setup
+      ```
+
+      This protects the settings file and removes the installer. If the installer stayed, someone could use it to take over the site.
+  - id: email-check
+    title: "Allow your made-up email addresses"
+    body: |
+      Sign in at `http://localhost/osticket/scp`. This is the **Staff Control Panel**.
+
+      Click **Admin Panel**, then **Emails**, then **Settings**. Clear **Verify email address domain** and save. Otherwise osTicket refuses addresses that end in `lab.test`, because that domain isn't real. Keep the check on in a real company.
+  - id: first-ticket
+    title: "Open a ticket as a user"
+    body: |
+      Open `http://localhost/osticket/` in a private window and choose **Open a New Ticket**:
+
+      - **Email Address:** `ana@lab.test`
+      - **Full Name:** Ana Reyes
+      - **Help Topic:** Report a Problem / Access Issue
+      - **Issue Summary:** Cannot sign in
+      - In the details, write two sentences as Ana would.
+  - id: work-ticket
+    title: "Answer it as the technician"
+    body: |
+      Back in the staff panel, click **Agent Panel** and open the ticket.
+
+      1. Assign it to yourself.
+      2. Under **Post Internal Note**, write what you'd check. Users can't see these notes.
+      3. Under **Post Reply**, write a friendly answer. Set **Ticket Status** to **Resolved** and post it.
+
+      osTicket may warn that it can't send email. That's fine, because this lab has no mail server.
+---
+
+## Goal
+
+You'll run the kind of system that every help desk works in. Many job ads ask for ticketing experience, and this counts.
+
+## What you need
+
+The Ubuntu VM from [Make your first virtual machine](/roadmap/first-virtual-machine).
+
+This help desk is only for practice inside your VM. Don't put it on the internet. A public one needs encryption, updates and backups.
+
+## Check your work
+
+- `http://localhost/osticket/` shows the Support Center, and `/scp` lets you sign in.
+- `http://localhost/osticket/setup/` says "Not Found", because you removed it.
+- Your ticket is in the staff panel, with one internal note and one reply.
+- You can explain the difference between a note and a reply.
+
+## If it breaks
+
+- **The page shows code or downloads a file.** PHP isn't connected to Apache. Run `sudo systemctl restart apache2`.
+- **`localhost` can't be reached.** Apache isn't running. Check with `sudo systemctl status apache2`.
+- **The installer says it can't write to the config file.** Run the `cp` and `chown` lines from step 4 again.
+- **"Unable to connect to the database".** The name, user or password doesn't match. Make the user again, or type the password again.
+- **"Enter a valid email address" on a new ticket.** You skipped step 7.
+- **`unzip` can't find the file.** Run `ls ~/Downloads` to see its real name.

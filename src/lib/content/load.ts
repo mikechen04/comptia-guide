@@ -6,20 +6,28 @@ import { z } from "zod";
 import {
   certSchema,
   examSchema,
+  labHeadings,
+  labSchema,
   lessonSchema,
   quizSchema,
+  roadmapSchema,
   sectionQuizSchema,
   taskSchema,
   type Cert,
   type Exam,
+  type LabMeta,
+  type LabSections,
   type LessonMeta,
   type Quiz,
   type SectionQuiz,
+  type Stage,
   type Task,
 } from "./schema";
 import { domainOf } from "../exam";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
+/** The one folder in content/ that isn't a cert. */
+const LABS = "labs";
 
 function folders(dir: string): string[] {
   return fs
@@ -122,9 +130,63 @@ export function loadSectionQuizzes(cert: Cert, contentDir = CONTENT_DIR) {
 
 export function loadCerts(contentDir = CONTENT_DIR): Cert[] {
   return folders(contentDir)
+    .filter((slug) => slug !== LABS)
     .map((slug) => loadCert(slug, contentDir))
     .sort((a, b) => a.order - b.order);
 }
 
 /** Same as loadCerts, but reads the files only once per page render. */
 export const getCerts = cache(() => loadCerts());
+
+/** Reads roadmap.json and every lab folder. Each stage gets its cert, if it has one, and its labs in order. */
+export function loadRoadmap(certs: Cert[], contentDir = CONTENT_DIR): Stage[] {
+  const file = path.join(/* turbopackIgnore: true */ contentDir, "roadmap.json");
+  const { stages } = validate(roadmapSchema, JSON.parse(fs.readFileSync(file, "utf8")), file);
+  const lessonIds = new Set(certs.flatMap((cert) => cert.lessons.map((lesson) => `${cert.slug}/${lesson.slug}`)));
+  const usedOrders = new Map<string, string>();
+
+  const labs: LabMeta[] = folders(path.join(/* turbopackIgnore: true */ contentDir, LABS))
+    .map((slug) => {
+      const labFile = path.join(/* turbopackIgnore: true */ contentDir, LABS, slug, "lab.mdx");
+      const lab = validate(labSchema, matter(fs.readFileSync(labFile, "utf8")).data, labFile);
+      if (!stages.some((stage) => stage.id === lab.stage)) throw new Error(`${labFile}: roadmap.json has no stage ${lab.stage}`);
+      const stray = lab.lessons.find((lessonId) => !lessonIds.has(lessonId));
+      if (stray) throw new Error(`${labFile}: there is no lesson ${stray}`);
+      const spot = `${lab.stage} ${lab.order}`;
+      const clash = usedOrders.get(spot);
+      if (clash) throw new Error(`${labFile}: order ${lab.order} is already used by ${clash}`);
+      usedOrders.set(spot, slug);
+      return { ...lab, slug };
+    })
+    .sort((a, b) => a.order - b.order);
+
+  return stages.map(({ cert: certSlug, ...stage }) => {
+    const cert = certs.find(({ slug }) => slug === certSlug);
+    if (certSlug && !cert) throw new Error(`${file}: there is no cert ${certSlug}`);
+    return { ...stage, cert, labs: labs.filter((lab) => lab.stage === stage.id) };
+  });
+}
+
+export const getRoadmap = cache(() => loadRoadmap(getCerts()));
+
+export type LabContent = { sections: LabSections; writeUp: string };
+
+/** Reads the written parts of a lab: the sections of lab.mdx, and the template in write-up.md. */
+export function loadLabContent(slug: string, contentDir = CONTENT_DIR): LabContent {
+  const dir = path.join(/* turbopackIgnore: true */ contentDir, LABS, slug);
+  const file = path.join(/* turbopackIgnore: true */ dir, "lab.mdx");
+  const [intro, ...parts] = matter(fs.readFileSync(file, "utf8")).content.split(/^## /m);
+  const sections = parts.map((part) => {
+    const end = part.indexOf("\n");
+    return [part.slice(0, end).trim(), part.slice(end).trim()] as const;
+  });
+  const fits =
+    !intro?.trim() &&
+    sections.length === labHeadings.length &&
+    sections.every(([heading, text], index) => heading === labHeadings[index] && text);
+  if (!fits) throw new Error(`${file}: needs these headings, in order, each with text: ${labHeadings.join(", ")}`);
+  const writeUpFile = path.join(/* turbopackIgnore: true */ dir, "write-up.md");
+  const writeUp = fs.readFileSync(writeUpFile, "utf8").trim();
+  if (!writeUp) throw new Error(`${writeUpFile}: the template is empty`);
+  return { sections: Object.fromEntries(sections) as LabSections, writeUp };
+}

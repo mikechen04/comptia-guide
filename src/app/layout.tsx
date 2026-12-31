@@ -54,9 +54,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Logo className="size-7" />
               {site.name}
             </Link>
-            <nav aria-label="Main" className="order-last flex w-full gap-3 sm:order-none sm:w-auto sm:gap-5">
+            <nav aria-label="Main" className="order-last flex w-full flex-wrap gap-x-3 text-sm sm:order-none sm:w-auto sm:flex-nowrap sm:gap-5 sm:text-base">
               <Link href="/dashboard" className="py-2.5 text-muted hover:text-ink">
                 Dashboard
+              </Link>
+              <Link href="/roadmap" className="py-2.5 text-muted hover:text-ink">
+                Roadmap
               </Link>
               <Link href="/mock-exams" className="py-2.5 text-muted hover:text-ink">
                 Mock Exams

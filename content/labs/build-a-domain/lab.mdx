@@ -1,0 +1,139 @@
+---
+title: "Install Windows Server and create a domain"
+stage: active-directory
+order: 1
+summary: "Set up the server that runs a company network, on a private network of its own."
+minutes: 120
+requirements:
+  memory: "16 GB in your PC. This virtual machine uses 4 GB, and the next lab runs two at once."
+  disk: "About 70 GB: the download, plus up to 60 GB for the virtual machine"
+  software: "VirtualBox and the Windows Server 2025 evaluation"
+  cost: "Free for 180 days. You fill in a registration form."
+lessons:
+  - a-plus-core-2/defender-firewall-active-directory
+status: needs-review
+steps:
+  - id: download
+    title: "Download the Windows Server 2025 evaluation"
+    body: |
+      **Windows Server** is the version of Windows that companies run on servers. Register on [Microsoft's download page](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2025) and choose the **ISO, 64-bit edition**, in English.
+
+      The trial lasts 180 days. It must go online to activate in the first 10 days, or the server shuts itself down. So you'll activate it first, and cut it off from the internet after that.
+  - id: create-vm
+    title: "Create the virtual machine"
+    body: |
+      In VirtualBox, click **New** and set:
+
+      - **Name:** `DC1`
+      - **ISO Image:** the Windows Server file
+      - **OS version:** Windows Server 2025 (64-bit)
+      - **Unattended installation:** turn it off
+      - **Base Memory:** 4096 MB. Microsoft's minimum is 2 GB, and it recommends 4 GB.
+      - **Processors:** 2
+      - **Disk size:** 60 GB. Microsoft's minimum is 32 GB.
+
+      Leave the network on **NAT** for now.
+  - id: install
+    title: "Install Windows Server"
+    body: |
+      Start the VM and follow setup. At **Select image**, choose **Windows Server 2025 Standard Evaluation (Desktop Experience)**. Desktop Experience means it has windows and menus. Without those words, you get only a command line.
+
+      Choose the empty disk and install. When it asks for an **Administrator** password, make a strong one and write it down.
+
+      To sign in to a server in VirtualBox, open the VM window's **Input** menu, then **Keyboard**, then **Insert Ctrl-Alt-Del**.
+  - id: activate
+    title: "Activate and update it while it's online"
+    body: |
+      Open **Settings**, **System**, **Activation**, and check that Windows is active. Then run **Windows Update** until nothing is left.
+
+      Do this now. After the next step, the server has no internet.
+  - id: isolate
+    title: "Move it to a private network"
+    body: |
+      Shut the VM down. In VirtualBox, open its **Settings**, then **Network**. Change **Attached to** from NAT to **Internal Network**, and type the name `adlab`.
+
+      An [internal network](https://www.virtualbox.org/manual/ch06.html) connects only the VMs that share its name. They can't reach your PC, your home Wi-Fi or the internet, and nothing can reach them. So your lab can't disturb anyone else's devices.
+
+      Check that no other network adapter is turned on for this VM.
+  - id: address
+    title: "Give the server a name and a fixed address"
+    body: |
+      Start the VM and open **PowerShell** as administrator:
+
+      ```
+      New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 10.10.10.10 -PrefixLength 24
+      Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.10.10
+      Rename-Computer -NewName "DC1" -Restart
+      ```
+
+      A server needs a **static** address, one that never changes, so that other computers can always find it. The DNS address is its own, because it's about to become the DNS server.
+  - id: install-role
+    title: "Install Active Directory"
+    body: |
+      ```
+      Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
+      ```
+
+      **Active Directory Domain Services** is the part of Windows Server that stores a company's users, computers and groups.
+  - id: create-domain
+    title: "Create the domain"
+    body: |
+      A **domain** is the group of users and computers that you manage together. The server that runs it is a **domain controller**, or DC.
+
+      ```
+      Install-ADDSForest -DomainName "lab.test" -DomainNetbiosName "LAB" -InstallDns
+      ```
+
+      It asks for a **DSRM password**. That's an emergency password for repairing Active Directory. Write it down too. Answer **Yes** to continue. Yellow warnings about DNS delegation are normal here. The server restarts by itself.
+
+      The ending `.test` is [reserved for testing](https://www.rfc-editor.org/info/rfc2606/), so it can never clash with a real website.
+  - id: verify
+    title: "Check that it works"
+    body: |
+      The first start takes a few minutes. Sign in as `LAB\Administrator` with the same password as before, open PowerShell, and run:
+
+      ```
+      Get-ADDomain | Select-Object DNSRoot, NetBIOSName
+      Resolve-DnsName lab.test
+      ```
+
+      You should see `lab.test`, `LAB`, and the address `10.10.10.10`.
+  - id: snapshot
+    title: "Shut down and take a snapshot"
+    body: |
+      Always shut down a domain controller properly. Then take a snapshot called `new domain`.
+---
+
+## Goal
+
+You'll build the heart of an office network. By the end, you have your own domain, with a server that knows every user and computer in it.
+
+## What you need
+
+- VirtualBox, and a Windows, Linux or Intel Mac computer. This download doesn't run on Apple silicon Macs.
+- An email address for Microsoft's registration form.
+
+Microsoft's own guides: [hardware requirements](https://learn.microsoft.com/en-us/windows-server/get-started/hardware-requirements), [installing Windows Server](https://learn.microsoft.com/en-us/windows-server/get-started/install-windows-server) and [installing Active Directory](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-).
+
+<Note title="Keep it on the private network">
+Never set these VMs to **Bridged**. That puts them on your home network, where your server's DNS could confuse other devices.
+</Note>
+
+## Check your work
+
+- `Get-ADDomain` shows `lab.test`.
+- **Active Directory Users and Computers** opens from the Start menu, and shows your domain.
+- `ping 8.8.8.8` fails. That's what you want. It proves the server is cut off.
+- You can explain why a domain controller needs a static address.
+
+## If it breaks
+
+- **"No matching MSFT_NetIPInterface objects found".** Your adapter isn't called `Ethernet`. Run `Get-NetAdapter` and use the name it shows.
+- **You only get a black window with text.** You installed without Desktop Experience. Delete the VM and install again.
+- **The server shuts down by itself.** It never activated. Set the network back to NAT for a few minutes, activate it, then go back to `adlab`.
+- **The new password is refused when you create the domain.** Use at least 8 characters, with upper case, lower case and a number.
+- **Active Directory tools show an error right after a restart.** The services are still starting. Wait five minutes and try again.
+
+<Note title="TODO: not confirmed">
+Microsoft's page doesn't show the exact image name in setup, or the size of the download. Check both when you review this lab. If setup asks for a product key, look for a choice to continue without one.
+</Note>

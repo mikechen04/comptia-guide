@@ -5,8 +5,9 @@ import { Learn } from "@/components/lesson/learn";
 import { LessonEnd } from "@/components/lesson/lesson-end";
 import { Quiz } from "@/components/lesson/quiz";
 import { HandsOn } from "@/components/lesson/task";
+import { LabLinks } from "@/components/lab/lab-links";
 import { WithSidebar } from "@/components/lesson/with-sidebar";
-import { getCerts, loadLessonContent, loadSectionQuizzes } from "@/lib/content/load";
+import { getCerts, getRoadmap, loadLessonContent, loadSectionQuizzes } from "@/lib/content/load";
 import { renderMdx } from "@/lib/content/mdx";
 import type { LessonMeta } from "@/lib/content/schema";
 import { lessonIdOf } from "@/lib/progress/progress";
@@ -65,6 +66,7 @@ export default async function LessonPage({ params }: Props) {
         <Learn videos={lesson.videos}>{await renderMdx(body)}</Learn>
         <Quiz lessonId={lessonId} questions={quiz.questions} />
         <HandsOn lessonId={lessonId} task={task} />
+        <LabLinks labs={getRoadmap().flatMap((stage) => stage.labs).filter((lab) => lab.lessons.includes(lessonId))} />
         <LessonEnd lessonId={lessonId} certHref={certHref} previous={target(previous)} next={sectionQuiz ?? target(next)} />
         <div className="mt-8">
           <ReportMistake />

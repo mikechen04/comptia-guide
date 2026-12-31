@@ -1,0 +1,36 @@
+{
+  "stages": [
+    {
+      "id": "core-1",
+      "title": "A+ Core 1",
+      "summary": "Hardware, networking and troubleshooting. Start here, even if you've never opened a PC.",
+      "cert": "a-plus-core-1"
+    },
+    {
+      "id": "core-2",
+      "title": "A+ Core 2",
+      "summary": "Windows, security and how a help desk works. Pass this exam too, and you have the A+.",
+      "cert": "a-plus-core-2"
+    },
+    {
+      "id": "active-directory",
+      "title": "Active Directory",
+      "summary": "Build a small company network on your own PC. Most offices manage their users this way."
+    },
+    {
+      "id": "microsoft-365",
+      "title": "Microsoft 365",
+      "summary": "Accounts, licenses, email and Teams. These make up a lot of everyday support tickets."
+    },
+    {
+      "id": "ticketing",
+      "title": "Ticketing",
+      "summary": "Run a real help desk system, and solve tickets the way you would at work."
+    },
+    {
+      "id": "portfolio",
+      "title": "Portfolio project",
+      "summary": "Put your labs on GitHub, so you have something to show in an interview."
+    }
+  ]
+}

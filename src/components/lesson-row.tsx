@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { LessonMeta } from "@/lib/content/schema";
-import { hasPassedQuiz, isComplete, lessonIdOf } from "@/lib/progress/progress";
+import type { LabMeta, LessonMeta } from "@/lib/content/schema";
+import { hasPassedQuiz, isComplete, isLabComplete, labIdOf, lessonIdOf } from "@/lib/progress/progress";
 import { useProgress } from "@/lib/progress/use-progress";
 import { StatusBox } from "./status-box";
 
@@ -34,6 +34,20 @@ export function SectionQuizRow({ quizId, questionCount }: { quizId: string; ques
       href={`/section-quizzes/${quizId}`}
       summary="Check what you remember from every lesson in this section."
       note={`${questionCount} questions`}
+    />
+  );
+}
+
+export function LabRow({ lab }: { lab: Pick<LabMeta, "slug" | "title" | "summary" | "minutes"> & { steps: string[] } }) {
+  const done = isLabComplete(useProgress(), labIdOf(lab.slug), lab.steps);
+  return (
+    <Row
+      done={done}
+      label={done ? "Complete" : "Not complete"}
+      title={lab.title}
+      href={`/roadmap/${lab.slug}`}
+      summary={lab.summary}
+      note={`Lab · About ${lab.minutes} minutes`}
     />
   );
 }
