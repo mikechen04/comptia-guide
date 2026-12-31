@@ -1,0 +1,2538 @@
+{
+  "title": "Mock exam 4 (harder)",
+  "status": "needs-review",
+  "minutes": 90,
+  "passingScore": 675,
+  "questions": [
+    {
+      "id": "a-laptops-m-2-slot",
+      "objective": "1.1",
+      "type": "choice",
+      "prompt": "A laptop's M.2 slot is keyed for M and wired only for PCIe. A technician installs an M.2 2280 SSD that has both B and M notches. It fits, but the firmware doesn't detect it. The same SSD works in an older laptop. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The SSD hasn't been partitioned"
+        },
+        {
+          "id": "b",
+          "text": "The SSD is too long for the slot"
+        },
+        {
+          "id": "c",
+          "text": "The SSD uses the SATA interface"
+        },
+        {
+          "id": "d",
+          "text": "The SSD needs a separate power cable"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "M.2 is only a shape. An SSD with both notches is often SATA, and this slot carries only PCIe. A drive without partitions would still show in the firmware."
+    },
+    {
+      "id": "after-a-technician-replaces-a",
+      "objective": "1.1",
+      "type": "choice",
+      "prompt": "After a technician replaces a laptop's screen, the picture is fine, but Wi-Fi now drops a few feet from the access point. Bluetooth range is short too. Which of the following should the technician do FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the wireless card"
+        },
+        {
+          "id": "b",
+          "text": "Update the wireless card's driver and firmware"
+        },
+        {
+          "id": "c",
+          "text": "Change the access point's channel"
+        },
+        {
+          "id": "d",
+          "text": "Check the antenna leads at the hinge"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Laptop antennas usually run around the screen, and the leads pass through the hinge. Both radios share them, and the trouble began with the repair, so check that work before changing parts."
+    },
+    {
+      "id": "a-technician-replaces-a-laptops",
+      "objective": "1.1",
+      "type": "choice",
+      "prompt": "A technician replaces a laptop's palm rest, which holds the fingerprint reader. Windows now says that it \"couldn't find a fingerprint scanner.\" The touchpad on the same part works. Which of the following should be done FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reseat the reader's own ribbon cable"
+        },
+        {
+          "id": "b",
+          "text": "Replace the motherboard"
+        },
+        {
+          "id": "c",
+          "text": "Clear the TPM"
+        },
+        {
+          "id": "d",
+          "text": "Enroll the user's fingers again"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The touchpad and reader often have separate cables, so one can work without the other. Windows doesn't see the reader at all, so enrolling fingers can't work yet."
+    },
+    {
+      "id": "a-user-swapped-a-laptops",
+      "objective": "1.1",
+      "type": "choice",
+      "prompt": "A user swapped a laptop's 8 GB SODIMM for a 32 GB one of the same type and speed. The laptop doesn't start, but it works with the old module. The new one works in another laptop. Which of the following is the MOST likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The new module is faulty when it gets warm"
+        },
+        {
+          "id": "b",
+          "text": "The laptop doesn't support that size"
+        },
+        {
+          "id": "c",
+          "text": "Windows must be reinstalled first"
+        },
+        {
+          "id": "d",
+          "text": "The module needs its own driver"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Both the slot and the module work, so the limit is in the laptop. Check its largest supported size before buying. A firmware update sometimes raises it."
+    },
+    {
+      "id": "a-users-laptop-charges-from",
+      "objective": "1.2",
+      "type": "choice",
+      "prompt": "A user's laptop charges from a USB-C dock, but the battery slowly drains during heavy work. The laptop came with a 100 W charger. The dock's label says \"PD 60 W.\" Which of the following is the BEST solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Update the dock's display driver"
+        },
+        {
+          "id": "b",
+          "text": "Connect the dock to a faster USB port"
+        },
+        {
+          "id": "c",
+          "text": "Use a dock that supplies 100 W"
+        },
+        {
+          "id": "d",
+          "text": "Replace the laptop's battery"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The dock gives less power than the laptop uses at full load, so the battery covers the rest. A faster data port doesn't raise the dock's power limit."
+    },
+    {
+      "id": "a-user-cant-pair-a",
+      "objective": "1.2",
+      "type": "choice",
+      "prompt": "A user can't pair a headset with a new laptop. The headset is charged and connects by itself to the user's phone each time it's turned on. Which of the following should the user do FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off Bluetooth on the phone"
+        },
+        {
+          "id": "b",
+          "text": "Reset the headset to factory settings"
+        },
+        {
+          "id": "c",
+          "text": "Update the laptop's Bluetooth driver"
+        },
+        {
+          "id": "d",
+          "text": "Move the laptop to 5 GHz Wi-Fi"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The headset links to the phone before the laptop can find it. Break that link, then start pairing mode. The driver and a reset come later, because this check takes seconds."
+    },
+    {
+      "id": "a-users-usb-webcam-works",
+      "objective": "1.2",
+      "type": "choice",
+      "prompt": "A user's USB webcam works in one port but shows \"Not enough USB controller resources\" in a hub that also has a microphone, a headset and a capture device. Which of the following should be tried FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Connect the webcam directly to the PC"
+        },
+        {
+          "id": "b",
+          "text": "Format the PC's drive"
+        },
+        {
+          "id": "c",
+          "text": "Replace the webcam"
+        },
+        {
+          "id": "d",
+          "text": "Move the headset to the front of the hub"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Devices on one hub share its controller and bandwidth, and video needs a lot. A port on another controller fixes it. The webcam works elsewhere, so it isn't faulty."
+    },
+    {
+      "id": "a-company-moves-its-phones",
+      "objective": "1.3",
+      "type": "choice",
+      "prompt": "A company moves its phones to a new carrier by eSIM. One phone shows both lines, and calls work on the new one, but there's no cellular data. Other phones work. Which of the following should be checked FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Which line is set for data"
+        },
+        {
+          "id": "b",
+          "text": "Whether the SIM tray is damaged"
+        },
+        {
+          "id": "c",
+          "text": "Whether the new line has voicemail"
+        },
+        {
+          "id": "d",
+          "text": "Whether the phone is carrier unlocked"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "A phone with two lines uses only one of them for data at a time, and it may still point to the old line. Calls work on the new line, so the phone isn't locked to the old carrier."
+    },
+    {
+      "id": "a-user-turns-on-mdm",
+      "objective": "1.3",
+      "type": "choice",
+      "prompt": "A user turns on MDM-managed email on a personal phone. The phone then demands a longer PIN, and the user asks why. Which of the following is the BEST explanation?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The mail server stores the phone's PIN"
+        },
+        {
+          "id": "b",
+          "text": "The carrier requires it for business lines"
+        },
+        {
+          "id": "c",
+          "text": "The new PIN encrypts each email separately"
+        },
+        {
+          "id": "d",
+          "text": "The company's policy now applies to the device"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Enrollment lets the company set rules such as PIN length before it allows access to its data. The PIN stays on the phone and isn't sent to the mail server."
+    },
+    {
+      "id": "a-company-must-show-where",
+      "objective": "1.3",
+      "type": "choice",
+      "prompt": "A company must show where its delivery phones are, but indoor positions are often wrong by 50 meters or more. GPS is on. Which of the following would improve accuracy indoors the MOST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Asking the carrier for a faster data plan"
+        },
+        {
+          "id": "b",
+          "text": "Turning up the screen's brightness"
+        },
+        {
+          "id": "c",
+          "text": "Letting the phones use Wi-Fi for location"
+        },
+        {
+          "id": "d",
+          "text": "Turning on airplane mode"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "GPS signals are weak inside buildings. Phones can also compare nearby Wi-Fi networks and cell towers to find their position. A faster data plan makes no difference."
+    },
+    {
+      "id": "a-technician-pairs-a-keyboard",
+      "objective": "1.3",
+      "type": "choice",
+      "prompt": "A technician pairs a keyboard with a tablet. The tablet shows a six-digit code and waits. Nothing happens when the user taps \"Pair.\" Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Type the code on the keyboard and press Enter"
+        },
+        {
+          "id": "b",
+          "text": "Type the code on the tablet's screen"
+        },
+        {
+          "id": "c",
+          "text": "Turn off Wi-Fi and start the pairing again"
+        },
+        {
+          "id": "d",
+          "text": "Enter 0000 on the tablet"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "A keyboard has no screen to show the code, so the user proves the match by typing it there. Codes such as 0000 are for simple devices like old headsets."
+    },
+    {
+      "id": "a-users-calendar-shows-the",
+      "objective": "1.3",
+      "type": "choice",
+      "prompt": "A user's calendar shows the same meeting twice on a phone but once on the web. The phone has the work account set up through the mail app and again through the phone's settings. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reset the phone's network settings"
+        },
+        {
+          "id": "b",
+          "text": "Turn off calendar notifications"
+        },
+        {
+          "id": "c",
+          "text": "Remove one of the two accounts"
+        },
+        {
+          "id": "d",
+          "text": "Delete one copy of the meeting"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The phone syncs the same calendar twice. Deleting one copy would delete the real meeting everywhere, because both show the same entry."
+    },
+    {
+      "id": "a-technician-can-open-https",
+      "objective": "2.1",
+      "type": "choice",
+      "prompt": "A technician can open `https://intranet` but not a file share on the same server. A firewall sits between the PC and the server. Which of the following ports should the technician check on the firewall?",
+      "options": [
+        {
+          "id": "a",
+          "text": "TCP 443"
+        },
+        {
+          "id": "b",
+          "text": "TCP 389"
+        },
+        {
+          "id": "c",
+          "text": "TCP 3389"
+        },
+        {
+          "id": "d",
+          "text": "TCP 445"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Windows file shares use SMB on 445. HTTPS on 443 already works, which also shows that the server is up. 389 is LDAP, and 3389 is Remote Desktop."
+    },
+    {
+      "id": "a-new-firewall-rule-blocks",
+      "objective": "2.1",
+      "type": "match",
+      "prompt": "A new firewall rule blocks too much. Match each symptom to the port that MOST likely needs to be opened.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Web pages open, but shared Windows folders don't",
+          "right": "445"
+        },
+        {
+          "id": "b",
+          "left": "Names don't resolve, but addresses answer",
+          "right": "53"
+        },
+        {
+          "id": "c",
+          "left": "An encrypted IMAP inbox no longer gets mail",
+          "right": "993"
+        },
+        {
+          "id": "d",
+          "left": "An encrypted command line to a Linux server times out",
+          "right": "22"
+        }
+      ],
+      "explanation": "SMB file sharing uses 445, and DNS uses 53. IMAP over TLS uses 993, and SSH uses 22. Open only the ports that are needed, and only between the systems that need them."
+    },
+    {
+      "id": "a-smart-thermostat-wont-join",
+      "objective": "2.2",
+      "type": "choice",
+      "prompt": "A smart thermostat won't join a new Wi-Fi network during setup, but phones and laptops do. The access point uses one name for 5 GHz and 6 GHz, with WPA3. Which of the following changes would MOST likely let the thermostat connect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a 2.4 GHz network that uses WPA2"
+        },
+        {
+          "id": "b",
+          "text": "Widen the 5 GHz channel to 160 MHz"
+        },
+        {
+          "id": "c",
+          "text": "Give the thermostat a DHCP reservation"
+        },
+        {
+          "id": "d",
+          "text": "Hide the network's name"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Many smart home devices have only a 2.4 GHz radio and may not support WPA3. A reservation matters only after a device has joined."
+    },
+    {
+      "id": "a-home-has-gigabit-internet",
+      "objective": "2.2",
+      "type": "choice",
+      "prompt": "A home has gigabit internet. A laptop with Wi-Fi 5 gets 400 Mbps beside the router and 60 Mbps two rooms away on the same 5 GHz network. Which of the following would raise the speed in the far room the MOST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer DHCP lease"
+        },
+        {
+          "id": "b",
+          "text": "A faster internet plan from the provider"
+        },
+        {
+          "id": "c",
+          "text": "A hidden network name"
+        },
+        {
+          "id": "d",
+          "text": "A second access point near that room"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "The internet line is already faster than the Wi-Fi. 5 GHz loses strength quickly through walls, so the access point must be closer. Mesh kits do this in homes."
+    },
+    {
+      "id": "a-2-4-ghz-access",
+      "objective": "2.2",
+      "type": "choice",
+      "prompt": "A 2.4 GHz access point on channel 6 slows down only around noon. A Wi-Fi analyzer shows no other networks on that channel, and wired PCs stay fast. The break room is beside the access point. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A neighbor's network on channel 1"
+        },
+        {
+          "id": "b",
+          "text": "A DHCP lease that ends at noon"
+        },
+        {
+          "id": "c",
+          "text": "A switch port set to half duplex"
+        },
+        {
+          "id": "d",
+          "text": "A microwave oven in use"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Microwave ovens leak noise around 2.4 GHz, which a list of networks doesn't show. Channel 1 doesn't overlap channel 6. Move to 5 GHz, or move the access point."
+    },
+    {
+      "id": "a-company-puts-a-server",
+      "objective": "2.3",
+      "type": "choice",
+      "prompt": "A company puts a server between the internet and its three web servers. It must decrypt HTTPS once, share the requests and skip a server that stops answering. Which of the following does this describe?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A RADIUS server"
+        },
+        {
+          "id": "b",
+          "text": "A web filter for staff"
+        },
+        {
+          "id": "c",
+          "text": "A NAS device"
+        },
+        {
+          "id": "d",
+          "text": "A load balancer"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A load balancer can handle the encryption and check each server's health before it sends visitors there. A web filter works in the other direction, for staff who browse out."
+    },
+    {
+      "id": "users-sign-in-to-wi",
+      "objective": "2.3",
+      "type": "choice",
+      "prompt": "Users sign in to Wi-Fi with their company names and passwords. The access points accept nobody today, but wired PCs and file shares work with the same accounts. Which of the following services has MOST likely failed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "DNS"
+        },
+        {
+          "id": "b",
+          "text": "DHCP"
+        },
+        {
+          "id": "c",
+          "text": "SNMP"
+        },
+        {
+          "id": "d",
+          "text": "RADIUS"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Access points pass Wi-Fi sign-ins to a AAA server, usually by RADIUS. The accounts themselves work on wired PCs. A DHCP fault would show after the sign-in, not during it."
+    },
+    {
+      "id": "a-small-office-buys-one",
+      "objective": "2.3",
+      "type": "choice",
+      "prompt": "A small office buys one appliance that filters web pages, scans mail and blocks intrusions. After the scans are all turned on, internet speed falls by half. The line itself tests fine. Which of the following is the MOST likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The scans use up the DHCP scope"
+        },
+        {
+          "id": "b",
+          "text": "The appliance can't inspect traffic that fast"
+        },
+        {
+          "id": "c",
+          "text": "The provider limits traffic from the appliance"
+        },
+        {
+          "id": "d",
+          "text": "The DNS records have expired"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A UTM must read all traffic, and its speed with every feature on is much lower than its basic speed. Compare that figure with the internet line before buying."
+    },
+    {
+      "id": "a-company-adds-a-server",
+      "objective": "2.3",
+      "type": "choice",
+      "prompt": "A company adds a server that checks each user's name and password, decides what they may open, and records it. Which of the following shows that authorization failed, and not authentication?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A user's smart card has expired"
+        },
+        {
+          "id": "b",
+          "text": "A user signs in but can't open one system"
+        },
+        {
+          "id": "c",
+          "text": "A user's sign-in isn't written to the log"
+        },
+        {
+          "id": "d",
+          "text": "A user's password is rejected"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Authentication proves who the user is, and that worked. Authorization decides what they may use. The log is the accounting part."
+    },
+    {
+      "id": "nslookup-intranet-corp-example-returns",
+      "objective": "2.3",
+      "type": "choice",
+      "prompt": "`nslookup intranet.corp.example` returns an old address. The record on the DNS server was changed ten minutes ago and is correct there. Other PCs get the new address. Which of the following should be done on this PC?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace its network adapter"
+        },
+        {
+          "id": "b",
+          "text": "Clear its DNS cache"
+        },
+        {
+          "id": "c",
+          "text": "Renew its DHCP lease"
+        },
+        {
+          "id": "d",
+          "text": "Change its default gateway"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "The PC or the resolver it asks still remembers the old answer until its time to live ends. `ipconfig /flushdns` removes the PC's copy. If the answer stays old, check which DNS server it asks."
+    },
+    {
+      "id": "after-an-attack-a-company",
+      "objective": "2.3",
+      "type": "choice",
+      "prompt": "After an attack, a company finds that the intruder erased the logs on the hacked server. Which of the following would have kept a copy of the evidence?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Blocking port 443 on the firewall"
+        },
+        {
+          "id": "b",
+          "text": "Saving more logs on the same server"
+        },
+        {
+          "id": "c",
+          "text": "Sending logs to a separate syslog server"
+        },
+        {
+          "id": "d",
+          "text": "Setting the server's clock from a time server"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Logs that leave the server right away can't be erased with it. Correct clocks help to compare events, but they don't protect the logs."
+    },
+    {
+      "id": "a-pc-in-vlan-20",
+      "objective": "2.4",
+      "type": "choice",
+      "prompt": "A PC in VLAN 20 gets a 169.254 address. PCs in VLAN 10, where the DHCP server is, work normally. A static address in VLAN 20 works. Which of the following should be checked?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The router's DHCP relay"
+        },
+        {
+          "id": "b",
+          "text": "The PC's subnet mask"
+        },
+        {
+          "id": "c",
+          "text": "The DNS server's records"
+        },
+        {
+          "id": "d",
+          "text": "The PC's network cable"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "DHCP requests are broadcasts, and a router doesn't pass them between VLANs unless a relay is set up. The static address proves that the cable and the VLAN work."
+    },
+    {
+      "id": "a-switch-has-a-total",
+      "objective": "2.5",
+      "type": "choice",
+      "prompt": "A switch has a total PoE budget of 120 W. It must power six access points that use up to 25 W each. The first four work, and the fifth doesn't turn on. Which of the following is the BEST solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use shielded cable for the last two"
+        },
+        {
+          "id": "b",
+          "text": "Add a PoE injector for the last two"
+        },
+        {
+          "id": "c",
+          "text": "Move the last two to another VLAN"
+        },
+        {
+          "id": "d",
+          "text": "Replace the fifth access point"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Four access points already use up to 100 W of the 120 W. An injector powers the others from an outlet. A switch with a larger budget would also work."
+    },
+    {
+      "id": "a-pc-has-the-address",
+      "objective": "2.6",
+      "type": "choice",
+      "prompt": "A PC has the address 192.168.5.40 with the mask 255.255.255.0 and the gateway 192.168.50.1. It reaches the printer at 192.168.5.12 but no websites. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The printer uses the PC's address"
+        },
+        {
+          "id": "b",
+          "text": "The gateway was typed wrong"
+        },
+        {
+          "id": "c",
+          "text": "The mask should be 255.0.0.0"
+        },
+        {
+          "id": "d",
+          "text": "The DNS server is offline"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "The gateway must be in the PC's own network, which is 192.168.5.x here. Someone probably meant 192.168.5.1. Local devices work because they don't need a gateway."
+    },
+    {
+      "id": "a-user-sets-up-a",
+      "objective": "2.6",
+      "type": "choice",
+      "prompt": "A user sets up a second router behind the provider's router. The internet works, but port forwarding to a game server on the second router fails. Its outside address is 192.168.1.23. Which of the following is the MOST likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The mask is too large"
+        },
+        {
+          "id": "b",
+          "text": "The game server has no DNS name"
+        },
+        {
+          "id": "c",
+          "text": "The second router's Wi-Fi is hidden"
+        },
+        {
+          "id": "d",
+          "text": "Two routers are both using NAT"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "The second router's outside address is private, so requests from the internet stop at the first router. Put the first in bridge mode, or forward the port on both."
+    },
+    {
+      "id": "four-pcs-have-network-problems",
+      "objective": "2.6",
+      "type": "match",
+      "prompt": "Four PCs have network problems. None of them runs a server. Match each PC's settings to the fault they show.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "192.168.10.62, mask 255.255.255.0, gateway 192.168.1.1",
+          "right": "The gateway is outside the PC's network"
+        },
+        {
+          "id": "b",
+          "left": "169.254.8.20, mask 255.255.0.0, no gateway",
+          "right": "No DHCP server answered"
+        },
+        {
+          "id": "c",
+          "left": "192.168.10.255, mask 255.255.255.0, gateway 192.168.10.1",
+          "right": "A broadcast address was typed in"
+        },
+        {
+          "id": "d",
+          "left": "192.168.10.62, mask 255.255.255.0, gateway 192.168.10.1, DNS 192.168.10.62",
+          "right": "The PC asks itself for names"
+        }
+      ],
+      "explanation": "Compare the address with the mask first, then the gateway, then DNS. With this mask, the first three numbers must match, and the last can't be 0 or 255. A PC with a 169.254 address chose it itself."
+    },
+    {
+      "id": "a-company-needs-its-servers",
+      "objective": "2.7",
+      "type": "choice",
+      "prompt": "A company needs its servers to share fast block storage, so that each sees part of a storage array as if it were a local drive. Which of the following should be built?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A PAN"
+        },
+        {
+          "id": "b",
+          "text": "A WLAN"
+        },
+        {
+          "id": "c",
+          "text": "A SAN"
+        },
+        {
+          "id": "d",
+          "text": "A NAS with one shared folder"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "A storage area network gives servers raw blocks that look like local drives. A NAS shares files over the ordinary network instead."
+    },
+    {
+      "id": "a-cable-tester-lights-1",
+      "objective": "2.8",
+      "type": "choice",
+      "prompt": "A cable tester lights 1, 2, 3 and 6 on both ends of a new cable but nothing for 4, 5, 7 and 8. A PC links through the cable. Which of the following speeds should the technician expect?",
+      "options": [
+        {
+          "id": "a",
+          "text": "10 Gbps"
+        },
+        {
+          "id": "b",
+          "text": "100 Mbps"
+        },
+        {
+          "id": "c",
+          "text": "2.5 Gbps"
+        },
+        {
+          "id": "d",
+          "text": "1 Gbps"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "100 Mbps Ethernet needs only two pairs, on pins 1, 2, 3 and 6. Gigabit and faster need all four. Terminate the cable again."
+    },
+    {
+      "id": "a-pcs-link-light-is",
+      "objective": "2.8",
+      "type": "choice",
+      "prompt": "A PC's link light is off. The cable passes a cable tester, and the switch port works with another PC. A loopback plug in the PC's port also gives no link. Which of the following should be done NEXT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Check the adapter in Device Manager"
+        },
+        {
+          "id": "b",
+          "text": "Replace the cable between wall and switch"
+        },
+        {
+          "id": "c",
+          "text": "Move the PC to another VLAN"
+        },
+        {
+          "id": "d",
+          "text": "Restart the DHCP server"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The loopback test points to the PC itself. The adapter may only be disabled or missing a driver, so check that before buying a new card. DHCP and VLANs don't affect a link light."
+    },
+    {
+      "id": "a-technician-ends-a-cable",
+      "objective": "2.8",
+      "type": "choice",
+      "prompt": "A technician ends a cable at a wall jack. The PC links, but large copies show many errors. The jack's wires are untwisted for about 2 inches. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a toner probe to the line"
+        },
+        {
+          "id": "b",
+          "text": "Terminate it again with less untwisted wire"
+        },
+        {
+          "id": "c",
+          "text": "Replace the PC's network card with a faster one"
+        },
+        {
+          "id": "d",
+          "text": "Set the switch port to half duplex"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "The twist in each pair cancels interference. Keep it as close to the contacts as possible, and untwist no more than about half an inch."
+    },
+    {
+      "id": "a-security-team-must-record",
+      "objective": "2.8",
+      "type": "choice",
+      "prompt": "A security team must record all traffic on a busy link for several weeks, and no packet may be missed. Which of the following is the BEST choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A network tap"
+        },
+        {
+          "id": "b",
+          "text": "A cable tester"
+        },
+        {
+          "id": "c",
+          "text": "A Wi-Fi analyzer"
+        },
+        {
+          "id": "d",
+          "text": "A mirrored port on the busy switch"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "A tap copies everything on the wire. A mirrored port is easier to set up, but a busy switch may drop copied packets. A cable tester only checks the wiring."
+    },
+    {
+      "id": "a-monitor-for-a-control",
+      "objective": "3.1",
+      "type": "choice",
+      "prompt": "A monitor for a control room will show the same screen all day and night. The buyer wants to avoid permanent marks. Which of the following panels is the WORST choice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "IPS"
+        },
+        {
+          "id": "b",
+          "text": "VA"
+        },
+        {
+          "id": "c",
+          "text": "TN"
+        },
+        {
+          "id": "d",
+          "text": "OLED"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Each OLED pixel makes its own light and wears out with use, so a fixed picture can burn in. The other three are LCDs with a separate backlight and are much less at risk."
+    },
+    {
+      "id": "a-user-has-two-monitors",
+      "objective": "3.1",
+      "type": "choice",
+      "prompt": "A user has two monitors of the same size. One is 1920 x 1080 and the other is 3840 x 2160. A window that is dragged from one to the other changes size. Which of the following should be adjusted?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The refresh rate of each monitor"
+        },
+        {
+          "id": "b",
+          "text": "The order of the monitors"
+        },
+        {
+          "id": "c",
+          "text": "The brightness of the 4K monitor"
+        },
+        {
+          "id": "d",
+          "text": "The scaling of each monitor"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "The 4K screen has four times the pixels in the same area, so things look tiny without scaling. Each monitor can have its own scaling. The order only decides where the pointer crosses."
+    },
+    {
+      "id": "a-laptops-lid-was-closed",
+      "objective": "3.1",
+      "type": "choice",
+      "prompt": "A laptop's lid was closed on a pencil. The screen now has a black blot that spreads from one point, and thin lines beside it. An external monitor is fine. Which of the following should be replaced?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The graphics chip"
+        },
+        {
+          "id": "b",
+          "text": "The LCD panel"
+        },
+        {
+          "id": "c",
+          "text": "The inverter"
+        },
+        {
+          "id": "d",
+          "text": "The digitizer only"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A blot that spreads is liquid crystal leaking from a cracked panel. The graphics chip draws a clean picture on another screen. An inverter fault would darken the whole screen."
+    },
+    {
+      "id": "a-user-connects-a-4k",
+      "objective": "3.2",
+      "type": "choice",
+      "prompt": "A user connects a 4K monitor to a laptop with a USB-C to HDMI adapter. The picture is sharp, but the mouse pointer looks choppy, and Windows offers no more than 30 Hz. The monitor supports 60 Hz. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The mouse needs a new driver"
+        },
+        {
+          "id": "b",
+          "text": "The monitor's backlight is failing"
+        },
+        {
+          "id": "c",
+          "text": "The adapter's bandwidth is too low"
+        },
+        {
+          "id": "d",
+          "text": "The laptop's battery saver is on"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "4K at 60 Hz needs about twice the bandwidth of 4K at 30 Hz, and older HDMI adapters can't carry it. Use an adapter and cable rated for 4K at 60 Hz."
+    },
+    {
+      "id": "a-technician-needs-cable-for",
+      "objective": "3.2",
+      "type": "choice",
+      "prompt": "A technician needs cable for three runs: above a ceiling that carries air, between floors in a vertical shaft, and in soil between buildings. Which of the following lists the ratings in that order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Plenum, direct burial, riser"
+        },
+        {
+          "id": "b",
+          "text": "Riser, plenum, direct burial"
+        },
+        {
+          "id": "c",
+          "text": "Riser, direct burial, plenum"
+        },
+        {
+          "id": "d",
+          "text": "Plenum, riser, direct burial"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Plenum cable makes little smoke in air spaces, riser cable slows fire between floors, and direct burial cable resists water. Plenum may replace riser, but not the other way around."
+    },
+    {
+      "id": "a-desktop-has-two-ddr5",
+      "objective": "3.3",
+      "type": "choice",
+      "prompt": "A desktop has two DDR5-6000 modules and runs them at 4800 MT/s. The motherboard and CPU support 6000. Which of the following should the technician do to reach the rated speed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Install a newer chipset driver"
+        },
+        {
+          "id": "b",
+          "text": "Add two more modules of the same type"
+        },
+        {
+          "id": "c",
+          "text": "Move both modules to one channel"
+        },
+        {
+          "id": "d",
+          "text": "Turn on the memory profile in UEFI"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Modules start at a safe standard speed. The faster one is stored as an XMP or EXPO profile that must be turned on. More modules often lower the top speed."
+    },
+    {
+      "id": "a-workstations-motherboard-accepts-only",
+      "objective": "3.3",
+      "type": "choice",
+      "prompt": "A workstation's motherboard accepts only unbuffered DDR5. A technician finds cheap DDR5 RDIMMs from a retired server. Which of the following will happen?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They'll work at half speed"
+        },
+        {
+          "id": "b",
+          "text": "They'll work after a firmware reset"
+        },
+        {
+          "id": "c",
+          "text": "They'll work if used in pairs"
+        },
+        {
+          "id": "d",
+          "text": "They won't work in this board"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Registered modules have an extra chip and need a board made for them. On DDR5, RDIMMs and UDIMMs even have different notches. Pairs only matter for dual channel."
+    },
+    {
+      "id": "a-technician-adds-an-nvme",
+      "objective": "3.4",
+      "type": "choice",
+      "prompt": "A technician adds an NVMe SSD to a desktop's second M.2 slot. The SSD works, but two SATA hard drives have disappeared from the firmware. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The SSD formatted the other drives"
+        },
+        {
+          "id": "b",
+          "text": "The SATA drives need new letters"
+        },
+        {
+          "id": "c",
+          "text": "The slot shares lanes with those ports"
+        },
+        {
+          "id": "d",
+          "text": "The power supply is too weak for three drives"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "On many boards, using an M.2 slot turns off certain SATA ports. The manual lists which ones, so the drives can move to other ports. Drive letters don't matter to the firmware."
+    },
+    {
+      "id": "a-server-has-five-4",
+      "objective": "3.4",
+      "type": "choice",
+      "prompt": "A server has five 4 TB drives in RAID 5. The owner wants to survive two failed drives without losing any of the usable space. How many drives in total would RAID 6 need?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7"
+        },
+        {
+          "id": "b",
+          "text": "6"
+        },
+        {
+          "id": "c",
+          "text": "8"
+        },
+        {
+          "id": "d",
+          "text": "5"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "RAID 5 with five drives gives 16 TB, because one drive's worth goes to parity. RAID 6 uses two, so 16 TB needs six drives."
+    },
+    {
+      "id": "array-its-raid-level",
+      "objective": "3.4",
+      "type": "match",
+      "prompt": "Match each array to its RAID level.",
+      "pairs": [
+        {
+          "id": "a",
+          "left": "Four 2 TB drives with 8 TB usable",
+          "right": "RAID 0"
+        },
+        {
+          "id": "b",
+          "left": "Two 2 TB drives with 2 TB usable",
+          "right": "RAID 1"
+        },
+        {
+          "id": "c",
+          "left": "Four 2 TB drives with 6 TB usable",
+          "right": "RAID 5"
+        },
+        {
+          "id": "d",
+          "left": "Four 2 TB drives as two mirrored pairs",
+          "right": "RAID 10"
+        }
+      ],
+      "explanation": "RAID 0 uses all the space and survives no failure. RAID 1 keeps a full copy, and RAID 5 gives up one drive's worth for parity. RAID 10 stripes across mirrored pairs, so half the space is usable."
+    },
+    {
+      "id": "a-technician-updates-a-pcs",
+      "objective": "3.5",
+      "type": "choice",
+      "prompt": "A technician updates a PC's UEFI. Windows then asks for a BitLocker recovery key at startup, although the drive wasn't changed. Which of the following explains this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The TPM noticed changed startup measurements"
+        },
+        {
+          "id": "b",
+          "text": "The CMOS battery has lost its charge"
+        },
+        {
+          "id": "c",
+          "text": "The update erased the drive's partitions"
+        },
+        {
+          "id": "d",
+          "text": "The Windows license was tied to the old firmware"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The TPM releases the key only if the startup parts match what it recorded. A firmware change breaks the match. Suspend BitLocker before an update to avoid this."
+    },
+    {
+      "id": "a-pc-has-a-cpu",
+      "objective": "3.5",
+      "type": "choice",
+      "prompt": "A PC has a CPU without integrated graphics. After a graphics card fails and is removed, the technician connects the monitor to the motherboard's HDMI port. The PC starts, but there's no picture. Which of the following is needed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A working graphics card"
+        },
+        {
+          "id": "b",
+          "text": "A higher-wattage power supply"
+        },
+        {
+          "id": "c",
+          "text": "A change to the boot order"
+        },
+        {
+          "id": "d",
+          "text": "A new driver for the HDMI port"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The motherboard's video ports work only if the CPU has graphics built in. No setting or driver can add them, so the PC needs another card."
+    },
+    {
+      "id": "a-technician-wants-to-put",
+      "objective": "3.5",
+      "type": "choice",
+      "prompt": "A technician wants to put a newer CPU in a desktop. The socket matches, and the board's maker lists the CPU as supported \"from BIOS F12.\" The board has F8. Which of the following should be done FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Update the BIOS with the old CPU in place"
+        },
+        {
+          "id": "b",
+          "text": "Install the new CPU, then update the BIOS"
+        },
+        {
+          "id": "c",
+          "text": "Update the chipset driver in Windows"
+        },
+        {
+          "id": "d",
+          "text": "Clear the CMOS and swap the CPU"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The board can't start with a CPU that its firmware doesn't know, so update while the old one still works. Clearing the CMOS resets settings but doesn't add support."
+    },
+    {
+      "id": "a-liquid-cooled-pc-overheats",
+      "objective": "3.5",
+      "type": "choice",
+      "prompt": "A liquid-cooled PC overheats within a minute of starting. There are no leaks, and the radiator's fans spin. One tube is hot and the radiator is cold. Which of the following has MOST likely failed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The case fan"
+        },
+        {
+          "id": "b",
+          "text": "The power supply"
+        },
+        {
+          "id": "c",
+          "text": "The CPU's integrated graphics"
+        },
+        {
+          "id": "d",
+          "text": "The pump"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "The heat reaches the liquid but isn't carried to the radiator, so the liquid isn't moving. Check first that the pump's power cable is connected."
+    },
+    {
+      "id": "a-technician-updates-the-firmware",
+      "objective": "3.5",
+      "type": "order",
+      "prompt": "A technician updates the firmware of an encrypted PC. Put the steps in the right order.",
+      "steps": [
+        {
+          "id": "a",
+          "text": "Suspend BitLocker and note the board's exact model"
+        },
+        {
+          "id": "b",
+          "text": "Download the firmware file for that model"
+        },
+        {
+          "id": "c",
+          "text": "Connect the PC to a UPS and start the update"
+        },
+        {
+          "id": "d",
+          "text": "Wait for the restart without cutting the power"
+        },
+        {
+          "id": "e",
+          "text": "Check the boot settings and resume BitLocker"
+        }
+      ],
+      "explanation": "BitLocker is suspended before anything changes, so the PC doesn't ask for the recovery key. A power cut or the wrong file during the update can make the board unusable. An update may also reset the boot settings."
+    },
+    {
+      "id": "a-technician-moves-a-modular",
+      "objective": "3.6",
+      "type": "choice",
+      "prompt": "A technician moves a modular power supply's leftover cables from an old PC to a new supply of another brand. The connectors fit, but a drive fails at power-on. Which of the following is the MOST likely reason?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The drive needs a firmware update"
+        },
+        {
+          "id": "b",
+          "text": "The cables' pin layouts differ between makers"
+        },
+        {
+          "id": "c",
+          "text": "The cables were too thin for the drive's current"
+        },
+        {
+          "id": "d",
+          "text": "The new supply has too many watts"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "The supply end of modular cables isn't standardized, so 12 V can end up on a 5 V pin. Use only the cables that came with the supply. A higher wattage doesn't harm parts."
+    },
+    {
+      "id": "a-technician-adds-a-graphics",
+      "objective": "3.6",
+      "type": "choice",
+      "prompt": "A technician adds a graphics card that needs two 8-pin PCIe connectors. The power supply has one PCIe cable and a spare 8-pin CPU (EPS) cable that looks almost the same. Which of the following should be done?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Connect the CPU cable to the second plug"
+        },
+        {
+          "id": "b",
+          "text": "Use a supply with enough PCIe connectors"
+        },
+        {
+          "id": "c",
+          "text": "Power the card from a SATA cable"
+        },
+        {
+          "id": "d",
+          "text": "Connect only one of the two plugs"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "CPU and PCIe plugs have their 12 V and ground pins in opposite places, so forcing one can destroy parts. A SATA cable can't carry that much power."
+    },
+    {
+      "id": "a-printer-has-a-static",
+      "objective": "3.7",
+      "type": "choice",
+      "prompt": "A printer has a static address of 192.168.1.60, which is inside the DHCP range. It works for weeks, then goes offline whenever one laptop is in the office. Which of the following is the BEST fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Restart the printer each morning"
+        },
+        {
+          "id": "b",
+          "text": "Reserve the address for the printer in DHCP"
+        },
+        {
+          "id": "c",
+          "text": "Install the printer's driver again"
+        },
+        {
+          "id": "d",
+          "text": "Set the printer's port to the laptop's address"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "DHCP gave the same address to the laptop, so the two conflict. A reservation, or an address outside the range, stops it from being handed out."
+    },
+    {
+      "id": "a-company-moves-from-printers",
+      "objective": "3.7",
+      "type": "choice",
+      "prompt": "A company moves from printers on each PC to one print server. A single driver update must reach all users, and jobs must keep an audit trail. Which of the following should be set up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shared queues on the server"
+        },
+        {
+          "id": "b",
+          "text": "A USB cable to the server for each user"
+        },
+        {
+          "id": "c",
+          "text": "A direct IP port on every PC"
+        },
+        {
+          "id": "d",
+          "text": "Wi-Fi Direct on each printer"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "With shared queues, the PCs get the driver from the server, and it logs every job. Direct ports skip the server, so each PC would need its own update."
+    },
+    {
+      "id": "a-laser-printers-text-can",
+      "objective": "3.8",
+      "type": "choice",
+      "prompt": "A laser printer's text can be smeared with a finger, but only on heavy card stock. Plain paper is fine. Which of the following should the technician do FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the fuser"
+        },
+        {
+          "id": "b",
+          "text": "Clean the corona wire"
+        },
+        {
+          "id": "c",
+          "text": "Replace the toner cartridge"
+        },
+        {
+          "id": "d",
+          "text": "Set the paper type to heavy"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Thick paper takes more heat, and the right paper setting slows the paper or raises the temperature. The fuser works on plain paper, so it isn't the first suspect."
+    },
+    {
+      "id": "a-shops-impact-printer-prints",
+      "objective": "3.8",
+      "type": "choice",
+      "prompt": "A shop's impact printer prints multipart forms. The top sheet looks good, but the bottom copy is too faint to read. A new ribbon didn't help. Which of the following should be adjusted?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The fuser's temperature"
+        },
+        {
+          "id": "b",
+          "text": "The gap between the print head and platen"
+        },
+        {
+          "id": "c",
+          "text": "The printer's toner density"
+        },
+        {
+          "id": "d",
+          "text": "The tractor feed's width for the wider form"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "The pins must hit hard enough to mark every layer. If the head is too far from the platen, the force doesn't reach the last copy. Impact printers have no fuser or toner."
+    },
+    {
+      "id": "an-inkjet-printer-that-sat",
+      "objective": "3.8",
+      "type": "choice",
+      "prompt": "An inkjet printer that sat unused for two months prints with missing lines. One cleaning cycle helped a little. The ink levels are fine. Which of the following should be done NEXT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run one or two more cleaning cycles"
+        },
+        {
+          "id": "b",
+          "text": "Set the paper type to envelope"
+        },
+        {
+          "id": "c",
+          "text": "Replace the paper feed rollers"
+        },
+        {
+          "id": "d",
+          "text": "Replace all of the ink cartridges with new ones"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "Dried ink blocks the nozzles, and the first cycle showed that cleaning works. Each cycle uses ink, so stop after a few and let it rest or replace the head."
+    },
+    {
+      "id": "a-technician-runs-a-windows",
+      "objective": "4.1",
+      "type": "choice",
+      "prompt": "A technician runs a Windows VM on a laptop. The laptop has 16 GB of RAM, and the VM is assigned 14 GB. Both become very slow when the VM starts. Which of the following is the BEST fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Assign less RAM to the VM"
+        },
+        {
+          "id": "b",
+          "text": "Move the VM to a container"
+        },
+        {
+          "id": "c",
+          "text": "Install the guest's video driver"
+        },
+        {
+          "id": "d",
+          "text": "Assign more CPU cores to the VM"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The host needs memory for its own system too. With 2 GB left, it swaps to the drive, and that slows everything. More cores would add load without helping."
+    },
+    {
+      "id": "a-technician-turns-on-virtualization",
+      "objective": "4.1",
+      "type": "choice",
+      "prompt": "A technician turns on virtualization in the firmware, but a 64-bit VM still won't start on Windows 11 Home. Task Manager shows \"Virtualization: Enabled.\" Third-party VM software is used. Which of the following should be checked NEXT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the drive uses MBR"
+        },
+        {
+          "id": "b",
+          "text": "Whether another hypervisor is using it"
+        },
+        {
+          "id": "c",
+          "text": "Whether the PC has a second monitor"
+        },
+        {
+          "id": "d",
+          "text": "Whether the guest has a static address"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Windows features built on Hyper-V can hold the CPU's virtualization support, and older VM software then fails. Update the software, or turn off the feature that uses it."
+    },
+    {
+      "id": "a-vm-must-reach-the",
+      "objective": "4.1",
+      "type": "choice",
+      "prompt": "A VM must reach the internet for updates, but other PCs on the office network must not be able to start a connection to it. Which of the following network settings fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "NAT"
+        },
+        {
+          "id": "b",
+          "text": "Host-only"
+        },
+        {
+          "id": "c",
+          "text": "No adapter"
+        },
+        {
+          "id": "d",
+          "text": "Bridged"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "With NAT, the VM goes out through the host's address and is hidden from the office. Bridged gives it its own address there, and host-only has no internet."
+    },
+    {
+      "id": "a-company-gives-contractors-virtual",
+      "objective": "4.1",
+      "type": "choice",
+      "prompt": "A company gives contractors virtual desktops. Every morning at 9:00, sign-ins take ten minutes, and later in the day they're quick. The office network is not busy. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The contractors' screens are too small"
+        },
+        {
+          "id": "b",
+          "text": "The thin clients need more storage"
+        },
+        {
+          "id": "c",
+          "text": "The DHCP lease time is too long"
+        },
+        {
+          "id": "d",
+          "text": "Many desktops start on the hosts at once"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "When hundreds of desktops start together, the hosts' storage and CPUs are overloaded. Starting desktops before 9:00 spreads the load. Thin clients do little of the work."
+    },
+    {
+      "id": "a-company-wants-staff-to",
+      "objective": "4.1",
+      "type": "choice",
+      "prompt": "A company wants staff to run one old accounting program from any device. It doesn't want to give them a full remote desktop. Which of the following fits BEST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A desktop for each user through VDI"
+        },
+        {
+          "id": "b",
+          "text": "Application virtualization"
+        },
+        {
+          "id": "c",
+          "text": "A Type 2 hypervisor on each device"
+        },
+        {
+          "id": "d",
+          "text": "Cross-platform file sync"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "The program runs on a server or in its own package, and users see only its window. VDI works too, but it delivers a whole desktop that nobody asked for."
+    },
+    {
+      "id": "a-companys-cloud-bill-doubled",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "A company's cloud bill doubled. The number of servers and users is the same, but a new backup job copies 5 TB from the cloud to the office each night. Which of the following MOST likely caused the increase?",
+      "options": [
+        {
+          "id": "a",
+          "text": "License fees for the servers"
+        },
+        {
+          "id": "b",
+          "text": "Egress fees"
+        },
+        {
+          "id": "c",
+          "text": "Ingress fees"
+        },
+        {
+          "id": "d",
+          "text": "Fees for unused storage"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Providers usually charge for data that leaves the cloud, and coming in is often free. Copy only the changes, or keep the second copy in another cloud region."
+    },
+    {
+      "id": "a-companys-developers-want-to",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "A company's developers want to deploy their own code without managing servers. Its sales team wants a finished CRM. Its security team wants control of an operating system in the cloud. Which of the following models fit, in that order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "PaaS, SaaS, IaaS"
+        },
+        {
+          "id": "b",
+          "text": "PaaS, IaaS, SaaS"
+        },
+        {
+          "id": "c",
+          "text": "IaaS, PaaS, SaaS"
+        },
+        {
+          "id": "d",
+          "text": "SaaS, PaaS, IaaS"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "PaaS runs the customer's code, SaaS is a finished program, and IaaS gives a server whose operating system the customer controls."
+    },
+    {
+      "id": "a-clinic-must-keep-patient",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "A clinic must keep patient records on hardware that only it uses, but it wants cheap public services for its website. Both must be managed together. Which of the following should it build?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A private cloud for everything"
+        },
+        {
+          "id": "b",
+          "text": "A hybrid cloud"
+        },
+        {
+          "id": "c",
+          "text": "A community cloud"
+        },
+        {
+          "id": "d",
+          "text": "A public cloud with more storage"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Hybrid joins a private part and a public part. A community cloud is shared with similar organizations, which breaks the first rule. An all-private cloud gives up the cheap public services."
+    },
+    {
+      "id": "a-provider-promises-99-9",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "A provider promises 99.9% availability each month. Which of the following is closest to the downtime that it allows in a 30-day month?",
+      "options": [
+        {
+          "id": "a",
+          "text": "43 minutes"
+        },
+        {
+          "id": "b",
+          "text": "3 days"
+        },
+        {
+          "id": "c",
+          "text": "7 hours"
+        },
+        {
+          "id": "d",
+          "text": "4 minutes"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "A 30-day month has 43,200 minutes, and 0.1% of that is about 43. 99.99% would allow about 4 minutes, and 99% about 7 hours."
+    },
+    {
+      "id": "a-company-runs-test-servers",
+      "objective": "4.2",
+      "type": "choice",
+      "prompt": "A company runs test servers in the cloud that are used from 9 to 5 on weekdays. They run all the time and are billed by the hour. Which of the following would lower the cost the MOST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Moving them to a larger size with more memory"
+        },
+        {
+          "id": "b",
+          "text": "Turning them off outside working hours"
+        },
+        {
+          "id": "c",
+          "text": "Giving each tester a server"
+        },
+        {
+          "id": "d",
+          "text": "Adding a second region"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "40 of 168 hours a week are used, so most of the bill is for idle time. With metered use, a stopped server costs little, though its storage is still billed."
+    },
+    {
+      "id": "a-technician-builds-a-pc",
+      "objective": "5.1",
+      "type": "choice",
+      "prompt": "A technician builds a PC. It turns on, but it shuts down within seconds each time. The CPU cooler is tight and its fan is plugged in, and the 24-pin and 8-pin CPU cables are connected. Which of the following should be checked NEXT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the monitor supports the resolution"
+        },
+        {
+          "id": "b",
+          "text": "Whether the boot order is right"
+        },
+        {
+          "id": "c",
+          "text": "Whether Windows is activated"
+        },
+        {
+          "id": "d",
+          "text": "Whether the cooler's plastic film was removed"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "A film left on the cooler's base blocks heat, so the CPU overheats at once and protects itself. The other settings can't turn a PC off in seconds."
+    },
+    {
+      "id": "a-pcs-fans-run-at",
+      "objective": "5.1",
+      "type": "choice",
+      "prompt": "A PC's fans run at full speed, but there's no picture and no beep. The monitor and cable work with another PC. The PC started after a second RAM module was added yesterday and failed today. Which of the following should be done FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clear the TPM"
+        },
+        {
+          "id": "b",
+          "text": "Replace the motherboard"
+        },
+        {
+          "id": "c",
+          "text": "Remove the added module"
+        },
+        {
+          "id": "d",
+          "text": "Replace the power supply"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Start with the last change, and choose the test that is quick and easy to undo. If the PC starts without the module, test it alone in another slot."
+    },
+    {
+      "id": "a-desktop-restarts-only-when",
+      "objective": "5.1",
+      "type": "choice",
+      "prompt": "A desktop restarts only when a 3D program runs. Temperatures stay below 70 °C, and memory tests pass. The PC has a 550 W supply that is eight years old and a new graphics card that needs up to 320 W. Which of the following should be tested FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A clean installation of Windows"
+        },
+        {
+          "id": "b",
+          "text": "New thermal paste on the CPU"
+        },
+        {
+          "id": "c",
+          "text": "A larger known good power supply"
+        },
+        {
+          "id": "d",
+          "text": "A different monitor cable"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The card's peak draw plus the rest of the PC can go past what an old 550 W supply can give. Heat and memory were already ruled out."
+    },
+    {
+      "id": "a-pc-slows-down-after",
+      "objective": "5.1",
+      "type": "choice",
+      "prompt": "A PC slows down after ten minutes of heavy work. The heat sink is clean, the fan spins, and new thermal paste was applied last week. The CPU jumps to 95 °C within seconds of any load. Which of the following is the MOST likely cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The drive is nearly full"
+        },
+        {
+          "id": "b",
+          "text": "The page file is too small"
+        },
+        {
+          "id": "c",
+          "text": "The cooler isn't seated evenly"
+        },
+        {
+          "id": "d",
+          "text": "The case fans blow in the wrong direction"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "A temperature that jumps at once means poor contact between the CPU and cooler. Mount it again and tighten the screws in a cross pattern. Dust would raise the heat more slowly."
+    },
+    {
+      "id": "a-technician-opens-a-pc",
+      "objective": "5.1",
+      "type": "choice",
+      "prompt": "A technician opens a PC that crashes under load and sees several capacitors on the motherboard with rounded tops and brown residue. Which of the following is the BEST action?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Update the firmware"
+        },
+        {
+          "id": "b",
+          "text": "Replace the motherboard"
+        },
+        {
+          "id": "c",
+          "text": "Clean the residue and test again"
+        },
+        {
+          "id": "d",
+          "text": "Reinstall the chipset drivers"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "Swollen or leaking capacitors can no longer supply steady power, and they get worse. Cleaning hides the sign but not the fault. Check the power supply too, since it may have caused it."
+    },
+    {
+      "id": "a-technician-replaces-a-pcs",
+      "objective": "5.1",
+      "type": "choice",
+      "prompt": "A technician replaces a PC's motherboard. The PC starts, but Windows on the old drive doesn't load. The drive is listed in the firmware, and it was installed in Legacy mode. The new board is set to UEFI only. Which of the following should be tried FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on legacy (CSM) boot"
+        },
+        {
+          "id": "b",
+          "text": "Replace the CMOS battery"
+        },
+        {
+          "id": "c",
+          "text": "Replace the drive's cable"
+        },
+        {
+          "id": "d",
+          "text": "Format the drive as GPT"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "A drive set up for legacy BIOS has no UEFI boot files. Formatting it would erase the data. Converting it with a tool such as `mbr2gpt` is the better long-term plan."
+    },
+    {
+      "id": "a-drives-s-m-a",
+      "objective": "5.2",
+      "type": "choice",
+      "prompt": "A drive's S.M.A.R.T. status says \"OK,\" but its count of reallocated sectors has grown from 2 to 340 in a month. The PC still works. Which of the following is the BEST action?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Back up the data and replace the drive"
+        },
+        {
+          "id": "b",
+          "text": "Format the drive to reset the count"
+        },
+        {
+          "id": "c",
+          "text": "Wait until the status changes to \"Bad\""
+        },
+        {
+          "id": "d",
+          "text": "Defragment the drive each week"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "A fast rise in reallocated sectors means that the surface is failing. The overall status often changes too late. Formatting doesn't repair worn parts."
+    },
+    {
+      "id": "a-server-with-hardware-raid",
+      "objective": "5.2",
+      "type": "choice",
+      "prompt": "A server with hardware RAID 5 shows one failed drive. A technician pulls a drive to replace it, and the whole array goes offline. Which of the following MOST likely happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The controller changed to RAID 1"
+        },
+        {
+          "id": "b",
+          "text": "The rebuild finished too quickly"
+        },
+        {
+          "id": "c",
+          "text": "A working drive was pulled by mistake"
+        },
+        {
+          "id": "d",
+          "text": "The replacement drive was too large"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "RAID 5 survives one missing drive, not two. Put the drive back at once, and match the serial number or the bay's light before pulling another."
+    },
+    {
+      "id": "a-new-sata-drive-isnt",
+      "objective": "5.2",
+      "type": "choice",
+      "prompt": "A new SATA drive isn't listed in the firmware. The technician tried a second data cable and another port. Another drive works on that port with the same cables. Which of the following should be concluded?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The motherboard is faulty"
+        },
+        {
+          "id": "b",
+          "text": "The drive must be formatted first"
+        },
+        {
+          "id": "c",
+          "text": "The new drive is faulty"
+        },
+        {
+          "id": "d",
+          "text": "The power supply is too weak"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "The port and both cables work with another drive, so only the new drive is left. A drive shows in the firmware even before it's formatted. Return it."
+    },
+    {
+      "id": "a-pc-with-a-hard",
+      "objective": "5.2",
+      "type": "choice",
+      "prompt": "A PC with a hard drive takes minutes to open files, and Windows' event log shows many disk read errors. The user hasn't made a backup since spring. Which of the following should be avoided until the data is safe? (Choose two.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Running a full surface repair"
+        },
+        {
+          "id": "b",
+          "text": "Making an image of the drive"
+        },
+        {
+          "id": "c",
+          "text": "Closing programs that use the drive"
+        },
+        {
+          "id": "d",
+          "text": "Defragmenting the drive"
+        },
+        {
+          "id": "e",
+          "text": "Copying the newest files first"
+        }
+      ],
+      "answers": [
+        "a",
+        "d"
+      ],
+      "explanation": "Both read and write the whole drive for hours and can finish off a failing one. Copy the most important files first, then make an image if the drive survives."
+    },
+    {
+      "id": "a-pc-with-one-ssd",
+      "objective": "5.2",
+      "type": "choice",
+      "prompt": "A PC with one SSD shows \"No bootable device.\" The firmware lists the SSD, and a USB drive isn't connected. The firmware was reset to its defaults this morning. Which of the following should be checked FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The boot mode and boot order"
+        },
+        {
+          "id": "b",
+          "text": "The SSD's data and power cables"
+        },
+        {
+          "id": "c",
+          "text": "The Windows license"
+        },
+        {
+          "id": "d",
+          "text": "The RAM's speed"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The SSD is detected, so its cables are fine. The reset may have changed the order, the boot mode or the storage controller's mode. Set them back before trying to repair Windows."
+    },
+    {
+      "id": "a-projectors-picture-is-sharp",
+      "objective": "5.3",
+      "type": "choice",
+      "prompt": "A projector's picture is sharp in the middle of the screen, but the left side is blurry. The projector stands to the right of the screen and points at it from an angle. Which of the following is the BEST fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the lamp"
+        },
+        {
+          "id": "b",
+          "text": "Place it straight in front of the screen"
+        },
+        {
+          "id": "c",
+          "text": "Lower the laptop's resolution to match the lens"
+        },
+        {
+          "id": "d",
+          "text": "Use digital keystone correction"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "At an angle, the two sides are at different distances, and the lens can focus on only one. Keystone correction changes the shape but not the focus."
+    },
+    {
+      "id": "a-laptops-battery-lasts-five",
+      "objective": "5.4",
+      "type": "choice",
+      "prompt": "A laptop's battery lasts five hours at home but only two at the office, with the same programs. The battery report shows 90% of its original capacity. At the office, the laptop is far from the access point and at full brightness. Which of the following is the BEST advice?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reinstall the operating system"
+        },
+        {
+          "id": "b",
+          "text": "Replace the battery"
+        },
+        {
+          "id": "c",
+          "text": "Lower the brightness and improve the signal"
+        },
+        {
+          "id": "d",
+          "text": "Calibrate the battery and turn off fast charging"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "A bright screen and a radio that works hard to hold a weak signal both use a lot of power. The battery is healthy, so a new one would act the same."
+    },
+    {
+      "id": "a-technician-finds-that-a",
+      "objective": "5.4",
+      "type": "choice",
+      "prompt": "A technician finds that a laptop's touchpad has risen above its frame and no longer clicks. The laptop works and charges. Which of the following should be done FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shut it down and check the battery"
+        },
+        {
+          "id": "b",
+          "text": "Charge the battery fully and test it"
+        },
+        {
+          "id": "c",
+          "text": "Press the touchpad back into place"
+        },
+        {
+          "id": "d",
+          "text": "Update the touchpad's driver"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The battery is often right under the touchpad, and swelling pushes it up. Pressing on or charging a swollen battery can start a fire. Handle and recycle it as hazardous waste."
+    },
+    {
+      "id": "a-pc-cant-open-www",
+      "objective": "5.5",
+      "type": "choice",
+      "prompt": "A PC can't open `www.example.com`. `ping 8.8.8.8` works, and `ping www.example.com` says that the host couldn't be found. Other PCs open the site. Which of the following should be done NEXT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the default gateway"
+        },
+        {
+          "id": "b",
+          "text": "Replace the PC's network cable"
+        },
+        {
+          "id": "c",
+          "text": "Restart the internet router"
+        },
+        {
+          "id": "d",
+          "text": "Check the PC's DNS settings"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "An outside address answers, so the cable, gateway and internet line all work. Only the name lookup fails, and only on this PC."
+    },
+    {
+      "id": "a-pc-links-at-100",
+      "objective": "5.5",
+      "type": "choice",
+      "prompt": "A PC links at 100 Mbps, while others on the same gigabit switch link at 1 Gbps. Moving the PC's cable to another switch port changes nothing. Which of the following should be tried NEXT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A larger DHCP scope"
+        },
+        {
+          "id": "b",
+          "text": "A different cable"
+        },
+        {
+          "id": "c",
+          "text": "A new default gateway"
+        },
+        {
+          "id": "d",
+          "text": "A longer DNS cache time"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "A cable with a broken pair often still links, but only at 100 Mbps. The switch port was already ruled out. If a new cable doesn't help, look at the adapter's speed setting."
+    },
+    {
+      "id": "users-on-the-third-floor",
+      "objective": "5.5",
+      "type": "choice",
+      "prompt": "Users on the third floor lose their network for a few seconds many times a day. The switch's log shows the same port going up and down. That port leads to a small switch under a desk, where someone plugged both ends of one cable in. Which of the following is the BEST fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the main switch with a faster one"
+        },
+        {
+          "id": "b",
+          "text": "Give each user a static address"
+        },
+        {
+          "id": "c",
+          "text": "Remove the cable that makes the loop"
+        },
+        {
+          "id": "d",
+          "text": "Shorten the DHCP lease time"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "A cable that starts and ends on the same switch makes a loop, and broadcasts flood the network. Loop protection then turns the port off and on. New addresses don't stop a loop."
+    },
+    {
+      "id": "a-user-can-open-10",
+      "objective": "5.5",
+      "type": "choice",
+      "prompt": "A user can open `\\\\10.0.0.5\\files` but not `\\\\fileserver\\files`. Websites open by name. The company's internal names are kept on its own DNS server. The PC uses 8.8.8.8 for DNS. Which of the following is the BEST fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Point the PC to the internal DNS server"
+        },
+        {
+          "id": "b",
+          "text": "Add a second default gateway"
+        },
+        {
+          "id": "c",
+          "text": "Add the server's name to the public DNS server"
+        },
+        {
+          "id": "d",
+          "text": "Clear the browser's cache"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "A public DNS server knows websites but not the company's private names. The PC should get the internal server's address, normally from DHCP."
+    },
+    {
+      "id": "laptops-lose-their-wi-fi",
+      "objective": "5.5",
+      "type": "choice",
+      "prompt": "Laptops lose their Wi-Fi for a moment when users walk between two access points with the same name and password. Each access point sits at one end of a long hall, and the signal in the middle is very weak. Which of the following is the BEST solution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower the power of both"
+        },
+        {
+          "id": "b",
+          "text": "Give the access points different names"
+        },
+        {
+          "id": "c",
+          "text": "Set both to the same channel"
+        },
+        {
+          "id": "d",
+          "text": "Add an access point in the middle"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "Laptops can move smoothly only where the two signals overlap. Different names would make it worse, and lower power would make the gap larger."
+    },
+    {
+      "id": "a-pc-cant-open-any",
+      "objective": "5.5",
+      "type": "order",
+      "prompt": "A PC can't open any website. Put these tests in order, from the PC outward, ending with name resolution.",
+      "steps": [
+        {
+          "id": "a",
+          "text": "Check the link light and the cable"
+        },
+        {
+          "id": "b",
+          "text": "Check the PC's own address with `ipconfig`"
+        },
+        {
+          "id": "c",
+          "text": "Ping the default gateway"
+        },
+        {
+          "id": "d",
+          "text": "Ping an address on the internet"
+        },
+        {
+          "id": "e",
+          "text": "Look up a website's name with `nslookup`"
+        }
+      ],
+      "explanation": "Each test depends on the one before it. The first one that fails shows where to look: the cable, the PC's settings, the local network, the internet line or DNS."
+    },
+    {
+      "id": "users-cant-print-to-a",
+      "objective": "5.6",
+      "type": "choice",
+      "prompt": "Users can't print to a network printer since Monday. Its test page works, and it's online. The PCs' printer port points to 10.1.1.30, and the printer's own page shows 10.1.1.47. Which of the following is the BEST long-term fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Share the printer from one user's PC"
+        },
+        {
+          "id": "b",
+          "text": "Reserve an address and update the port"
+        },
+        {
+          "id": "c",
+          "text": "Restart the print spooler on each PC"
+        },
+        {
+          "id": "d",
+          "text": "Replace the printer's network cable"
+        }
+      ],
+      "answers": [
+        "b"
+      ],
+      "explanation": "The printer got a new address from DHCP, and the PCs still use the old one. Changing the port fixes today, and a reservation stops it from happening again."
+    },
+    {
+      "id": "a-laser-printers-pages-have",
+      "objective": "5.6",
+      "type": "choice",
+      "prompt": "A laser printer's pages have loose toner that wipes off by hand. Plain paper is loaded and set in the driver. The technician prints a page, stops the printer halfway and finds a clear image on the paper before the fuser. Which of the following should be replaced?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The toner cartridge"
+        },
+        {
+          "id": "b",
+          "text": "The imaging drum"
+        },
+        {
+          "id": "c",
+          "text": "The transfer roller"
+        },
+        {
+          "id": "d",
+          "text": "The fuser"
+        }
+      ],
+      "answers": [
+        "d"
+      ],
+      "explanation": "The image reached the paper well, so the drum, toner and transfer all work. Only the last step, which melts the toner into the paper, has failed."
+    },
+    {
+      "id": "a-users-laptop-prints-at",
+      "objective": "5.6",
+      "type": "choice",
+      "prompt": "A user's laptop prints at the office and at home. At the office today, jobs went to the home printer's queue, although the office printer was the default yesterday. Which of the following should be changed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Let Windows manage the default printer"
+        },
+        {
+          "id": "b",
+          "text": "The office printer's paper size"
+        },
+        {
+          "id": "c",
+          "text": "The home printer's toner setting"
+        },
+        {
+          "id": "d",
+          "text": "The print spooler's startup type and account"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "When this setting is on, Windows makes the last used printer the default. Turn it off, then set the office printer. The spooler is working, since the jobs reached a queue."
+    },
+    {
+      "id": "a-laser-printer-often-feeds",
+      "objective": "5.6",
+      "type": "choice",
+      "prompt": "A laser printer often feeds two or three sheets at once. The paper is dry, new and fits the guides. The pickup roller was replaced last month. Which of the following should be checked NEXT?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The separation pad"
+        },
+        {
+          "id": "b",
+          "text": "The fuser"
+        },
+        {
+          "id": "c",
+          "text": "The duplexing unit"
+        },
+        {
+          "id": "d",
+          "text": "The transfer roller"
+        }
+      ],
+      "answers": [
+        "a"
+      ],
+      "explanation": "The pad or separation roller holds back the second sheet. When it's worn, several pass together. A worn pickup roller would do the opposite and feed no paper."
+    },
+    {
+      "id": "a-laser-printers-pages-are",
+      "objective": "5.6",
+      "type": "choice",
+      "prompt": "A laser printer's pages are faint on the right half only. The toner cartridge is reported at 40%, and a new page of solid black shows the same. Which of the following should be tried FIRST?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clean the paper tray"
+        },
+        {
+          "id": "b",
+          "text": "Replace the fuser"
+        },
+        {
+          "id": "c",
+          "text": "Remove the cartridge and rock it gently"
+        },
+        {
+          "id": "d",
+          "text": "Replace the transfer roller and its contacts"
+        }
+      ],
+      "answers": [
+        "c"
+      ],
+      "explanation": "Toner can settle on one side, especially after the printer was moved or tilted. Spreading it costs nothing. If it doesn't help, try a new cartridge, then the transfer roller."
+    }
+  ]
+}
